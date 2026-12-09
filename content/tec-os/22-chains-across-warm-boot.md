@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 22. Chains across a warm boot
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A command chain must preserve its next position while the program it
 starts exits through warm boot. The CCP's scratch state is rebuilt at that
@@ -95,7 +95,7 @@ cp dist/starter.img start.img
 node tools/tecvol.mjs put start.img A startup.cmd --text
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

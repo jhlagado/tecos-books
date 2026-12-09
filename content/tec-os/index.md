@@ -7,7 +7,7 @@ nav_exclude: true
 
 # Tecos on the TEC-1G
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Tecos is a CP/M-compatible disk operating system for the TEC-1G. It provides
 a working environment for developing and running software on the machine

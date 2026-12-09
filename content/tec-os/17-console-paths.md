@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 17. Console paths
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A console call crosses several layers before reaching a key or display. The
 BDOS handles editing and output controls while the BIOS routes bytes to
@@ -108,7 +108,7 @@ PICO run the banner, startup, first CON reply and typed `CON TTY` went to
 PICO. The serial capture begins with the changed console's reply and contains
 later input:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --serial CON 'CON TTY' CON. Complete serial transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --serial CON 'CON TTY' CON. Complete serial transcript. -->
 ```text
 CON: TTY:
 A:SYSTEM>CON
@@ -199,7 +199,7 @@ printer. LINERASE repeats that operation for `^X` and history replacement.
 In this run `^U` discards a partial command and `^R` reprints a complete
 command before Return:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs $'TYPE X\x15DIR *.CMD' $'DIR *.CMD\x12'. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs $'TYPE X\x15DIR *.CMD' $'DIR *.CMD\x12'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -464,7 +464,7 @@ node tools/tecvol.mjs put con.img B term.com
 The 40-column PICO capture after exit contains the expected cells. Its text
 extraction omits attributes so R appears ordinary:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
 ```text
 AB
 

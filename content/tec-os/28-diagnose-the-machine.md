@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 28. Diagnose the machine
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A machine stopped before its command prompt needs a recovery path that
 works without files or loaded drivers. Tecos supplies an error code and
@@ -37,7 +37,7 @@ Without active PICO or an attached terminal, only LCD `CARD?` is visible.
 The following empty-socket model capture uses PICO9918 and its matrix
 keyboard. H repeats the prompt and no serial output is produced:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card none --board pico --screen H. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card none --board pico --screen H. Full screen; trailing empty rows omitted. -->
 ```text
 
 Tecos 0.1 for TEC-1G

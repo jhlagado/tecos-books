@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 18. Card blocks and volumes
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A file read must reach the right volume and the right bytes within that
 volume. The BIOS starts with CP/M's 128-byte records and maps each to a
@@ -142,7 +142,7 @@ WORK starts at block 6,144, so the remaining blocks include only sixteen of
 B's thirty-two directory blocks. Logging B in reaches the missing seventeenth
 block and reports an error. A's directory is still accessible afterwards:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR A:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR A:*.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -175,7 +175,7 @@ printf X | dd of=build/bad.img bs=1 seek=0 conv=notrunc
 
 The `H` key produced another diagnostic prompt:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 No volume mounted, error 21
@@ -504,7 +504,7 @@ capture, service 11 supplies the descriptor list for `CD ?`. Service 9
 mounts GAMES on the empty D for `CD D:GAMES`. `CD C:WORK` fails because WORK
 is already mounted on B:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD ?' 'CD D:GAMES' 'CD C:WORK'. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD ?' 'CD D:GAMES' 'CD C:WORK'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

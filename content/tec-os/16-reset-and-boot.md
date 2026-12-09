@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 16. Reset and boot
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Returning from a program must prepare another command without discarding the
 resident system. Warm boot rebuilds the program environment while retaining
@@ -179,7 +179,7 @@ empty even if the card assigns it a volume by default.
 Here `CD D:GAMES` assigns GAMES to an empty D. After reset the descriptors
 still match so the boot list includes D:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD D:GAMES' @reset. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD D:GAMES' @reset. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -256,7 +256,7 @@ before cancellation.
 Prompt input uses function 10 through either the shell's LINE entry or the
 bare CCP. An empty-prompt `^C` therefore takes the same exit:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs '^C'. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

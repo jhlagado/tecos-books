@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix E. The container format
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 The ROM must locate a volume before it can read that volume's CP/M disk.
 A Tecos card starts with a container at block 0. Its header identifies
@@ -32,7 +32,7 @@ followed by two descriptors.
 od -A x -t x1 -N 96 dist/starter.img
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 000000 54 45 43 4f 53 56 4f 4c 01 01 00 02 20 00 06 00
 000010 00 68 00 00 7e 15 04 00 00 00 00 00 00 00 00 00
@@ -192,12 +192,12 @@ writeFileSync("build/swapped.img", img);
 node tools/tecvol.mjs verify build/swapped.img
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: volume 1: not after volume 0
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/swapped.img. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/swapped.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 No volume mounted, error 28
@@ -218,7 +218,7 @@ card and `tecvol create` rejects a volume on drive C with `--drives 2`:
 node tools/tecvol.mjs create build/drv2.img --volume G1M:SYSTEM:A --volume G1M:EXTRA:C --drives 2
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: volume 1: drive C is past the card's 2 drive(s)
 ```

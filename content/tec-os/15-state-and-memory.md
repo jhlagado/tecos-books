@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 15. State and memory inside Tecos
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 An ordinary program exit preserves services and command history but resets the
 BDOS state for the next program. These different lifetimes follow RAM

@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 26. Startup inside the CCP
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Startup must survive a program's normal warm boot yet avoid repeating a
 boot command that fails during file I/O. Tecos divides this work between
@@ -155,7 +155,7 @@ node tools/tecvol.mjs put dollar.img A startup.cmd --text
 node tools/tecvol.mjs put dollar.img A 'NOTE$.TXT' --text
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card dollar.img. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card dollar.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -176,7 +176,7 @@ cp dollar.img dollar2.img
 node tools/tecvol.mjs put dollar2.img A startup.cmd --text
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card dollar2.img. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card dollar2.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

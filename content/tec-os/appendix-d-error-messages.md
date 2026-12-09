@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix D. Error messages
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A failed command may have changed nothing or left part of a file written.
 Recovery depends on where it stopped. The tables pair each printed message

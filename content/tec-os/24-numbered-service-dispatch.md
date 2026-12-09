@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 24. Numbered-service dispatch
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Numbered calls let programs use ROM services without embedding routine
 addresses. A call to `TEC_SVC` must find the selected routine while leaving

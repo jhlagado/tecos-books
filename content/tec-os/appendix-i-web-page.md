@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix I. The web page
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 The browser page lets you use a software TEC-1G and exchange files with
 your PC. The machine's working card and the browser's saved copy are

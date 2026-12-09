@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 19. Cache and persistence
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A save operation can return while the newest file bytes still exist only
 in RAM. The cache collects 128-byte records into 512-byte card blocks before
@@ -448,7 +448,7 @@ truncate -s 3162112 nodata.img
 The capture sends `COPY STARTUP.CMD B:X.CMD`, acknowledges its error with one
 explicit `x`, then sends `DIR B:`. No further key is supplied.
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card nodata.img '@start COPY STARTUP.CMD B:X.CMD' '@key x' '@start DIR B:'. Complete captured console transcript. The cache's state after each step was read from the same host model. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card nodata.img '@start COPY STARTUP.CMD B:X.CMD' '@key x' '@start DIR B:'. Complete captured console transcript. The cache's state after each step was read from the same host model. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

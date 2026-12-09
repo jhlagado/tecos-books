@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 27. Build the ROM and media
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A successful assembly is useful only with the matching map and media.
 The map must label the instructions in that ROM and card programs must
@@ -258,7 +258,7 @@ In the historical `57a8c38` ROM, `JP RSTENT` at `C000h` transfers
 control into the code at `C5D6h`. The interface at `C003h` contains `TNA`, major 5, minor 1 and a
 jump at `C008h` to `SVCDSP`. Its exclusive end is `C00Bh`.
 In the current ROM,
-`faabc28`, the table holds `TNA`, major 6 and minor 4, and `C008h` keeps three
+`eb667f9`, the table holds `TNA`, major 6 and minor 4, and `C008h` keeps three
 bytes that return `TN_EBAD` with carry: the entry moved to `TEC_SVC`, a jump at
 `BF40h` in RAM that boot sets.
 That ROM holds 16,148 bytes with 236 free. The boot overlay and entry path
@@ -378,7 +378,7 @@ with the Matrix switch enabled starts at 40 columns. Explicit 80, 40 and
 
 The final build line reports the reference TPA as well as ROM use:
 
-<!-- Tecos faabc28, ROM 35345e46: host-tool output, the last line of npm run -s build. -->
+<!-- Tecos eb667f9, ROM 35345e46: host-tool output, the last line of npm run -s build. -->
 ```text
 tecos: ROM 16148/16384 bytes, TPA $0100-$B8EF (47088 bytes), sha256 35345e46de097f10
 ```
@@ -425,7 +425,7 @@ Inserting `1` at the line start creates an assembly error. Fn+9 saves
 and supplies the shell chain `A:TAS HELLO.ASM` followed by `A:TED`.
 The PICO9918 displays the resulting diagnostic:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
 ```text
 B:WORK>A:TAS HELLO.ASM
 HELLO.ASM:7:1: expected a label, instruction or directive
@@ -437,7 +437,7 @@ The diagnostic identifies filename, line and column. TED reopens there
 with the message on its status row. This screen retains the intervening
 blank rows so that source and status positions can be compared:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Full screen; trailing empty rows omitted. -->
 ```text
 ; HELLO: print a line and return to the CCP.
 BDOS    EQU     $0005
@@ -469,7 +469,7 @@ The repair uses backspace because the matrix keyboard has no Delete key.
 Right moves beyond `1` and `^H` removes it. Fn+5 saves, assembles and
 runs corrected HELLO. TED then waits for a key before redrawing:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400' $'@press \x1b[C' $'@press \x08' '@fn 5' '@run 600'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400' $'@press \x1b[C' $'@press \x08' '@fn 5' '@run 600'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
 ```text
 B:WORK>A:TAS HELLO.ASM
 HELLO.COM written
@@ -523,7 +523,7 @@ Physical-board use requires installing `work.img` to the card through
 Chapter 6's `tecvol install` procedure. This host-model capture instead
 boots the image and enters `B:`, DIR and HELLO:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img B: DIR HELLO. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img B: DIR HELLO. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

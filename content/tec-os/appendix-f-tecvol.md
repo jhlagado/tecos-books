@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix F. `tecvol`
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A card image is a file you can prepare, inspect and copy on a PC before
 writing it to a physical card. `tecvol` creates its volumes, checks files
@@ -123,7 +123,7 @@ Successful creation prints nothing.
 node tools/tecvol.mjs info build/my.img
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 container: format 1.0, 22528 blocks (11534336 bytes), 3 volume(s)
   A: SYSTEM      id 1 G1M start 2048 rw 0 file(s), 1040384 bytes free
@@ -155,7 +155,7 @@ printf 'X' | dd of=build/badsum.img bs=1 seek=25 conv=notrunc status=none
 node tools/tecvol.mjs verify build/badsum.img
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: header checksum mismatch
 ```
@@ -172,7 +172,7 @@ directory is:
 node tools/tecvol.mjs dir dist/starter.img A
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
  0 BAZ.COM         23296
  0 BAZC.COM        18048
@@ -227,7 +227,7 @@ Copying to the read-only volume fails without changing the image:
 node tools/tecvol.mjs put build/my.img ARCHIVE build/hello.txt
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: volume is read-only
 ```
@@ -238,7 +238,7 @@ The invalid user value is rejected with status 2 before opening the image:
 node tools/tecvol.mjs put build/my.img A build/hello.txt --user 1.5
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: --user "1.5": a user number 0 to 15
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -261,7 +261,7 @@ and block in the error.
 node tools/tecvol.mjs get build/my.img A HELLO.TXT --text
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 hello
 world
@@ -278,7 +278,7 @@ node tools/tecvol.mjs era build/my.img B TAS.COM
 node tools/tecvol.mjs era build/my.img B TAS.COM --user 3
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: TAS.COM not found
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -295,7 +295,7 @@ node tools/tecvol.mjs era build/my.img B NOTE.TXT
 node tools/tecvol.mjs era build/my.img B NOTE.TXT --force
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 tecvol: 0/NOTE.TXT is read-only
 tecvol: 0/NOTE.TXT is read-only
@@ -332,7 +332,7 @@ node tools/tecvol.mjs recipe dist/starter.recipe.json build/book-fresh.img
 sha256sum build/book-fresh.img dist/starter.img
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 26ae28be640066804e9414fce95f3416241b37277cb62dda0c1377840c576d3b  build/book-fresh.img
 26ae28be640066804e9414fce95f3416241b37277cb62dda0c1377840c576d3b  dist/starter.img
@@ -341,7 +341,7 @@ sha256sum build/book-fresh.img dist/starter.img
 The same recipe and matching inputs produce the same image bytes.
 Placement, fill bytes and file contents are fixed, so the PC's clock does
 not affect construction. The printed hashes identify the result for this
-recipe at `bedfc8f`.
+recipe at `8e49cfd`.
 
 ## install
 
@@ -374,7 +374,7 @@ The final directory is:
 node tools/tecvol.mjs dir build/my.img A
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
  0 HELLO.TXT         128
  0 SHELL.SVC        3456
@@ -383,7 +383,7 @@ node tools/tecvol.mjs dir build/my.img A
 
 The same card's Tecos capture reads the text and lists all volumes:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' 'CD ?'. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' 'CD ?'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM

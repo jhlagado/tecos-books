@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 20. A file through the BDOS
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Writing records and publishing a file's directory state are separate
 operations. Make creates the directory entry. Later writes update the

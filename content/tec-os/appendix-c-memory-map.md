@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix C. Memory map
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 The same CPU address can select different RAM through the bank window.
 Build-dependent addresses can also move when the system layout changes.
@@ -16,7 +16,7 @@ distinguished from resident storage.
 [Chapter 11](11-memory-for-programs.md) explains program limits and
 [Chapter 15](15-state-and-memory.md) explains resident state and its lifetime.
 
-The address tables describe the `tecos` build at Tecos `faabc28`, whose ROM
+The address tables describe the `tecos` build at Tecos `eb667f9`, whose ROM
 SHA-256 is
 `35345e46de097f10bdcafb9414c4553e1312bff8c86365b801b811d817aa2e7d`. It is the
 one image for every board. The starter card reserves four equal 64-byte drive
@@ -82,7 +82,7 @@ BDOS reentry permission.
 
 ## Current stock PICO observation
 
-A stock PICO run of the `faabc28` build with the eight-page shell reads `PZTOP` and
+A stock PICO run of the `eb667f9` build with the eight-page shell reads `PZTOP` and
 the word at `0006h` with no resident service and at the shell's
 input. They agree at each observation:
 
@@ -100,7 +100,7 @@ table.
 
 ## The ROM
 
-The ROM of the `faabc28` build occupies these ranges:
+The ROM of the `eb667f9` build occupies these ranges:
 
 | Addresses | Bytes | Contents |
 | --- | ---: | --- |
@@ -424,7 +424,7 @@ for (const n of process.argv.slice(1)) {
 
 It prints:
 
-<!-- Tecos faabc28, ROM 35345e46: host-tool output of the lookup above. -->
+<!-- Tecos eb667f9, ROM 35345e46: host-tool output of the lookup above. -->
 ```text
 CMDTXT BC93h
 PRGCODE BF54h

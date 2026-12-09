@@ -7,7 +7,7 @@ nav_group: "Using the machine"
 
 # 3. Build a BASIC program
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 BASIC provides another way to write programs on the TEC-1G. The card's
 TIMES.BAS reads a name and number, then prints a multiplication table.
@@ -82,7 +82,7 @@ cycles through `|`, `/`, `-` and `\` at the start of the line. Each is
 followed by a backspace. Completion prints `COM written` over the last
 mark and returns to the prompt:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'BAZC TIMES'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'BAZC TIMES'. Full screen; trailing empty rows omitted. -->
 ```text
 
 Tecos 0.1 for TEC-1G
@@ -105,7 +105,7 @@ with or without them.
 The command `TIMES` runs TIMES.COM. This 40-column screen answers `TEC`,
 13 and then 7. The starting `A:SYSTEM>TIMES` line is omitted:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'BAZC TIMES' '@start TIMES' '@press TEC' $'@press \r' '@run 100' $'@press 13\r' '@run 100' $'@press 7\r' '@run 300'. The PICO9918's screen from the program's first line; trailing empty rows omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'BAZC TIMES' '@start TIMES' '@press TEC' $'@press \r' '@run 100' $'@press 13\r' '@run 100' $'@press 7\r' '@run 300'. The PICO9918's screen from the program's first line; trailing empty rows omitted. -->
 ```text
 HELLO FROM BASIC ON Tecos.
 WHAT IS YOUR NAME? TEC
@@ -204,7 +204,7 @@ Inserting `95 PRINT (` before file line 10 places it between BASIC lines
 the broken copy is on B. After Fn+9 saved the file, BAZC printed this message
 over the last progress mark:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card times-broken.img --board pico --screen B: '@start TED TIMES.BAS' '@fn 9' '@run 600'. Its card, times-broken.img, holds TIMES.BAS with 95 PRINT ( as file line 10 on B. Console excerpt, the spinner's marks taken out. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card times-broken.img --board pico --screen B: '@start TED TIMES.BAS' '@fn 9' '@run 600'. Its card, times-broken.img, holds TIMES.BAS with 95 PRINT ( as file line 10 on B. Console excerpt, the spinner's marks taken out. -->
 ```text
 B:WORK>A:BAZC TIMES.BAS
 ?SYNTAX ERROR IN 95
@@ -282,7 +282,7 @@ Chapter 12 describes these ROM services for assembly programs.
 BOUNCE.BAS, a sprite game on the card, does all its drawing this
 way. Three of its lines show the pattern:
 
-<!-- The starter card's BOUNCE.BAS on the BASIC volume (Tecos faabc28),
+<!-- The starter card's BOUNCE.BAS on the BASIC volume (Tecos eb667f9),
      file lines 6, 16 and 23. -->
 ```text
 50 DEF CALL vi = ROM 3: DEF CALL gl = ROM 17

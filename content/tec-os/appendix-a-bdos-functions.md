@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix A. BDOS functions
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 BDOS calls give a program a common interface to files and the console.
 The table identifies the registers for each function number. The numbered

@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix H. The service file format
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A resident service must fit into the RAM available when it is loaded.
 Its file records the bytes to install, required registry records and
@@ -177,7 +177,7 @@ writeFileSync("GAPZERO.SVC", out);
 node tools/tecvol.mjs put svc.img B GAPZERO.SVC
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: GAPZERO.SVC SERVICES. Complete captured console transcript. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: GAPZERO.SVC SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -211,7 +211,7 @@ od -A x -t x1 -N 48 dist/files/GLCD.SVC
 od -A x -t x1 -j 777 dist/files/GLCD.SVC
 ```
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
 000000 44 04 00 01 59 00 09 03 00 00 44 00 02 00 06 2b
 000010 00 47 4c 43 44 20 20 20 20 fd 00 1c 01 21 01 d4

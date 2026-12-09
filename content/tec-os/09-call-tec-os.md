@@ -7,7 +7,7 @@ nav_group: "Writing programs"
 
 # 9. Call Tecos
 
-<!-- Checked against Tecos faabc28 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A program that prints a prompt and reads an answer needs console input and
 output. The BDOS supplies both through the selected console. Your program can
@@ -138,7 +138,7 @@ return word.
 On drive B, `TAS LINE` builds LINE.COM from that source. The serial capture
 starts with the build:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
 ```text
 B:WORK>TAS LINE
 LINE.COM written
@@ -147,7 +147,7 @@ LINE.COM written
 Running `LINE` and entering `HELLO` followed by Return continues the same
 capture:
 
-<!-- Tecos bedfc8f, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
 ```text
 B:WORK>LINE
 HELLO
