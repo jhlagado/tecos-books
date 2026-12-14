@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="figTitle figDesc">
-  <title id="figTitle">Three ways to stop a program at full speed</title>
-  <desc id="figDesc">Comparison of three stop methods: Fn+5 in Code with selection off PC runs once with no breakpoint left behind; Space sets a persistent RST 30h breakpoint; holding Ctrl+Esc breaks at the next BDOS call (0005h).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="figTitle figDesc">
+  <title id="figTitle">The same edit gives two different runs</title>
+  <desc id="figDesc">At AGAIN the count is already 03. After changing the first instruction to LD A,02, resuming leaves three greetings to print. Restarting executes the new instruction and prints two.</desc>
   <defs>
     <style>
       :root {
@@ -61,27 +61,20 @@
       <path d="M0,0.8 L10,5 L0,9.2 Z" fill="var(--sig)"/>
     </marker>
   </defs>
-  <text class="cap" x="40" y="30" text-anchor="start" xml:space="preserve">THREE WAYS TO STOP A RUNNING PROGRAM</text>
-  <rect class="bx" x="40" y="48" width="306" height="104" rx="5"/>
-  <rect class="pill" x="58" y="62" width="87" height="22" rx="3"/>
-  <text class="pill-t" x="101.5" y="77" text-anchor="middle" xml:space="preserve">Fn+5 off PC</text>
-  <text class="dim-cap" x="328" y="77" text-anchor="end" xml:space="preserve">ONE-SHOT</text>
-  <text class="nb" x="58" y="102" text-anchor="start" xml:space="preserve">Run to selection</text>
-  <text class="ns" x="58" y="122" text-anchor="start" xml:space="preserve">Temporary stop at the cursor row</text>
-  <text class="ns" x="58" y="140" text-anchor="start" xml:space="preserve">Leaves no □ breakpoint behind</text>
-  <rect class="bxs" x="374" y="48" width="306" height="104" rx="5"/>
-  <rect class="pill-s" x="392" y="62" width="47" height="22" rx="3"/>
-  <text class="pill-ts" x="415.5" y="77" text-anchor="middle" xml:space="preserve">Space</text>
-  <text class="dim-cap" x="662" y="77" text-anchor="end" xml:space="preserve">PERSISTENT</text>
-  <text class="nb on-sig" x="392" y="102" text-anchor="start" xml:space="preserve">User breakpoint in Code</text>
-  <text class="ns" x="392" y="122" text-anchor="start" xml:space="preserve">Up to 8 RST 30h traps in RAM</text>
-  <text class="ns" x="392" y="140" text-anchor="start" xml:space="preserve">Address must sit inside the COM</text>
-  <rect class="bx" x="40" y="172" width="640" height="104" rx="5"/>
-  <rect class="pill" x="58" y="186" width="67" height="22" rx="3"/>
-  <text class="pill-t" x="91.5" y="201" text-anchor="middle" xml:space="preserve">Ctrl+Esc</text>
-  <text class="dim-cap" x="662" y="201" text-anchor="end" xml:space="preserve">BREAK IN</text>
-  <text class="nb" x="58" y="226" text-anchor="start" xml:space="preserve">Hold to interrupt</text>
-  <text class="ns" x="58" y="246" text-anchor="start" xml:space="preserve">Stops at the next CALL 0005h</text>
-  <text class="ns" x="58" y="264" text-anchor="start" xml:space="preserve">Caller return address sits on stack</text>
-  <text class="dimn" x="40" y="302" text-anchor="start" xml:space="preserve">Every stop lands in the same TBUG inspection loop, where you can step, inspect or press Fn+5.</text>
+  <text class="cap" x="40" y="30" text-anchor="start" xml:space="preserve">EDITOR   /   CHANGE THE COUNT, SAVE AND PRESS F6 TO RETURN TO AGAIN</text>
+  <rect class="bxs" x="40" y="48" width="640" height="55" rx="4"/>
+  <text class="tb" x="360" y="80" text-anchor="middle" xml:space="preserve">0100   LD A,03   →   LD A,02      Ctrl+S</text>
+  <line class="ln" x1="182" y1="103" x2="182" y2="140" marker-end="url(#ar)"/>
+  <line class="ln" x1="538" y1="103" x2="538" y2="140" marker-end="url(#ar)"/>
+  <rect class="bx" x="40" y="141" width="284" height="94" rx="4"/>
+  <text class="cap" x="56" y="164" text-anchor="start" xml:space="preserve">RESUME   /   F5</text>
+  <text class="nb" x="56" y="190" text-anchor="start" xml:space="preserve">Continue at 0105h</text>
+  <text class="ns" x="56" y="214" text-anchor="start" xml:space="preserve">LD A,(LEFT) reads the old count.</text>
+  <rect class="bx" x="396" y="141" width="284" height="94" rx="4"/>
+  <text class="cap" x="412" y="164" text-anchor="start" xml:space="preserve">RESTART   /   F10, Y THEN F5</text>
+  <text class="nb" x="412" y="190" text-anchor="start" xml:space="preserve">Start again at 0100h</text>
+  <text class="ns" x="412" y="214" text-anchor="start" xml:space="preserve">LD A,02 loads the new count.</text>
+  <text class="nb" x="182" y="270" text-anchor="middle" xml:space="preserve">LEFT = 03    ·    Three greetings</text>
+  <text class="nb" x="538" y="270" text-anchor="middle" xml:space="preserve">LEFT = 02    ·    Two greetings</text>
+  <text class="dimn" x="360" y="297" text-anchor="middle" xml:space="preserve">Each run decrements LEFT to zero.</text>
 </svg>

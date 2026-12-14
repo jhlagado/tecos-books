@@ -8,10 +8,10 @@
     "accent": "tec-os"
   },
   {
-    "id": "tbug",
-    "title": "Using TBUG",
-    "label": "TBUG book",
-    "parent": "TBUG",
-    "description": "Stop a Tecos program at 0100h, inspect registers, stack and memory on the 20x4 LCD and step through Z80 code."
+    "id": "live",
+    "title": "Using LIVE",
+    "label": "LIVE book",
+    "parent": "LIVE",
+    "description": "Write a Z80 program in the Editor, step through it in the Debugger and change an instruction while the program is stopped."
   }
 ]

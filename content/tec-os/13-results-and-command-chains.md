@@ -469,8 +469,8 @@ On the matrix keyboard each is Fn with its digit:
 | Fn+5 | Runs the program. An `.ASM` file is built with `TAS` first if the program is out of date. A `.BAS` file runs in `BAZ`, the interpreter |
 | Fn+9 | Saves the file and builds it with `TAS` or `BAZC`. A failed build opens at the error |
 
-Debugging is TBUG's, outside TED; the [TBUG book](../tbug/index.md)
-covers it. TED's old `^T` prefix is retired: `^T` only rings the bell.
+For a project with its own Editor and Debugger, see
+[Using LIVE](../live/index.md). TED's old `^T` prefix is retired: `^T` only rings the bell.
 
 These keys require the shell. Without it the ROM passes the entire rest
 of the line as the build tool's tail. The tool still builds but the prompt

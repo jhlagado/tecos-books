@@ -557,8 +557,7 @@ calls go through Tecos's LCD services, so a debugger watching them sees the
 modes they set. With the matrix keyboard fitted, the keyboard calls read it
 as MON-3 does. Further legacy restart handlers are not yet provided.
 `TBUG NAME.BIN ADDR` debugs a MON-3 program under the same service, and
-`TBUG /S MON3 N` steps into the service's own entry N
-([the TBUG book](../tbug/06-reference.md)).
+`TBUG /S MON3 N` steps into the service's own entry N.
 
 The service cannot recover a program that hangs: the reset button is the
 way out. A program that writes above the TPA's top, over the BDOS entry,
