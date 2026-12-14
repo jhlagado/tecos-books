@@ -11,8 +11,6 @@ chapters, so a card always holds what the reader is told to type:
   banner-broken.img   the same, with BROKEN as line 14
   banner-edited.img   the same, greeting "Hello from Tecos!"
   times-broken.img    the card's TIMES.BAS with 95 PRINT ( as file line 10
-  tbug.img            the TBUG book's HELLO.ASM, STEP.ASM and FILL.ASM
-  step.img            the TBUG book's STEP.ASM
   area.img            NOTES.TXT in user area 3 of WORK, for chapter 5
   line.img            chapter 9's LINE.ASM, the listing it says to save as B:LINE.ASM
   saved-banner-card.img  banner-edited.img after TAS BANNER on B:, as chapter 6's
@@ -87,13 +85,6 @@ def main():
     rows = times.replace('\r\n', '\n').split('\n')
     rows.insert(9, '95 PRINT (')
     build(a.tecos, a.out, 'times-broken.img', {'TIMES.BAS': '\n'.join(rows)})
-    tbug = {
-        'HELLO.ASM': listing('tbug/01-first-stop.md'),
-        'STEP.ASM': listing('tbug/02-watch-the-stack.md'),
-        'FILL.ASM': listing('tbug/04-follow-data.md'),
-    }
-    build(a.tecos, a.out, 'tbug.img', tbug)
-    build(a.tecos, a.out, 'step.img', {'STEP.ASM': tbug['STEP.ASM']})
     build(a.tecos, a.out, 'area.img', {'NOTES.TXT': 'A note in user area 3.\n'}, user=3)
     text = open(os.path.join(ROOT, 'content', 'tec-os/09-call-tec-os.md')).read()
     after = text[text.index('Saving it as `B:LINE.ASM`'):]

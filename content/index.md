@@ -15,9 +15,10 @@ sidebar: false
 
 ## The tools
 
-Tecos comes with TED, the editor, TAS, the assembler, and TBUG, the
-debugger, on every A: volume. [The tools](tools/index.md) says what each
-does and where this library teaches it.
+[Using LIVE](live/index.md) takes you from an empty project to a running
+Z80 program. Try it on the [LIVE card in Workbench](https://workbench.tec-os.org/live/).
+
+For text files, assembly source and BASIC, see [The tools](tools/index.md).
 
 ## Software and source
 
