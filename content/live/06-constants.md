@@ -11,7 +11,11 @@ The greeting has two counts. One tells the program how many greetings to print a
 
 ## Inserting a definition
 
-Keep the project from [Chapter 5](05-changes.md). If you’ve quit, type `live greet.env` at the Tecos prompt. When the Debugger stops on `LD A,02`, press `F2`. Wait for the Editor to show `ORG 0100` with the first instruction selected. The same instruction appears in the Debugger, so look for the origin above it.
+Keep the project from [Chapter 5](05-changes.md). If you’re still in the Editor at `MSG`, press `Ctrl+F`, type `0100` and press `Enter` to return to the first instruction.
+
+If you’ve quit, type `live greet.env` at the Tecos prompt. When the Debugger stops on `LD A,02`, press `F2` and wait for the Editor.
+
+Check that the Editor has `>` beside `LD A,02` before you insert the new line.
 
 Press `Ctrl+Enter` to open a new line **above** the instruction. Type the following line and press `Down`.
 

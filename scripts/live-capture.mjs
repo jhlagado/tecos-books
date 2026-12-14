@@ -210,7 +210,9 @@ try {
   await prompt();
   await command("greet");
   await prompt();
-  log("Export run", await screen());
+  const exported = await screen();
+  log("Export run", exported);
+  assert.equal(exported.filter(line => line.trim() === "Hello, Mark!").length, 13);
   await command("live greet.env");
   await wait("0100>LD A,02");
   await capture("reopened");
