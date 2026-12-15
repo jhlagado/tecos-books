@@ -10,6 +10,8 @@ How many times will a loop run if you change its starting count halfway through?
 
 LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
 
+If your card has `HELLO.COM` and `HELLO.TBG` and the Debugger uses **S** to save, follow [The two-file edition](08-two-files.md). Chapters 1 to 7 describe the earlier card that opens `HELLO.ENV`.
+
 ## The Workbench test card
 
 Open the [LIVE test edition of Workbench](https://workbench.tec-os.org/live/). Its card library is separate from the regular Workbench library.
@@ -31,3 +33,4 @@ This book uses computer function keys. On the TEC-1G matrix keyboard hold `Fn` a
 5. [A change during a run](05-changes.md)
 6. [Giving the count a name](06-constants.md)
 7. [Keys, limits and fault finding](07-reference.md)
+8. [The two-file edition](08-two-files.md)
