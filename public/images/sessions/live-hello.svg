@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="302" viewBox="0 0 264 302" role="img" aria-labelledby="title description">
+<title id="title">Opening HELLO in LIVE</title>
+<desc id="description">Tecos emulator.
+Before Return · 20 × 4 LCD. A:WORK&gt;HELP /S
+Type HELP
+A:WORK&gt;cd asm
+A:ASM&gt;live hello
+Cursor at row 4, column 17.
+After Return · 20 × 4 LCD.  0100&gt;LD A,41      .
+ 0102 LD E,A       .
+ 0103 LD C,02      .
+ 0105 CALL 0005    .
+The arrow marks the program counter at 0100h.</desc>
+<style>
+  .paper { fill: #f8f8f4; }
+  .panel { fill: #ecf3e6; stroke: #537054; }
+  .label, .note, .cell { font: 14px monospace; fill: #17291e; }
+  .label { font-weight: bold; }
+  .note { font-size: 13px; }
+  .reverse, .pixel { fill: #17291e; }
+  .inverted { fill: #ecf3e6; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #181d19; }
+    .panel { fill: #222f26; stroke: #78947f; }
+    .label, .note, .cell, .reverse, .pixel { fill: #d9eddc; }
+    .inverted { fill: #222f26; }
+  }
+</style>
+<rect class="paper" x="0" y="0" width="264" height="302"/>
+<text class="label" x="12" y="21">Before Return · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="29" width="204" height="88"/>
+<text class="cell" x="24" y="53">A</text>
+<text class="cell" x="33" y="53">:</text>
+<text class="cell" x="42" y="53">W</text>
+<text class="cell" x="51" y="53">O</text>
+<text class="cell" x="60" y="53">R</text>
+<text class="cell" x="69" y="53">K</text>
+<text class="cell" x="78" y="53">&gt;</text>
+<text class="cell" x="87" y="53">H</text>
+<text class="cell" x="96" y="53">E</text>
+<text class="cell" x="105" y="53">L</text>
+<text class="cell" x="114" y="53">P</text>
+<text class="cell" x="132" y="53">/</text>
+<text class="cell" x="141" y="53">S</text>
+<text class="cell" x="24" y="69">T</text>
+<text class="cell" x="33" y="69">y</text>
+<text class="cell" x="42" y="69">p</text>
+<text class="cell" x="51" y="69">e</text>
+<text class="cell" x="69" y="69">H</text>
+<text class="cell" x="78" y="69">E</text>
+<text class="cell" x="87" y="69">L</text>
+<text class="cell" x="96" y="69">P</text>
+<text class="cell" x="24" y="85">A</text>
+<text class="cell" x="33" y="85">:</text>
+<text class="cell" x="42" y="85">W</text>
+<text class="cell" x="51" y="85">O</text>
+<text class="cell" x="60" y="85">R</text>
+<text class="cell" x="69" y="85">K</text>
+<text class="cell" x="78" y="85">&gt;</text>
+<text class="cell" x="87" y="85">c</text>
+<text class="cell" x="96" y="85">d</text>
+<text class="cell" x="114" y="85">a</text>
+<text class="cell" x="123" y="85">s</text>
+<text class="cell" x="132" y="85">m</text>
+<text class="cell" x="24" y="101">A</text>
+<text class="cell" x="33" y="101">:</text>
+<text class="cell" x="42" y="101">A</text>
+<text class="cell" x="51" y="101">S</text>
+<text class="cell" x="60" y="101">M</text>
+<text class="cell" x="69" y="101">&gt;</text>
+<text class="cell" x="78" y="101">l</text>
+<text class="cell" x="87" y="101">i</text>
+<text class="cell" x="96" y="101">v</text>
+<text class="cell" x="105" y="101">e</text>
+<text class="cell" x="123" y="101">h</text>
+<text class="cell" x="132" y="101">e</text>
+<text class="cell" x="141" y="101">l</text>
+<text class="cell" x="150" y="101">l</text>
+<text class="cell" x="159" y="101">o</text>
+<rect class="pixel" x="168" y="103" width="9" height="2"/>
+<text class="label" x="12" y="150">After Return · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="158" width="204" height="88"/>
+<path class="pixel" d="M25 172h1v1.5h-1zM25 173.5h1v1.5h-1zM26 173.5h1v1.5h-1zM25 175h1v1.5h-1zM27 175h1v1.5h-1zM25 176.5h1v1.5h-1zM28 176.5h1v1.5h-1zM25 178h1v1.5h-1zM27 178h1v1.5h-1zM25 179.5h1v1.5h-1zM26 179.5h1v1.5h-1zM25 181h1v1.5h-1z"/>
+<text class="cell" x="33" y="182">0</text>
+<text class="cell" x="42" y="182">1</text>
+<text class="cell" x="51" y="182">0</text>
+<text class="cell" x="60" y="182">0</text>
+<text class="cell" x="69" y="182">&gt;</text>
+<text class="cell" x="78" y="182">L</text>
+<text class="cell" x="87" y="182">D</text>
+<text class="cell" x="105" y="182">A</text>
+<text class="cell" x="114" y="182">,</text>
+<text class="cell" x="123" y="182">4</text>
+<text class="cell" x="132" y="182">1</text>
+<text class="cell" x="195" y="182">.</text>
+<text class="cell" x="33" y="198">0</text>
+<text class="cell" x="42" y="198">1</text>
+<text class="cell" x="51" y="198">0</text>
+<text class="cell" x="60" y="198">2</text>
+<text class="cell" x="78" y="198">L</text>
+<text class="cell" x="87" y="198">D</text>
+<text class="cell" x="105" y="198">E</text>
+<text class="cell" x="114" y="198">,</text>
+<text class="cell" x="123" y="198">A</text>
+<text class="cell" x="195" y="198">.</text>
+<text class="cell" x="33" y="214">0</text>
+<text class="cell" x="42" y="214">1</text>
+<text class="cell" x="51" y="214">0</text>
+<text class="cell" x="60" y="214">3</text>
+<text class="cell" x="78" y="214">L</text>
+<text class="cell" x="87" y="214">D</text>
+<text class="cell" x="105" y="214">C</text>
+<text class="cell" x="114" y="214">,</text>
+<text class="cell" x="123" y="214">0</text>
+<text class="cell" x="132" y="214">2</text>
+<text class="cell" x="195" y="214">.</text>
+<text class="cell" x="33" y="230">0</text>
+<text class="cell" x="42" y="230">1</text>
+<text class="cell" x="51" y="230">0</text>
+<text class="cell" x="60" y="230">5</text>
+<text class="cell" x="78" y="230">C</text>
+<text class="cell" x="87" y="230">A</text>
+<text class="cell" x="96" y="230">L</text>
+<text class="cell" x="105" y="230">L</text>
+<text class="cell" x="123" y="230">0</text>
+<text class="cell" x="132" y="230">0</text>
+<text class="cell" x="141" y="230">0</text>
+<text class="cell" x="150" y="230">5</text>
+<text class="cell" x="195" y="230">.</text>
+<text class="note" x="12" y="265">The arrow marks the</text>
+<text class="note" x="12" y="282">program counter at 0100h.</text>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "title": "Commander on the GLCD",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "d80b336b07f1225a9c7bf6ca37ecb94530c2956e",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "3c39fcd89039dbd0baa4f149fdebe0ee80005ff595b039eef795718e4eb11348",
+    "symbols": "57e737c27edbb40b49d7c326af8165f7c4d8f0cc661c40694859cb33463d50e1",
+    "starter": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "starterRevision": "114",
+    "card": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "preparedSha256": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "915bd39c3eb588a7c1377e9d920724843e6aedec851aa7351f907163a043b97a"
+  },
+  "frames": [
+    {
+      "label": "Commander",
+      "note": "Inverse video marks the active volume.",
+      "display": "glcd",
+      "cycles": 57314731,
+      "cols": 21,
+      "rows": 8,
+      "cursor": {
+        "mode": "off",
+        "row": 7,
+        "col": 21
+      },
+      "chars": [
+        "  A:BASIC    B:STORE ",
+        "> TIMES.BAS      640 ",
+        "  LIFE.BAS      3584 ",
+        "  BOUNCE.BAS    5376 ",
+        "  CAVERNS.BAS  28288 ",
+        "  CAVERNS.TXT   4864 ",
+        "  CAVERND.BAS  18560 ",
+        "                     "
+      ],
+      "inverse": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bitmaps": {}
+    }
+  ]
+}

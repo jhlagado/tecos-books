@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "title": "The WORK prompt before and after DIR",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "d80b336b07f1225a9c7bf6ca37ecb94530c2956e",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "3c39fcd89039dbd0baa4f149fdebe0ee80005ff595b039eef795718e4eb11348",
+    "symbols": "57e737c27edbb40b49d7c326af8165f7c4d8f0cc661c40694859cb33463d50e1",
+    "starter": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "starterRevision": "114",
+    "card": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "preparedSha256": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "231ff2a7401b1fb2b9ff1cbe5b74325c1b5079b4cb2065eafce928d6d5009384"
+  },
+  "frames": [
+    {
+      "label": "Before DIR",
+      "display": "lcd",
+      "cycles": 22957535,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "A:WORK>GLCD.SVC     ",
+        "A:WORK>HELP /S      ",
+        "Type HELP           ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "After DIR",
+      "display": "lcd",
+      "cycles": 27006561,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "0 files, 0 bytes    ",
+        "2080768 free on A:WO",
+        "RK                  ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    }
+  ]
+}

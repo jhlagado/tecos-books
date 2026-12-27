@@ -11,6 +11,8 @@
     "check:import": "node scripts/check-source.mjs --import",
     "check:site": "node scripts/check-site.mjs",
     "test": "node --test test/*.test.mjs",
+    "figures": "node scripts/screen-figures.mjs",
+    "figures:check": "node scripts/screen-figures.mjs --check",
     "diagrams": "node scripts/tec-os-figures.mjs && node scripts/live-figures.mjs",
     "diagrams:check": "node scripts/tec-os-figures.mjs --check && node scripts/live-figures.mjs --check"
   },

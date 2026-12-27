@@ -92,6 +92,44 @@ the corresponding files under `public/images/`. Each SVG carries light and dark 
 screens these figures scroll inside their plates so labels stay readable.
 The existing image preview supports a larger view.
 
+## Recorded screen figures
+
+Use a Tecos checkout with its Node dependencies and the ROM, symbol map and
+starter image listed in `figures/current.json`. No Tecos build is needed when
+those files are already present.
+
+```sh
+TECOS=../tecos npm run figures -- work-dir
+TECOS=../tecos npm run figures
+TECOS=../tecos npm run figures:check
+```
+
+Copy `figures/recipes/work-dir.json` to add a figure. A recipe declares a title
+and the current ROM and starter SHA-256 hashes. It uses the starter by default.
+An optional `card` supplies a `path` and `sha256` for a different starting
+image. Optional `files` entries give a `volume` (drive or label), CP/M
+`name` and source `path`. Set `text: true` for CP/M text conversion. These
+paths are relative to the recipe. Each session boots from a fresh copy of the
+prepared image.
+
+A session selects `lcd`, `glcd`, `vdp32`, `vdp40` or `vdp80`. For a VDP
+width other than the startup width, type the corresponding `con crt` command
+before keeping a frame. The ordered steps contain `text` for ASCII
+keystrokes (Return is `\r` in JSON), `matrix` for a physical key number
+(row × 8 + column) and optional modifier (0 Shift, 1 Ctrl, 2 Fn), or `frame`
+for a frame label. A step can give settling time in CPU `cycles` at 4 MHz.
+A frame can include a `note` below the display and `expect` substrings keyed
+by zero-based row to check the settled screen.
+
+Commit the recipe, its cell data under `figures/captures/` and its SVG under
+`public/images/sessions/`. Multiple frames share one SVG and align at the
+left edge. Use the book's image preview for a wide display on a phone. The
+capture records emulator evidence, including cursor and reverse video, with
+the input hashes and build identity. When updating `figures/current.json`,
+run the check to find recipes or captures pinned to the earlier release.
+Update the recipe hashes, replay and inspect the changed figures before
+committing. The check reports byte differences without writing files.
+
 ## Capturing screens
 
 Screens and transcripts in the Tecos book are captured from its host model,

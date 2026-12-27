@@ -1,0 +1,17 @@
+{
+  "title": "TIMES.BAS in BASE on LCD and VDP",
+  "rom": "3c39fcd89039dbd0baa4f149fdebe0ee80005ff595b039eef795718e4eb11348",
+  "starter": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+  "sessions": [
+    { "display": "lcd", "steps": [
+      {"text":"cd basic\r","cycles":4000000},
+      {"text":"base times\r","cycles":16000000},
+      {"frame":"BASE on the LCD","expect":{"0":"TIMES.BAS","1":"10 REM TIMES.BAS"}}
+    ] },
+    { "display": "vdp40", "steps": [
+      {"text":"cd basic\r","cycles":4000000},
+      {"text":"base times\r","cycles":60000000},
+      {"frame":"BASE on the VDP","expect":{"0":"TIMES.BAS F5 Run","1":"10 REM TIMES.BAS","22":"220 END"}}
+    ] }
+  ]
+}
