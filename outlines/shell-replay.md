@@ -21,4 +21,4 @@ shell after reset and a cold restart on a disposable image.
 
 ## Figures
 
-The LCD frames for `shell-mounts`, `shell-replace` `shell-delete` and `shell-exit` matched starter 133. The shared captures still use starter 128. Refresh the set together.
+The LCD frames for `shell-mounts`, `shell-replace`, `shell-delete` and `shell-exit` matched starter 133. The shared captures still use starter 128. Refresh the set together.
