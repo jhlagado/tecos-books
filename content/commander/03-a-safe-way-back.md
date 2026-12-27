@@ -63,6 +63,8 @@ Press `F8` again, then confirm with a fresh `Enter`. Commander reports `Deleted`
 
 With several files marked, the first row gives the count (such as `Delete 2 files`), the second names the volume and the third names the first marked file (`First` followed by its name).
 
+If the volume or the first file is protected, you see `Read-only` straight away. If Commander reaches a protected file later, it stops with that file intact. Files already deleted stay deleted.
+
 If the count is higher than you expect, press `Esc` twice. The first cancels the deletion and the second clears the marks.
 
 ## The finished work
@@ -125,4 +127,4 @@ Before you press any keys, predict which panel is active, which file is current 
 
 `B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
 
-_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 132, 27 December 2026._
+_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 133, 27 December 2026._

@@ -35,6 +35,6 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 ## An interrupted change
 
-VOL reads back the updated volume table after writing it. Starters 131 and 132 have a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Check the image on a PC with `tecvol verify` and keep the offline copy available for recovery.
+VOL reads back the updated volume table after writing it. Starters 131, 132 and 133 have a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Check the image on a PC with `tecvol verify` and keep the offline copy available for recovery.
 
 _Checked against starter 131 on the emulated TEC-1G, 27 December 2026._

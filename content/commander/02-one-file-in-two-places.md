@@ -37,9 +37,9 @@ Commander compares each copy with its original before giving it its final name. 
 
 ## A name already in use
 
-Make `SAMPLE.ASM` current and press `F5` once more. This time `STORE` already has a file of that name, so Commander opens a four-row replacement question naming `SAMPLE.ASM` on the top row and `B:STORE` on the second. The third row offers `N skip` and `A all`, and the fourth offers `Enter yes` and `Esc no`.
+Make `SAMPLE.ASM` current and press `F5` once more. This time `STORE` already has a file of that name. Read the first two rows together. They tell you which file you would overwrite, `SAMPLE.ASM` on `B:STORE`. Press `Enter` to replace it or `Esc` to stop.
 
-The second row names the volume whose file will be lost if you go on. `Enter` replaces it. `N` keeps it and goes on to the next marked file. `A` replaces it and any others in the batch without asking again. `Esc` stops.
+When you copy or move several marked files, the third row offers two more choices. `N` skips this file and leaves it marked. `A` replaces this file and any later clashes in the batch.
 
 Press `Esc`. Commander reports `Cancelled` and the copy on `STORE` stays as it was.
 
@@ -90,6 +90,8 @@ Now change the message:
 3. At `Replace with`, type `Built in Commander.` and press `Enter`.
 4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
 
+If the search finds nothing, you see `No match` straight away. If you enter the same text in both fields, the cursor stays where it was and the editor makes no change.
+
 `Replaced` means that no matches remain. The change is only in memory until you press `Ctrl+S`, which answers `Saved` and leaves the editor open.
 
 ## Leaving without a mistake
@@ -112,4 +114,4 @@ Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading 
 
 The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
-_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 132, 27 December 2026._
+_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 133, 27 December 2026._

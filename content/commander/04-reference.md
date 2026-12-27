@@ -138,7 +138,7 @@ A line that starts with `*=` covers every type not listed above it. `F3` and `F4
 | `Exists` | The volume already has a file of that name |
 | `Same file` | The source and the destination are the same |
 | `Many marks` | The action takes one file and several are marked |
-| `Read-only` | The file or the volume is protected |
+| `Read-only` | The file or volume is protected. `F2` and `F8` check the first file before asking |
 | `Panel full` | The panel already lists its maximum of 512 files |
 | `Dir full` | The volume can't hold any more file names |
 | `Disk full` | The volume has no room |
@@ -146,7 +146,7 @@ A line that starts with `*=` covers every type not listed above it. `F3` and `F4
 | `No drive` | Neither drive can take the volume you chose in `F7` |
 | `Not mapped` | The volume couldn't be put on the drive |
 | `Clipboard error` | The clipboard couldn't be read, written or used here |
-| `Cancelled` | You pressed `Esc`, or a key stopped the batch |
+| `Cancelled` | You declined a confirmation or stopped a batch. `Esc` in a name field returns quietly |
 
 At the prompt, `CMDR: LCD/GLCD/VDP only.` means that you started Commander on a serial terminal. `CMDR: need ABI 6.12` means that the machine's Tecos ROM is too old for it.
 
