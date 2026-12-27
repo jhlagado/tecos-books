@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "title": "Intel HEX output for ONE.ASM and ONEB.ASM",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
+    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "starterRevision": "116",
+    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "preparedSha256": "bbc9b913cd6598891626ebee46277d0ef2e39900572d8ed517c992ad26ce15fd",
+    "files": [
+      {
+        "volume": "WORK",
+        "name": "ONE.ASM",
+        "path": "tas/one.asm",
+        "text": true,
+        "sha256": "a820e6f8d3425373130927fea8772f92a28bace769fb9b19b1dd049dde6c3775"
+      },
+      {
+        "volume": "WORK",
+        "name": "ONEB.ASM",
+        "path": "tas/oneb.asm",
+        "text": true,
+        "sha256": "20d26042c7bd21f5998df2fe24bea21216d65ab45c79a91afbcd44a6e47a4df2"
+      }
+    ],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "ed5794e66468bea6f43db87f3db30c7276c53b4999bcc1b7dab23f8731d42d09"
+  },
+  "frames": [
+    {
+      "label": "ONE.HEX and ONEB.HEX",
+      "note": "Byte 0101h changes from 41 to 42 and the checksum drops from ED to EC.",
+      "display": "vdp40",
+      "cycles": 83819083,
+      "cols": 40,
+      "rows": 24,
+      "chars": [
+        "                                        ",
+        "A:WORK>GLCD.SVC                         ",
+        "                                        ",
+        "A:WORK>HELP /S                          ",
+        "Type HELP                               ",
+        "                                        ",
+        "A:WORK>tas one one.hex                  ",
+        "ONE.HEX written                         ",
+        "                                        ",
+        "A:WORK>type one.hex                     ",
+        ":080100001E410E02CD0500C9ED             ",
+        ":00000001FF                             ",
+        "                                        ",
+        "A:WORK>tas oneb oneb.hex                ",
+        "ONEB.HEX written                        ",
+        "                                        ",
+        "A:WORK>type oneb.hex                    ",
+        ":080100001E420E02CD0500C9EC             ",
+        ":00000001FF                             ",
+        "                                        ",
+        "A:WORK>                                 ",
+        "                                        ",
+        "                                        ",
+        "                                        "
+      ],
+      "cursor": {
+        "mode": "inverse",
+        "row": 20,
+        "col": 7
+      },
+      "inverse": [
+        807
+      ]
+    }
+  ]
+}

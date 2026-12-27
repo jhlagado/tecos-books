@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "title": "Conditional builds and a skipped & chain on error",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
+    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "starterRevision": "116",
+    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "preparedSha256": "c78c4ab8a9eb812cfda44fbdbfb46f395cf0accbe65c89e7ba445ea8fe1cd41a",
+    "files": [
+      {
+        "volume": "WORK",
+        "name": "LOOP1.ASM",
+        "path": "tas/loop1.asm",
+        "text": true,
+        "sha256": "6a8bbfc463880faa50daac72a1337e9b6d588b333ee46b748bff2f71a4f5ae47"
+      },
+      {
+        "volume": "WORK",
+        "name": "LOOP0.ASM",
+        "path": "tas/loop0.asm",
+        "text": true,
+        "sha256": "79b4c34577edb3fae70d0e93a804cd9a27afdd81401378f3be3f06cffd540b52"
+      },
+      {
+        "volume": "WORK",
+        "name": "LOOPBAD.ASM",
+        "path": "tas/loopbad.asm",
+        "text": true,
+        "sha256": "6d48a853079decba9ef34988cbb159e629b8c6a050f9f573c69dc3758d354a00"
+      }
+    ],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "0fca22b12245cc4d1afb914fae44a939848863751e26f9477ce98e7953ebea11"
+  },
+  "frames": [
+    {
+      "label": "LOOP1, LOOP0 and LOOPBAD",
+      "note": "A failed build exits with FF00h so &loopbad does not run.",
+      "display": "vdp40",
+      "cycles": 102763079,
+      "cols": 40,
+      "rows": 24,
+      "chars": [
+        "                                        ",
+        "A:WORK>GLCD.SVC                         ",
+        "                                        ",
+        "A:WORK>HELP /S                          ",
+        "Type HELP                               ",
+        "                                        ",
+        "A:WORK>tas loop1 &loop1                 ",
+        "LOOP1.COM written                       ",
+        "                                        ",
+        "A:WORK>loop1                            ",
+        "AAA!!                                   ",
+        "A:WORK>tas loop0 &loop0                 ",
+        "LOOP0.COM written                       ",
+        "                                        ",
+        "A:WORK>loop0                            ",
+        "aaa!!                                   ",
+        "A:WORK>tas loopbad &loopbad             ",
+        "LOOPBAD.ASM:23:1: private label not defi",
+        "ned before this global label            ",
+        "                                        ",
+        "A:WORK>                                 ",
+        "                                        ",
+        "                                        ",
+        "                                        "
+      ],
+      "cursor": {
+        "mode": "inverse",
+        "row": 20,
+        "col": 7
+      },
+      "inverse": [
+        807
+      ]
+    }
+  ]
+}

@@ -3,23 +3,23 @@
   "title": "The WORK prompt before and after DIR",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "d80b336b07f1225a9c7bf6ca37ecb94530c2956e",
+    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "3c39fcd89039dbd0baa4f149fdebe0ee80005ff595b039eef795718e4eb11348",
-    "symbols": "57e737c27edbb40b49d7c326af8165f7c4d8f0cc661c40694859cb33463d50e1",
-    "starter": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
-    "starterRevision": "114",
-    "card": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
-    "preparedSha256": "22f1e9729f860ea3e64c79b59a7a2897b4c0fb74d042fc35e0a26eae3ac38784",
+    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
+    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "starterRevision": "116",
+    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "preparedSha256": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "231ff2a7401b1fb2b9ff1cbe5b74325c1b5079b4cb2065eafce928d6d5009384"
+    "recipe": "f264fa029e7c262ff9f4a0981a8480ed8a330306f8b0bfd0e25ee5eda1f0718e"
   },
   "frames": [
     {
       "label": "Before DIR",
       "display": "lcd",
-      "cycles": 22957535,
+      "cycles": 25995791,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -39,7 +39,7 @@
     {
       "label": "After DIR",
       "display": "lcd",
-      "cycles": 27006561,
+      "cycles": 30044813,
       "cols": 20,
       "rows": 4,
       "chars": [

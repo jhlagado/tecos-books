@@ -1,0 +1,16 @@
+{
+  "title": "Assembling and running SAMPLE on WORK",
+  "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+  "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+  "sessions": [
+    { "display": "vdp40", "steps": [
+      {"text":"cd b:asm\r","cycles":4000000},
+      {"text":"copy b:sample.asm sample.asm\r","cycles":12000000},
+      {"text":"copy b:digtone.inc digtone.inc\r","cycles":12000000},
+      {"text":"tas sample\r","cycles":40000000},
+      {"text":"dir\r","cycles":4000000},
+      {"text":"sample\r","cycles":40000000},
+      {"frame":"TAS SAMPLE and SAMPLE output","note":"TAS writes SAMPLE.COM and SAMPLE.TBG beside the source.","expect":{"8":"SAMPLE.COM written","19":"Hello from Tecos.","20":"Screen: 40 by 24","21":"Back to the prompt."}}
+    ] }
+  ]
+}

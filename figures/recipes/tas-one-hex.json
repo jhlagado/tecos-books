@@ -1,0 +1,18 @@
+{
+  "title": "Intel HEX output for ONE.ASM and ONEB.ASM",
+  "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+  "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+  "files": [
+    { "volume": "WORK", "name": "ONE.ASM", "path": "tas/one.asm", "text": true },
+    { "volume": "WORK", "name": "ONEB.ASM", "path": "tas/oneb.asm", "text": true }
+  ],
+  "sessions": [
+    { "display": "vdp40", "steps": [
+      {"text":"tas one one.hex\r","cycles":20000000},
+      {"text":"type one.hex\r","cycles":8000000},
+      {"text":"tas oneb oneb.hex\r","cycles":20000000},
+      {"text":"type oneb.hex\r","cycles":8000000},
+      {"frame":"ONE.HEX and ONEB.HEX","note":"Byte 0101h changes from 41 to 42 and the checksum drops from ED to EC.","expect":{"10":":080100001E410E02CD0500C9ED","17":":080100001E420E02CD0500C9EC"}}
+    ] }
+  ]
+}

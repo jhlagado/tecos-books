@@ -8,6 +8,20 @@
     "accent": "tec-os"
   },
   {
+    "id": "ted",
+    "title": "Editing with TED",
+    "label": "TED book",
+    "parent": "TED",
+    "description": "Edit assembly and text files on the TEC-1G, keep versions safely and jump straight to TAS diagnostics."
+  },
+  {
+    "id": "tas",
+    "title": "Assembling with TAS",
+    "label": "TAS book",
+    "parent": "TAS",
+    "description": "Turn Z80 source into runnable programs, trace bytes and labels and rebuild TAS on the machine."
+  },
+  {
     "id": "live",
     "title": "Using LIVE",
     "label": "LIVE book",

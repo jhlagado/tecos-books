@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "Assembling and running SAMPLE on WORK",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
+    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "starterRevision": "116",
+    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "preparedSha256": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "978d1c2a139135cb303f2285e43813f27d1147326fa8f13456b744943789c0b3"
+  },
+  "frames": [
+    {
+      "label": "TAS SAMPLE and SAMPLE output",
+      "note": "TAS writes SAMPLE.COM and SAMPLE.TBG beside the source.",
+      "display": "vdp40",
+      "cycles": 142574018,
+      "cols": 40,
+      "rows": 24,
+      "chars": [
+        "B:ASM                                   ",
+        "A:WORK>copy b:sample.asm sample.asm     ",
+        "COPIED 0023                             ",
+        "                                        ",
+        "A:WORK>copy b:digtone.inc digtone.inc   ",
+        "COPIED 0008                             ",
+        "                                        ",
+        "A:WORK>tas sample                       ",
+        "SAMPLE.COM written                      ",
+        "                                        ",
+        "A:WORK>dir                              ",
+        "                                        ",
+        "SAMPLE.ASM      4480                    ",
+        "DIGTONE.INC     1024                    ",
+        "SAMPLE.TBG      2048                    ",
+        "SAMPLE.COM       384                    ",
+        "4 files, 7936 bytes                     ",
+        "2060288 free on A:WORK                  ",
+        "A:WORK>sample                           ",
+        "Hello from Tecos.                       ",
+        "Screen: 40 by 24                        ",
+        "Back to the prompt.                     ",
+        "                                        ",
+        "A:WORK>                                 "
+      ],
+      "cursor": {
+        "mode": "inverse",
+        "row": 23,
+        "col": 7
+      },
+      "inverse": [
+        927
+      ]
+    }
+  ]
+}

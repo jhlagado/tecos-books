@@ -1,0 +1,18 @@
+{
+  "title": "Conditional builds and a skipped & chain on error",
+  "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
+  "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+  "files": [
+    { "volume": "WORK", "name": "LOOP1.ASM", "path": "tas/loop1.asm", "text": true },
+    { "volume": "WORK", "name": "LOOP0.ASM", "path": "tas/loop0.asm", "text": true },
+    { "volume": "WORK", "name": "LOOPBAD.ASM", "path": "tas/loopbad.asm", "text": true }
+  ],
+  "sessions": [
+    { "display": "vdp40", "steps": [
+      {"text":"tas loop1 &loop1\r","cycles":25000000},
+      {"text":"tas loop0 &loop0\r","cycles":25000000},
+      {"text":"tas loopbad &loopbad\r","cycles":25000000},
+      {"frame":"LOOP1, LOOP0 and LOOPBAD","note":"A failed build exits with FF00h so &loopbad does not run.","expect":{"10":"AAA!!","15":"aaa!!","17":"LOOPBAD.ASM:23:1: private label not defi"}}
+    ] }
+  ]
+}
