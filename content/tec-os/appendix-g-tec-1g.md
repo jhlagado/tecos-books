@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix G. The TEC-1G as Tecos uses it
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Tecos 88c6dab3, starter 131, Debug80 0.3.3 and TEC-1G documentation f67f3ca5. Source check, 27 December 2026. -->
 
 Board preparation and port use need separate checks. The configuration
 below identifies the RAM, clock and input settings Tecos requires.
@@ -31,15 +31,16 @@ define their other ports.
 | `00h` | in | Hex-keypad encoder | Read and discarded during serial waits |
 | `01h` | out | Digit select, serial and speaker | Bits 0–5 select the six digits, bit 6 sends serial data and bit 7 drives the speaker |
 | `02h` | out | Seven-segment patterns | No ROM service. Programs assemble in `DIGTONE.INC` |
-| `03h` | in | System input | Bit 0 enables Matrix input, bit 6 reports a keypad key down and bit 7 receives serial data |
+| `03h` | in | System input | Bit 0 enables Matrix input, bit 6 supplies keypad status and bit 7 receives serial data |
 | `04h` | in, out | 20 × 4 LCD commands and status | Initialisation, row selection and the busy flag |
-| `84h` | out | 20 × 4 LCD data | Characters for the selected row |
-| `05h`, `06h`, `F8h`, `F9h` | out | 8 × 8 LEDs | No ROM service. DEMO writes these ports itself |
-| `07h`, `87h` | in, out | ST7920 graphics LCD | The loaded `GLCD.SVC` driver |
-| `BEh`, `BFh` | in, out | PICO9918 data and control | Cold-boot probe, ROM console and `VIDEO` restoration |
+| `84h` | in, out | 20 × 4 LCD data | Read and write character data |
+| `05h`, `06h`, `F8h`, `F9h` | out | RGB expander | DEMO selects rows and writes colour patterns |
+| `07h` | in, out | ST7920 commands and status | `GLCD.SVC` reads the busy flag and writes commands |
+| `87h` | out | ST7920 data | `GLCD.SVC` writes display data |
+| `BEh`, `BFh` | in, out | PICO9918 data and control | ROM probe, warm boot, `VDP.SVC` and `VIDEO` |
 | `FCh` | in, out | DS1302 clock | No ROM use. Programs assemble in `RTC.INC` |
 | `FDh` | in, out | SD card adaptor | The SD card driver |
-| `FEh` | in | Matrix keyboard and joystick | Keyboard scan and `KEYS` |
+| `FEh` | in | Matrix keyboard | Tecos scans the matrix. `KEYS` is a separate MON-3 diagnostic |
 | `FFh` | out | System latch | Boot overlay, RAM banks and Caps lamp |
 
 Reading `00h` does not supply a Tecos keypad character. In the Debug80 model
@@ -47,15 +48,18 @@ that read starts the next queued serial input byte. On the board it reads the
 keypad encoder and the ROM discards the value. It is a model input trigger,
 not a hardware serial buffer.
 
-Cold boot probes the PICO9918 by writing and reading two patterns at video
-memory (VRAM) address `3FFFh`. A successful probe sets its device bit. With the
-Matrix switch enabled the ROM then installs its PICO console before printing the
-banner. The
-current source starts that console at 40 columns. With the switch off it
-performs no console setup after the probe. The entry to warm boot then writes
-`80h` to the chip's register 1, which leaves its display blanked.
-A program can still claim the
-responding display through `VIDEO`.
+Cold boot probes the PICO9918 by writing and reading two patterns at
+video memory address `3FFFh`. The ROM records a successful response.
+With Matrix enabled, the ROM starts on the 20 × 4 LCD. On starter 131,
+`STARTUP.CMD` tries `VDP.SVC` first. A detected VDP takes the console
+at 40 columns. Otherwise `GLCD.SVC` tries the graphics LCD. If neither
+display is available, the console stays on the character LCD.
+
+With Matrix off, Tecos uses serial and refuses display driver registration.
+A program can still claim a detected VDP through `VIDEO`. At warm boot,
+if the probe succeeded and no VDP driver is installed, the ROM writes
+`80h` to register 1 to blank the display and disable interrupts.
+With the driver installed, the ROM calls its interrupt-clear entry.
 
 ## Port 01h and the serial line
 
@@ -84,23 +88,22 @@ Tecos reads these three input bits:
 
 | Bit | Meaning | When read | Effect |
 | ---: | --- | --- | --- |
-| 0 | Matrix switch | Once at cold boot into `CONDEV` | Enables matrix scanning, the ROM PICO console and GLCD registration |
-| 6 | A hex-keypad key is down when low | Once before the startup-file open | Skips startup when a key is held |
+| 0 | Matrix switch | Once at cold boot into `CONDEV` | Enables matrix scanning, the LCD console and display driver registration |
+| 6 | Keypad status | Once after listing the mounted drives | Zero skips `STARTUP.CMD` |
 | 7 | Serial receive line | During serial status and input calls | Supplies the incoming bits |
 
-`CONINIT` records bit 0 directly. It does not probe for a keyboard response.
-With the switch off the console does not scan the
-matrix, PICO console setup returns and GLCD registration fails.
-The keypad sample and serial input are separate reads.
+`CONINIT` records the Matrix switch setting without testing for a
+keyboard response. The keypad sample and serial input are separate reads.
 
-The board documents and the model describe other bits of `03h` differently.
-Both describe bit 6 as low while a keypad key is down. The retired
-diagnostics ROM's T11 recorded the port's readings.
-The current board diagnostics do not
-read it, and which description is true on the board is still open.
-The physical Protect and
-Expand switches are not input conditions checked by Tecos. They are distinct
-from the similarly named bits it writes to the system latch.
+The [board port list](https://github.com/MarkJelic/TEC-1G/blob/f67f3ca5e5ca769a2f0dbad156c9da68532234ab/Documentation/ioports.md)
+and Debug80 both give zero for a pressed key on bit 6. The
+[functional description](https://github.com/MarkJelic/TEC-1G/blob/f67f3ca5e5ca769a2f0dbad156c9da68532234ab/Documentation/Functional%20Description.md)
+says the keypad encoder drives KDA high on a press. The level at
+the CPU input still needs a board measurement.
+
+The port list assigns bit 3 to EXPAND and bit 4 to active-low CART.
+Debug80 uses bit 3 for cartridge presence and bit 4 for raw key state.
+Tecos reads neither bit to choose its console.
 
 ## The system latch
 
@@ -112,7 +115,7 @@ at `0040h`, named `LATCHV`, and constructs later writes from that copy.
 | 0 | `01h` | SHADOW | Set at cold boot to remove the boot overlay and not cleared afterwards |
 | 1 | `02h` | PROTECT | Not set by Tecos. A program setting it protects `4000h–7FFFh` against writes |
 | 2 | `04h` | EXPAND | Selects EXPAND 1 in the `8000h–BFFFh` bank window for access to the block cache |
-| 3 | `08h` | MAIN | Not set |
+| 3–6 | `08h`, `10h`, `20h`, `40h` | FF-D3 to FF-D6 | Expansion outputs unused by Tecos |
 | 7 | `80h` | CAPS | Toggled by matrix Caps Lock, with the Caps lamp |
 
 At reset the latch is `00h`. With SHADOW low the first 2 KiB of ROM also
@@ -129,22 +132,21 @@ it only for the cache. Cache accesses restore the recorded value afterwards
 and perform no stack operation while that bank hides the
 resident EXPAND 0 stacks. Chapter 15 explains the memory boundary.
 
-The model decodes bits 3–6 as a further bank field. The board documents
-show them unconnected to U9. Tecos uses only bit 2 among bits 2–6.
-The retired diagnostics ROM's T12 mapped what those bits select.
-The current board diagnostics change
-only bit 2 and do not probe bits 3–6, so how a board decodes them remains
-unrecorded.
+On the board, bit 2 selects the U9 half. Debug80 also decodes bits
+3–6 as a bank selector and allows a program to read `FFh` back.
+A probe in Debug80 0.3.3 checked all 16 selector values across nine
+writable expansion windows and classic RAM. The probe confirmed
+isolation and restoration in the emulator. On the board, use the
+latch copy at `0040h` and leave bits 3–6 alone.
 
 ## U9 and the RAM
 
 The board's fixed RAM provides `0000h–7FFFh`. A 32 KiB chip in U9 supplies
 two 16 KiB halves behind `8000h–BFFFh`, called EXPAND 0 and EXPAND 1.
-Tecos needs both, for 64 KiB of physical RAM in total. The board's recommended
-build leaves U9 empty. The prepared setup therefore adds a 62256 or similar
-and sets the EXPAND jumpers for a 32 KiB chip. That setting is recorded in
-the earlier board checklist. The current
-checklist does not repeat it.
+Tecos needs both, for 64 KiB of physical RAM in total. If U9 is empty,
+fit a 62256 or equivalent and follow the board’s
+[EXPAND jumper diagram](https://github.com/MarkJelic/TEC-1G/blob/f67f3ca5e5ca769a2f0dbad156c9da68532234ab/Documentation/Assembly/Jumpers+Switches.md#expand-jumpers)
+for a 32 KiB chip.
 
 Before printing the banner, cold boot checks both ends of the visible window
 with complementary patterns and checks for the separate half behind it. Failure
@@ -155,9 +157,11 @@ program and resident layouts once this check succeeds.
 
 ## The hex keypad and its NMI
 
-Tecos reads no hex-keypad key codes. It uses only the key-down bit for the
-startup bypass. Hold a key through reset with the NMI jumper off to cover
-that single sample. Chapter 8 gives the recovery procedure.
+For the startup bypass, leave the NMI jumper off and hold a keypad
+key through reset until the drive list appears. Tecos tests bit 6
+once, after the listing. It skips the startup file if the bit is low.
+This works in Debug80. Check the signal on the board before relying
+on the bypass. Chapter 8 gives the recovery procedure.
 
 With the keypad NMI jumper fitted, a press raises a non-maskable interrupt. The
 CPU pushes its return address and enters `0066h`, inside the default file
@@ -184,27 +188,23 @@ Before a command or character `LCDWAIT` reads the busy flag, bit 7 of port
 a missing LCD cannot hold this wait indefinitely. The four
 row address commands are `80h`, `C0h`, `94h` and `D4h`.
 
-Cold boot writes the banner on row 0 and drives A and B on rows 1 and 2.
-Row 3 holds the recovery words `CARD?` and `GLCD?`, described in Appendix D.
-The `LCD` hardware service writes a complete row for a program. Writing row 3
-through that call clears its recovery-word ownership flag so later console
-selection leaves the program's text alone. Chapter 26 explains that ownership boundary.
+Cold boot initialises the LCD even when the console is serial.
+With Matrix enabled, the LCD starts as a scrolling console. The
+banner and mounted drives go to the current console.
+
+The `LCD` service writes 20 raw bytes to the row you select.
+If the LCD is the console, later output can scroll that text away.
+A clear erases it.
 
 ## The 8 × 8 LEDs
 
-The ROM supplies no service for the 8 × 8 LEDs and does not write their ports.
-DEMO writes them itself. Its host-model mapping uses `05h` for row selection
-and `06h`, `F8h` and `F9h` for red, green and blue column patterns.
-Chapter 12 describes the program. Its source,
-DEMO.ASM, is on the starter card, and `TAS DEMO` builds it there.
-
-The board's port list instead gives `05h` and `06h` as the X and Y axes of
-a single-colour matrix. DEMO's pattern need not look the same on that wiring.
-The retired diagnostics ROM's T24 had a visual procedure for recording the
-pattern. The current board diagnostics
-do not check the 8 × 8 LEDs, so the board's wiring is still unrecorded.
-A host-model picture cannot settle
-that board difference.
+DEMO drives the LEDs directly. It selects a row on `05h` and writes
+red, green and blue column patterns to `06h`, `F8h` and `F9h`.
+Debug80 models this arrangement. It matches the
+[RGB expander](https://github.com/MarkJelic/TEC-1G/blob/f67f3ca5e5ca769a2f0dbad156c9da68532234ab/Expander/8x8/readme.md).
+The base board’s port list assigns `05h` and `06h` to the X and Y
+axes of a single-colour matrix. Check which display is fitted before
+comparing its pattern with the emulator. Chapter 12 describes DEMO.
 
 ## The DS1302 clock
 
@@ -257,10 +257,7 @@ For cache transfers the block loop selects EXPAND 1 and restores the recorded
 latch afterwards. It uses no stack while the bank is visible.
 The retained `57a8c38` host-model
 measurement of Tecos's `SDREAD` is 219,232 T-states a block, about 55 ms
-at 4 MHz, as [Chapter 18](18-card-blocks-and-volumes.md) gives. The retired
-diagnostics ROM's documents at `b706f61` give 354,216 T-states per block
-plus 678 for each token poll, about 89 ms, for that ROM's separate driver.
-The retired ROM recorded a board's token polls with T20 and its read rate
-with the timed T34. The current board diagnostics record
-them with SD3's margins and SD6's read speed, timed by the DS1302 or by a
-stopwatch between two beeps, in a log that names its image.
+at 4 MHz, as [Chapter 18](18-card-blocks-and-volumes.md) explains.
+For a board measurement, use SD3 to check initialisation and read
+margins and SD6 to measure read speed. Record the board, diagnostic
+image and timing method with the results.
