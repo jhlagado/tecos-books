@@ -43,7 +43,7 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `F7` | Choose a volume for this panel |
 | `F8` | Delete |
 | `F9` | Show the free space and whether the files fit |
-| `F10` or `Ctrl+Q` | Leave Commander |
+| `F10` | Leave Commander from the panels |
 
 `Ctrl` with `F3` to `F6` asks for a name that starts with the current one. `Shift` starts with an empty name. Both use the current file and ignore marks.
 
@@ -67,7 +67,6 @@ With the same volume in both panels, `F5` asks for a new name and plain `F6` is 
 | `Ctrl+F` | Find text of up to 19 characters |
 | `F1` | Help |
 | `Esc` | Drop the selection, or return to the panel |
-| `F10` or `Ctrl+Q` | Leave Commander |
 
 These work in the editor only:
 
@@ -80,6 +79,11 @@ These work in the editor only:
 | `Ctrl+S` | Save and keep editing |
 
 Typing a character while lines are selected replaces those lines.
+
+Press `Ctrl+S` to save and keep editing. Press `Esc` to return to the panels.
+If lines are selected, the first `Esc` clears the selection. If you have
+unsaved changes, press `Enter` to save, `N` to discard or `Esc` to keep
+editing. Once the panels are back, press `F10` to leave Commander.
 
 The editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
 

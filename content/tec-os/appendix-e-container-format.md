@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix E. The container format
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos cfadebec and starter 128. Starter image SHA-256 261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863. -->
 
 The ROM must locate a volume before it can read that volume's CP/M disk.
 A Tecos card starts with a container at block 0. Its header identifies
@@ -25,22 +25,23 @@ container's start. `tecvol install` puts that start at the card's block 0.
 
 ## The header
 
-The following dump shows the starter card's first 96 bytes: the header fields
-followed by two descriptors.
+The first 128 bytes of starter 128 contain the header fields and the
+descriptors for the three drives mounted at cold boot.
 
 ```sh
-od -A x -t x1 -N 96 dist/starter.img
+od -A x -t x1 -N 128 dist/starter.img
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
 ```text
-000000 54 45 43 4f 53 56 4f 4c 01 01 00 02 20 00 06 00
-000010 00 68 00 00 7e 15 04 00 00 00 00 00 00 00 00 00
+000000 54 45 43 4f 53 56 4f 4c 01 01 00 02 20 00 0c 00
+000010 00 f8 00 00 8b 31 03 00 00 00 00 00 00 00 00 00
 000020 01 00 00 00 00 08 00 00 00 10 00 00 03 00 00 00
-000030 53 59 53 54 45 4d 20 20 20 20 20 00 00 00 00 00
+000030 57 4f 52 4b 20 20 20 20 20 20 20 00 00 00 00 00
 000040 02 00 00 00 00 18 00 00 00 10 00 00 03 00 01 00
-000050 57 4f 52 4b 20 20 20 20 20 20 20 00 00 00 00 00
-000060
+000050 53 54 4f 52 45 20 20 20 20 20 20 00 00 00 00 00
+000060 03 00 00 00 00 28 00 00 00 40 00 00 04 00 02 00
+000070 53 59 53 54 45 4d 20 20 20 20 20 00 00 00 00 00
+000080
 ```
 
 The header's fields (`format/format.json`, `header`):
@@ -52,13 +53,13 @@ The header's fields (`format/format.json`, `header`):
 | 9 | 1 | Minor version, 0 or 1 | 1 |
 | 10 | 2 | Header bytes, 512 | `0200h` |
 | 12 | 2 | Descriptor bytes, 32 | `0020h` |
-| 14 | 2 | Number of volumes | 6 |
-| 16 | 4 | Container length in blocks | `00006800h`, 26,624 |
-| 20 | 2 | Checksum | `157Eh` |
-| 22 | 1 | 1.1: drive count, 0 to 4. 0 in 1.0 | 4 |
-| 23 | 2 | 1.1: table sum. 0 in 1.0 | 0 |
+| 14 | 2 | Number of volumes | 12 |
+| 16 | 4 | Container length in blocks | `0000F800h`, 63,488 |
+| 20 | 2 | Checksum | `318Bh` |
+| 22 | 1 | Drive count in 1.1, 0 to 3. Reserved in 1.0 | 3 |
+| 23 | 2 | Table sum in 1.1. Reserved in 1.0 | 0 |
 | 25 | 7 | Reserved, 0 | 0 |
-| 32 | 32 each | The first 15 volume descriptors | 6 |
+| 32 | 32 each | The first 15 volume descriptors | 12 |
 
 The header checksum covers all 512 bytes of block 0 except its own two bytes. It
 is a 16-bit sum, including the descriptors as well as the header fields.
@@ -83,37 +84,39 @@ Each descriptor is 32 bytes (`format/format.json`, `descriptor`):
 | 0 | 4 | Volume id: not 0 and different from every other volume's |
 | 4 | 4 | Start block: not 0, a multiple of 8 |
 | 8 | 4 | Length in blocks: the geometry's payload exactly |
-| 12 | 1 | Geometry id: 1 for G8M, 2 for G1M, 3 for G2M |
+| 12 | 1 | Geometry id: 3 for G2M, 4 for G8M |
 | 13 | 1 | Flags: bit 0 read-only. Other bits 0 |
-| 14 | 1 | Drive: 0 to 3 for A to D, `FFh` for none |
+| 14 | 1 | Drive: 0 to 2 for A to C, `FFh` for none |
 | 15 | 1 | Reserved: written zero, never read |
 | 16 | 11 | Label, ASCII, padded with spaces |
 | 27 | 5 | Reserved, 0 |
 
-The starter card's first descriptor, at `20h`, is volume 1, starting at block
-`0800h` (2,048), 4,096 blocks long, geometry 3, G2M, not read-only, on drive A,
-labelled `SYSTEM`. Its second, at `40h`, is volume 2,
-starting at block `1800h` (6,144), 4,096 blocks long, geometry 3, on drive B,
-labelled `WORK`.
+The first three descriptors on the starter card have clear read-only
+flags. The remaining nine volumes start unmounted.
 
-A drive letter identifies the volume currently assigned to that drive.
-The descriptor's drive byte makes the initial assignment at cold boot.
-The volume id stays with the volume when the drive assignment changes.
+| Offset | Volume id | Label | Drive | Start block | Length in blocks | Geometry |
+| ---: | ---: | --- | --- | ---: | ---: | --- |
+| `20h` | 1 | `WORK` | A: | `0800h` (2,048) | 4,096 | G2M |
+| `40h` | 2 | `STORE` | B: | `1800h` (6,144) | 4,096 | G2M |
+| `60h` | 3 | `SYSTEM` | C: | `2800h` (10,240) | 16,384 | G8M |
 
-Byte 15 is reserved. It once marked one volume written behind. Tecos now
-allows multiple dirty blocks on the logged drive and one pending boundary
-off it. Ordinary outer calls also attempt queued work, so this no longer
-promises cross-call batching.
-[Chapter 19](19-cache-and-persistence.md) explains why no descriptor marks one. `tecvol` and the container library
-write the byte zero, and neither they nor the ROM read it. A card made with
-the mark still mounts, its drive's flags holding only the read-only bit.
-`tecvol create` refuses `:wb` as an unknown flag, and `createContainer`
-refuses a volume that names `writeBehind`.
-`tecvol create` starts the first volume at
-block 2,048, 1 MiB into the card. Each later volume starts at the next
-multiple of 2,048 blocks after the one before. `--align` puts another multiple
-of 8 in place of 2,048. `tecvol create` fills each payload with
-`E5h`, giving it an empty CP/M directory.
+The drive byte sets the initial assignment at cold boot. The volume id
+stays with a volume when its drive assignment changes. A: and B: can
+each mount G2M or G8M, and unmounted descriptors can use either geometry.
+A G8M assignment to C: requires a drive count of 3 and makes that volume
+the fixed system volume. The ROM keeps it mounted when A: and B: change.
+The label is independent of the system role. On a card without a fixed
+C:, the system search uses A:. A G2M volume on C: leaves that search on A:.
+
+Writers set reserved byte 15 to zero. The ROM and host validator ignore
+it. [Chapter 19](19-cache-and-persistence.md) describes the write policy.
+
+`tecvol create` starts the first volume at block 2,048, 1 MiB into the
+card. Each later volume starts at the first multiple of 2,048 at or after
+the previous volume's exclusive end. Use `--align` to specify a different
+positive multiple of 8 blocks. An empty geometry field such as `:WORK:A`
+selects G2M. Each payload starts filled with `E5h`, giving it an empty
+CP/M directory.
 
 ## The table beyond block 0
 
@@ -155,13 +158,14 @@ below follows the check order so the same code appears more than once.
 | `23h` | The header bytes are not 512 or the descriptor bytes not 32 |
 | `24h` | The number of volumes is 0, more than 8 on a 1.0 card or more than 127 |
 | `25h` | The checksum differs |
-| `23h` | 1.1: the drives field is more than 4 |
-| `20h` | 1.1: a block of the table can't be read |
+| `23h` | 1.1: the drives field is more than 3 |
+| `20h` | A table block can't be read during the table sum check |
 | `25h` | 1.1 with descriptors beyond block 0: the table sum differs |
-| `26h` | A volume's id is 0, a flag other than read-only is set, the geometry is unknown, the length is not the geometry's or the start is 0 or not a multiple of 8 |
+| `20h` | A descriptor block can't be read during the descriptor walk |
+| `26h` | A volume's id is 0, a flag other than read-only is set, the geometry is unknown, the length differs from the geometry's, the start is zero or unaligned, or G8M is assigned to C: without a drive count of 3 |
 | `28h` | A volume starts before the end of the one before it in the table |
 | `27h` | The exclusive end exceeds `FFFFFFFFh` or the container length or a standard-capacity card's last volume block exceeds `7FFFFFh` |
-| `29h` | A drive byte is neither `FFh` nor 0 to 3, the drive is past the number the drives field gives or two volumes name one drive |
+| `29h` | A drive byte is neither `FFh` nor 0 to 2, the drive is past the number the drives field gives or two volumes name one drive |
 | `2Ah` | No volume is on drive A |
 
 A volume must begin at or after the previous volume's exclusive end.
@@ -169,121 +173,70 @@ Both format versions require this ascending, nonoverlapping order.
 An out-of-order or overlapping descriptor produces `28h`. `tecvol` applies
 the same check to every card.
 
-The following example swaps two starter-card descriptors and repairs the
-checksum. The resulting `build/swapped.img` fails `tecvol verify`, and the
-ROM stops at the diagnostic prompt with code `28h`:
+A nonzero drive count N permits assignments from A: through the Nth
+drive. A count of zero permits all three drive letters, as in 1.0.
+The fixed system role has the additional requirement of a drive count of
+3. This example creates a card with an 8 MiB working volume and a fixed
+system volume.
 
 ```sh
-node --input-type=module -e '
-import { readFileSync, writeFileSync } from "node:fs";
-import { headerChecksum } from "./tools/lib/container.mjs";
-const img = new Uint8Array(readFileSync("dist/starter.img"));
-const a = img.slice(32, 64);
-img.copyWithin(32, 64, 96);
-img.set(a, 64);
-const s = headerChecksum(img.subarray(0, 512));
-img[20] = s & 255;
-img[21] = s >> 8;
-writeFileSync("build/swapped.img", img);
-'
+node tools/tecvol.mjs create work.img --drives 3 --volume G8M:WORK:A --volume G2M:STORE:B --volume G8M:SYSTEM:C
+node tools/tecvol.mjs verify work.img
 ```
 
-```sh
-node tools/tecvol.mjs verify build/swapped.img
-```
+The host validator also requires the following.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
-```text
-tecvol: volume 1: not after volume 0
-```
+| Requirement | Applies to |
+| --- | --- |
+| A zero table sum when all descriptors fit in block 0 | 1.1 |
+| Distinct volume ids | All images |
+| Unique labels | 1.1 |
+| An image at least as long as the declared container length | All images |
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/swapped.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-No volume mounted, error 28
-R retry>
-```
-
-`tecvol create` and the starter card's recipe always place the volumes in
-order so a card made by either passes the ROM's order check.
-
-On a 1.1 card the drives field can restrict the assignments. A nonzero
-value N permits only drives A through the Nth drive. A value of 0 leaves
-all four available, as on a 1.0 card. A violation
-stops cold boot at the diagnostic prompt with code `29h`. `tecvol` makes the
-same check. `tecvol verify` rejects such a
-card and `tecvol create` rejects a volume on drive C with `--drives 2`:
-
-```sh
-node tools/tecvol.mjs create build/drv2.img --volume G1M:SYSTEM:A --volume G1M:EXTRA:C --drives 2
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
-```text
-tecvol: volume 1: drive C is past the card's 2 drive(s)
-```
-
-An image validator can check the stored layout but cannot determine the
-physical card's addressing mode from those bytes. The standard-capacity
-bound therefore remains a separate ROM check. The host validator checks
-volume count, descriptor order and drive assignments
- and applies the additional requirements
-below in `tecvol`:
-
-| `tecvol` also requires |
-| --- |
-| A zero table sum on a 1.1 image with no descriptors beyond block 0 |
-| Volume ids different from each other |
-| Unique labels on a 1.1 card |
-| An image as long as the header's container length |
-
-The ROM does not read byte 15 and does not validate labels, reserved bytes or duplicate
-volume ids. It cannot check the physical card's size. The host validator
-also leaves reserved bytes unchecked.
+The ROM allows duplicate ids and labels. Both validators ignore reserved
+bytes. The ROM checks the last payload block against the addressing limit
+for byte-addressed cards. An image validator has no card addressing mode
+to check. A payload beyond the physical card can fail when accessed.
 
 ## The geometries
 
-The three geometries use 128-byte records and 64 records per track
-(`format/format.json`, `geometries`). Record `r` starts at byte `128 × r`
-in the volume's payload so four records share a 512-byte card block.
-No geometry has reserved tracks, sector skew or a directory check
-vector. The card is not removable media in CP/M's sense.
+Both geometries use 128-byte records and 64 records per track. Record
+`r` starts at byte `128 × r` in the payload, so four records share a
+512-byte card block. Both have zero reserved tracks and no sector skew
+or directory check vector.
 
-| Id | Name | Payload | Blocks | Allocation block | Directory entries | Allocation vector |
+| Id | Name | Payload | Card blocks | Allocation block | Directory entries | Allocation vector |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | G8M | 8 MiB | 16,384 | 4 KiB | 512 | 256 bytes |
-| 2 | G1M | 1 MiB | 2,048 | 2 KiB | 256 | 64 bytes |
 | 3 | G2M | 2 MiB | 4,096 | 4 KiB | 512 | 64 bytes |
+| 4 | G8M | 8 MiB | 16,384 | 4 KiB | 512 | 256 bytes |
 
-The allocation vector is the drive's map of free space in Tecos's memory,
-one bit for each allocation block. Its size is `floor(DSM / 8) + 1` bytes.
-[State and memory](15-state-and-memory.md) explains their placement for a
-particular card.
+Geometry ids 1 and 2 are retired. The ROM and host tools accept ids 3 and
+4.
 
-Their disk parameter blocks, emitted into generated `src/gen/geom.asm`
-by the build:
+The build emits the following disk parameter blocks as `DPB` and
+`DPB8M` in `src/gen/geom.asm`. The ROM selects the block and checks the
+payload length by geometry id.
 
-| Field | G8M | G1M | G2M | Meaning |
-| --- | ---: | ---: | ---: | --- |
-| SPT | 64 | 64 | 64 | Records per track |
-| BSH | 5 | 4 | 5 | Block shift: an allocation block is 128 × 2^BSH bytes |
-| BLM | 31 | 15 | 31 | Block mask, 2^BSH − 1 |
-| EXM | 1 | 0 | 1 | Extent mask |
-| DSM | 2,047 | 511 | 511 | The highest allocation block number |
-| DRM | 511 | 255 | 511 | The highest directory entry number |
-| AL0 | `F0h` | `F0h` | `F0h` | The allocation blocks the directory takes: the first four |
-| AL1 | 0 | 0 | 0 | |
-| CKS | 0 | 0 | 0 | No check vector |
-| OFF | 0 | 0 | 0 | No reserved tracks |
+| Field | G2M | G8M | Meaning |
+| --- | ---: | ---: | --- |
+| SPT | 64 | 64 | Records per track |
+| BSH | 5 | 5 | Allocation block shift, giving 128 × 2^BSH bytes |
+| BLM | 31 | 31 | Allocation block mask, 2^BSH − 1 |
+| EXM | 1 | 1 | Extent mask |
+| DSM | 511 | 2,047 | Highest allocation block number |
+| DRM | 511 | 511 | Highest directory entry number |
+| AL0 | `F0h` | `F0h` | Directory allocation mask for the first four blocks |
+| AL1 | 0 | 0 | Remaining directory allocation mask bits |
+| CKS | 0 | 0 | No check vector |
+| OFF | 0 | 0 | No reserved tracks |
 
-Each directory occupies four allocation blocks. G8M's 512 entries of
-32 bytes occupy 16 KiB or four 4-KiB blocks. G1M's 256 entries occupy
-8 KiB or four 2-KiB blocks. G2M's are laid out as G8M's. Those four blocks
-come from the volume's 2,048 allocation blocks on G8M or 512 on G1M and G2M.
+Each directory contains 512 entries of 32 bytes and occupies the first four
+allocation blocks, a total of 16 KiB.
 
-The ROM's geometry table has 5 bytes for each geometry in generated
-`src/gen/geom.asm`:
-the id, the payload in blocks as a word and the disk parameter block's
-address. `GEOFIND` finds an id in it. The length
-check compares the descriptor's length with that word and requires its two
-high bytes to be 0.
+The allocation vector uses one bit per allocation block. Its size is
+`floor(DSM / 8) + 1` bytes. With a declared drive count, cold boot sizes the
+working slots for the largest working volume in the table, including
+unmounted volumes. The fixed C: slot uses 256 bytes. The starter reserves
+384 bytes for its three allocation vectors. A G8M working volume on a card
+with fixed C: brings this to 768 bytes. With a drive count of zero, cold
+boot allocates vectors for mounted drives only.
