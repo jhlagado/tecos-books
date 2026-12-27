@@ -129,7 +129,7 @@ return to Tecos.
 
 Type `dir`. Keep `GREET.COM` and `GREET.TBG` together. The first holds
 the program and the second lets LIVE show you the names you used.
-[Your first stop](03-first-stop.md) opens the saved project and
-follows the count through its first trip round the loop.
+In [The Editor](02-editor.md) you’ll find the count by name and
+follow the instructions that use it.
 
 _Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

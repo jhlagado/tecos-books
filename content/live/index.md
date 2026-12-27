@@ -12,12 +12,12 @@ LIVE stands for **LIVE Interactive Visual Environment**. You write assembly lang
 
 ## A first project on starter 133
 
-Start with [A greeting for Mark](01-greeting.md). Save the project
-and go straight to [Your first stop](03-first-stop.md). You’ll reopen
-the project, print one greeting and check the count before the program
-subtracts one.
+Start with [A greeting for Mark](01-greeting.md). In [The Editor](02-editor.md),
+find the loop counter and repair a missing letter. Then follow
+[Your first stop](03-first-stop.md) and [Breakpoints and the loop counter](04-breakpoints.md)
+to see why three greetings take four visits to the same instruction.
 
-Chapters 2 and 4 to 7 describe an earlier edition with `.ENV` projects.
+Chapters 5 to 7 describe an earlier edition with `.ENV` projects.
 Their keys and file names differ from those on starter 133.
 
 ## Chapters

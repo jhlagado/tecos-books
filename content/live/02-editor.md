@@ -7,59 +7,77 @@ nav_group: First session
 
 # 2. The Editor
 
-Where does the count live? You can find its definition by name and then follow every instruction that refers to it. Try this with the greeting open in the Editor.
+Where does the greeting keep its count? Open the project you saved in
+[A greeting for Mark](01-greeting.md). Type `live greet` at `A:WORK>`
+and press Enter. When the Debugger opens, press `E` for the Editor.
 
 ## A name and its uses
 
-Press `Ctrl+F`, type `LEFT` and press `Enter`. Look for `>` beside `DB 00` under `LEFT:`. The two rows belong to one line. Press `F4` to show addresses. The byte you’ve reserved for the count is at `011Ah`.
+Press `Ctrl+F`, type `LEFT` and press Enter. Wait for each letter to
+appear in Find before typing the next. The `~` marks the selected
+line, `LEFT:`. Press Down once to select the byte it names.
 
-<!-- live:address | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:address | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | find-left-data -->
 ```text
+ 0119 DONE:
+ 0119 RET
  011A LEFT:
- 011A>DB 00
- 011B MSG:
- 011B DB "Hello, Ma→
+ 011A~DB 00
 ```
 
-Press `Ctrl+N` to visit the next use of `LEFT`. The search wraps to the top of the program, where `LD (LEFT),A` stores the count. Press it again for `LD A,(LEFT)` and again for `LD HL,LEFT`. You won’t stop on `DEC (HL)`. That instruction changes the count through `HL` without mentioning `LEFT`. Use `Ctrl+P` to go back through the same lines.
+Both rows have the address `011Ah`. The label gives the address a
+name. `DB 00` reserves one byte there and gives it an initial value
+of zero.
 
-You can also search for an address. Try `Ctrl+F`, `0106`, `Enter`. The selection lands on `LD A,(LEFT)` at `0105h` because `0106h` falls inside that instruction. A search of up to four hexadecimal digits means an address. Choose names such as `DONE` that contain at least one letter outside `A` to `F`.
+Press `Ctrl+F`, then Down. The search wraps to `LD (LEFT),A`, where
+the program stores the count. Repeat the two keys to visit `LD A,(LEFT)`
+and again for `LD HL,LEFT`. Why did you miss `DEC (HL)`? It changes
+the count through `HL` without mentioning `LEFT`. Press `Ctrl+F`,
+then Up to return to `LD A,(LEFT)`.
 
-Press `F4` again to hide addresses. That gives you 19 columns for source instead of 14. Browse with `Up` and `Down`. On a long line press `Right` to see more and `Left` to come back.
+Try `Ctrl+F`, `0106`, Enter. You land at `0105h` because the byte at
+`0106h` belongs to that instruction. Press `F2` to hide the addresses
+and give the source 19 columns. Press `F2` again to bring them back.
+
+Find `MSG` and press Down to reach the greeting. Press Right to see
+the end of the string and Left to return. Move down to `DB 0D,0A,24`.
+Press `F3` to read the same bytes in decimal as `DB 13,10,36`.
+Press `F3` again to return to hexadecimal.
 
 ## A missing letter
 
-In the greeting, `JR Z,DONE` comes before the definition of `DONE`. That’s a forward reference. You can enter it as soon as you know what you’ll call the destination. A typing mistake looks much the same at first.
+`JR Z,DONE` refers to a name defined further down the listing. Try
+leaving off the last letter and see what happens when you save.
 
-1. Find `0109` with `Ctrl+F` and `Enter`. Press `Enter` again to edit `JR Z,DONE`.
-2. Remove the final `E` with `Backspace` and press `Up`. That accepts the change and moves off the line.
-3. Press `Ctrl+S`. You can save unfinished work, so check the error count even after a successful save.
-4. Press `F5`. The Editor selects `JR Z,DON` and reports `Error undefined name`. There’s no definition of `DON`.
+1. Press `Ctrl+F`, type `0109` and press Enter. Press Enter again to edit `JR Z,DONE`.
+2. Press Backspace once, then Up. At `End run? Enter/Esc` press Enter. This ends the current run and accepts `JR Z,DON`.
+3. Press `Ctrl+S`. LIVE can’t save the program because there’s no definition of `DON`. **Press N to keep your edits.** At `Enter drops edits`, Enter would discard them.
 
-<!-- live:undefined | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:undefined | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | keep-edits-n -->
 ```text
->JR Z,DON
- LD DE,MSG
- LD C,09
+ 0109~JR Z,DON
+ 010B LD DE,MSG
+ 010E LD C,09
 Error undefined name
 ```
 
-Press `Enter`, type `E` and press `Up`. Save with `Ctrl+S` and check for zero errors.
-
-`F2`, `F5` and `F9` each select the first faulty line, even when it’s off the screen. Repeat the command after each correction. Once the last fault is gone, the command takes effect.
+Press Enter to edit the faulty line, type `E` and press Up. You’re
+back on `OR A` with `JR Z,DONE` below it.
 
 ## Changing the listing
 
-Try completing a word without changing the program. Press `Ctrl+Enter` to open a new line above the selection. Type `D` and press `Tab`. The first instruction offered is `DAA`. Press `Backspace` to get back to `D`, then `Esc` to cancel the draft.
+Press `Ctrl+Enter` to start a line above `OR A`. Type `D` and press
+Tab. The first completion is `DAA`. Backspace restores the `D` you
+typed. Press Esc to cancel the draft.
 
-Press `Enter` on an existing line to change it, including an attached label. While typing, move with `Left` and `Right` and erase with `Backspace`. At the end of a word, `Tab` or `Right` cycles through completions. `Backspace` restores the prefix you typed.
+Press `Shift+Down`. An asterisk marks each selected row. `Ctrl+C`
+copies the selection, `Ctrl+X` cuts it and `Ctrl+V` pastes above the
+current line. For this exercise press Esc to clear the marks and
+leave the program intact.
 
-After you accept a line, `Esc` can’t undo it. Press `Up` or `Down` to accept and browse, or `Enter` to accept and open a new line below.
+Press Esc again to return to the Debugger. Press `Ctrl+S` and wait
+for `Project saved`. Press `P` to find the program counter at `0100h`,
+then `F10` and Enter to quit. Keep both `GREET.COM` and `GREET.TBG`
+for [Your first stop](03-first-stop.md).
 
-To move several lines, extend a mark with `Shift+Up` or `Shift+Down`. A `+` marks the selected row within the range. `Ctrl+C` copies, `Ctrl+X` cuts and `Ctrl+V` pastes above the current line. Cutting replaces the clipboard. Pasting a copy of a labelled line can create a duplicate name. Check the result before pasting again, since lines accepted before an error stay in the listing.
-
-`Esc` clears a mark or dismisses a message. On a clear listing it offers to save and switch to the Debugger. Press `Esc` again to stay in the Editor.
-
-Leave the corrected greeting in the Editor. If you need to stop here, press `Ctrl+Q` to save and quit. Reopen with `live greet.env` and press `F2` from the Debugger to return to the listing.
-
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
