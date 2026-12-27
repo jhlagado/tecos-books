@@ -9,6 +9,11 @@ nav_group: "Using the machine"
 
 <!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
+> **Starter 133** loads `C:SHELL.COM` from SYSTEM. The shell reads
+> `C:STARTUP.CMD` at cold startup. The examples below describe an
+> earlier card. See [the current startup and recovery instructions](appendix-j-command-reference.md#the-shell-and-the-rom-prompt)
+> before editing your card.
+
 Commands in `A:STARTUP.CMD` repeat your usual setup after reset.
 Tecos runs them before accepting keyboard commands. They can load
 the shell or a graphics LCD driver and select a display width. They

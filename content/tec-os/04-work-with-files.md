@@ -9,6 +9,10 @@ nav_group: "Using the machine"
 
 <!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
+> **Starter 133** uses `MOVE` to rename a file and `DEL` to delete it.
+> The examples below show an earlier shell. For current commands and
+> confirmation keys, see [Appendix J](appendix-j-command-reference.md#copy).
+
 A saved source file can be read, copied or renamed without rebuilding its
 program. You can keep an original and edit a copy, then erase the copy
 when it is no longer useful. The file listing identifies names before
@@ -256,12 +260,10 @@ because NOTES.TXT already exists. ERA then removes NOTES.TXT and its
 repetition reports `NO FILE`. STARTUP.CMD remains on B and the original
 on A is unchanged.
 
-On your working card, retain BANNER.ASM, BANNER.COM and BANNER.TBG. Use an exact
-name when erasing a disposable copy. A selective pattern such as `*.TXT` is
-erased without a confirmation question so it can remove more than one file.
-Checking it with DIR first helps you avoid erasing a file you meant to keep. The
-all-files erase form and its confirmation grammar are in
-[Appendix J](appendix-j-command-reference.md#era).
+On starter 133, use `DEL` with the exact name of a disposable copy.
+The shell asks once before deleting the matching files. Check the
+drive and count before pressing Enter. A pattern can include files
+hidden from `DIR`. See [DEL](appendix-j-command-reference.md#del).
 
 ## Recognise a failed file command
 

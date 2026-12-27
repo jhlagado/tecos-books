@@ -7,24 +7,44 @@ nav_group: "Reference"
 
 # Appendix J. Command reference
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Command reference checked against Tecos 8d95ebe0 and starter 133. -->
 
-At the prompt you name an operation and its arguments. The exact form
-determines how Tecos handles a built-in command, a program or a resident
-service. The entries below give those forms and their boundary
-cases. [Work with files](04-work-with-files.md) explains ordinary use and
-[The first session](01-first-session.md) gives editing and recall keys.
+At `A:WORK>`, type `CD` to see the volumes on the card or `HELP`
+to look up a command. To find a file on another drive, include the
+drive in the command. For example, `DIR C:*.COM` lists programs on
+SYSTEM and leaves you on WORK.
 
-Spaces separate the command from its arguments. Return or `^J` ends the
-line. The limit is 127 characters, and entering the last available character
-ends the line too. `^C` cancels only at the start. It is ignored later.
+## The shell and the ROM prompt
 
-The ROM runs the commands marked ROM below, and its line input keeps the
-recall history and its `TYPE` and `DIR` pause at `[more]`. The starter card
-installs the shell, `SHELL.SVC`, which adds the shell commands, multiple
-command pieces and `.CMD` scripts. Command names and
-ordinary program arguments become capitals before execution. ECHO and
-PAUSE retain their text's case, as does the echoed command.
+On starter 133 the ROM loads `C:SHELL.COM`. The shell runs as a
+transient program and takes no resident service pages. At cold startup
+it reads `C:STARTUP.CMD` without echoing the commands. The stock file
+tries `VDP.SVC`, then `GLCD.SVC`, then runs `WELCOME`. Workbench can
+[adjust the display commands](appendix-i-web-page.md#startup-preparation).
+
+A warm boot reloads the selected shell and resumes pending work.
+It skips the startup file. Type `WELCOME` to see the version, drive
+assignments and available program space again.
+
+`EXIT` abandons the rest of the line and returns to the ROM prompt.
+Installed services stay in memory. The prompt still shows the drive
+and volume. You can change drives, run programs and separate them
+with `!`. The shell supplies the built-in commands, conditional `&`
+and scripts. Type `C:SHELL.COM` to start it again.
+
+### Recovery from a missing shell
+
+If the ROM reports `Cannot run SHELL.COM`, it tries to start Commander
+from SYSTEM. Use Commander to copy a known good `SHELL.COM` to SYSTEM.
+If Commander also fails, the ROM displays a repair command.
+
+On starter 133, first make sure B: holds a working `SHELL.COM`.
+At the ROM prompt type `B:SHELL.COM COPY B:SHELL.COM C:`. The first
+name runs the good shell for one command. The second names the file
+to copy. C: is the destination. If asked to replace an existing file,
+check the destination before pressing Enter. Reset after the copy
+succeeds. On an older card check which drive holds SYSTEM before
+copying anything.
 
 ## Names and patterns
 
@@ -48,482 +68,227 @@ the same field is ignored so `D*X` and `D*` select the same pattern. A short
 field is padded with spaces. `????.COM` therefore matches names of up to four
 characters with type COM, not every name ending in COM.
 
-DIR and ERA use patterns to select files. TYPE and REN require
-unambiguous names. COPY requires an unambiguous source and resolved
-destination, with the blank-destination rules below. A program or service
-command also requires one name.
-The following retained capture shows an overlong name, a pattern where TYPE
-requires one file and a second argument where DIR accepts only one.
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'DIR VERYLONGNAME.TXT' 'TYPE *.CMD' 'DIR A: B:'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR VERYLONGNAME.TXT
-DIR?
-
-A:SYSTEM>TYPE *.CMD
-*.CMD?
-
-A:SYSTEM>DIR A: B:
-DIR?
-
-A:SYSTEM>
-```
-
-For the ROM's built-ins other than CD and UNLOAD, the word before `?` is the first
-argument, even when a later argument is wrong. The shell's DIR prints `DIR?`. A missing required argument
-usually produces `?` alone. TYPE with no name instead prints `NO FILE`.
-CON is another exception: when a separated width is invalid, as in
-`CON PICO 50`, it prints `50?`. COPY and UNLOAD print their own names. An unknown or unloadable program
-prints its command name. [Appendix D](appendix-d-error-messages.md) lists
-the causes and recovery actions.
+`DIR` and `DEL` take patterns. `COPY` and `MOVE` accept a source
+pattern when the destination is a drive alone. `TYPE`, a program
+name and a named destination each require a single name.
 
 ## Command forms
 
-The ROM holds eight built-ins: CD, DIR, TYPE, ERA, REN, CON, UNLOAD
-and CLS. The shell adds COPY, DEL, SERVICES, ECHO and PAUSE, and its
-own DIR, which lists sizes and hands `DIR /W` to the ROM's.
-Drive selection, program launch and service
-installation have additional forms handled by the command processor.
-
-| Form | In | Operation |
-| --- | --- | --- |
-| `DIR [PATTERN]` | Shell | List matching files, or all visible files, with each file's size in bytes |
-| `DIR /W [PATTERN]` | ROM | List names across the row. Without the shell, `DIR` is this listing |
-| `TYPE NAME` | ROM | Print one text file |
-| `COPY SOURCE [DEST]` | Shell | Copy one file, with the destination rules below |
-| `REN NEW=OLD` | ROM | Rename one file on one drive |
-| `ERA PATTERN` | ROM | Erase matching files |
-| `DEL PATTERN` | Shell | Erase matching files, as another name for ERA |
-| `CON [DEVICE [WIDTH]]` | ROM | Report or change the console |
-| `SERVICES` | Shell | List installed services, newest first |
-| `CD [D:][NAME]`, `CD ?` | ROM | Put a volume on a drive, show a drive's volume or list the card's volumes |
-| `CLS` | ROM | Clear the screen |
-| `ECHO TEXT` | Shell | Print the text as typed |
-| `PAUSE [TEXT]` | Shell | Print the text or `[more]` and wait for a key |
-| `UNLOAD` | ROM | Attempt to remove the newest service |
-| `D:` | ROM | Select drive D, with the same form for another drive |
-| `NAME [ARGS]` | ROM, shell | Run the first of `NAME.COM`, `NAME.SVC` and `NAME.CMD` that exists, in that order; built-ins first. The ROM prompt tries COM and SVC; the shell adds CMD. A found file that cannot load fails without trying the next |
-| `NAME.SVC [ARGS]` | ROM | Load a resident service, and enter its application when it has one |
-| `NAME.CMD` | Shell | Run a script of command lines. Requires the shell |
-
-CP/M 2.2's SAVE, which wrote memory pages from `0100h` to a file, is not
-provided. The cited revision's table still held it. It has since left the
-ROM and `SAVE` is now an unknown command unless a program has that name.
-Nothing on the card needs it: TAS and BAZC write their COM files, TED saves
-text and MON3.SVC loads and runs programs itself.
-
-CP/M 2.2's USER is not provided either, and left the ROM with SAVE. The
-command processor works in user area 0 only. A program may select another
-area while it runs, but a file it leaves there cannot be listed, erased or
-run from the prompt. Named volumes and `CD` keep groups of files apart.
-
-Without the shell, `COPY`, `DEL`, `SERVICES`, `ECHO` and
-`PAUSE` follow ordinary program lookup. Unless a matching program exists,
-the result is the name followed by a question mark. `DIR` uses the ROM's
-wide listing.
-
-A built-in name must end at a space or the end of the command piece.
-`DIRX`, `DIR.COM` and `A:DIR` are program commands, not forms of built-in
-DIR. The last searches for `A:DIR.COM`. The keyword comparison uses the
-original command word.
-
-### DIR and TYPE
-
-DIR accepts no argument, a drive alone or one pattern with an optional
-drive. It lists user area 0's matching files except those with
-the system attribute. Each file appears once. No match produces `0 files`
-with the free space, and succeeds. A system file remains available to TYPE and to
-program lookup.
-
-The shell's DIR starts with a blank line and prints a file on each row.
-The name and type come first, joined by a full stop as you type them and
-padded to twelve columns; a name with no type has no full stop. The size in
-bytes follows, right-aligned in eight columns. It has BDOS function 35's
-meaning: the file's highest record, plus one, times 128. Each row is 20
-columns wide and fits the graphics LCD's 21-column screen:
-
-```text
-SHELL.SVC       4224
-SAY.COM          128
-X.DAT         128128
-```
-
-After the rows, the totals give the file count and combined byte length.
-Free space is function 46's record count times 128, on a final line that
-identifies the drive and its volume. Files
-represented by a single directory entry are listed first, then those that
-may have more. A G8M file exceeds a single entry above 32 KiB. On G1M the
-threshold is 16 KiB. A first search of the directory gathers each name's
-size in a table, so a large file costs no more than a small one: DIR takes
-about twice `DIR /W`'s time, 41.9 s against 21.5 s for 452 files on a G8M
-volume at 4 MHz on the serial console.
-
-`DIR /W`, and DIR without the shell, is the ROM's wide listing. Its last line
-gives the number listed and the free KiB on that drive. A displayed name has
-a 13-column field except at the end of a row. The number of names per row
-follows the console width and is at least one. Serial uses the 80-column
-layout. This differs from Digital Research's DIR layout.
-
-Both DIR and TYPE pause at `[more]`, one row before a full screen, with the
-shell or without it. The practical continuation and stop
-keys are in [Chapter 4](04-work-with-files.md).
-
-TYPE takes one name without wildcards and no extra argument. It prints
-through the pager until the first Ctrl-Z byte, `1Ah`, or the end of the
-last record. No name or no matching file produces `NO FILE`.
-
-### COPY
-
-COPY operates in user area 0 on both drives. It is a shell
-command.
-A source or destination without a drive uses the current drive. A drive-only
-destination takes the source's full name and type. A type-only destination
-also takes the full source name and type, ignoring the destination type.
-An omitted DEST is a blank destination and follows those same rules.
-
-The resolved source and destination must differ. A self-copy or an argument
-after the destination produces `COPY?` before either file is opened.
-A valid copy replaces any existing destination file, subject to protection.
-On success `COPIED` is followed by the number of 128-byte records copied,
-in hexadecimal.
-
-The type-only destination and self-copy cases below were captured on A
-with the starter card.
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'COPY STARTUP.CMD B:.DOC' 'DIR B:' 'COPY A:STARTUP.CMD STARTUP.CMD' 'COPY STARTUP.CMD'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>COPY STARTUP.CMD B:.DOC
-COPIED 0001
-
-A:SYSTEM>DIR B:
-
-STARTUP.CMD      128
-1 file, 128 bytes
-2076672 free on B:WORK
-A:SYSTEM>COPY A:STARTUP.CMD STARTUP.CMD
-COPY?
-
-A:SYSTEM>COPY STARTUP.CMD
-COPY?
-
-A:SYSTEM>
-```
-
-On B, `COPY A:STARTUP.CMD` instead has distinct source and destination drives
-and copies to B. If a copy fills the drive or directory, COPY closes its
-partial destination before printing `WRITE ERROR`. If that close succeeds,
-the destination retains the records written before the failure. The message
-does not confirm that the close succeeded. Its other messages distinguish a
-missing source, inability to make a destination and failure to close it.
-
-### REN
-
-REN requires `NEW=OLD` with no spaces around the equals sign. Both names must
-be unambiguous. Either name may specify the drive. The other must omit it
-or specify the same drive. Thus `REN B:NEW.TXT=OLD.TXT` and
-`REN NEW.TXT=B:OLD.TXT` rename on B. Different drives are rejected.
-
-REN checks the new name first. If it already exists, `FILE EXISTS` is printed
-and nothing is renamed. An absent old name produces `NO FILE`.
-
-### ERA
-
-ERA accepts one name or pattern and no extra argument. If all eleven name
-and type positions are question marks, as with `*.*`, it prints
-`ALL (Y/N)?`. A Return alone leaves every file unchanged. Otherwise ERA
-reads through the next Return and erases only when the answer's first
-character is Y or y. Other answers leave the files unchanged.
-
-A pattern whose eleven stored positions are not all question marks, such
-as `*.TXT`, is erased without confirmation. No match produces `NO FILE`.
-Protection and write failures can stop a
-multi-file erase after some entries have already been erased. The exact
-partial-result cases are in [Appendix D](appendix-d-error-messages.md).
-
-The shell implements DEL by replacing the command word with `ERA` and
-passing the piece to the ROM. Both forms accept the same names and
-patterns and print the same `ALL (Y/N)?` question.
-
-Built-in matching precedes program lookup. Plain `DEL` under the shell
-therefore does not run `DEL.COM`, just as plain `ERA` does not run
-`ERA.COM`. `A:DEL` or `DEL.COM` explicitly selects the file.
-
-The following run starts with an empty B drive and copies one
-disposable file there. It records an `n` answer that leaves the file and a `y`
-answer that erases it. This is a separate demonstration, not the card
-used for BANNER in Chapter 2. `ERA *.*` would erase BANNER too on that card.
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'COPY STARTUP.CMD B:' B: '@start ERA *.*' $'@key n\x0d' DIR '@start ERA *.*' $'@key y\x0d' DIR. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>COPY STARTUP.CMD B:
-COPIED 0001
-
-A:SYSTEM>B:
-B:WORK>ERA *.*
-ALL (Y/N)?n
-B:WORK>DIR
-
-STARTUP.CMD      128
-1 file, 128 bytes
-2076672 free on B:WORK
-B:WORK>ERA *.*
-ALL (Y/N)?y
-B:WORK>DIR
-
-0 files, 0 bytes
-2080768 free on B:WORK
-B:WORK>
-```
+The shell recognises `CD`, `CLS`, `CON`, `COPY`, `DEL`, `DIR`,
+`ECHO`, `EXIT`, `MOVE`, `PAUSE`, `SERVICES`, `TYPE`, `UNLOAD` and
+`WELCOME`. A built-in takes precedence over a file of the same name.
+The shell folds ordinary command words and arguments to upper case.
+`ECHO` and `PAUSE` keep the case of their text. The ROM folds the
+whole command tail to upper case, including a command passed to
+`SHELL.COM` at the recovery prompt.
 
 ### Drives and program lookup
 
-A drive selection consists of a letter and colon, with no other argument.
-A through D are available. CP/M letters E through P parse as drives but
-selection fails.
+A bare drive letter followed by a colon selects that drive. `B:`
+takes you to STORE on a fresh starter card. `A:` takes you back to WORK.
 
-The prompt shows the drive and its volume, as in `A:SYSTEM>` and
-`B:GAMES>`, with the shell or without it. Selecting a drive with no
-volume, such as `C:` on the starter card, prints `Bdos Err On C: Select`,
-and a key returns to the prompt on A.
+For a bare program name the search proceeds in this order.
 
-A program command with no type looks for COM, then SVC, then, under the
-shell, CMD. An explicit `.COM` or `.SVC` selects only that type, and another
-type, as in `TAS.XYZ`, is refused as `TAS.XYZ?`. Lookup starts
-on the named drive or the current drive when none is named. The file needs
-no system attribute.
+| Type | Where Tecos looks |
+| --- | --- |
+| `.COM` | Current drive, then SYSTEM |
+| `.SVC` | Current drive, then SYSTEM, with a ready resident service available for reuse |
+| `.MN3` | Current drive, then SYSTEM |
+| `.CMD` | Current drive only, under the shell |
 
-If no file is found, a plain command on a drive other than A continues on
-A. An explicit drive suppresses that fallback.
-A found file that cannot load stops the search rather than permitting
-another copy on a later drive. [Chapter 5](05-drives-and-user-areas.md)
-works through the resulting choices.
+The order matters. A `.COM` on SYSTEM takes precedence over a
+`.CMD` of the same name on WORK. Give the type to select it directly.
+`NAME.` selects only `NAME.COM`. A drive prefix restricts file lookup
+to that drive. If Tecos finds an executable but cannot load it, the
+search stops.
+
+At the ROM prompt, `NAME?` indicates a refused command. In the shell,
+check the usage line for an operand error. A message ending in
+`not found` means the search failed. For `Cannot run`, check the type
+and contents of the named file.
 
 ### CD
 
-CD changes the directory presented by a drive, selecting a named on-card
-volume. The basic commands work in the bare ROM CCP and in the shell, on
-drives A to D. The shell adds script-drive protection. The prompt shows
-each drive's volume with or without it:
-
-| Typed | Result |
+| Command | Effect |
 | --- | --- |
-| `CD NAME` | Puts the volume `NAME` on the current drive, A included. It prints nothing, and the next prompt shows the new volume |
-| `CD D:NAME` | Puts `NAME` on D and shows `D:NAME`, unless D is the current drive. The current drive is unchanged |
-| `CD` | The current drive's volume, read from the card again, as `B:GAMES` |
-| `CD D:` | D's volume, the same way |
-| `CD ?` | Each of the card's volumes in the card's order, with its drive |
+| `CD` | List the card's volumes in order, with sizes and drive assignments |
+| `CD B:` | Show the volume and size on B: |
+| `CD ASM` | Put ASM on the current drive |
+| `CD B:BASIC` | Put BASIC on B: and keep the current drive selected |
 
-CD of the volume already on the drive mounts nothing. A volume on
-another drive is refused, naming that drive, as `GAMES is on B:`, since a
-volume is never on two drives. No such volume gives `NAME?`. A name of more
-than 11 characters, a drive past D or text after the name or after `?` gives
-`CD?`. A mount the ROM refuses, a volume too large for the drive's slot or a
-cache line the card will not take, gives `CD FAILED` and the drive keeps
-its volume. Each refusal sets return code `FF00h`. To take a volume off a
-drive, put another there. CD of the drive a script is read from is refused
-with `CD?` and the script goes on.
+A: and B: can each hold a 2 MiB or 8 MiB volume. C: holds SYSTEM.
+Changing a volume leaves its files intact. To release a volume, put
+another one on its drive. A volume can be on only one drive at a time.
+If `CD` reports that BASIC is on B:, type `B:` to use it there.
 
-The commands found on A follow its volume. A reset keeps the drives'
-selection, so after CD puts a volume with no `SHELL.SVC` on A, a reset gives
-the bare prompt on that selection, as `A:WORK>`. Use `CD ?`, `CD A:SYSTEM` and `SHELL.SVC`
-to restore the shell. Power cycle restores the card's
-default drive assignments and startup.
+Selecting the volume already on a drive does nothing. If a mount
+fails, the previous volume stays on the drive. A running script
+cannot change the volume on the drive holding its file.
+
+### DIR and TYPE
+
+`DIR [pattern]` lists visible files with their sizes, then gives the
+count, total bytes and free space. `DIR B:` lists B: from any drive.
+An empty listing still gives the free space. The four-line LCD uses
+shorter summary labels. Sizes count 128-byte records through the last
+logical record, including padding and any gaps in a sparse file.
+
+`DIR /W [pattern]` fits as many names as possible on each row and
+omits the summary. An empty wide listing gives `No matches`.
+
+`TYPE file` displays text up to Ctrl+Z or the end of the file.
+Both commands pause at a screenful. Look for `[more]` on the serial
+terminal or a marker in the bottom right corner on the other displays.
+Press Space to continue, Esc or Q to stop the listing or Ctrl+C to
+stop the listing and abandon the rest of the command line.
+
+### COPY
+
+`COPY source destination` requires both operands. On a fresh starter
+card, type `CD ASM` on A: before trying these examples.
+
+| Command | Effect |
+| --- | --- |
+| `COPY SAMPLE.ASM B:` | Copy one file to STORE under its original name |
+| `COPY SAMPLE.ASM B:TRIAL.ASM` | Give the copy a different name |
+| `COPY *.ASM B:` | Copy all matching files under their original names |
+
+A destination such as `B:.TXT` lacks a name. Supply the full name or
+just `B:`. A file cannot replace itself. Each successful transfer
+reports the destination and decimal byte count including record padding.
+
+**Patterns can include hidden files.** `COPY`, `MOVE` and `DEL` collect
+the matching names before they start. `DIR` omits files with the system
+attribute, so its listing can be shorter than the set the command acts on.
+
+When a writable destination exists, release any held key before
+answering the question.
+
+| Key | Action |
+| --- | --- |
+| Enter | Replace this file |
+| N | Skip this file |
+| A | Replace this file and all later matches in this command |
+| Esc | Stop here and keep the changes already made |
+
+A replacement copy needs room for both versions at once. If the
+directory or volume fills during the copy, the shell discards the
+incomplete copy and keeps the old target. If the card keeps refusing
+writes, inspect any temporary files such as `SHELL000.TMP` and
+`SHELL000.BAK` before retrying.
+
+### MOVE
+
+`MOVE source destination` renames a file on the same volume.
+For example, `MOVE B:TRIAL.ASM B:TEST.ASM` changes the name on B:.
+Include both drive prefixes when B: is not the current drive.
+
+Across drives, `MOVE B:TEST.ASM A:` copies the file and closes the
+destination before deleting the source. If deletion fails, both copies
+remain. A read-only file can be copied. It cannot be moved, replaced
+or deleted. The same restrictions apply to the running script.
+
+### DEL
+
+`DEL pattern` asks once before deleting any matches, even for a
+single file. For example, `DEL B:TRIAL.ASM` names one disposable copy.
+Check the drive and the name or count. Press a fresh Enter to delete
+or Esc to cancel. If the count surprises you, cancel and use a more
+specific name. A failure stops the batch. The shell reports how many
+files it deleted and how many remain.
+
+With no matches there is no question. At the prompt this counts as
+failure. In a script `No matches` lets optional cleanup continue.
 
 ### CLS, ECHO and PAUSE
 
-`ECHO` and `PAUSE` require the shell. `CLS`, the ROM's, sends
-`ESC [ H ESC [ 2 J`, leaving only the prompt on the cleared screen.
-`ECHO TEXT` prints the text as typed. The shell capitalises only the first
-word to match a built-in, preserving the text that follows.
-
-`PAUSE` displays `[more]`. `PAUSE TEXT` displays the text instead. Both
-wait for a key. `^C` ends the script and the remaining line with `FF00h`.
-Any other key continues.
+`CLS` clears the screen. `ECHO text` prints the text. `PAUSE text`
+displays the text and waits for a key. With no text it displays
+`[more]`. Esc signals failure. Ctrl+C also drops the rest of the line.
 
 ### CON
 
-With no argument CON reports the console in effect. The device names are
-TTY, CRT, BAT and UC1, with PICO as an alias for CRT and GLCD for UC1.
-A colon may follow a device name. A width must be separated from CRT or PICO
-by a space and must be 80, 40 or 32. Other devices take no width.
-Extra text is rejected.
+`CON` shows the current console. Use `CON LCD` for the character LCD,
+`CON GLCD` for the graphics LCD or `CON TTY` for the serial terminal.
+`CON VDP 32`, `CON VDP 40` and `CON VDP 80` select the VDP width.
 
-The reply goes through the selected console and is discarded in BAT mode.
-Selecting an unavailable console can leave or restore another mode so the reply
-reports the mode in effect, not merely the name typed. The practical
-alternatives and recovery actions are in
-[Choose a console](07-choose-a-console.md).
+The other device names are `CRT`, `BAT` and `UC1`. A device name may
+end in a colon. Only `CRT` and `VDP` take a width. The shell can load
+the VDP and GLCD services from SYSTEM when first needed.
 
 ### Resident services
 
-A command ending in SVC installs the named file from an explicitly named
-drive or, with none named, from the current drive and then A, as the COM
-search does.
-SERVICES, the shell's, lists installed names and page counts. UNLOAD acts on
-the newest service. Removal fails if that service is not removable or its removal
-routine reports failure. The practical installation rules are in
-[Chapter 5](05-drives-and-user-areas.md) and authoring is in
-[Chapter 14](14-write-a-resident-service.md).
+`SERVICES` lists installed services newest first, with their sizes
+in 256-byte pages. `UNLOAD` removes the newest service. Check the
+list before removing one.
 
-`NAME.SVC` enters an application when the service image begins with an
-execution record whose enter-on-install bit is set. The starter card's
-`SHELL.SVC` has such a record. Its `MON3.SVC` has none. Text after the name is the
-application's command tail. No switch is parsed.
-
-An installed service with a matching ready record is entered without reading the
-card. Otherwise Tecos loads the file from the named drive, or from the
-current drive and then A, installs it and enters it once `INIT` marks the record ready. An install
-that never becomes ready is removed and the command is rejected.
-
-A service without that record, such as `GLCD.SVC`, has only an installation
-path. Repeating its command attempts a fresh installation. The service's
-initialisation checks can still reject it. Two matching entering copies make the
-command ambiguous, so it is rejected until `UNLOAD` leaves one. Each
-rejection prints the command name with a question mark, as `MON3.SVC?`,
-and sets return code FF00h.
-
-The application ends through warm boot while the service stays installed.
-`UNLOAD` can then remove it as before. An older card's
-`MON3.SVC /E` line is still accepted: `/E` is only a command tail, and
-today's `MON3.SVC` installs without being entered.
-[Appendix H](appendix-h-service-file-format.md#the-execution-record)
-gives the record layout.
-
-`MON3.SVC` only installs: it registers the MON-3 service and returns to
-the prompt. `MRUN.COM` runs a MON-3 program under it:
-
-| Form | Operation |
-| --- | --- |
-| `MRUN [D:]NAME.BIN [ADDR]` | Load the file in whole records at `4000h`, or at `ADDR`, one to four hexadecimal digits, then run it there |
-| `MRUN [D:]NAME.HEX [ADDR]` | Load Intel HEX at its records' addresses, or move the lowest data address to `ADDR` keeping the gaps, then run it from the lowest address loaded. Absolute addresses inside code are not relocated |
-
-MRUN activates the service before it enters the program: MON-3's workspace
-as a reset leaves it, `RST 10h` at the service and MON-3's stack below
-`0880h`. When the program returns or warm boots, the prompt comes back with
-MON3 still installed. A load into page zero, `0800h–0EFFh` or above the
-TPA's top is refused and nothing runs; no start address is taken from a HEX
-file. [Chapter 5](05-drives-and-user-areas.md#a-mon-3-session) describes the
-service and [Appendix D](appendix-d-error-messages.md#the-mon-3-session) the
-messages (`tecos-mon3 d8b1666:README.md`).
+`MON3.SVC` installs the MON-3 service. `LIVE.SVC` also enters the
+application when installed. A unique, ready service with an entry
+record can start again without rereading its file. See
+[Appendix H](appendix-h-service-file-format.md#the-execution-record).
 
 ## Programs on the starter card
 
-The historical recovery-baseline starter card and browser page use the
-same thirteen files on A. This table retains that recipe revision14 scope.
-Nine are programs or sources used by name at the prompt. `SHELL.SVC`,
-`GLCD.SVC` and `STARTUP.CMD` provide startup setup. BAZC reads `BAZC.RTL`
-and HELLO3.BIN is built from HELLO3.ASM before MRUN runs it:
+The programs on SYSTEM are available while you work on A: or B:.
+`CMDR` opens Commander. `TED` starts the text editor and `TAS` runs
+the assembler. TED records the project's `.ASM` root in `TED.SES`.
+F9 builds the root. F5 builds it before running the result with an
+empty command tail.
 
-| File | Use |
-| --- | --- |
-| `TED.COM` | `TED [NAME.EXT [LINE]]` edits a text file, opening it at `LINE` when one is given. With no name it opens the project's file |
-| `TAS.COM` | `TAS INPUT.ASM [OUTPUT.TYP]`, or `TAS NAME`, assembles `NAME.ASM` to `NAME.COM` and `NAME.TBG`, TBUG's symbols, or to `OUTPUT.TYP`, where a type of `SVC` makes a service and an explicit `HEX` writes genuine Intel HEX. A line may hold several statements with `\` between them |
-| `BAZ.COM` | `BAZ [d:]NAME` runs `NAME.BAS` in the BASIC interpreter |
-| `BAZC.COM` | `BAZC NAME` compiles `NAME.BAS` to `NAME.COM` on the same drive; `BAZC NAME.TYP` compiles that file as named |
-| `BAZC.RTL` | BAZC's runtime library, read from the current drive or from the drive `BAZC.COM` was loaded from |
-| `TBUG.SVC`, `TBUG.HLP` | `tbug name` loads the debugger, if it is not resident, and stops `NAME.COM` at its first instruction |
-| `SAMPLE.ASM` | Assembly source for `TAS SAMPLE`, then `SAMPLE` |
-| `TIMES.BAS` | BASIC source for `BAZC TIMES`, then `TIMES` |
-| `BOUNCE.BAS` | A sprite game for the PICO9918, which it needs. `BAZC BOUNCE`, then `BOUNCE`. Tap W, A, S and D, or the arrow keys, to steer and Q to quit |
-| `DEMO.ASM` | The source of DEMO. `TAS DEMO` builds DEMO.COM, then `DEMO` shows the LCD, the 7-segment digits, the 8 × 8 LEDs and the PICO9918. `TED DEMO.ASM` opens the source |
-| `MON3.SVC`, `MRUN.COM` | A resident service that runs MON-3 programs, and its runner. `MON3.SVC` installs it; `MRUN NAME.BIN` runs a program |
-| `HELLO3.ASM` | MON-3 example source. First `TAS HELLO3 HELLO3.BIN`, then `MON3.SVC` and `MRUN HELLO3.BIN`. It writes the LCD and counts on the digits until Esc on the matrix keyboard, or AD on the keypad with Matrix off |
-| `SHELL.SVC` | The shell, a resident service: DIR with sizes, COPY, DEL, SERVICES, ECHO, PAUSE, CD's script guard, lines of several commands and `.CMD` scripts |
-| `GLCD.SVC` | The graphics LCD console driver, a resident service |
-| `STARTUP.CMD` | The startup file, holding the lines `SHELL.SVC` and `GLCD.SVC` |
+For the MON-3 example, select A: and type `CD ASM`. Assemble the
+source with `TAS HELLO3 HELLO3.MN3`. Install `MON3.SVC` and type
+`HELLO3`. Tecos loads the image at `4000h`. If you see
+`MON3 unavailable`, check `SERVICES`. A matching `.MN3` file takes
+precedence over a script even when MON-3 is unavailable.
 
-On today's starter card A: SYSTEM does not hold BOUNCE.BAS, DEMO.ASM or
-HELLO3.ASM. `CD A:ASM` brings DEMO.ASM and HELLO3.ASM, `CD A:BASIC` brings
-BOUNCE.BAS, and `CD A:MON3` brings HELLO3.ASM with MON3.SVC and MRUN.COM.
-
-`TAS NAME OUT.HEX` retains 16-bit record addresses and unfilled gaps,
-with data checksums and EOF. Later origins must move forward. Explicit fill
-remains data; no entry or extended-address record is invented. Other output
-and debug conventions remain. For example, `TAS PIC PIC.HEX`, then
-`MON3.SVC` and `MRUN PIC.HEX` runs at the file's lowest loaded address;
-`MRUN PIC.HEX 5000` maps that lowest address to 5000h. Use position-independent
-code or assemble for the intended destination: moving bytes does not
-relocate embedded addresses.
-
-TED's Fn+9 builds an `.ASM` file with `TAS NAME.ASM` and compiles a `.BAS`
-file with `BAZC NAME.BAS`. Fn+5 runs an `.ASM` program, building it first if
-it is out of date, and runs a `.BAS` file in BAZ with `BAZ NAME.BAS`.
-On the matrix keyboard Fn+5 and Fn+9 are Fn with 5 and Fn with 9.
-A file name and `TED.PRJ`'s `ARGS` end at `!` or at `&` after a blank.
-Those are the shell's line separators. `ARGS X &Y` therefore gives the
-program the tail ` X` and runs nothing after it.
-`TAS` and `BAZC` both set the failure return code `FF00h` when a build
-fails. A failed BAZC compile leaves an existing `NAME.COM` unchanged, and a
-failed TAS build normally keeps its earlier outputs.
-[Make a small program](02-make-a-small-program.md) and
-[Build a BASIC program](03-build-a-basic-program.md) use them.
+On ASM, `LIVE HELLO` opens the supplied `HELLO.COM` and `HELLO.TBG`
+project. On the BASIC volume, try `BASIC TIMES` and press F5 to run it. SYSTEM holds
+the interpreter `BASIC.COM`, the compiler `BASC.COM` and its runtime
+`BASC.RTL`. See the [BASIC](../basic/index.md) and
+[BASC](../basc/index.md) manuals.
 
 ## Several commands
 
-Under the shell an exclamation mark ends one command piece and starts
-another, which runs whatever the previous command returned. `&` after a space,
-a tab or another separator does the same, but its piece runs only if the
-previous command's return code is not `FF00h` to `FFFEh`. A skipped piece is
-not echoed and leaves the code as it was, so in `A &B &C` a failing A skips
-B and C, and in `A &B !C` C runs. A run of separators and blanks is one
-separator, conditional when it holds only `&`. Empty pieces and spaces
-between pieces are ignored. The same 127-character bound applies to the
-whole line, typed, from a script or supplied by function 47.
+A line holds up to 127 characters. Enter, Ctrl+J or filling the line
+ends input. Left and Right move the cursor. Backspace and Delete remove
+the preceding character. Up recalls an older command and Down a newer
+one. Ctrl+C on an empty line warm boots. Once you have typed text the
+line editor ignores Ctrl+C.
 
-A program's command tail ends before the blanks in front of its piece's
-separator. Neither a file name nor an argument can contain a literal
-exclamation mark. An `&` inside a word is text, so a tail such as
-`/M:&HE000` passes whole. A line whose first piece starts with `&` is
-refused as `&WORD?` and none of it runs. CP/M 3's leading `:` is not
-provided, and a piece starting with `:` is refused as a bad name.
+| Typed at the shell prompt | When the second command runs |
+| --- | --- |
+| `TAS X !TED X.ASM` | Even if assembly fails |
+| `TAS X &X` | Only if assembly succeeds |
 
-Without the shell `!` and `&` are ordinary characters. `DIR!TYPE X` is then
-one word, refused as `DIR!TYPE?`, and a function 47 line runs whole as one
-command.
-[Results and command chains](13-results-and-command-chains.md) gives the success
-interval, every drop path and function 47's replacement-line contract.
+`!` always separates commands. An `&` within a word is text. Use a
+space or tab before a conditional `&`. Adjacent separators count as
+one, and any `!` makes the group unconditional. A leading `&` gives
+the usage message `command &command`.
+
+The shell tests the result returned through BDOS function 108.
+`FF00h` through `FFFEh` indicate failure. A skipped command leaves the
+result unchanged. In `A &B &C`, failure of A skips both B and C.
+In `A &B !C`, C still runs. A new typed line starts independently.
+See [Results and command chains](13-results-and-command-chains.md).
 
 ## Scripts
 
-The shell runs `NAME.CMD` from the named drive or the current drive. It
-makes no fallback search on A.
+Type `C:STARTUP.CMD` to run the starter's startup file as an ordinary
+script. At `A:WORK>`, typing `STARTUP.CMD` alone looks on WORK.
+The shell ignores arguments after the script name. It finishes the
+other pieces on the calling line before reading the first script line.
+For example, `DEMO.CMD !ECHO Ready` prints the message before the
+commands in `DEMO.CMD` run.
 
-The script is read 128 bytes at a time. `^Z`, a zero or the end of the last
-record ends the file. CR, LF or CR LF ends a line, of which the first 127
-characters are kept. Empty lines, blank lines and `!` alone are skipped.
-A line beginning with `;` is skipped too. These lines are not echoed.
-Each other line is echoed whole after the prompt and runs as a typed line.
+The shell reads 128-byte records until Ctrl+Z, a zero byte or the
+end of the file. CR, LF and CR LF end a line. The shell keeps the
+first 127 characters of each line. Put `;` in the first column for a
+comment. Blank lines and lines containing only blanks and `!` are
+skipped. Outside cold startup the shell echoes each piece it runs.
 
-Scripts do not nest. A `NAME.CMD` piece inside a script is rejected as
-`NAME.CMD?` with FF00h. So is a script command followed by more pieces.
-A missing script produces the same rejection.
-
-`STARTUP.CMD` is read the same way after the ROM has run its first line,
-when that line installs the shell. Typing `STARTUP.CMD` runs the whole file
-again as a typed script. Without the shell a typed `NAME.CMD` produces
-`NAME.CMD?` before any COM load. Only the first
-line of `STARTUP.CMD` runs during ROM startup.
+**A failed command stops the entire script.** Even a following `!`
+cannot continue it. `Line n failed` counts physical lines from one,
+including comments and blank lines. Esc at a replacement or deletion
+question stops the script. An attempt to start a second script gives
+`Script already open`. Changing the volume holding the running
+script gives `Script drive in use`.

@@ -157,16 +157,15 @@ Tecos also starts at the ROM prompt if you hold a key on the hex keypad through 
 
 ## A card with no shell
 
-If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `SHELL.COM?` and starts Commander, so you can still reach your files. If Commander is missing too, it prints `Repair SYSTEM disk` and leaves you at the ROM prompt.
+If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, it prints `Repair SYSTEM from B` and leaves you at the ROM prompt.
 
-You can practise the repair. Use a spare copy of the starter card for this section. Put a copy of the shell on `STORE`, then delete the original:
+You can practise the repair. Use a spare copy of the starter card for this section. First type `COPY C:SHELL.COM B:`. Check the copy with `DIR B:SHELL.COM` and compare the size with `DIR C:SHELL.COM`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
 
 ```text
-copy c:shell.com b:
 del c:shell.com
 ```
 
-Press `Enter` to confirm and reset the machine. `SHELL.COM?` appears briefly and Commander opens. Press `Fn+0` to leave it. You are at the ROM prompt, where `copy` isn't available.
+Press `Enter` to confirm and reset the machine. `Cannot run SHELL.COM` appears briefly and Commander opens. Press `Fn+0` to leave it. You are at the ROM prompt, where `copy` isn't available.
 
 The shell can run one command for you and finish. Put the command after its name:
 
@@ -174,12 +173,7 @@ The shell can run one command for you and finish. Put the command after its name
 b:shell.com copy b:shell.com c:
 ```
 
-```text
-C:SHELL.COM
-5120 bytes
-```
-
-You have restored the shell on `C:` from the copy on `B:`. Start it with `c:shell.com` and check that `dir` works. Then remove the spare with `del b:shell.com` and reset the machine to see an ordinary start.
+Check that the destination is `C:SHELL.COM` and the byte count matches the copy on B. Start it with `c:shell.com` and check that `dir` works. Then remove the spare with `del b:shell.com` and reset the machine to see an ordinary start.
 
 ## Exercise
 

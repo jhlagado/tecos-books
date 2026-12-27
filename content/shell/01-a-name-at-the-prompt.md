@@ -126,20 +126,16 @@ The rest of the line belongs to the program. TED reads `sample.asm` as a file on
 
 Quit TED with `Ctrl+Q`. TED has added `TED.SES` to `WORK`, a small file that records your place in the source.
 
-A drive letter on a command turns off the second search. `c:tas` runs the assembler from `C:`, which prints a reminder of how to use it because you gave no file. `b:tas` fails, because `STORE` has no `TAS.COM`:
+A drive letter on a command turns off the second search. `c:tas` runs the assembler from `C:`, which prints a reminder of how to use it because you gave no file. `b:tas` fails on a fresh card because STORE has no `TAS.COM`.
 
-```text
-B:TAS?
-```
-
-A command that Tecos can't find comes back with a question mark. A missing file is reported by the command that wanted it. Compare these:
+When the shell reports a missing name, check which name it gives you. Compare these commands.
 
 ```text
 nosuch
 type b:sample.asm
 ```
 
-The first prints `NOSUCH?` because there is no such command. The second prints `NO FILE` because `type` ran and found nothing on `B:`. The difference tells you which of the two names to check.
+The first names `NOSUCH` as the command it could not find. The second names `B:SAMPLE.ASM`. Here `TYPE` ran and could not open the file on drive B.
 
 ## Exercise
 

@@ -96,12 +96,13 @@ A question ignores keys pressed before it appeared. On the matrix keyboard, rele
 
 | Message | Meaning |
 | --- | --- |
-| `NOSUCH?` | No command, program or script has that name. After `CD`, no volume has it |
-| `CD?` | The drive or volume name isn't usable, or a script tried to change its own drive |
+| `NOSUCH not found` | No command, program or script has that name. After `CD`, no volume has it |
+| `CD [d:][volume]` | Check the drive and volume syntax |
+| `Script drive in use` | A script tried to change the volume it is running from |
 | `ASM is on A:` | The volume is on another drive |
 | `C: SYSTEM is fixed` | `C:` can't take another volume |
-| `NO FILE` | `TYPE` or `DIR /W` found nothing |
-| `No matches` | `COPY`, `MOVE` or `DEL` found nothing |
+| `NONE.ASM not found` | `TYPE` could not open `NONE.ASM` |
+| `No matches` | `DIR /W`, `COPY`, `MOVE` or `DEL` found nothing |
 | `COPY source dest` | The command needs a file and a destination. With a pattern the destination must be a drive |
 | `MOVE source dest` | As for `COPY` |
 | `DEL pattern` | The command needs a file name or a pattern |
@@ -112,5 +113,5 @@ A question ignores keys pressed before it appeared. On the matrix keyboard, rele
 | `Script is running` | The file is the script in progress |
 | `Both files remain` | A move made its copy but couldn't delete the original |
 | `Cancelled` | You pressed `Esc` |
-| `SHELL.COM?` | `SYSTEM` has no shell. Commander starts instead |
-| `Repair SYSTEM disk` | `SYSTEM` has neither the shell nor Commander |
+| `Cannot run SHELL.COM` | The ROM could not start the shell and tries Commander |
+| `Repair SYSTEM from B` | Neither the shell nor Commander could start. See [recovery](../tec-os/appendix-j-command-reference.md#recovery-from-a-missing-shell) |
