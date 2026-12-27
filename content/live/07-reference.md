@@ -7,105 +7,184 @@ nav_group: Reference
 
 # 7. Keys, limits and fault finding
 
-At the Tecos prompt, `live greet.env` opens your project. On a fresh card `live hello.env` opens the supplied example. The LCD shows `Edit` for the Editor and `Debug` for the Debugger. On the matrix keyboard use `Fn` with the digit for each function key, including `Fn+0` for `F10`.
+At the Tecos prompt, type `live greet` to open the project from
+[Chapter 1](01-greeting.md). Give the name without an extension.
+The Debugger opens at `0100h`. Press `E` to edit the selected line.
 
-## Moving between the two screens
+Press `F1` while a question or error is on the screen to read the
+help for it. Left and Right turn the pages. Esc closes help.
+On the matrix keyboard hold Fn and press the digit for the function
+key. Use `Fn+0` for `F10`.
 
-| Key | Editor | Debugger |
-| --- | --- | --- |
-| `F1` | Show keys while browsing | Help for the current view. Turn pages with `Left` and `Right`, close with `Esc` |
-| `F2` | Accept the draft, check, save and inspect the selection | Open the selected location in the Editor |
-| `F5` | Check, save and start at `0100h` | Run, or run to the selected instruction in Code |
-| `F6` | Return to an eligible stop without saving | Step out of a routine |
-| Quit | `Ctrl+Q` saves and quits | `Q` then `Y` quits |
+## Before you answer a question
 
-Close Find before switching. Use `F2` from the Editor to inspect the selected line. Instructions open in Code and data opens in Source. Use `F6` to go straight back to the stopped instruction when `F6 resume` appears. In either case the Debugger waits for you to step or run.
+**Read the prompt before pressing N.** It keeps your edits at an
+undefined name and discards them when you quit without saving.
 
-From Memory or Text, `F2` selects the line containing the chosen byte. From Registers or Stack it uses the selected value as an address. Outside the project, LIVE tries the stopped program counter and then the last editing position.
+| Prompt | What the keys do |
+| --- | --- |
+| `Enter drops edits` | Press `N` to keep editing. Enter reloads the saved files and loses everything since the last save. |
+| `N Retry Enter drops` | Press `N` to retry the disk operation. Enter abandons the edits. |
+| `Save? Enter/N/Esc` | Enter saves and quits. `N` quits without saving your edits. Esc lets you carry on. |
+| `Quit LIVE? Enter` | Enter quits a clean project. Esc cancels. |
+| `Enter reloads disk` | Enter replaces the program and names in memory with the saved pair. Esc cancels. |
+| `End run? Enter/Esc` | Enter ends the stopped run so LIVE can accept the change. Esc cancels the change. |
+| `Enter restarts RAM` | Enter starts again at the beginning of the program in memory, including your edits. |
+
+## Project files and recovery
+
+Keep `GREET.COM` and `GREET.TBG` together. The COM file runs at the
+Tecos prompt. The TBG file holds the information LIVE needs to show
+the listing, including names and any saved breakpoints.
+
+If neither file exists, Enter at `Create project?` creates a program
+containing a single `RET`. If you expected to open an existing
+project, cancel and check the drive and spelling first. With only a
+COM file, LIVE shows the bytes as data.
+
+Use a distinct project name on each volume. LIVE uses that name for
+working files with extensions such as `X01` and `$$$`. **After an
+interrupted save, open the same project on the same volume again**
+so LIVE can complete or undo the pending save. Leave the working
+files in place. Avoid wildcard copies or deletions during recovery.
+
+Press `Ctrl+S` and wait for `Project saved` before copying the pair.
+To make a copy on another volume, copy the two files by their full
+names. A saved breakpoint marks a place to stop on a later run.
+You can try one in [Chapter 4](04-breakpoints.md).
+
+### Assembly source
+
+If you start from GREET.ASM, `tas greet /c` builds the pair with
+comments for LIVE. Back up any existing GREET.COM and GREET.TBG
+before assembling over them. Keep your original source files. LIVE reads version 4 of
+the TBG format.
+
+To write assembly source from the saved pair, quit LIVE and type
+`livex greet`. LIVEX leaves an existing GREET.ASM alone. The listing
+includes assembled code from included files and omits inactive
+branches. It can reproduce only the comments and blank lines recorded
+in the project.
 
 ## Editor keys
 
 | Key | Action |
 | --- | --- |
-| `Up`, `Down` | Accept a draft and move, or browse one line at a time |
-| `Left`, `Right` | Move within a draft or pan a long listing line |
-| `F4` | Show or hide addresses while browsing |
-| `Enter` | Edit the selected line. In a draft, accept it and start the next. On an empty new line, finish entry |
-| `Ctrl+Enter` | Insert above the selected line |
-| `Tab`, `Right` | Cycle completions at the end of a word. `Backspace` restores your prefix |
-| `Esc` | Cancel a draft or search, dismiss a message or clear a mark. On a clear listing, offer to save and switch |
-| `Ctrl+F` | Find a name or hexadecimal address. Press `Enter` to search |
-| `Ctrl+N`, `Ctrl+P` | Next or previous definition or use of the name |
-| `Shift+Up`, `Shift+Down` | Mark a range of lines |
+| Enter on a line | Edit the line |
+| `Ctrl+Enter` | Insert a line above the selection |
+| Enter while typing | Accept the line and start another below |
+| Up or Down while typing | Accept the line and move to the adjacent row |
+| Left or Right | Move in a draft or pan a long listing line |
+| `Ctrl+Left`, `Ctrl+Right` | Move to the start or end of a draft |
+| Tab | Try the next completion |
+| Backspace while typing | Restore the prefix after completion or erase a character |
+| Backspace in the listing | Delete the selected line |
+| `Shift+Up`, `Shift+Down` | Extend a selection by whole lines |
 | `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Copy, cut or paste above the current line |
-| `Ctrl+Y` | Delete the current line |
-| `Backspace` | Delete a marked range while browsing or erase a character while editing |
-| `Ctrl+D` | Switch data entry and display between hexadecimal and decimal |
-| `Ctrl+S` | Accept any draft and save the project. Check the error count |
-| `F9` | Export the assembled program as a `.COM` file |
+| `Ctrl+Up`, `Ctrl+Down` | Move four lines in the listing |
+| `F2` | Hide or show addresses |
+| `F3` | Switch between hexadecimal and decimal display |
+| `Ctrl+S` | Save the pair and return to the Debugger |
+| Esc | Cancel a draft or clear a selection first. From the listing, return to the Debugger. |
+
+### Finding a name or address
+
+Press `Ctrl+F`, type a name or hexadecimal address and press Enter.
+A label can occupy its own row. Press Down to see the instruction
+or data at that address. At `0100h` you may need to move down from
+a blank row to the first instruction.
+
+If a name you’ve just defined is missing from the suggestions,
+type the whole name and press Enter. In an empty Editor Find field,
+Down and Up visit the next and previous references. In Debugger
+Code use `Ctrl+Down` and `Ctrl+Up`. `Wrapped` means the search
+crossed the end or beginning of the listing.
 
 ## Numbers and data
 
-By default `10` means sixteen. Use `DB` for bytes and `DW` for words. `COUNT EQU 0003` gives a name to a value without reserving storage. Decimal mode affects `DB`, `DW` and `EQU`. Instruction addresses stay hexadecimal. Indexed displacements such as `(IX+10)` and bit numbers are decimal.
+In hexadecimal mode `10` means sixteen. Write `LD A,FF` without a
+prefix or suffix. Give a name at least one character outside the
+digits and letters A to F. For example, `FACE` is a number and
+`FACE_` is a name.
 
-Write one non-empty quoted string per `DB` line. Enter a double quote as `DB 22` on a separate line in hexadecimal mode. An unlabelled `DB` line can hold 75 printable characters between the quotes. A label on the same line reduces that allowance.
+Use `DB` for bytes and `DW` for words. `COUNT EQU 0003` gives a
+value a name without reserving storage. [Chapter 6](06-constants.md)
+shows how to change that value.
 
 ## Debugger views
 
-| Key | View | Selection and movement |
+Tab moves to the next view and `Shift+Tab` moves back.
+
+| Key | View | What to look for |
 | --- | --- | --- |
-| `C` | Code | `Up` and `Down` move between instructions. `Enter` follows a branch or call. `P` selects the program counter |
-| `V` | Source | Browse the project. `Enter` opens Code for an instruction or Memory for data |
-| `R` | Registers | Select a pair with the arrows. Move down for the alternate registers |
-| `L` | Labels | Select by address order or press `F`, type a prefix and press `Enter`. Press `Enter` again to follow |
-| `S` | Stack | Select a word with `Up` or `Down`. The top word is at `SP` |
-| `M` | Memory | Four bytes per row. Move one byte sideways, one row vertically or 16 bytes with `Ctrl+Up` or `Ctrl+Down` |
-| `T` | Text | Eight characters per row. The same vertical moves cover eight or 32 bytes |
+| `C` | Code | Instructions and data at the selected address |
+| `R` | Registers | CPU registers and flags |
+| `N` | Names | Definitions and their addresses or values |
+| `K` | Stack | Words from the stack pointer onwards |
+| `M` | Memory | Bytes at an address |
+| `T` | Text | Characters in memory |
 
-`Tab` and `Shift+Tab` cycle through views. In Memory or Text, `G` takes a hexadecimal address. Press `Enter` to go there or `Esc` to cancel. Press `O` to open Code at the selected byte. Use `Esc` to retrace a jump.
-
-`A` opens Memory at the chosen address. In Memory itself, `A` follows a pointer. For example, on the bytes `34 12` you’ll go to `1234h`. In Memory, `B`, `D`, `H`, `X` and `Y` go to the addresses in `BC`, `DE`, `HL`, `IX` and `IY`. The window stays there as you step. Press the key again to follow a changed register.
+Enter follows a selection and Esc retraces a jump. In Registers or
+Stack, `M` follows the selected word as an address. In Memory, `M`
+follows the word at the cursor, low byte first.
 
 ## Changes in the Debugger
 
-In Registers or Stack, select a word and press `Enter`. Type the new hexadecimal value and press `Enter` to accept it or `Esc` to cancel. Changing `PC`, `SP` or a return address can prevent a return to LIVE.
+Memory and Text write directly to RAM. Press `C` and then `E` to
+bring changed data into the listing. At `Keep RAM data?` press
+Enter to keep the changed bytes. Save with `Ctrl+S`.
 
-In Memory, press `Enter` and type hexadecimal pairs. The second digit writes the byte immediately and advances the cursor. `Esc` drops an unfinished digit and leaves completed writes in RAM. In Text, `Enter` starts character entry and `Esc` ends it. To keep a change to an instruction in your project, edit it in the Editor.
+If you see `Code or refs changed`, LIVE can’t apply the changes to
+the listing. `N` restores the last Editor version and ends the run.
+You’ll lose the direct changes to RAM. See [Chapter 5](05-changes.md)
+for the difference between resuming and restarting.
 
 ## Running and stopping
 
-| Key | Action in the Debugger |
+| Debugger key | Action |
 | --- | --- |
-| `F5` | Run until a stop or exit. In Code press `P` first to clear a one-off destination |
-| `F6` | Trace over calls until the stack pointer rises above its starting value. Press a key to interrupt tracing |
-| `F7` | Step over a call, stopping after it returns |
-| `F8` | Step at the program counter, entering a local call |
-| `F10`, `Y` | Restart the program in RAM with fresh registers and stack |
-| `Space` | Toggle a breakpoint in Code, on an instruction in Source or at a label in Labels |
-| `Ctrl+Esc` | Hold while running to break at the next BDOS call |
-| `Shift+Q`, `Y` | Quit without saving pending breakpoint changes |
+| `P` | Select the instruction at the program counter |
+| `F5` | Run to the selection. Press `P` first to run freely until a breakpoint or the end. |
+| `F6` | Run out of the current call |
+| `F7` | Step over a call |
+| `F8` | Step into a call within the program |
+| Space in Code or Names | Set or remove a breakpoint at the selected instruction |
+| `Ctrl+F5` | Restart the program in memory after confirmation |
+| `Ctrl+O` | Reload the saved files after confirmation |
+| `Ctrl+S` | Save the project |
+| `F10` or `Ctrl+Q` | Quit LIVE |
 
-The Debugger saves changed breakpoints in the project’s `.LBP` file on a return to the Editor or an ordinary confirmed quit. A change of layout can invalidate them. Check the locations after editing, even if the program still occupies the same number of bytes.
+Hold `Ctrl+Esc` to stop at the next BDOS call through `0005h`.
+A call waiting for serial input must receive its byte before the
+Debugger can read a key. Use a breakpoint for a loop that never
+calls BDOS.
 
 ## Limits and recovery
 
-The program occupies at most 24,064 bytes, from `0100h` through `5EFFh`. Leave the next page free for the stack and the BDOS jump. A project can hold 8,192 lines and 8,191 references, with up to 15 references on a line. The largest symbol table has 1,024 slots. LIVE fills at most seven eighths of them, so it can hold 896 names. A draft holds up to 80 characters.
+| Resource | Upper limit |
+| --- | ---: |
+| Draft line | 80 characters |
+| Project lines | 9,216 |
+| Names | 1,344 |
+| References per line | 15 |
+| References per project | 8,191 |
+| Breakpoints | 8 |
+| COM opened alone as data | 16,384 bytes |
 
-| Symptom | Action |
+The space available for a program depends on where LIVE loads.
+The name table is sized when the project opens, so it can fill
+before you reach the maximum.
+
+| Message | What to check |
 | --- | --- |
-| `Error out of range` | Check that the value fits its destination and that a relative branch is within reach |
-| `Error undefined name` | Check the spelling against the definition. Find the name to locate its first use |
-| `Error not found` | Check the name in Find. Up to four hex digits select an address |
-| `Error name redefined` | Look for a second definition, especially after pasting a labelled line |
-| `Error too many refs` | Split a long list of values over shorter data lines |
-| `Error symbols full` | The project has reached its name limit. Reuse an existing name where it refers to the same value |
-| `Error file I/O` | Stop making changes and check the card and free space. Keep a copy before attempting repairs |
-| `Error syntax` | Check commas, brackets and quotes. Separate text from numeric data |
-| `No stop` | Start afresh with `F5` in the Editor. A completed run has no instruction to resume |
-| `BP FULL (8)` | Remove a breakpoint with `Space` before setting another |
-| No labels in Code | Check that you opened the right project. Keep the files together and restore a known good card if any are damaged |
-| `LIVE failed` | Check the drive and project name. Preserve the card before trying a fresh starter |
-
-A stop lasts only within the current session. Save the project before leaving. A saved project gives you the program and its names. To reproduce a stop on the next visit, set a breakpoint and run to it again.
-
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+| `COM/TBG mismatch` | Restore both files from the same save or rebuild from the original source. |
+| `Error undefined name` | Press `N` at the discard prompt and repair the spelling as in [Chapter 2](02-editor.md). |
+| `Error name redefined` | Look for a second definition, especially after pasting a labelled line. |
+| `Error out of range` | Check the size of the value. For a long relative branch, consider `JP` in place of `JR`. |
+| `Error too many refs` | Split a long list of values across shorter data lines. |
+| `Error symbols full` | Check for unwanted names and duplicate spellings. |
+| `Error no room` | Shorten the insert or reduce the program size. |
+| `Error no program` | Enter a line before returning to the Debugger. |
+| `Too long` | Split the draft into shorter lines. |
+| `BP FULL (8)` | Remove a breakpoint before adding another. |
+| `Save failed` or `Write failed` | Check the card and free space. Keep the project open while you try to save again. |

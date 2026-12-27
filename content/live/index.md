@@ -21,8 +21,8 @@ to see why three greetings take four visits to the same instruction.
 with restarting. Then [give the count a name](06-constants.md)
 and check that it survives a cold start.
 
-Chapter 7 describes an earlier edition with `.ENV` projects. Its
-keys and file names differ from those on starter 133.
+[Keys, limits and fault finding](07-reference.md) lists the controls
+and explains which answers keep your edits.
 
 ## Chapters
 
