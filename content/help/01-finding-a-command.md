@@ -9,7 +9,7 @@ nav_group: On the machine
 
 You want to see which files are on the current drive. Type `help` and press `Enter`. On the four-line LCD you’ll see
 
-<!-- Tecos cfadebec | starter 128 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
+<!-- Tecos 3e39f5a0 | starter 133 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
 ```text
 >HELP Keys
  DIR List files
@@ -19,7 +19,7 @@ You want to see which files are on the current drive. Type `help` and press `Ent
 
 The `>` points to the topic you’ll open with `Enter`. Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
 
-<!-- Tecos cfadebec | starter 128 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
+<!-- Tecos 3e39f5a0 | starter 133 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text
 DIR *.ASM lists all
 assembly files.
@@ -37,4 +37,4 @@ Type `help cd` and press `Enter`. The heading reads `CD Volumes`. This time one 
 
 Next, [look up a key while you’re editing](02-keys-in-a-program.md).
 
-_Checked against starter 128 on the emulated TEC-1G, 27 December 2026._
+_Checked against starter 133 on the emulated TEC-1G, 28 December 2026._

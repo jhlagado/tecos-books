@@ -9,7 +9,7 @@ nav_group: On the machine
 
 Type `basic` at the prompt and press `Enter`. Leave the untitled program empty. Press `F1` (`Fn+1` on the TEC-1G keyboard).
 
-<!-- Tecos cfadebec | starter 128 | 20 × 4 LCD, matrix at A:WORK> | basic Enter Fn+1 -->
+<!-- Tecos 3e39f5a0 | starter 133 | 20 × 4 LCD, matrix at A:WORK> | basic Enter Fn+1 -->
 ```text
 F5 Run F9 Build
 ^F Find ^R Replace
@@ -29,4 +29,4 @@ Read `^S` as “hold Ctrl and press S”. The slash in `^Q/F10` gives you two wa
 
 Next, [find a file after a command fails](03-when-a-name-isnt-found.md).
 
-_Checked against starter 128 on the emulated TEC-1G, 27 December 2026._
+_Checked against starter 133 on the emulated TEC-1G, 28 December 2026._
