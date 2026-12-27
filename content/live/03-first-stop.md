@@ -7,9 +7,16 @@ nav_group: Using LIVE
 
 # 3. Your first stop
 
-You’ve seen the greeting three times. To see exactly when the count changes, press `F5` in the Editor. The Debugger opens in Code, ready to execute `LD A,03`.
+When the first greeting appears, has the count already dropped to
+two? You can stop immediately after the print call and read the byte
+that holds the count.
 
-<!-- live:entry | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+Use the card you saved in [A greeting for Mark](01-greeting.md).
+After a cold start, type `dir` at `A:WORK>`. Look for `GREET.COM`
+(128 bytes) and `GREET.TBG` (768 bytes). Type `live greet` and press
+Enter. Wait for the Debugger’s opening hint to clear.
+
+<!-- live:entry | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | reopen-settled -->
 ```text
 →0100>LD A,03      .
  0102 LD (LEFT),A  .
@@ -23,9 +30,9 @@ The program counter, `PC`, holds the address of the next instruction. An arrow i
 
 Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for Registers. Find the pair `AF`. Its first two digits are `A`, now `03`. The last two digits are `F`, the flags. The letters down the right edge show zero, carry, sign and parity or overflow. A dot means the flag is clear.
 
-<!-- live:registers | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:registers | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | step-0102-regs -->
 ```text
- PC>0102  SP 5FFB  .
+ PC>0102  SP 6DFB  .
  AF 0300  BC 0000  .
  DE 0000  HL 0000  .
  IX 0000  IY 0000  .
@@ -33,7 +40,7 @@ Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for 
 
 Press `C` for Code and `F8` once more. The store at `0102h` has copied `03` into `LEFT`. The next instruction at `0105h` will read it back.
 
-<!-- live:store | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:store | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | step-0105-store -->
 ```text
  0100 LD A,03      .
  0102 LD (LEFT),A  .
@@ -55,9 +62,9 @@ Follow the first pass with `F8`. Each row below describes one keypress, starting
 | `LD DE,MSG` | `DE` points to the greeting | `010Eh` |
 | `LD C,09` | BDOS print function selected | `0110h` |
 
-Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that the last two digits of `BC` are `09`. Move the selection from `PC` down two rows to `DE` and press `A` to see the bytes at that address in Memory. The first byte is `48h`, the character `H`. Press `T` for Text to read the greeting, then `C` and `P` to return to the call.
+Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that the last two digits of `BC` are `09`. Move the selection from `PC` down two rows to `DE` and press `M` to see the bytes at that address in Memory. The first byte is `48h`, the character `H`. Press `T` for Text to read the greeting, then `C` and `P` to return to the call.
 
-<!-- live:text | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:text | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | at-0110-text -->
 ```text
 0118 . . .>H e l l o
 0120 ,   M a r k ! .
@@ -67,12 +74,32 @@ Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that t
 
 ## The return address
 
-A call has to leave a way back. Press `S` for Stack and note the stack pointer, `SP`. On a call the Z80 subtracts two from `SP` and stores the address of the instruction following the call. Here that address is `0113h`. The low byte `13h` goes at the lower address and `01h` goes next. Stack shows the pair as a single word. A return takes that word off the stack and adds two to `SP`.
+A call has to leave a way back. Press `K` for Stack and note the stack pointer, `SP`. On a call the Z80 subtracts two from `SP` and stores the address of the instruction following the call. Here that address is `0113h`. The low byte `13h` goes at the lower address and `01h` goes next. Stack shows the pair as a single word. A return takes that word off the stack and adds two to `SP`.
 
-Press `F7` to step over the whole call. You should see one new greeting on the console and the same stack pointer as before. In Code, `PC` is now at `0113h` on `LD HL,LEFT`. The count is still three. The following `DEC (HL)` will subtract one.
+Press `F7` to step over the call. You should see one greeting on the
+video display. The stack pointer has returned to `6DFBh`. Press `C`
+for Code. At `0113h` the next instruction is `LD HL,LEFT`.
 
-When tracing a routine of your own, use `F8` at its call to stop inside it. Then `S` will show the return address on top of the stack. In the Debugger, `F6` steps out of a routine by tracing until the stack pointer rises past its starting value.
+Press Enter on that instruction to follow its operand into Memory.
+The first row starts at `0118h`. Count across from `EC` to `C9` and
+then to the selected byte at `011Ah`.
 
-Press `C`, `P` and `F5` to finish. Two more greetings should appear. Stay in the Debugger at `Program ended`.
+<!-- live:leftcheck | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | at-0113-left-mem -->
+```text
+ 0118 EC C9>03 48  Z
+ 011C 65 6C 6C 6F  .
+ 0120 2C 20 4D 61  .
+ 0124 72 6B 21 0D  P
+```
 
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+The count is still `03`. The call printed the greeting. The program
+has yet to load the address of `LEFT` into `HL` and subtract one with
+`DEC (HL)`. The next byte, `48`, is the H of the greeting.
+
+Use `F8` to step into a routine in your own program. At `CALL 0005`
+the target is outside the program, so `F8` steps over this call too.
+
+Press `C`, `P` and `F5`. Two more greetings appear before the LCD
+shows `Program ended`. Press `F10` and confirm with Enter to quit.
+
+_Checked after a cold reopen in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

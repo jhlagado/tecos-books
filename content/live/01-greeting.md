@@ -9,46 +9,61 @@ nav_group: First session
 
 You’re going to print a greeting three times. Keeping a count in memory gives you a way to check how far the program has progressed each time you stop it.
 
-## An empty project
+## A new project
 
-This lesson uses the earlier LIVE test card with `GREET.ENV`. For the
-current card use [A first project on starter 128](index.md#a-first-project-on-starter-128).
-On the earlier card type this command and press `Enter`.
+Use a fresh starter card in [Workbench](https://workbench.tec-os.org/)
+with the 40-column video display and the matrix keyboard. Keep the
+four-line LCD in view. LIVE uses it for editing and debugging. The
+greeting will appear on the video display.
 
+At `A:WORK>` type `live greet` and press Enter. At `Create project?`
+press Enter again. If the project opens without that question, you’ve
+already got a project called GREET. Keep that card and start on a
+fresh one.
 
+The Debugger opens at `0100h` with one instruction, `RET`. It returns
+control to the caller. We’ll keep it as the last instruction and put
+the rest of the program above it.
+
+Press `E` to edit, then `Ctrl+Enter` to insert a line above `RET`.
+The arrow beside `0100` marks the line you’re typing. In the Editor
+screens here, `~` represents that LCD character.
+
+<!-- live:empty | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | insert-above-ret -->
 ```text
-live greet.env
-```
-
-The card already contains `GREET.ENV`, the file that sets the opening screen for the `GREET` project. On the first visit you’ll see `ORG 0100` above an empty line in the Editor. That’s the starting address of the program. Leave it where it is.
-
-<!-- live:empty | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
-```text
- ORG 0100
->
-
+ 0100~
+ 0100 RET
+ 0101
 
 ```
-
-If you see instructions, you’ve opened an existing project. Save and leave with `Ctrl+Q` in the Editor or quit with `Q` then `Y` in the Debugger. Keep that card and start the exercise on a fresh one.
 
 ## The first instruction
 
-Press `Enter` at the empty line. Type `LD A,100` and press `Enter` again. You should see `Error out of range`. The instruction loads a number into `A`, an eight-bit register in the Z80. Numbers here are hexadecimal. The largest number that will fit in a byte is `FF`, so `100` is one too many.
+Type `LD A,100` and press Enter. We’re trying to load a number into
+`A`, an eight-bit register. LIVE reads numbers in hexadecimal. The
+largest number that fits in a byte is `FF`, so `100` is one too many.
 
-<!-- live:range | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:range | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | error-out-of-range -->
 ```text
->LD A,100
-
-
+ 0100~LD A,100
+ 0100 RET
+ 0101
 Error out of range
 ```
 
-The rejected line stays on the LCD with the cursor ready for a correction. Rub out the three digits with `Backspace`, type `03` and press `Enter`. You’ve now entered the first line of the program.
+The rejected line is still there. Press Backspace three times, type
+`03` and press Enter. This time LIVE asks `End run?`. Inserting the
+instruction will move `RET` and change the meaning of the address
+where the Debugger stopped. Press Enter to accept the change.
+`RET` moves to `0102h` and a blank line opens above it.
 
 ## The listing
 
-Continue with the **second** line. Press `Enter` after each line to accept it and start another. Keep the label and instruction together where they appear together here. The Editor displays the label on a separate row. You can omit the leading spaces.
+You’ve entered the first line. Type from `LD (LEFT),A` through
+`JR AGAIN`, pressing Enter after each line. **Stop before `DONE: RET`.**
+You’ll use the return instruction already in the project. Type each
+label and its instruction together, even though LIVE displays them
+on separate rows. You can omit leading spaces.
 
 ```asm
   LD A,03
@@ -68,15 +83,25 @@ MSG: DB "Hello, Mark!"
   DB 0D,0A,24
 ```
 
-Press `Enter` on the empty new line to finish typing. Press `Ctrl+S` to save the project on the card. Look for `Saved. Errors 0`. If you have errors, [Chapter 2](02-editor.md) explains how to find the line that needs attention.
+1. Press Enter on the blank line at `0119h`. LIVE selects `RET`.
+2. Press Enter to edit it. Press Left three times to put the cursor
+   before the R. Type `DONE:` followed by a space, then press Enter.
+   You should see `DONE:` and `RET` at the same address.
+3. Type the last three lines, starting with `LEFT: DB 00`. Press Enter
+   after each one. The message extends past the right edge of the LCD.
+   Include the exclamation mark and closing quotation mark.
+4. Press Enter on the blank line at `012Ah` to finish inserting.
+   Press Esc to return to the Debugger, then `Ctrl+S` to save.
 
-<!-- live:saved | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:saved | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | ctrl-s-saved -->
 ```text
-Saved. Errors 0
- DB "Hello, Mark!"
- DB 0D,0A,24
->
+→0100>LD A,03      .
+ 0102 LD (LEFT),A  .
+AGAIN:             .
+Project saved
 ```
+
+## How the count works
 
 `LEFT` names a single byte, defined by `DB 00`. In `LD (LEFT),A` the brackets mean the byte at that address. The first two instructions put three there. At `AGAIN` the program reads the count back into `A`. The instruction `OR A` tests for zero without changing the value. If the count is zero, `JR Z,DONE` jumps to `RET` and the program ends.
 
@@ -86,8 +111,25 @@ For a non-zero count the program goes on to print the message. `DE` holds its ad
 
 ## The first run
 
-Press `F5` in the Editor. The Debugger stops before the first instruction at `0100h`. Press `F5` again without moving the selection. You should see three lines of `Hello, Mark!` on the video display.
+Press `P` to select the instruction at the program counter, then `F5`
+once. You should see three lines of `Hello, Mark!` on the video display.
+The LCD shows what you can do next.
 
-When the LCD shows `Program ended`, press `F2` to return to the Editor. The count has reached zero, the same value you saved on the `LEFT` line. Leave the project open for the next chapter.
+<!-- live:ended | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | run-f5 -->
+```text
+Program ended
+Ctrl+F5 restart
+F10 Quit LIVE
+E Edit
+```
 
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+Press `Ctrl+F5`. At `Enter restarts RAM` press Enter. You’re back at
+`0100h`, ready to start again. Press `F10` and confirm with Enter to
+return to Tecos.
+
+Type `dir`. Keep `GREET.COM` and `GREET.TBG` together. The first holds
+the program and the second lets LIVE show you the names you used.
+[Your first stop](03-first-stop.md) opens the saved project and
+follows the count through its first trip round the loop.
+
+_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

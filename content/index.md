@@ -26,8 +26,11 @@ To change and build a program, start with [Editing with TED](ted/index.md)
 and [Assembling with TAS](tas/index.md). [BASIC on the TEC-1G](basic/index.md) starts with a three-line program. Then try
 [building a command with BASC](basc/index.md).
 
-These manuals are first drafts. Some figures show earlier starter cards. The longer technical book and the original
-LIVE lessons describe earlier editions.
+In [Using LIVE](live/index.md), follow chapters 1 and 3 to write a
+greeting and step through it on starter 133.
+
+These manuals are first drafts. Some figures, parts of the technical
+book and the other LIVE lessons describe earlier editions.
 
 <BookShelf />
 
