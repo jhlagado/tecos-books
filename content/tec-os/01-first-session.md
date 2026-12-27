@@ -7,6 +7,11 @@ nav_group: "Using the machine"
 
 # 1. First session
 
+> The screens in this chapter show an earlier card with SYSTEM on A:.
+> On starter 133, start with [Using Tecos](../using/index.md).
+> [A program of your own](../using/02-a-program-of-your-own.md) shows
+> how to find the BASIC examples and run a copy of TIMES.
+
 <!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 The starter card contains programs you can use and source files you can
@@ -99,13 +104,13 @@ The listing shows them as you type them, separated by a full stop. In `SAMPLE.AS
 SAMPLE is the name and ASM is the type. The `.ASM` file contains source
 text. A `.COM` file contains an executable program.
 
-The supplied assembler, `TAS`, turns assembly source into an executable.
+On the earlier card shown above, `TAS` turns assembly source into an executable.
 `TED` edits text files. `TBUG.SVC` is the debugger, and `TBUG.HLP` its help.
 `BAZ` runs a BASIC program such as `TIMES.BAS` as you write it, and `BAZC`
-compiles a finished one, using the library `BAZC.RTL`. The startup files are
+compiles a finished one, using the library `BAZC.RTL`. The startup files on that card are
 `SHELL.SVC`, `GLCD.SVC` and `STARTUP.CMD`. Leave them as supplied for this
-session. More programs and games wait on the card's other volumes, listed
-under [More on the card](#more-on-the-card).
+session. For the current tools, see [BASIC](../basic/index.md),
+[BASC](../basc/index.md) and [LIVE](../live/index.md).
 
 The totals below the files give their combined size and the free space on
 `A:SYSTEM`. This is the same drive and volume shown in the prompt. WORK
@@ -268,21 +273,25 @@ it back, press reset before using it again.
 
 ## More on the card
 
-You can finish the first session after SAMPLE. The card holds four more
-volumes. `CD ?` lists them, and `CD A:NAME` puts one on drive A. Each
-carries the shell, TED, TAS and TBUG, so the prompt works the same on
-every one. `CD A:SYSTEM` brings SYSTEM back.
+On starter 133, type `cd` at `A:WORK>` to list the volumes. The
+applications on SYSTEM remain available when you change the volume
+on either working drive.
 
-| Commands | Result |
+| Where to look | What you’ll find |
 | --- | --- |
-| `CD A:ASM`, `TAS DEMO`, then `DEMO` | Builds and runs a tour of the hardware on the LCD, the digits, the 8 × 8 LEDs and the PICO9918, until you press a key. [Chapter 12](12-use-the-boards-devices.md) describes it |
-| `CD A:GAMES`, then `BOUNCE` | Runs a sprite game on the PICO9918. Tap W, A, S and D, or the arrow keys, to steer and Q to quit. [Chapter 3](03-build-a-basic-program.md) describes it |
-| `CD A:GAMES`, then `CAVERNS` | Plays the Caverns adventure. `TYPE CAVERNS.TXT` gives the instructions |
+| `cd asm` followed by `dir *.asm` | Assembly sources including SAMPLE, DEMO and HELLO3 |
+| `cd basic` followed by `dir *.bas` | BASIC sources including TIMES, BOUNCE and CAVERNS |
+| `cd work` | Your working volume on A: again |
 
-`TED DEMO.ASM` on ASM opens the demonstration's source. The BASIC volume
-holds the sources of BOUNCE and Caverns, and `BAZC BOUNCE` there compiles
-the game again. [Chapter 7](07-choose-a-console.md) explains console
-widths, for source lines wider than 40 columns.
+For the sprite game, look for `BOUNCE.BAS` in the
+[listing of the BASIC volume](../using/02-a-program-of-your-own.md#a-copy-of-times-bas).
+The [BASC manual](../basc/index.md) explains how to turn a saved
+listing into a command.
+
+## MON-3 on the earlier card
+
+For starter 133, follow [the HELLO3 example](appendix-j-command-reference.md#programs-on-the-starter-card).
+The following commands and screen belong to the earlier card.
 
 Programs written for the TEC-1G's MON-3 monitor use a separate service.
 First put the MON3 volume on A with `CD A:MON3`, then build the supplied
@@ -308,4 +317,4 @@ starter supplies the source. The binary is the file you built above.
 [Chapter 5](05-drives-and-user-areas.md) explains the service and its
 reserved memory.
 
-_Checked against the current Tecos starter card in the emulated TEC-1G, 5 December 2026._
+_The earlier screen examples were checked on the emulated TEC-1G on 5 December 2026._

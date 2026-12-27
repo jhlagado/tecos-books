@@ -72,7 +72,7 @@ card-saving rules are in [Appendix I](appendix-i-web-page.md).
 | --- | --- |
 | [1. First session](01-first-session.md) | Power on, find files, run supplied SAMPLE and the card's other programs and preserve work |
 | [2. Make a small program](02-make-a-small-program.md) | Enter, save, build, change and run a banner |
-| [3. Build a BASIC program](03-build-a-basic-program.md) | Compile and run TIMES.BAS with BAZC and build it from TED |
+| 3. Build a BASIC program | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
 | [4. Work with files](04-work-with-files.md) | Read, copy, rename and erase files and control long listings |
 | [5. Drives and user areas](05-drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
 | [6. Cards on the PC](06-cards-on-the-pc.md) | Copy, check, recover and prepare card images |
