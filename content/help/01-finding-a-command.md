@@ -17,7 +17,7 @@ You want to see which files are on the current drive. Type `help` and press `Ent
  COPY Copy files
 ```
 
-The `>` points to the topic you’ll open with `Enter`. Press `Down` once to put it beside `DIR`, then press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
+The `>` points to the topic you’ll open with `Enter`. Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
 
 <!-- Tecos cfadebec | starter 128 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text
