@@ -10,15 +10,32 @@ How many times will a loop run if you change its starting count halfway through?
 
 LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
 
-## The Workbench test card
+## A first project on starter 128
 
-Open the [LIVE test edition of Workbench](https://workbench.tec-os.org/live/). Its card library is separate from the regular Workbench library.
+Open [Workbench](https://workbench.tec-os.org/). Choose **Cards** and
+**New starter card**. At the A:WORK prompt type `live mark`. Press
+`Enter` to create the project. The Debugger opens at address 0100
+with a single instruction, `RET`, which returns to Tecos.
 
-If you’ve already used the example project, open **Cards**. Select **New starter card**. Keep this new card throughout the book. Before clearing browser storage, export your card.
+1. Press `E` to edit. Press `Ctrl+Enter` to insert a line above `RET`.
+2. Type `NOP` and press the up arrow. Confirm **End run?** with `Enter`.
+   You’ve added an instruction that does nothing. The return instruction
+   has moved down one byte.
+3. Press the down arrow to select `NOP` and `Esc` to return to the
+   Debugger. Press `Ctrl+S` and wait for **Project saved**.
+4. Press `F5` to run. After **Program ended**, press `F10` and confirm
+   with `Enter`. On the matrix keyboard use `Fn+5` and `Fn+0`.
+5. Type `live mark` again. Look for `NOP` at 0100 and `RET` at 0101.
+   Keep `MARK.COM` and `MARK.TBG` together when copying your project.
 
-Click the LCD to give the keyboard to Workbench. Keep the LCD and the larger video display in view. The Tecos prompt appears on the video display. Choose **LIVE keys** for keyboard help.
+*Checked in emulation on starter 128, Tecos cfadebec.*
 
-This book uses computer function keys. On the TEC-1G matrix keyboard hold `Fn` and press the digit, for example `Fn+2` for `F2` and `Fn+0` for `F10`. The words `Edit` and `Debug` on the LCD identify the Editor and the Debugger. In the Debugger, pressing `L` opens Labels. In the Editor, the same key types a letter. Press `F2` to switch at the selection. The [key reference](07-reference.md) puts the two sets of controls side by side.
+## Earlier LIVE lessons
+
+The chapters below use the December test edition with `.ENV` projects.
+Their keys and file names differ from starter 128. Use the exercise
+above for the current Workbench.
+
 
 ![The first session, from entering the program to returning to the Editor.](/images/live/session.svg)
 

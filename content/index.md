@@ -11,17 +11,19 @@ sidebar: false
   <p class="library-hall__tagline">Books on using Tecos and programming the TEC-1G.</p>
 </div>
 
+## Start with Tecos 0.1
+
+Open [Workbench](https://workbench.tec-os.org/) and choose **Cards**,
+then **New starter card**. Keep your existing cards for the work you’ve
+already saved. [Using Tecos](using/index.md) takes you through your first
+session, from copying a program to finding it again after switching off.
+
+The first drafts of [Using Tecos](using/index.md),
+[At the Tecos prompt](shell/index.md), [Editing with TED](ted/index.md)
+and [Assembling with TAS](tas/index.md) are ready to read. Some figures
+show earlier starter cards. The longer technical book and the original
+LIVE lessons describe earlier editions.
+
 <BookShelf />
 
-## The tools
-
-[Using LIVE](live/index.md) takes you from an empty project to a running
-Z80 program. Try it on the [LIVE card in Workbench](https://workbench.tec-os.org/live/).
-
-For text files, assembly source and BASIC, see [The tools](tools/index.md).
-
-## Software and source
-
-The [Tecos Viewer](https://jhlagado.github.io/tecos-viewer/) runs a software
-TEC-1G in a browser. The book identifies software-machine evidence separately
-from physical-board results.
+[The tools](tools/index.md) lists commands you can try on the starter card.

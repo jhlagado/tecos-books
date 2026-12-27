@@ -6,26 +6,20 @@ sidebar: false
 
 # The tools
 
-## Editing and debugging in LIVE
+Open [Workbench](https://workbench.tec-os.org/) with a new starter card.
+You start on A:WORK. Your programs can go there. B:STORE is a second
+place to keep files and C:SYSTEM holds the tools.
 
-Open the [LIVE test card in Workbench](https://workbench.tec-os.org/live/)
-and type `live greet.env` at the Tecos prompt. [Using LIVE](../live/index.md)
-shows how to enter the program, find a label, step through a loop and
-change the program while it is stopped.
+| Task | What to type | Where to read more |
+| --- | --- | --- |
+| Find a command | `help` or `help copy` | [At the Tecos prompt](../shell/index.md) |
+| Browse both drives | `cmdr` | Press `F1` in Commander |
+| Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
+| Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
+| Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [Using Tecos](../using/index.md) |
+| Open the LIVE example | `cd asm` then `live hello` | [Using LIVE](../live/index.md) |
+| List the volumes | `vol` | `help vol` |
+| Pack the files on A into an archive on B | `zip b:work.zip a:` | `help zip` |
 
-## On the standard starter card
-
-| Tool | File | What it does | Where to learn it |
-| --- | --- | --- | --- |
-| The shell | `SHELL.COM` | Prints the prompt and lists, copies, moves and deletes files, changes volumes and runs scripts | [At the Tecos prompt](../shell/index.md) |
-| TED | `TED.COM` | Edits text, and builds and runs a program | [Editing with TED](../ted/index.md) |
-| TAS | `TAS.COM` | Assembles Z80 source into a `.COM` program | [Assembling with TAS](../tas/index.md) |
-| BAZ and BAZC | `BAZ.COM`, `BAZC.COM`, `BAZC.RTL` | BAZ runs a BASIC program as you write it; BAZC compiles a finished one into a faster `.COM` file | [Build a BASIC program](../tec-os/03-build-a-basic-program.md), with BAZC |
-| MON3 | `MON3.SVC` | Runs TEC-1G programs written for the MON-3 monitor | [Programs on the starter card](../tec-os/appendix-j-command-reference.md#programs-on-the-starter-card) |
-
-Books on TED, on Z80 programming with TAS, on BASIC and on MON3 are being
-written. They will appear on the [library shelf](../index.md) as each is
-ready.
-
-You can also run the standard starter card in the
-[Tecos Viewer](https://jhlagado.github.io/tecos-viewer/).
+To return to your own files after visiting an example volume, leave the
+program and type `cd work`.

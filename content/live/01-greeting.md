@@ -11,7 +11,10 @@ You’re going to print a greeting three times. Keeping a count in memory gives 
 
 ## An empty project
 
-On a fresh [LIVE test card](https://workbench.tec-os.org/live/), click the LCD and type this command at the Tecos prompt. Press `Enter`.
+This lesson uses the earlier LIVE test card with `GREET.ENV`. For the
+current card use [A first project on starter 128](index.md#a-first-project-on-starter-128).
+On the earlier card type this command and press `Enter`.
+
 
 ```text
 live greet.env

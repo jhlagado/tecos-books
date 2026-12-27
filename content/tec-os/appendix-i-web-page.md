@@ -18,30 +18,17 @@ the selected display.
 limits. [Chapter 8](08-commands-at-startup.md) explains STARTUP.CMD and
 [Chapter 26](26-startup-inside-the-ccp.md) follows its ROM path.
 
-## The current standalone Viewer
+## Workbench {#the-current-standalone-viewer}
 
-The [Tecos Viewer](https://jhlagado.github.io/tecos-viewer/) is the page
-most readers use. Its
-[build details](https://jhlagado.github.io/tecos-viewer/build-info.json)
-name the Viewer and Tecos commits it is running. A new session uses 40
-columns, and a saved choice of 32, 40 or 80 columns is kept.
+[Workbench](https://workbench.tec-os.org/) runs the TEC-1G in the
+browser. [Build details](https://workbench.tec-os.org/build.json)
+identify the Workbench and Tecos revisions. Choose **Cards**, then
+**New starter card**. On starter 128, A: holds WORK, B: holds STORE
+and C: holds SYSTEM. Type `cd` to list the other volumes.
 
-The starter card has six volumes. A: holds SYSTEM and B: holds WORK, your
-work disk. ASM, BASIC, MON3 and GAMES wait on the card for `CD`, and C: is a
-spare drive. GAMES carries Caverns ready to play: `CD A:GAMES`, then
-`CAVERNS`, and `TYPE CAVERNS.TXT` for the instructions.
+For a first session on this card, see [Using Tecos](../using/index.md).
+The following sections describe the earlier development page.
 
-The Viewer has one keyboard, as the TEC-1G has one matrix. A key typed
-anywhere on the page goes to the matrix with its Shift or Ctrl. You need not
-click a display first. The serial
-pane, the phone keyboard and the page's own controls keep their keys. F1 to
-F10 reach the machine as Fn with a digit, F10 as Fn with 0. On a Mac, press
-fn with the F-key unless the keyboard sends standard function keys. The
-matrix does not repeat: a key held down is one press.
-
-The Viewer is built from its own repository, `tecos-viewer`, whose README
-gives the build commands. A merge into its main does not redeploy the live
-page; the build details show what is running there.
 
 The `web/` source and `npm run web` instructions below
 describe a different page: the development page in the Tecos repository.
@@ -123,8 +110,6 @@ a second and reports the achieved rate, not a guaranteed board speed.
 
 ## Typing
 
-On the Viewer, keys reach the matrix from anywhere on the page, as
-[above](#the-current-standalone-viewer). On the Tecos development page,
 keyboard routing follows the focused element, and clicking a video display
 gives it focus. The serial terminal becomes the console after `CON TTY`.
 `CON CRT` selects the PICO9918 and `CON UC1` selects the graphics LCD when
