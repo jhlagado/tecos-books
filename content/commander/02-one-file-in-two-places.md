@@ -99,7 +99,7 @@ Type a stray `X` and press `Esc`. Because the text has changed since you saved i
 
 ## The clipboard and a new file
 
-Press `Ctrl+N` in the `STORE` panel. Commander opens a `New file` prompt for `B:STORE` with an empty `name` field. Type `notes.txt` and press `Enter`.
+Press `Ctrl+N` in the `STORE` panel. Commander opens the `Edit/New` prompt for `B:STORE` with an empty `name` field. Type `notes.txt` and press `Enter`.
 
 The editor opens empty. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines you copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` to save and `Esc` to leave.
 

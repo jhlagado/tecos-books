@@ -45,8 +45,6 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `F9` | Show the free space and whether the files fit |
 | `F10` | Leave Commander from the panels |
 
-`Ctrl` with `F3` to `F6` asks for a name that starts with the current one. `Shift` starts with an empty name. Both use the current file and ignore marks.
-
 A `.MN3` program needs `MON3.SVC` loaded first.
 
 To stop a batch, press a key. Commander finishes the file it is working on, and the files not yet done keep their marks.
@@ -54,6 +52,25 @@ To stop a batch, press a key. Commander finishes the file it is working on, and 
 Confirmation questions ignore keys pressed before the prompt appeared. On the matrix keyboard, release `Enter` and press it again.
 
 With the same volume in both panels, `F5` asks for a new name and plain `F6` is refused (`Ctrl+F6` and `Shift+F6` rename in place, as `F2` does).
+
+### Choosing a filename
+
+With `SAMPLE.ASM` selected, `F4` opens the editor straight away.
+`Ctrl+F4` first shows `Edit/New` with `SAMPLE.ASM` in the name field.
+Press `Enter` to edit it, use `Backspace` to change the name or press
+`Esc` to cancel. To type a new name from scratch, press `Shift+F4`.
+A new file appears on the card when you first save it.
+
+| Start with the selected name | Start with a blank name | What Enter does |
+| --- | --- | --- |
+| `Ctrl+F3` | `Shift+F3` | View the named file on the active volume |
+| `Ctrl+F4` | `Shift+F4` | Edit the named file or start a new one |
+| `Ctrl+F5` | `Shift+F5` | Copy the selected file to the other panel under the name you give |
+| `Ctrl+F6` | `Shift+F6` | Move the selected file under that name, or rename it if both panels show the same volume |
+
+These commands ignore marks. If a keyboard shortcut fails to reach
+Workbench, expand **Commander keys** beside the LCD and click **View by
+name**, **Edit by name**, **Copy as** or **Move as**.
 
 ## Viewer and editor keys
 
