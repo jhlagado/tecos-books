@@ -92,7 +92,9 @@ Now change the message:
 
 If the search finds nothing, you see `No match` straight away. If you enter the same text in both fields, the cursor stays where it was and the editor makes no change.
 
-`Replaced` means that no matches remain. The change is only in memory until you press `Ctrl+S`, which answers `Saved` and leaves the editor open.
+After each replacement, Commander searches forwards from the end of the new text. `Replaced` means it found no further match. Earlier matches, including any you skipped with `N`, can still be there.
+
+Press `Ctrl+S` to save the change. The editor shows `Saved` and stays open.
 
 ## Leaving without a mistake
 

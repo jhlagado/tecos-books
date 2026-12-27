@@ -40,7 +40,7 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `F2` | Rename one file |
 | `F3`, `F4` | View, edit |
 | `F5`, `F6` | Copy, move to the other panel |
-| `F7` | Choose a volume. Enter switches immediately. Esc closes the list |
+| `F7` | Choose a volume. Press `Enter` once to switch or `Esc` or `F7` to close the list without changing volumes |
 | `F8` | Delete |
 | `F9` | Show the free space and whether the files fit |
 | `F10` | Leave Commander from the panels |
@@ -49,7 +49,9 @@ A `.MN3` program needs `MON3.SVC` loaded first.
 
 To stop a batch, press a key. Commander finishes the file it is working on, and the files not yet done keep their marks.
 
-Confirmation questions ignore keys pressed before the prompt appeared. On the matrix keyboard, release `Enter` and press it again.
+When you delete a file, overwrite one, replace text or leave an editor with unsaved changes, Commander waits for a fresh keypress. If you’re holding `Enter`, release it before you press it again.
+
+Filename, search and replacement fields show `Enter OK` and `Esc Cancel`. Press `Enter` to accept the text or `Esc` to cancel.
 
 With the same volume in both panels, `F5` asks for a new name and plain `F6` is refused (`Ctrl+F6` and `Shift+F6` rename in place, as `F2` does).
 
