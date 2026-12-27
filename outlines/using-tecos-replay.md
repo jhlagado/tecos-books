@@ -14,20 +14,26 @@ The replay used the emulated 20 × 4 LCD and matrix keyboard. The log identifies
 | 2 | Reopen `basic times`, insert `x`, press `Ctrl+Q`, `Esc`, `Ctrl+Q`, `N`, then reopen | `Save? Enter/N/Esc` appears. `Esc` returns to the edited listing with the asterisk. `N` quits and reopening shows the original line. The write count and card hash are unchanged after the copy. |
 | 4 | `tims`, `cd basc`, `copy tims.bas b:` | `TIMS not found`, `BASC not found` and `No matches` respectively. Each returns to `A:WORK>`. |
 
-## Lesson steps still to replay
+## Full lesson replay, 27 December 2026
 
-- Chapter 1. The Commander walkthrough and exercise, including the return drive when launched from `B:`.
-- Chapter 2. `dir b:` on the mounted BASIC volume, saving the six-row version and discarding the nine-row edit. The discard replay above verifies the key sequence with a single inserted character.
-- Chapter 3. Open the saved six-row file after a cold start, inspect the original, back up to STORE, delete, restore and replace. The replay above opens the original program and copies from BASIC.
-- Chapter 4. Reference entries outside the recorded sequences, including a volume already mounted on another drive.
+I used the same starter 128 pins on Tecos 4a0c8d11. The earlier replay
+saved a six-row program without the pause. The following results include
+line 205 as printed in the lesson.
 
-## Figures replayed on starter 128
+| Chapter | Sequence | Observed result |
+| --- | --- | --- |
+| 1 | Open Commander from A, Tab, Fn+0. Repeat from B and run DIR. | The active drive marker moved to B. Exiting returned to the launch drive in both cases. DIR on B showed empty STORE. |
+| 2 | DIR on BASIC, two Spaces. Open the copy, run with SAM and 3, insert the pause and run again. | The original scrolled to [Edit]. At MORE? the twelve-row total and average were 234 and 19.5. |
+| 2 | Change lines 140 and 200 to six rows. Run, save and reopen. Try nine rows, cancel the quit, then discard. | Six gave 63 and 10.5. Nine gave 135 and 15. The card hash and write count stayed unchanged during the nine-row edit. Reopening gave six rows. |
+| 3 | Boot from the same bytes. Run TIMES, read the original, back up to STORE, delete from WORK and restore. | The pause survived. The restored 768 bytes matched the saved file and the program gave 63 and 10.5. The original still had twelve rows. |
+| 3 | Cancel a replacement. Replace with the original and restore from STORE. Separately change line 140 to 9, save, cold start and replace from STORE. | Esc left the card unchanged. After both replacements from STORE the bytes and output matched the six-row version. |
+| 4 | Test prompt history, duplicate mount, BASIC line navigation and F5 on 10 PRINT ( | Up recalled the last command. Down returned to the empty line. The duplicate mount reported BASIC is on A:. Ctrl+Left and Ctrl+Right moved to columns 0 and 10. F5 reported ?SYNTAX ERROR IN 10. |
 
-| Figure | Starter 128 capture |
-| --- | --- |
-| `work-dir` | Captured startup and empty `dir`. The summary is on row 2 and the free space is on row 3. |
-| `using-cd` | Captured all three pages, including `UTIL-SRC` on the final page. |
-| `using-times` | Opened with `basic times` and replayed both runs to the `MORE?` pause. |
-| `using-restore` | Replayed deletion and restore. Checked the empty `dir` frame against the new row positions. The current recipe uses the original 640-byte example. |
+The saved, backed up and restored file had SHA-256
+`e97d735551a00703697844d8dd211c0b6d1ccc87453f17f0aa9f67a4f1f29f5e`.
+The combined save and restore run recorded 48 writes and no machine or
+EXPAND 1 violations.
 
-Check the remaining inline screen examples during those replays. Add the chapter check notes when the lesson replays and figure captures are complete.
+The four screen recipes cover startup and DIR, three pages of CD,
+the two MORE? pauses and restoration of the edited 768-byte file.
+Repeat on the final candidate.

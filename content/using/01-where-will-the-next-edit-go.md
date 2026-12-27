@@ -86,10 +86,10 @@ cmdr
  No files
 
 
- A:WORK      B:STORE
+~A:WORK      B:STORE
 ```
 
-Press `Tab` to move to `B:STORE`. Hold `Fn` and press `0` to leave. You are back at `A:WORK>`, where you started.
+Press `Tab` to move the marker to `B:STORE`. Hold `Fn` and press `0` to leave. You are back at `A:WORK>`, where you started.
 
 Commander came from `C:` but opened on `A:`. The tool and the work have separate homes, and most of what you do in Tecos follows that pattern.
 
@@ -108,3 +108,5 @@ Press `Down` twice to select `CD Volumes`, then `Enter` to open it. Use `Down` t
 Move to `B:` and start Commander from there. Leave it with `Fn+0`. Before you type anything else, predict which volume a plain `dir` will list. Then run `dir` and check the prompt when the listing ends.
 
 You should see `B:STORE>`, because leaving a program returns you to the drive you started it from. Type `a:` to go back to `A:WORK>` for the next chapter.
+
+_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._

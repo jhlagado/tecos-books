@@ -97,11 +97,11 @@ copy b:times.bas a:
 
 ![The delete question, the empty volume and the restored file.](/images/sessions/using-restore.svg)
 
-The figure uses the original 640-byte program. Your backup contains the six-row version with the pause. Open it with `basic times`, run it with `3` and check for `63` and `10.5`. The restored file is complete and it runs.
+Check that the copy back reports `768 bytes`. The original on BASIC occupied 640 bytes. Open the restored file with `basic times`, run it with `3` and check for `63` and `10.5`. Press `Enter` at `MORE?`, press `Space` at `[Edit]` and quit with `Ctrl+Q`.
 
 ## Exercise
 
-Spoil the program on purpose. Open `basic times`, make any change you like and save it with `Ctrl+S`. Quit, switch the machine off and on, then recover the six-row version from `STORE`.
+Spoil the program on purpose. Open `basic times`, change the loop limit on line 140 from 6 to 9 and save it with `Ctrl+S`. Quit, switch the machine off and on, then type `copy b:times.bas a:` to recover the six-row version from `STORE`.
 
 This time a file with that name is already on `WORK`, so `copy` asks a question:
 
@@ -117,3 +117,5 @@ Press `Enter` to replace the spoiled file. Run the program with `3`. You have fi
 ## Your next book
 
 [At the Tecos prompt](../shell/index.md) covers volumes, copying, moving and deleting in full, along with scripts and what to do when Tecos starts without its usual prompt. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) take the same path of copy, edit, save and run through Z80 assembly. [Using LIVE](../live/index.md) lets you stop an assembly program part-way and look inside it.
+
+_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._

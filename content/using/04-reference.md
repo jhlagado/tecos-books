@@ -53,4 +53,6 @@ This page gathers the commands, keys and messages from the three chapters.
 | `BASIC is on A:` | The volume you asked for is on another drive | Use it there, or put another volume on `A:` first |
 | `No matches` | `copy` or `del` found no such file | Use `dir` and check the drive in the prompt |
 | `0 files, 0 B` | The volume is empty | Check that the right volume is on the drive |
-| `Unfinished line` in BASIC | A line of the program has a mistake in it | Press a key, then correct that line |
+| `?SYNTAX ERROR IN 10` in BASIC | The interpreter could not read the statement on line 10 | Press a key at `[Edit]` and correct line 10 |
+
+_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._

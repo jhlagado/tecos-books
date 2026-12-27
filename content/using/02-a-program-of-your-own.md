@@ -35,7 +35,7 @@ cd b:basic
 
 Tecos answers `B:BASIC`. The first visit to a volume can take a few seconds. `STORE` has left the drive, and its files remain safe on the card.
 
-List the new volume. Press `Space` if the listing pauses:
+List the new volume. Press `Space` at each pause to reach the end of the three pages.
 
 ```text
 dir b:
@@ -47,6 +47,7 @@ The first screen contains the file you want:
 TIMES.BAS        640
 LIFE.BAS        3584
 BOUNCE.BAS      5376
+CAVERNS.TXT     4864
 ```
 
 Copy it to `A:`. The file to copy comes first and the destination second:
@@ -170,10 +171,12 @@ dir
 basic times
 ```
 
-After `dir`, wait for the prompt before opening `TIMES.BAS`. In BASIC, find line 140. It ends in `6`. That came from the card, because quitting BASIC discarded the copy in memory. Quit with `Ctrl+Q`.
+The saved file now occupies 768 bytes. The pause at line 205 took the listing into another 128-byte record. Wait for the prompt before opening `TIMES.BAS`. In BASIC, find line 140. It ends in `6`. That came from the card, because quitting BASIC discarded the copy in memory. Quit with `Ctrl+Q`.
 
 ## Exercise
 
-Make the table nine rows long, but do not save it. Predict the total and average for `3`, then run the program.
+Open `basic times` again. Change the loop limit on line 140 and the divisor on line 200 from 6 to 9. Leave line 205 in place and keep these edits in memory. Predict the total and average for `3`, then run the program.
 
 You should see `THEY ADD UP TO 135` and `THAT IS 15 ON AVERAGE.` Finish the run and return to the listing. Press `Ctrl+Q`, then `Esc` to check that line 140 still ends in `9`. Press `Ctrl+Q` again and `N` to discard the edits. Open `basic times` once more and find line 140. It should still end in `6`. The saved file is the six-row version that the next chapter needs.
+
+_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._
