@@ -13,6 +13,8 @@ A deleted file can't be brought back, so the time to catch a mistake is before t
 
 Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
 
+**On a serial terminal, tap and release `Enter` as soon as you send a deletion command.** Holding it down can delete the file before you’ve read the question. Wait for both choices before answering.
+
 ## One file
 
 `SAMP1.TXT` was only there to test a pattern. Ask to delete it:
@@ -38,11 +40,9 @@ Cancelled
 
 ## A fresh key press
 
-The command ends with `Enter` and so does the answer. If one long press could do both, the question would give no protection.
+On the matrix keyboard, the press that sends the command can’t also confirm it. Release `Enter`, check the name and press `Enter` again to delete or `Esc` to cancel.
 
-The question therefore needs a new press. Keys pressed before it appeared are thrown away. On the matrix keyboard you must release `Enter` and press it again. A serial terminal can't report that a key has been released, so there the question waits until no key has arrived for half a second.
-
-You can test this safely. Type `del samp2.asm` and keep `Enter` held down. The question stays on the screen. Release the key and press `Esc`.
+A serial terminal sends characters without telling Tecos when you release a key. You may see the filename alone while the shell waits for about half a second of silence. If the terminal starts repeating `Enter` after that pause, the shell can accept the repeat as confirmation while it’s still printing the choices.
 
 ## A pattern that matches nothing
 

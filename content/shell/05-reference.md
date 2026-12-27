@@ -90,7 +90,7 @@ A drive letter limits the search to that drive. A type limits it to that kind of
 | `COPY` and `MOVE` | `Enter`, `N` | Replace this file, or keep it |
 | `COPY` and `MOVE` | `A`, `Esc` | Replace all from here, or stop |
 
-A question ignores keys pressed before it appeared. On the matrix keyboard, release `Enter` and press it again.
+On the matrix keyboard, release `Enter` and press it again to confirm. On a serial terminal, tap and release `Enter` to send the command. A delayed repeat can confirm a deletion or replacement. Wait for the full question before answering.
 
 ## Messages
 

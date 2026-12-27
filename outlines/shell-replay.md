@@ -13,11 +13,13 @@ matched the reference. STARTUP.CMD ended with WELCOME.
 I restored all 6,016 bytes of SHELL.COM from B and checked the
 shell after reset and a cold restart on a disposable image.
 
-## Remaining serial check
+## Serial confirmation on starter 133
 
-| Page | Statement | What must be observed |
-| --- | --- | --- |
-| `03-removing-the-right-files.md` | The half-second wait on serial | Hold `Enter` across a `del` question on a serial terminal |
+On the emulated 4 MHz machine the shell waited 540 ms for quiet.
+A first repeat at 750 ms confirmed deletion without a second press.
+A carriage return during the question also confirmed deletion.
+Repeat both cases on the candidate. Check Esc and a deliberate
+confirmation separately, then verify the files after a cold start.
 
 ## Figures
 

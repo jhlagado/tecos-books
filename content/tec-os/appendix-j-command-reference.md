@@ -191,7 +191,9 @@ or deleted. The same restrictions apply to the running script.
 ### DEL
 
 `DEL pattern` asks once before deleting any matches, even for a
-single file. For example, `DEL B:TRIAL.ASM` names one disposable copy.
+single file. On a serial terminal, release Enter immediately after
+sending the command. A delayed repeat can confirm the deletion.
+Wait for both choices before answering. For example, `DEL B:TRIAL.ASM` names one disposable copy.
 Check the drive and the name or count. Press a fresh Enter to delete
 or Esc to cancel. If the count surprises you, cancel and use a more
 specific name. A failure stops the batch. The shell reports how many
