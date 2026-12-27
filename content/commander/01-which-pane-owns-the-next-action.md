@@ -41,7 +41,9 @@ Read the drive letter first. `A:` is the active panel's drive, which is the one 
 
 ## The current file
 
-Each row gives a file's name and its size in bytes, rounded up to a multiple of 128. Files of a million bytes or more are shown in `K`. The hollow triangle marks the **current file**. Unless you have marked other files, that is the one an action uses.
+Each row gives a file's name and its size in bytes, rounded up to a multiple of 128. Files of a million bytes or more are shown in `K`. The hollow triangle marks the **current file**. `F3` views that file and `F4` edits it, even when you’ve marked other files.
+
+`F5` copies, `F6` moves and `F8` deletes the marked files in the active panel. If you haven’t marked any files there, each of these keys acts on the current file.
 
 Try these keys on `ASM`, which has 19 files:
 

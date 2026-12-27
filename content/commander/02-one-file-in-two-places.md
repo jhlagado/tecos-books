@@ -15,9 +15,9 @@ Start with `A:ASM` active and `B:STORE` in the other panel.
 
 `SAMPLE.ASM` uses a second file, `DIGTONE.INC`, when it is built. Both have to go to `STORE`.
 
-Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and the cursor moves down to `DIGTONE.INC`. Press `Space` again to mark `DIGTONE.INC` as well. When the cursor rests on a marked file its hollow triangle fills in. An action now applies to the two marked files, wherever the cursor is.
+Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and the cursor moves down to `DIGTONE.INC`. Press `Space` again to mark `DIGTONE.INC` as well. When the cursor rests on a marked file its hollow triangle fills in. Pressing `F5`, `F6` or `F8` now acts on both marked files, wherever the cursor is in this panel.
 
-`Space` on a marked file clears its mark, and `Esc` clears them all. For files next to each other, hold `Shift` and press `Up` or `Down`.
+`Space` on a marked file clears its mark, and `Esc` clears all the marks in the active panel. For files next to each other, hold `Shift` and press `Up` or `Down`.
 
 ## Room for the copy
 
@@ -53,12 +53,13 @@ Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Com
 
 `Shift+F5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. You will delete `SPARE.ASM` in Chapter 3.
 
-The same rule holds for `F3`, `F4`, `F5` and `F6`:
+Here’s how the name is chosen for each command.
 
 | Press | Commander |
 | --- | --- |
-| The key alone | Uses the current name |
-| `Ctrl` with the key | Asks for a name, starting with the current one |
+| `F3` or `F4` | Opens the current file for viewing or editing |
+| `F5` or `F6` between volumes | Copies or moves the files under their original names |
+| `Ctrl` with the key | Asks for a name and fills in the current filename if there is one |
 | `Shift` with the key | Asks for a name, starting empty |
 
 A copy or move started with `Ctrl` or `Shift` uses the current file alone. Marks on other files are left as they are.

@@ -100,7 +100,11 @@ Typing a character while lines are selected replaces those lines.
 Press `Ctrl+S` to save and keep editing. Press `Esc` to return to the panels.
 If lines are selected, the first `Esc` clears the selection. If you have
 unsaved changes, press `Enter` to save, `N` to discard or `Esc` to keep
-editing. Once the panels are back, press `F10` to leave Commander.
+editing. If you press `Enter` and the save succeeds, you return to the
+panels. If the save fails, you return to the editor with your text intact.
+
+Press `F10` at the panels to leave Commander. In the viewer and editor,
+`F10` and `Ctrl+Q` leave the cursor and selection where they are.
 
 The editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
 
