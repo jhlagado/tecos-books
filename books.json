@@ -14,6 +14,13 @@
     "description": "Put volumes on drives, copy, move and delete files safely, write scripts and recover the shell."
   },
   {
+    "id": "help",
+    "title": "Finding help on the machine",
+    "label": "Help",
+    "parent": "Help",
+    "description": "Look up a command, read the keys in an editor and track down a missing file."
+  },
+  {
     "id": "tec-os",
     "title": "Tecos on the TEC-1G",
     "label": "Tecos book",

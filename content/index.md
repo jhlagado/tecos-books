@@ -19,7 +19,7 @@ already saved. [Using Tecos](using/index.md) takes you through your first
 session, from copying a program to finding it again after switching off.
 
 The first drafts of [Using Tecos](using/index.md),
-[At the Tecos prompt](shell/index.md), [Editing with TED](ted/index.md)
+[At the Tecos prompt](shell/index.md), [Finding help](help/index.md), [Editing with TED](ted/index.md)
 and [Assembling with TAS](tas/index.md) are ready to read. Some figures
 show earlier starter cards. The longer technical book and the original
 LIVE lessons describe earlier editions.

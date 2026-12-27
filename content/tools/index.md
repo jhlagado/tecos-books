@@ -12,7 +12,7 @@ place to keep files and C:SYSTEM holds the tools.
 
 | Task | What to type | Where to read more |
 | --- | --- | --- |
-| Find a command | `help` or `help copy` | [At the Tecos prompt](../shell/index.md) |
+| Find a command | `help` or `help copy` | [Finding help](../help/index.md) |
 | Browse both drives | `cmdr` | Press `F1` in Commander |
 | Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |

@@ -1,0 +1,34 @@
+---
+title: When a name isn’t found
+parent: Help
+nav_order: 3
+nav_group: On the machine
+---
+
+# 3. When a name isn’t found
+
+At `A:WORK>`, type `drr` and press `Enter`. Tecos replies `DRR not found`. The name it couldn’t find is the command itself. You can look up the spelling under **List files** in `help`. The command is `dir`.
+
+Now try `type sample.asm`. You’ll see `SAMPLE.ASM not found`. This time Tecos recognised `type`. It looked for the file on drive A, which still holds the empty WORK volume.
+
+## Finding SAMPLE.ASM
+
+The supplied file is on ASM. If you try `cd c:asm`, you’ll see `C: SYSTEM is fixed`. Drive C holds the system programs. Leave it there and change the volume on A instead.
+
+```text
+cd asm
+type sample.asm
+```
+
+Look for the prompt `A:ASM>` after the first command. The second prints the opening comments of a program, including the instruction to build it with `TAS SAMPLE`. Press `Esc` to stop the listing. Type `cd work` to return to `A:WORK>`. The file stays on ASM.
+
+## The next check
+
+| What you see | Where to look |
+| --- | --- |
+| A file is missing after you’ve changed drives | Check the prompt, then use `dir` and `cd` to [check the files and volumes](../shell/01-a-name-at-the-prompt.md). |
+| TAS reports an error in your source | [Find the line in TED](../ted/03-a-diagnostic-with-an-address.md). |
+| You expected a COM file after assembly | [Check what TAS produced](../tas/01-what-did-tas-make.md). |
+| The normal prompt has disappeared and Tecos asks for the shell | [Recover the shell](../shell/04-chains-scripts-and-recovery.md). |
+
+_Checked against starter 128 on the emulated TEC-1G, 27 December 2026._
