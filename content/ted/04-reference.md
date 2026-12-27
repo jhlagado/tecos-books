@@ -40,7 +40,7 @@ On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1`
 | `Arrows` | Move one character or one line |
 | `Ctrl+Up`, `Ctrl+Down` | Page Up and Page Down (visible text rows minus one) |
 | `Ctrl+Left`, `Ctrl+Right` | Home and End (start and end of the current line) |
-| `Shift` + move key | Extend selection in reverse video. A plain move or `Esc` clears it |
+| `Shift` + move key | Extend the selection. The four-line LCD shows no highlighting. A plain move or `Esc` clears it |
 | `Enter` | Split the line and carry the current indentation to the new line |
 | `Tab`, `Shift+Tab` | Insert two spaces or indent/outdent selected lines by two. `Shift+Tab` alone outdents the current line |
 | `Backspace`, `Delete` | Erase the character left or right of the cursor, or replace the active selection |

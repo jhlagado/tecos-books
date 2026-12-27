@@ -57,14 +57,14 @@ Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press 
 
 Quit TED with `F10` or `Ctrl+Q`. Because `SAMP2.ASM` has no unsaved changes, TED returns straight to `A:WORK>` without prompting.
 
-Verify both files on the volume and reopen your edited copy from the prompt:
+Run `dir` first. On the four-line LCD, press `Space` after the first four names to get the prompt back. Then reopen your edited copy.
 
 ```text
 dir
 ted samp2.asm
 ```
 
-`dir` lists both `SAMPLE.ASM` and `SAMP2.ASM` on `A:WORK`. Reopening `SAMP2.ASM` and pressing `Ctrl+F` for `WORK` confirms that your change survived the round trip to the card.
+Look for `SAMPLE.ASM` and `SAMP2.ASM` alongside `DIGTONE.INC`. The fourth file, `TED.SES`, holds session details. TED creates it when you use Save As, even before your first build. Reopening `SAMP2.ASM` and pressing `Ctrl+F` for `WORK` confirms that your change survived the round trip to the card.
 
 If you later want to rename a scratch file or tidy up old drafts at the prompt, use `move oldname.asm newname.asm` to rename or move a file across volumes, and `del oldname.asm` to remove one. `del` names the file and waits for a fresh `Enter` before deleting it, or `Esc` to cancel.
 

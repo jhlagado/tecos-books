@@ -40,7 +40,7 @@ Press `Right` three times, then `Backspace`. Check that the line reads `ld de,HE
 
 Press `F5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Watch for these three lines as the output scrolls past. The dimensions describe the active console.
 
-<!-- Tecos c73afd89, starter 132, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
+<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
 
 ```text
 Hello from WORK.
@@ -63,7 +63,7 @@ samp2
 
 Reopen `SAMP2.ASM` to practise block edits and replacement.
 
-Hold `Shift` with any arrow key, `Ctrl+Left`, `Ctrl+Right`, `Ctrl+Up` or `Ctrl+Down` to extend a selection. TED renders selected characters in reverse video. `Ctrl+A` selects the whole document. A plain move key or `Esc` clears the selection without changing text, while typing, `Enter`, `Backspace` or `Delete` replaces it.
+Hold `Shift` with any arrow key, `Ctrl+Left`, `Ctrl+Right`, `Ctrl+Up` or `Ctrl+Down` to extend a selection. On the four-line LCD the selected characters look the same as the rest of the text. Keep track of where you started and watch the cursor as you move. `Ctrl+A` selects the whole document. A plain move key or `Esc` clears the selection without changing text, while typing, `Enter`, `Backspace` or `Delete` replaces it.
 
 With one or more lines selected, press `Tab` to indent every selected line by two spaces and `Shift+Tab` to outdent them by two spaces. Without a selection, `Tab` inserts two spaces at the cursor and `Shift+Tab` outdents the current line.
 
@@ -71,7 +71,7 @@ To replace text safely, find it first with `Ctrl+F` so the cursor sits at an exa
 
 ## Copy, cut and paste
 
-TED shares a plain-text clipboard file named `CLIP.TXT` on SYSTEM (`C:` on starter 132).
+TED shares a plain-text clipboard file named `CLIP.TXT` on the SYSTEM volume (`C:`).
 
 - Select text with `Shift` and a move key, then press `Ctrl+C` to copy it to `CLIP.TXT` and clear the selection.
 - Press `Ctrl+X` to write the selection to `CLIP.TXT` and then remove it from the buffer. TED deletes the selected text only after `CLIP.TXT` is written and closed cleanly, so a write failure rings the bell and leaves your text intact.

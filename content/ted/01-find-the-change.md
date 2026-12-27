@@ -11,7 +11,7 @@ Before you edit a source file, you want to know that you are working on a dispos
 
 ## A working copy on WORK
 
-Start from a fresh starter card at the `A:WORK>` prompt. Check which volumes are mounted with bare `cd`, then mount `ASM` on drive `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`.
+Start from a fresh starter card at the `A:WORK>` prompt. Check which volumes are mounted with bare `cd`, then mount `ASM` on drive `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`. On the four-line LCD, `cd` fills three screens. Press `Space` at each pause until you see `A:WORK>` again.
 
 ```text
 cd
@@ -33,7 +33,7 @@ ted sample.asm
 
 TED leaves the original bytes on the card and reads them in place through a piece table, keeping only new edits in RAM. On the 20 × 4 LCD the top three rows show the start of `SAMPLE.ASM` and row 4 is the status row. On a 40-column or 80-column VDP display the status row sits at the bottom of the screen with room for longer hints.
 
-On the LCD, look for the shortened name `SAMPL` on the left and `L1 C1` on the right. The help hint between them shortens from `F1 Help` to `F1` as the line and column numbers grow. Messages such as `Found` temporarily take the place of the position.
+On the LCD, look for the shortened name `SAMPL` on the left and `L1 C1` on the right. The help hint between them shortens from `F1 Help` to `F1` as the line and column numbers grow. When a message appears, the whole row can change. For example, `TED  SA.ASM    Found` shows a shorter name and no cursor position.
 
 ## The help screen
 
@@ -43,9 +43,9 @@ Press `Esc` or `F1` to close the help screen. TED returns to `SAMPLE.ASM` with t
 
 ## Searching for the greeting
 
-`SAMPLE.ASM` is 225 lines long, so scrolling down one row at a time is slow. Use Find to jump straight to the text the program prints.
+The last line of source in `SAMPLE.ASM` is the `%INCLUDE` directive on line 225. TED shows an empty line after it. Use Find to jump straight to the text the program prints.
 
-Press `Ctrl+F`. The status row switches to reverse video and asks `Find: `. Type `Hello` and press `Enter`. Predict what TED will show before you press `Enter`: `SAMPLE.ASM` contains a greeting string for the console and a second string for row 2 of the LCD, so the first match should land on the console greeting.
+Press `Ctrl+F`. Look for `Find:` on the status row. Type `Hello` and press `Enter`. Predict what TED will show before you press `Enter`: `SAMPLE.ASM` contains a greeting string for the console and a second string for row 2 of the LCD, so the first match should land on the console greeting.
 
 Check the screen. The status row shows `Found` and the cursor sits on `Hello` inside the `HELLO:` line:
 
@@ -78,7 +78,7 @@ Press `Ctrl+Right` to jump straight to the end of the line, then `Ctrl+Left` to 
 When you know roughly where a routine sits, move by pages or jump directly to a line number rather than holding an arrow key:
 
 - Press `Ctrl+Down` to move down one page (the visible text rows minus one) and `Ctrl+Up` to move up one page.
-- Press `Ctrl+G`, type `1` and press `Enter` to jump to line 1. A line number larger than the file length lands on the last line.
+- Press `Ctrl+G`, type `1` and press `Enter` to jump to line 1. Try `Ctrl+G` with `999` and press `Enter`. TED stops at the empty last line, `L226 C1`.
 - Press `Ctrl+G`, type `189` and press `Enter` to return to `HELLO:` for the next chapter.
 
 Leave `SAMPLE.ASM` open at `HELLO:` or note its line number before continuing to [Chapter 2](02-keep-a-second-version.md).
