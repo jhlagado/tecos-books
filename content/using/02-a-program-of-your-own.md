@@ -23,7 +23,7 @@ cd
 
 Press `Space` at each blinking block. A drive letter beside a name shows where that volume is now. `ASM`, `BASIC` and the others have no letter, so they are on the card but on no drive. `MiB` is the volume's size, where 1 MiB is 1,048,576 bytes.
 
-The name `BASIC` suggests where to look for a BASIC program.
+The second page starts with `BASIC`, where you will find the example. The last page lists `UTIL-SRC`, `LIVE-SRC` and `TECOS-SRC` above the prompt.
 
 ## A copy of TIMES.BAS
 
@@ -35,7 +35,7 @@ cd b:basic
 
 Tecos answers `B:BASIC`. The first visit to a volume can take a few seconds. `STORE` has left the drive, and its files remain safe on the card.
 
-List the new volume and press `Space` at each pause:
+List the new volume. Press `Space` if the listing pauses:
 
 ```text
 dir b:
@@ -75,7 +75,7 @@ TIMES.BAS        640
 2076672 free
 ```
 
-The blinking block is waiting here. Press `Space` to see the last row and the prompt. There is now one `TIMES.BAS` on `WORK` and another, untouched, on `BASIC`. Every change from here on is made to yours.
+The prompt returns on the fourth row. There is now one `TIMES.BAS` on `WORK` and another, untouched, on `BASIC`. Every change from here on is made to yours.
 
 ## A first run
 
@@ -159,9 +159,9 @@ Finish the run and return to the listing.
 
 The `*` is still on the top row. `Fn+5` ran the program from memory, so the file on the card is still the one you copied. If the power failed now, both edits would be lost.
 
-Press `Ctrl+S`. The `*` disappears, which tells you the file has been saved. Press `Ctrl+Q` to quit to the prompt. `F10` also quits.
+Press `Ctrl+S`. The `*` disappears, which tells you the file has been saved. Press `Ctrl+Q` to quit to the prompt. `F10` also quits. On the matrix keyboard, press `Fn+0`.
 
-BASIC asks before it leaves a program with unsaved changes. Press `Esc` at that question whenever you want to go back to the listing.
+With unsaved changes, `Ctrl+Q` brings up `Save? Enter/N/Esc`. Press `Esc` to return to the listing with the edits still in memory. Press `Ctrl+Q` again and choose `N` to quit and discard them.
 
 Check the file, then open it again:
 
@@ -170,10 +170,10 @@ dir
 basic times
 ```
 
-`dir` shows that `TIMES.BAS` has grown to 768 bytes, and pauses as before. In BASIC, find line 140. It ends in `6`. That came from the card, because quitting BASIC discarded the copy in memory. Quit with `Ctrl+Q`.
+After `dir`, wait for the prompt before opening `TIMES.BAS`. In BASIC, find line 140. It ends in `6`. That came from the card, because quitting BASIC discarded the copy in memory. Quit with `Ctrl+Q`.
 
 ## Exercise
 
 Make the table nine rows long, but do not save it. Predict the total and average for `3`, then run the program.
 
-You should see `THEY ADD UP TO 135` and `THAT IS 15 ON AVERAGE.` Now quit without saving. Open `basic times` once more and find line 140. It should still end in `6`. The saved file is the six-row version that the next chapter needs.
+You should see `THEY ADD UP TO 135` and `THAT IS 15 ON AVERAGE.` Finish the run and return to the listing. Press `Ctrl+Q`, then `Esc` to check that line 140 still ends in `9`. Press `Ctrl+Q` again and `N` to discard the edits. Open `basic times` once more and find line 140. It should still end in `6`. The saved file is the six-row version that the next chapter needs.

@@ -11,7 +11,7 @@ CMDR-SRC    2 MiB
 TED-SRC     2 MiB
 TAS-SRC     2 MiB
 Cursor at row 4, column 20.
-After Space again · 20 × 4 LCD. BASIC-SRC   2 MiB
+After Space again · 20 × 4 LCD. UTIL-SRC    2 MiB
 LIVE-SRC    2 MiB
 TECOS-SRC   2 MiB
 A:WORK&gt;
@@ -124,15 +124,14 @@ Cursor at row 4, column 8.</desc>
 <text class="label" x="12" y="279">After Space again · 20 × 4</text>
 <text class="label" x="12" y="297">LCD</text>
 <rect class="panel" x="12" y="305" width="204" height="88"/>
-<text class="cell" x="24" y="329">B</text>
-<text class="cell" x="33" y="329">A</text>
-<text class="cell" x="42" y="329">S</text>
-<text class="cell" x="51" y="329">I</text>
-<text class="cell" x="60" y="329">C</text>
-<text class="cell" x="69" y="329">-</text>
-<text class="cell" x="78" y="329">S</text>
-<text class="cell" x="87" y="329">R</text>
-<text class="cell" x="96" y="329">C</text>
+<text class="cell" x="24" y="329">U</text>
+<text class="cell" x="33" y="329">T</text>
+<text class="cell" x="42" y="329">I</text>
+<text class="cell" x="51" y="329">L</text>
+<text class="cell" x="60" y="329">-</text>
+<text class="cell" x="69" y="329">S</text>
+<text class="cell" x="78" y="329">R</text>
+<text class="cell" x="87" y="329">C</text>
 <text class="cell" x="132" y="329">2</text>
 <text class="cell" x="150" y="329">M</text>
 <text class="cell" x="159" y="329">i</text>

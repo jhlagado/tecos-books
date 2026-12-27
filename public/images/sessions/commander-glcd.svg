@@ -2,12 +2,13 @@
 <title id="title">Commander on the GLCD</title>
 <desc id="description">Tecos emulator.
 Commander · 21 × 8 GLCD.   A:BASIC    B:STORE
-&gt; TIMES.BAS      640
-  LIFE.BAS      3584
-  BOUNCE.BAS    5376
-  CAVERNS.BAS  28288
-  CAVERNS.TXT   4864
-  CAVERND.BAS  18560
+ &gt; TIMES.BAS      640
+   LIFE.BAS      3584
+   BOUNCE.BAS    5376
+   CAVERNS.BAS  28288
+   CAVERNS.TXT   4864
+   CAVERND.BAS  18560
+A:&gt;
 Inverse video marks the active volume.</desc>
 <style>
   .paper { fill: #f8f8f4; }
@@ -48,92 +49,95 @@ Inverse video marks the active volume.</desc>
 <text class="cell" x="177" y="53">O</text>
 <text class="cell" x="186" y="53">R</text>
 <text class="cell" x="195" y="53">E</text>
-<text class="cell" x="24" y="69">&gt;</text>
-<text class="cell" x="42" y="69">T</text>
-<text class="cell" x="51" y="69">I</text>
-<text class="cell" x="60" y="69">M</text>
-<text class="cell" x="69" y="69">E</text>
-<text class="cell" x="78" y="69">S</text>
-<text class="cell" x="87" y="69">.</text>
-<text class="cell" x="96" y="69">B</text>
-<text class="cell" x="105" y="69">A</text>
-<text class="cell" x="114" y="69">S</text>
-<text class="cell" x="177" y="69">6</text>
-<text class="cell" x="186" y="69">4</text>
-<text class="cell" x="195" y="69">0</text>
-<text class="cell" x="42" y="85">L</text>
-<text class="cell" x="51" y="85">I</text>
-<text class="cell" x="60" y="85">F</text>
-<text class="cell" x="69" y="85">E</text>
-<text class="cell" x="78" y="85">.</text>
-<text class="cell" x="87" y="85">B</text>
-<text class="cell" x="96" y="85">A</text>
-<text class="cell" x="105" y="85">S</text>
-<text class="cell" x="168" y="85">3</text>
-<text class="cell" x="177" y="85">5</text>
-<text class="cell" x="186" y="85">8</text>
-<text class="cell" x="195" y="85">4</text>
-<text class="cell" x="42" y="101">B</text>
-<text class="cell" x="51" y="101">O</text>
-<text class="cell" x="60" y="101">U</text>
-<text class="cell" x="69" y="101">N</text>
-<text class="cell" x="78" y="101">C</text>
-<text class="cell" x="87" y="101">E</text>
-<text class="cell" x="96" y="101">.</text>
-<text class="cell" x="105" y="101">B</text>
-<text class="cell" x="114" y="101">A</text>
-<text class="cell" x="123" y="101">S</text>
-<text class="cell" x="168" y="101">5</text>
-<text class="cell" x="177" y="101">3</text>
-<text class="cell" x="186" y="101">7</text>
-<text class="cell" x="195" y="101">6</text>
-<text class="cell" x="42" y="117">C</text>
-<text class="cell" x="51" y="117">A</text>
-<text class="cell" x="60" y="117">V</text>
-<text class="cell" x="69" y="117">E</text>
-<text class="cell" x="78" y="117">R</text>
-<text class="cell" x="87" y="117">N</text>
-<text class="cell" x="96" y="117">S</text>
-<text class="cell" x="105" y="117">.</text>
-<text class="cell" x="114" y="117">B</text>
-<text class="cell" x="123" y="117">A</text>
-<text class="cell" x="132" y="117">S</text>
-<text class="cell" x="159" y="117">2</text>
-<text class="cell" x="168" y="117">8</text>
-<text class="cell" x="177" y="117">2</text>
-<text class="cell" x="186" y="117">8</text>
+<text class="cell" x="33" y="69">&gt;</text>
+<text class="cell" x="51" y="69">T</text>
+<text class="cell" x="60" y="69">I</text>
+<text class="cell" x="69" y="69">M</text>
+<text class="cell" x="78" y="69">E</text>
+<text class="cell" x="87" y="69">S</text>
+<text class="cell" x="96" y="69">.</text>
+<text class="cell" x="105" y="69">B</text>
+<text class="cell" x="114" y="69">A</text>
+<text class="cell" x="123" y="69">S</text>
+<text class="cell" x="186" y="69">6</text>
+<text class="cell" x="195" y="69">4</text>
+<text class="cell" x="204" y="69">0</text>
+<text class="cell" x="51" y="85">L</text>
+<text class="cell" x="60" y="85">I</text>
+<text class="cell" x="69" y="85">F</text>
+<text class="cell" x="78" y="85">E</text>
+<text class="cell" x="87" y="85">.</text>
+<text class="cell" x="96" y="85">B</text>
+<text class="cell" x="105" y="85">A</text>
+<text class="cell" x="114" y="85">S</text>
+<text class="cell" x="177" y="85">3</text>
+<text class="cell" x="186" y="85">5</text>
+<text class="cell" x="195" y="85">8</text>
+<text class="cell" x="204" y="85">4</text>
+<text class="cell" x="51" y="101">B</text>
+<text class="cell" x="60" y="101">O</text>
+<text class="cell" x="69" y="101">U</text>
+<text class="cell" x="78" y="101">N</text>
+<text class="cell" x="87" y="101">C</text>
+<text class="cell" x="96" y="101">E</text>
+<text class="cell" x="105" y="101">.</text>
+<text class="cell" x="114" y="101">B</text>
+<text class="cell" x="123" y="101">A</text>
+<text class="cell" x="132" y="101">S</text>
+<text class="cell" x="177" y="101">5</text>
+<text class="cell" x="186" y="101">3</text>
+<text class="cell" x="195" y="101">7</text>
+<text class="cell" x="204" y="101">6</text>
+<text class="cell" x="51" y="117">C</text>
+<text class="cell" x="60" y="117">A</text>
+<text class="cell" x="69" y="117">V</text>
+<text class="cell" x="78" y="117">E</text>
+<text class="cell" x="87" y="117">R</text>
+<text class="cell" x="96" y="117">N</text>
+<text class="cell" x="105" y="117">S</text>
+<text class="cell" x="114" y="117">.</text>
+<text class="cell" x="123" y="117">B</text>
+<text class="cell" x="132" y="117">A</text>
+<text class="cell" x="141" y="117">S</text>
+<text class="cell" x="168" y="117">2</text>
+<text class="cell" x="177" y="117">8</text>
+<text class="cell" x="186" y="117">2</text>
 <text class="cell" x="195" y="117">8</text>
-<text class="cell" x="42" y="133">C</text>
-<text class="cell" x="51" y="133">A</text>
-<text class="cell" x="60" y="133">V</text>
-<text class="cell" x="69" y="133">E</text>
-<text class="cell" x="78" y="133">R</text>
-<text class="cell" x="87" y="133">N</text>
-<text class="cell" x="96" y="133">S</text>
-<text class="cell" x="105" y="133">.</text>
-<text class="cell" x="114" y="133">T</text>
-<text class="cell" x="123" y="133">X</text>
-<text class="cell" x="132" y="133">T</text>
-<text class="cell" x="168" y="133">4</text>
-<text class="cell" x="177" y="133">8</text>
-<text class="cell" x="186" y="133">6</text>
-<text class="cell" x="195" y="133">4</text>
-<text class="cell" x="42" y="149">C</text>
-<text class="cell" x="51" y="149">A</text>
-<text class="cell" x="60" y="149">V</text>
-<text class="cell" x="69" y="149">E</text>
-<text class="cell" x="78" y="149">R</text>
-<text class="cell" x="87" y="149">N</text>
-<text class="cell" x="96" y="149">D</text>
-<text class="cell" x="105" y="149">.</text>
-<text class="cell" x="114" y="149">B</text>
-<text class="cell" x="123" y="149">A</text>
-<text class="cell" x="132" y="149">S</text>
-<text class="cell" x="159" y="149">1</text>
-<text class="cell" x="168" y="149">8</text>
-<text class="cell" x="177" y="149">5</text>
-<text class="cell" x="186" y="149">6</text>
-<text class="cell" x="195" y="149">0</text>
+<text class="cell" x="204" y="117">8</text>
+<text class="cell" x="51" y="133">C</text>
+<text class="cell" x="60" y="133">A</text>
+<text class="cell" x="69" y="133">V</text>
+<text class="cell" x="78" y="133">E</text>
+<text class="cell" x="87" y="133">R</text>
+<text class="cell" x="96" y="133">N</text>
+<text class="cell" x="105" y="133">S</text>
+<text class="cell" x="114" y="133">.</text>
+<text class="cell" x="123" y="133">T</text>
+<text class="cell" x="132" y="133">X</text>
+<text class="cell" x="141" y="133">T</text>
+<text class="cell" x="177" y="133">4</text>
+<text class="cell" x="186" y="133">8</text>
+<text class="cell" x="195" y="133">6</text>
+<text class="cell" x="204" y="133">4</text>
+<text class="cell" x="51" y="149">C</text>
+<text class="cell" x="60" y="149">A</text>
+<text class="cell" x="69" y="149">V</text>
+<text class="cell" x="78" y="149">E</text>
+<text class="cell" x="87" y="149">R</text>
+<text class="cell" x="96" y="149">N</text>
+<text class="cell" x="105" y="149">D</text>
+<text class="cell" x="114" y="149">.</text>
+<text class="cell" x="123" y="149">B</text>
+<text class="cell" x="132" y="149">A</text>
+<text class="cell" x="141" y="149">S</text>
+<text class="cell" x="168" y="149">1</text>
+<text class="cell" x="177" y="149">8</text>
+<text class="cell" x="186" y="149">5</text>
+<text class="cell" x="195" y="149">6</text>
+<text class="cell" x="204" y="149">0</text>
+<text class="cell" x="24" y="165">A</text>
+<text class="cell" x="33" y="165">:</text>
+<text class="cell" x="42" y="165">&gt;</text>
 <text class="note" x="12" y="200">Inverse video marks the</text>
 <text class="note" x="12" y="217">active volume.</text>
 </svg>

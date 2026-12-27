@@ -6,9 +6,9 @@ A:TIMES.BAS
 Enter delete
 Esc cancel
 Cursor at row 4, column 11.
-WORK empty · 20 × 4 LCD. 0 files, 0 B
+WORK empty · 20 × 4 LCD. A:WORK&gt;dir
+0 files, 0 B
 2080768 free
-A:WORK
 A:WORK&gt;
 Cursor at row 4, column 8.
 The copy back · 20 × 4 LCD. bas a:
@@ -87,32 +87,36 @@ Cursor at row 4, column 8.</desc>
 <rect class="pixel" x="114" y="103" width="9" height="2"/>
 <text class="label" x="12" y="150">WORK empty · 20 × 4 LCD</text>
 <rect class="panel" x="12" y="158" width="204" height="88"/>
-<text class="cell" x="24" y="182">0</text>
-<text class="cell" x="42" y="182">f</text>
-<text class="cell" x="51" y="182">i</text>
-<text class="cell" x="60" y="182">l</text>
-<text class="cell" x="69" y="182">e</text>
-<text class="cell" x="78" y="182">s</text>
-<text class="cell" x="87" y="182">,</text>
-<text class="cell" x="105" y="182">0</text>
-<text class="cell" x="123" y="182">B</text>
-<text class="cell" x="24" y="198">2</text>
-<text class="cell" x="33" y="198">0</text>
-<text class="cell" x="42" y="198">8</text>
-<text class="cell" x="51" y="198">0</text>
-<text class="cell" x="60" y="198">7</text>
-<text class="cell" x="69" y="198">6</text>
-<text class="cell" x="78" y="198">8</text>
-<text class="cell" x="96" y="198">f</text>
-<text class="cell" x="105" y="198">r</text>
-<text class="cell" x="114" y="198">e</text>
-<text class="cell" x="123" y="198">e</text>
-<text class="cell" x="24" y="214">A</text>
-<text class="cell" x="33" y="214">:</text>
-<text class="cell" x="42" y="214">W</text>
-<text class="cell" x="51" y="214">O</text>
-<text class="cell" x="60" y="214">R</text>
-<text class="cell" x="69" y="214">K</text>
+<text class="cell" x="24" y="182">A</text>
+<text class="cell" x="33" y="182">:</text>
+<text class="cell" x="42" y="182">W</text>
+<text class="cell" x="51" y="182">O</text>
+<text class="cell" x="60" y="182">R</text>
+<text class="cell" x="69" y="182">K</text>
+<text class="cell" x="78" y="182">&gt;</text>
+<text class="cell" x="87" y="182">d</text>
+<text class="cell" x="96" y="182">i</text>
+<text class="cell" x="105" y="182">r</text>
+<text class="cell" x="24" y="198">0</text>
+<text class="cell" x="42" y="198">f</text>
+<text class="cell" x="51" y="198">i</text>
+<text class="cell" x="60" y="198">l</text>
+<text class="cell" x="69" y="198">e</text>
+<text class="cell" x="78" y="198">s</text>
+<text class="cell" x="87" y="198">,</text>
+<text class="cell" x="105" y="198">0</text>
+<text class="cell" x="123" y="198">B</text>
+<text class="cell" x="24" y="214">2</text>
+<text class="cell" x="33" y="214">0</text>
+<text class="cell" x="42" y="214">8</text>
+<text class="cell" x="51" y="214">0</text>
+<text class="cell" x="60" y="214">7</text>
+<text class="cell" x="69" y="214">6</text>
+<text class="cell" x="78" y="214">8</text>
+<text class="cell" x="96" y="214">f</text>
+<text class="cell" x="105" y="214">r</text>
+<text class="cell" x="114" y="214">e</text>
+<text class="cell" x="123" y="214">e</text>
 <text class="cell" x="24" y="230">A</text>
 <text class="cell" x="33" y="230">:</text>
 <text class="cell" x="42" y="230">W</text>

@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "title": "TIMES.BAS in BASE on LCD and VDP",
+  "title": "TIMES.BAS in BASIC on LCD and VDP",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
+    "build": "cfadebec0b5623cac9249f04ce21133f3b24c418",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
-    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
-    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
-    "starterRevision": "118",
-    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
-    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "rom": "9b78a683093c51e332b48a6219d992cb65c18d408aa93d166c779dcb6e5e843a",
+    "symbols": "33fd5dfbbeba5b8870df4ccc6a4636729da47f5ae6b6839659083b866d3cc1ab",
+    "starter": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
+    "starterRevision": "128",
+    "card": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
+    "preparedSha256": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "ec244cd78e0deb97df2056bddb2369b6ca7bfde12eb9c57caac0976584a9dbff"
+    "recipe": "646ec8fd36e678304795db9e83649e53adaedb7fe81af4860f7aa086644c3be6"
   },
   "frames": [
     {
-      "label": "BASE on the LCD",
+      "label": "BASIC on the LCD",
       "display": "lcd",
-      "cycles": 63062430,
+      "cycles": 61943395,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -37,15 +37,15 @@
       "glyphs": {}
     },
     {
-      "label": "BASE on the VDP",
+      "label": "BASIC on the VDP",
       "display": "vdp40",
-      "cycles": 99865604,
+      "cycles": 98367018,
       "cols": 40,
       "rows": 24,
       "chars": [
         " TIMES.BAS F5 Run F9 Build ^Q           ",
         "10 REM TIMES.BAS, a first BASIC program ",
-        "20 REM Build it with BASEC TIMES,       ",
+        "20 REM Build it with BASC TIMES,        ",
         "30 REM then type TIMES to run it.       ",
         "40 PRINT \"HELLO FROM BASIC ON Tecos.\"   ",
         "50 INPUT \"WHAT IS YOUR NAME\"; n$        ",

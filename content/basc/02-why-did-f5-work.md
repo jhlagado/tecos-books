@@ -1,0 +1,56 @@
+---
+title: Why did F5 work and F9 fail?
+parent: BASC
+nav_order: 2
+nav_group: A command of your own
+---
+
+# 2. Why did F5 work and F9 fail?
+
+Use the writable starter card from [the TRIAL exercise](01-which-version-did-i-build.md). At the Tecos prompt, run `dir b:` and check that JUMP.BAS, JUMP.COM, RECIP.BAS and RECIP.COM are free. Choose unused names if you already have those files.
+
+## A line the program never reaches
+
+Open a new listing with `basic` and enter these three lines.
+
+```basic
+10 PRINT 42
+20 END
+30 PRINT (
+```
+
+Press `F5`. Check for 42 and press `Space` at `[Edit]` to return to the listing. The interpreter printed the number on line 10 and stopped at `END` on line 20. What is missing after the opening parenthesis on line 30?
+
+Press `F9` and save as `b:jump.bas`. Wait for BASIC to reopen with `?SYNTAX ERROR IN 30` at the top. BASC checks the whole listing, including line 30. The opening parenthesis starts an expression that never finishes.
+
+Press `Space` to resume editing, then `F10` to exit. Use `dir b:` to check that JUMP.BAS is present and JUMP.COM is absent. F9 saved the source before the compiler checked it. At the Tecos prompt, type `basc b:jump` to compile that same file. Look for the line 30 diagnostic at the prompt, where you started the compiler.
+
+## The repaired build
+
+Reopen the listing with `basic b:jump.bas`. Move to line 30 and press `Ctrl+X` to cut the line. Press `F9` to save and build, then `Space` after the success message and `F10` to exit. Run `b:jump` and check for 42.
+
+The same syntax error also stops a rebuild before it can replace an existing COM. To see which version survives, reopen JUMP.BAS, change 42 to 43 and add `30 PRINT (` after line 20 again. Press `F9` and wait for the same diagnostic in BASIC. Then press `Space` to return to the listing, exit with `F10` and run `b:jump`. Expect 42 from the last successful build. Remove line 30 again, rebuild and check for 43.
+
+## A zero denominator
+
+At the Tecos prompt, type `basic` and enter this listing. It asks for a number and divides 1 by that number.
+
+```basic
+10 INPUT "NUMBER";A
+20 PRINT 1/A
+```
+
+Press `F9` and save as `b:recip.bas`. After the build succeeds, press `Space` and leave BASIC with `F10`. Run `b:recip` twice. Enter 2 the first time and expect `.5`. Enter 0 the second time and look for `?DIVISION BY ZERO ERROR IN 20`. Both runs used the same executable. The value of `A` came from your input after launch.
+
+Reopen the file with `basic b:recip.bas`. Press `Down` and `Ctrl+X` to cut line 20. Press `Ctrl+Right` to reach the end of line 10, then `Enter` to start the new line 20. Complete the listing.
+
+```basic
+10 INPUT "NUMBER";A
+20 IF A=0 THEN 40
+30 PRINT 1/A:END
+40 PRINT "USE A NONZERO NUMBER"
+```
+
+Press `F9` to rebuild, then return to Tecos and run `b:recip` with each input again. Check that 2 still gives one half and that 0 reaches the message on line 40. The test on line 20 happens before the division, so the zero case skips it.
+
+_Checked on the emulated TEC-1G with starter 128, VDP and matrix keyboard, 27 December 2026._

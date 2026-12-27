@@ -31,3 +31,26 @@ the COM byte for byte intact. The command printed 5 again. BASC
 replaced the COM and the next run printed 6. A cold boot of a copy
 without B:TRIAL.BAS and C:BASC.RTL also gave 6. No machine violations.
 Repeat on the final candidate.
+
+## Chapter 2 replay
+
+I used starter 128, VDP and matrix input on 27 December 2026. The ROM
+and starter hashes match the pins in `figures/current.json`. I used
+separate writable copies for the JUMP and RECIP checks.
+
+The original `30 GOTO 999` example gives `Missing label` on F5.
+The editor checks the target before the interpreter starts. Use
+`30 PRINT (` after `20 END` to demonstrate an unreachable syntax error.
+
+| Step | Observed result |
+| --- | --- |
+| Enter the JUMP listing and press F5 | 42 followed by [Edit]. Space returns to the listing. |
+| Press F9 and enter b:jump.bas | Wait for BASIC to reopen with ?SYNTAX ERROR IN 30. Space then F10 returns to WORK. No JUMP.COM exists. |
+| Run basc b:jump | The same diagnostic appears at the prompt. |
+| Open basic b:jump.bas, Down twice, Ctrl+X, F9, Space after COM WRITTEN, F10 | b:jump prints 42. Keep the COM bytes. |
+| Reopen, Ctrl+Right, Backspace, 3, Down, Ctrl+Right, Enter and the unfinished line 30. Build again. | Same error. The COM matches the saved bytes and prints 42. Reopen, cut line 30 and rebuild. The COM changes and prints 43. |
+| Build RECIP and run with 2 then 0 | .5 then ?DIVISION BY ZERO ERROR IN 20. |
+| Reopen, Down, Ctrl+X, Ctrl+Right, Enter and the three replacement lines | F9 saves the four lines and builds. Inputs 2 and 0 give .5 and USE A NONZERO NUMBER before and after a fresh boot. |
+
+Repeat both exercises on the final candidate. Check the directory
+listing and temporary file cleanup as well as the saved program bytes.

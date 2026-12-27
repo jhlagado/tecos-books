@@ -67,7 +67,7 @@ copy times.bas b:
 dir b:
 ```
 
-The name `times.bas` has no drive letter, so Tecos takes it from the current drive, `A:`. The listing of `B:` shows `TIMES.BAS` at 768 bytes. Press `Space` to finish it.
+The name `times.bas` has no drive letter, so Tecos takes it from the current drive, `A:`. Check the listing on `B:` for `TIMES.BAS`. Press `Space` if the listing pauses and wait for the prompt before continuing.
 
 A copy on `STORE` protects you from a bad edit or a deleted file. It is on the same card as the original, so it can't help if the card itself is lost or damaged. Keep an image of the whole card on a PC as well.
 
@@ -97,7 +97,7 @@ copy b:times.bas a:
 
 ![The delete question, the empty volume and the restored file.](/images/sessions/using-restore.svg)
 
-The figure uses the original 640-byte program. Yours is 768 bytes. Open it with `basic times`, run it with `3` and check for `63` and `10.5`. The restored file is complete and it runs.
+The figure uses the original 640-byte program. Your backup contains the six-row version with the pause. Open it with `basic times`, run it with `3` and check for `63` and `10.5`. The restored file is complete and it runs.
 
 ## Exercise
 

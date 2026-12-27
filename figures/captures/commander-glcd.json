@@ -3,24 +3,24 @@
   "title": "Commander on the GLCD",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
+    "build": "cfadebec0b5623cac9249f04ce21133f3b24c418",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
-    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
-    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
-    "starterRevision": "118",
-    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
-    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "rom": "9b78a683093c51e332b48a6219d992cb65c18d408aa93d166c779dcb6e5e843a",
+    "symbols": "33fd5dfbbeba5b8870df4ccc6a4636729da47f5ae6b6839659083b866d3cc1ab",
+    "starter": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
+    "starterRevision": "128",
+    "card": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
+    "preparedSha256": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "20193a3a0ae4084b207ec75c206051ddf8c2c39148555182ca59a06dad34b75f"
+    "recipe": "f4963eff0dfa6669b068ded002bf421a926c8fd60cab157b596043466c323e5b"
   },
   "frames": [
     {
       "label": "Commander",
       "note": "Inverse video marks the active volume.",
       "display": "glcd",
-      "cycles": 60092263,
+      "cycles": 57991148,
       "cols": 21,
       "rows": 8,
       "cursor": {
@@ -30,13 +30,13 @@
       },
       "chars": [
         "  A:BASIC    B:STORE ",
-        "> TIMES.BAS      640 ",
-        "  LIFE.BAS      3584 ",
-        "  BOUNCE.BAS    5376 ",
-        "  CAVERNS.BAS  28288 ",
-        "  CAVERNS.TXT   4864 ",
-        "  CAVERND.BAS  18560 ",
-        "                     "
+        " > TIMES.BAS      640",
+        "   LIFE.BAS      3584",
+        "   BOUNCE.BAS    5376",
+        "   CAVERNS.BAS  28288",
+        "   CAVERNS.TXT   4864",
+        "   CAVERND.BAS  18560",
+        "A:>                  "
       ],
       "inverse": [
         2,

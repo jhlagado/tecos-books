@@ -1,7 +1,7 @@
 {
   "title": "Conditional builds and a skipped & chain on error",
-  "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
-  "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+  "rom": "9b78a683093c51e332b48a6219d992cb65c18d408aa93d166c779dcb6e5e843a",
+  "starter": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
   "files": [
     { "volume": "WORK", "name": "LOOP1.ASM", "path": "tas/loop1.asm", "text": true },
     { "volume": "WORK", "name": "LOOP0.ASM", "path": "tas/loop0.asm", "text": true },
@@ -12,7 +12,7 @@
       {"text":"tas loop1 &loop1\r","cycles":25000000},
       {"text":"tas loop0 &loop0\r","cycles":25000000},
       {"text":"tas loopbad &loopbad\r","cycles":25000000},
-      {"frame":"LOOP1, LOOP0 and LOOPBAD","note":"A failed build exits with FF00h so &loopbad does not run.","expect":{"10":"AAA!!","15":"aaa!!","17":"LOOPBAD.ASM:23:1: private label not defi"}}
+      {"frame":"LOOP1, LOOP0 and LOOPBAD","note":"A failed build exits with FF00h so &loopbad does not run.","expect":{"7":"AAA!!","12":"aaa!!","14":"LOOPBAD.ASM:23:1: private label not defi"}}
     ] }
   ]
 }

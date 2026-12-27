@@ -6,9 +6,9 @@ A:WORK&gt;dir
 DIR?
 A:WORK&gt;
 Cursor at row 4, column 8.
-The shell again · 20 × 4 LCD. 0 files, 0 B
+The shell again · 20 × 4 LCD. A:WORK&gt;dir
+0 files, 0 B
 2080768 free
-A:WORK
 A:WORK&gt;
 Cursor at row 4, column 8.</desc>
 <style>
@@ -66,32 +66,36 @@ Cursor at row 4, column 8.</desc>
 <text class="label" x="12" y="168">The shell again · 20 × 4</text>
 <text class="label" x="12" y="186">LCD</text>
 <rect class="panel" x="12" y="194" width="204" height="88"/>
-<text class="cell" x="24" y="218">0</text>
-<text class="cell" x="42" y="218">f</text>
-<text class="cell" x="51" y="218">i</text>
-<text class="cell" x="60" y="218">l</text>
-<text class="cell" x="69" y="218">e</text>
-<text class="cell" x="78" y="218">s</text>
-<text class="cell" x="87" y="218">,</text>
-<text class="cell" x="105" y="218">0</text>
-<text class="cell" x="123" y="218">B</text>
-<text class="cell" x="24" y="234">2</text>
-<text class="cell" x="33" y="234">0</text>
-<text class="cell" x="42" y="234">8</text>
-<text class="cell" x="51" y="234">0</text>
-<text class="cell" x="60" y="234">7</text>
-<text class="cell" x="69" y="234">6</text>
-<text class="cell" x="78" y="234">8</text>
-<text class="cell" x="96" y="234">f</text>
-<text class="cell" x="105" y="234">r</text>
-<text class="cell" x="114" y="234">e</text>
-<text class="cell" x="123" y="234">e</text>
-<text class="cell" x="24" y="250">A</text>
-<text class="cell" x="33" y="250">:</text>
-<text class="cell" x="42" y="250">W</text>
-<text class="cell" x="51" y="250">O</text>
-<text class="cell" x="60" y="250">R</text>
-<text class="cell" x="69" y="250">K</text>
+<text class="cell" x="24" y="218">A</text>
+<text class="cell" x="33" y="218">:</text>
+<text class="cell" x="42" y="218">W</text>
+<text class="cell" x="51" y="218">O</text>
+<text class="cell" x="60" y="218">R</text>
+<text class="cell" x="69" y="218">K</text>
+<text class="cell" x="78" y="218">&gt;</text>
+<text class="cell" x="87" y="218">d</text>
+<text class="cell" x="96" y="218">i</text>
+<text class="cell" x="105" y="218">r</text>
+<text class="cell" x="24" y="234">0</text>
+<text class="cell" x="42" y="234">f</text>
+<text class="cell" x="51" y="234">i</text>
+<text class="cell" x="60" y="234">l</text>
+<text class="cell" x="69" y="234">e</text>
+<text class="cell" x="78" y="234">s</text>
+<text class="cell" x="87" y="234">,</text>
+<text class="cell" x="105" y="234">0</text>
+<text class="cell" x="123" y="234">B</text>
+<text class="cell" x="24" y="250">2</text>
+<text class="cell" x="33" y="250">0</text>
+<text class="cell" x="42" y="250">8</text>
+<text class="cell" x="51" y="250">0</text>
+<text class="cell" x="60" y="250">7</text>
+<text class="cell" x="69" y="250">6</text>
+<text class="cell" x="78" y="250">8</text>
+<text class="cell" x="96" y="250">f</text>
+<text class="cell" x="105" y="250">r</text>
+<text class="cell" x="114" y="250">e</text>
+<text class="cell" x="123" y="250">e</text>
 <text class="cell" x="24" y="266">A</text>
 <text class="cell" x="33" y="266">:</text>
 <text class="cell" x="42" y="266">W</text>

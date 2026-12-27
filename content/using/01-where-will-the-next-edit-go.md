@@ -11,7 +11,7 @@ Under MON 3 a program lives at an address in memory. Under Tecos it lives in a n
 
 ## The prompt
 
-Put the starter card in and switch on. The startup screen names the Tecos version and mentions `HELP` and `CMDR`, two commands you will meet shortly. The last row holds the prompt:
+Put the starter card in and switch on. The startup screen names the Tecos version and mentions `HELP` and `CMDR`, two commands you will meet shortly. The second row shows the volumes on drives `B:` and `C:`. The third shows the available program memory and mentions `CD`, the command that lists volumes. The prompt appears on the last row.
 
 ```text
 A:WORK>
@@ -31,7 +31,7 @@ dir
 
 ![The WORK prompt before and after DIR on the 20 by 4 LCD.](/images/sessions/work-dir.svg)
 
-`WORK` holds no files. `B` stands for bytes, so there are 2,080,768 bytes free. The third row repeats the drive and volume that `dir` examined and the fourth row is a new prompt.
+`0 files, 0 B` means `WORK` is empty. The third row shows 2,080,768 bytes free and the fourth row is a new prompt.
 
 This raises a puzzle. `WORK` is empty, yet Tecos found something that knows how to list files. The commands you type must be stored somewhere else.
 
@@ -62,17 +62,11 @@ You can list a drive without moving to it. Give its letter after `dir`:
 dir c:
 ```
 
-The first files appear and the listing stops:
-
-```text
-STARTUP.CMD      128
-SHELL.COM       5120
-HELP.COM         512
-```
+The first screen lists `STARTUP.CMD`, `SHELL.COM`, `HELP.COM` and `VOL.COM`, with their sizes in bytes.
 
 A block blinks in the bottom-right corner of the LCD. This is the **pager**. A listing longer than the screen waits there so that you can read it. Press `Space` for the next screen and `Esc` to stop the listing. Press `Space` once now, then `Esc`.
 
-The pager can appear after a short listing too, when its last row still has to be shown. The key you press there only turns the page. Look for the blinking block before you type the next command.
+Wait for the prompt before typing another command. While the block is blinking, the pager takes the next key.
 
 Each name has two parts. `TED` in `TED.COM` is the name of the file and `COM` is its type. A `COM` file is a program, and you run it by typing its name alone.
 
@@ -107,10 +101,10 @@ Commander came from `C:` but opened on `A:`. The tool and the work have separate
 help
 ```
 
-Use `Up` and `Down` to move, `Enter` to open a topic and `Esc` to go back. Press `Esc` at the list to return to the prompt. You can also go straight to a topic by naming it, as in `help cd`.
+Press `Down` twice to select `CD Volumes`, then `Enter` to open it. Use `Down` to read the last line and `Up` to return to the top. Press `Esc` to return to the topic list and `Esc` again to return to the prompt. Try `help cd` to open the same topic directly. From there, `Esc` returns to the prompt.
 
 ## Exercise
 
-Move to `B:` and start Commander from there. Leave it with `Fn+0`. Before you type anything else, predict which volume a plain `dir` will list. Then run `dir` and read the third row.
+Move to `B:` and start Commander from there. Leave it with `Fn+0`. Before you type anything else, predict which volume a plain `dir` will list. Then run `dir` and check the prompt when the listing ends.
 
-You should see `B:STORE`, because leaving a program returns you to the drive you started it from. Type `a:` to go back to `A:WORK>` for the next chapter.
+You should see `B:STORE>`, because leaving a program returns you to the drive you started it from. Type `a:` to go back to `A:WORK>` for the next chapter.

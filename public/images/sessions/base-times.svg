@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="584" viewBox="0 0 408 584" role="img" aria-labelledby="title description">
-<title id="title">TIMES.BAS in BASE on LCD and VDP</title>
+<title id="title">TIMES.BAS in BASIC on LCD and VDP</title>
 <desc id="description">Tecos emulator.
-BASE on the LCD · 20 × 4 LCD.  TIMES.BAS
+BASIC on the LCD · 20 × 4 LCD.  TIMES.BAS
 10 REM TIMES.BAS, a
 20 REM Build it wit
 30 REM then type TI
 Cursor at row 2, column 1.
-BASE on the VDP · 40-column VDP.  TIMES.BAS F5 Run F9 Build ^Q
+BASIC on the VDP · 40-column VDP.  TIMES.BAS F5 Run F9 Build ^Q
 10 REM TIMES.BAS, a first BASIC program
-20 REM Build it with BASEC TIMES,
+20 REM Build it with BASC TIMES,
 30 REM then type TIMES to run it.
 40 PRINT "HELLO FROM BASIC ON Tecos."
 50 INPUT "WHAT IS YOUR NAME"; n$
@@ -46,7 +46,7 @@ Cursor at row 2, column 1.</desc>
   }
 </style>
 <rect class="paper" x="0" y="0" width="408" height="584"/>
-<text class="label" x="12" y="21">BASE on the LCD · 20 × 4 LCD</text>
+<text class="label" x="12" y="21">BASIC on the LCD · 20 × 4 LCD</text>
 <rect class="panel" x="12" y="29" width="204" height="88"/>
 <text class="cell" x="33" y="53">T</text>
 <text class="cell" x="42" y="53">I</text>
@@ -104,7 +104,7 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="159" y="101">e</text>
 <text class="cell" x="177" y="101">T</text>
 <text class="cell" x="186" y="101">I</text>
-<text class="label" x="12" y="150">BASE on the VDP · 40-column VDP</text>
+<text class="label" x="12" y="150">BASIC on the VDP · 40-column VDP</text>
 <rect class="panel" x="12" y="158" width="384" height="408"/>
 <text class="cell" x="33" y="182">T</text>
 <text class="cell" x="42" y="182">I</text>
@@ -182,14 +182,13 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="213" y="214">B</text>
 <text class="cell" x="222" y="214">A</text>
 <text class="cell" x="231" y="214">S</text>
-<text class="cell" x="240" y="214">E</text>
-<text class="cell" x="249" y="214">C</text>
-<text class="cell" x="267" y="214">T</text>
-<text class="cell" x="276" y="214">I</text>
-<text class="cell" x="285" y="214">M</text>
-<text class="cell" x="294" y="214">E</text>
-<text class="cell" x="303" y="214">S</text>
-<text class="cell" x="312" y="214">,</text>
+<text class="cell" x="240" y="214">C</text>
+<text class="cell" x="258" y="214">T</text>
+<text class="cell" x="267" y="214">I</text>
+<text class="cell" x="276" y="214">M</text>
+<text class="cell" x="285" y="214">E</text>
+<text class="cell" x="294" y="214">S</text>
+<text class="cell" x="303" y="214">,</text>
 <text class="cell" x="24" y="230">3</text>
 <text class="cell" x="33" y="230">0</text>
 <text class="cell" x="51" y="230">R</text>
