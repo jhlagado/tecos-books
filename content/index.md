@@ -22,7 +22,8 @@ For everyday tasks, try [At the Tecos prompt](shell/index.md),
 [Working in Commander](commander/index.md) or [Finding help](help/index.md).
 [Managing volumes with VOL](vol/index.md) includes a practice card exercise.
 To change and build a program, start with [Editing with TED](ted/index.md)
-and [Assembling with TAS](tas/index.md).
+and [Assembling with TAS](tas/index.md). For BASIC, try
+[building a command with BASC](basc/index.md).
 
 These manuals are first drafts. Some figures show earlier starter cards. The longer technical book and the original
 LIVE lessons describe earlier editions.

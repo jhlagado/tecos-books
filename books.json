@@ -57,6 +57,13 @@
     "description": "Turn Z80 source into runnable programs, trace bytes and labels and rebuild TAS on the machine."
   },
   {
+    "id": "basc",
+    "title": "From BASIC listing to Tecos command",
+    "label": "BASC",
+    "parent": "BASC",
+    "description": "Build a command, change the source and check which version runs before and after recompiling."
+  },
+  {
     "id": "live",
     "title": "Using LIVE",
     "label": "LIVE book",

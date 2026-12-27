@@ -1,0 +1,45 @@
+---
+title: Which version did I build?
+parent: BASC
+nav_order: 1
+nav_group: A command of your own
+---
+
+# 1. Which version did I build?
+
+Start with a new starter 128 card in [Workbench](https://workbench.tec-os.org/). Use the VDP console and a writable copy of the card with STORE on B: and SYSTEM on C:. Run `dir b:` and check that neither TRIAL.BAS nor TRIAL.COM appears. If either file already exists, choose another unused name and use it throughout.
+
+## The first build
+
+Type `basic` and enter this complete listing. It reads one side of a right triangle and prints the hypotenuse. The constant 9 is the square of the other side.
+
+```basic
+10 DEF FNH(X)=SQR(X^2+9)
+20 INPUT "SIDE";A
+30 PRINT FNH(A)
+```
+
+What answer do you expect if the side you enter is 4? Press `F5` to run the listing in the editor. At `SIDE?` type `4` and press `Enter`. The program adds 9 to 16 and takes the square root of 25. Check for 5, then press `Space` at `[Edit]` to return to the listing.
+
+Press `F9` and enter `b:trial.bas` as the filename. `F9` saves the listing as TRIAL.BAS and builds TRIAL.COM beside it. On the TEC-1G matrix keyboard, use `Fn+5` for `F5`, `Fn+9` for `F9` and `Fn+0` for `F10`.
+
+Wait for `COM WRITTEN`, then press `Space`. When the listing reappears, press `F10` to exit. If the build reports an error, fix it and build again before launching the command. At the Tecos prompt, type `dir b:` to check for the two files, then type `b:trial`. Enter 4 again and check for 5.
+
+## The saved source and the executable
+
+Open the saved listing with `basic b:trial.bas`. On line 10 press `Ctrl+Right` to reach the end. Press `Backspace` twice to remove `9)` and type `20)`. You’ve changed the calculation to the square root of the input squared plus 20.
+
+Press `Ctrl+S` to save, then `F10` to exit. Which answer do you expect now? Type `b:trial` and enter 4. The existing executable should still give 5 because `Ctrl+S` only updates TRIAL.BAS.
+
+Back at the prompt, compile the saved listing and, after the build succeeds, run the command again.
+
+```text
+basc b:trial
+b:trial
+```
+
+Enter 4. This time the answer should be 6, the square root of 36. The shell compiler reads TRIAL.BAS and replaces TRIAL.COM. The answer tells you which build ran.
+
+On starter 128, BASIC.COM, BASC.COM and BASC.RTL are on SYSTEM. BASC reads its runtime library from the drive it was loaded from and includes the routines the program needs in TRIAL.COM. Running this command requires neither TRIAL.BAS nor BASC.RTL.
+
+_Checked on the emulated TEC-1G with starter 128, VDP and matrix keyboard, 27 December 2026._

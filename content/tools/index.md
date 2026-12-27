@@ -17,6 +17,7 @@ place to keep files and C:SYSTEM holds the tools.
 | Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
 | Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [Using Tecos](../using/index.md) |
+| Compile a saved BASIC listing | `basc b:trial` | [Build TRIAL.COM](../basc/01-which-version-did-i-build.md) |
 | Open the LIVE example | `cd asm` then `live hello` | [Using LIVE](../live/index.md) |
 | List the volumes | `vol` | [Managing volumes with VOL](../vol/index.md) |
 | Pack the files on A into an archive on B | `zip b:work.zip a:` | `help zip` |
