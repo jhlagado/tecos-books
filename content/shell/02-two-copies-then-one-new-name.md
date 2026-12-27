@@ -7,6 +7,8 @@ nav_group: Files and volumes
 
 # 2. Two copies, then one new name
 
+<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+
 Two files on different volumes can have the same name and different contents. In this chapter you make such a pair, find out which is which, rename one of them and copy several files with a single command.
 
 Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC` from Chapter 1 and `STORE` on `B:`.
@@ -49,6 +51,8 @@ Hello again from Tecos.
 Screen: 20 by 4
 Back to the prompt.
 ```
+
+On the four-line LCD, watch the greeting as it appears. It wraps onto a second line. By the time the prompt returns, only `os.` is still visible.
 
 The program also writes `Hello from SAMPLE` straight onto the second row of the LCD, shows `123456` on the digits and beeps. That LCD row is replaced as the prompt returns.
 

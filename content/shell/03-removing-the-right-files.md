@@ -7,6 +7,8 @@ nav_group: Files and volumes
 
 # 3. Removing the right files
 
+<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+
 A deleted file can't be brought back, so the time to catch a mistake is before the key press that confirms it. In this chapter you delete one file, check a pattern before using it and clear the leftovers from `STORE`.
 
 Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
@@ -70,12 +72,15 @@ Use `dir` with the same pattern to see the names first. Suppose you want to clea
 dir b:samp*.*
 ```
 
+Check the four names on the first screen. Press `Space` to see the totals.
+
 ```text
 SAMPLE.TBG      2048
 SAMP2.ASM       4480
 SAMPLE.COM       384
 SAMPLE.ASM      4480
 4 files, 11392 B
+2031616 free
 ```
 
 The `.COM` file is the program `TAS` built and the `.TBG` file holds its symbols for a debugger. These four are the files you mean to delete. Bring the line back with `Up`, or type the new one:
@@ -86,7 +91,7 @@ del b:samp*.*
 
 `4 files on B:` agrees with the listing. The number and the drive both match, so press `Enter`. Tecos reports `4 deleted`.
 
-One question covers the whole pattern, and `Esc` cancels all of it. If a file can't be deleted, for instance because it is marked read-only, the command stops. It then reports how many files went and how many remain.
+One question covers the whole pattern, and `Esc` cancels all of it. If a file can't be deleted, for instance because it is marked read-only, the command stops. Suppose the second of three files is read-only. You’ll see `Delete failed`, `1 deleted` and `2 remain`. The first file is gone. The protected file and the third file are still there.
 
 ## Exercise
 

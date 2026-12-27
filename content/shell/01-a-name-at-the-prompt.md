@@ -7,6 +7,8 @@ nav_group: Files and volumes
 
 # 1. A name at the prompt
 
+<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+
 A command such as `ted sample.asm` contains two names, and Tecos looks for them in different places. This chapter shows where. You list drives and volumes, change what a drive holds and bring a working copy of `SAMPLE.ASM` to `WORK`.
 
 ## Files on a drive
@@ -18,15 +20,15 @@ dir
 dir c:
 ```
 
-`WORK` is empty. `C:` holds the `SYSTEM` volume with the tools, and its listing fills several screens. Each row is a file name and a size in bytes. The end of a full listing gives the number of files, their total size and the free space.
+`WORK` is empty. `C:` holds the `SYSTEM` volume with the tools, and its listing fills several screens. Press `Space` at each pause to see the next screen. Each row is a file name and a size in bytes. The end of a full listing gives the number of files, their total size and the free space.
 
-`dir /w c:` packs the names together and leaves out the sizes and the summary:
+`dir /w c:` packs the names together and leaves out the sizes and the summary. On the four-line LCD you’ll see five screens. Here’s the first.
 
 ```text
 STARTUP.CMD
 SHELL.COM HELP.COM
-VDP.SVC GLCD.SVC
-MON3.SVC TAS.COM
+HELP.TXT VOL.COM
+XFER.COM UNZIP.COM
 ```
 
 Use it when you only need to know whether a file is there. For one particular file, name it:
@@ -126,7 +128,9 @@ The rest of the line belongs to the program. TED reads `sample.asm` as a file on
 
 Quit TED with `Ctrl+Q`. TED has added `TED.SES` to `WORK`, a small file that records your place in the source.
 
-A drive letter on a command turns off the second search. `c:tas` runs the assembler from `C:`, which prints a reminder of how to use it because you gave no file. `b:tas` fails on a fresh card because STORE has no `TAS.COM`.
+A drive letter on a command turns off the second search. `c:tas` runs the assembler from `C:`, which prints a reminder of how to use it because you gave no file. If you run it now, you’ll also find a small diagnostic file called `TED.ERR` on `A:WORK`. A successful assembly on that drive clears it.
+
+`b:tas` fails on a fresh card because STORE has no `TAS.COM`.
 
 When the shell reports a missing name, check which name it gives you. Compare these commands.
 
@@ -135,7 +139,7 @@ nosuch
 type b:sample.asm
 ```
 
-The first names `NOSUCH` as the command it could not find. The second names `B:SAMPLE.ASM`. Here `TYPE` ran and could not open the file on drive B.
+The first names `NOSUCH` as the command it could not find. The second prints `B:SAMPLE.ASM` on one line and `Not found` on the next. Here `TYPE` ran and could not open the file on drive B.
 
 ## Exercise
 

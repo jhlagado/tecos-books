@@ -101,7 +101,7 @@ A question ignores keys pressed before it appeared. On the matrix keyboard, rele
 | `Script drive in use` | A script tried to change the volume it is running from |
 | `ASM is on A:` | The volume is on another drive |
 | `C: SYSTEM is fixed` | `C:` can't take another volume |
-| `NONE.ASM not found` | `TYPE` could not open `NONE.ASM` |
+| `B:SAMPLE.ASM` followed by `Not found` | `TYPE` could not open the named file on drive B |
 | `No matches` | `DIR /W`, `COPY`, `MOVE` or `DEL` found nothing |
 | `COPY source dest` | The command needs a file and a destination. With a pattern the destination must be a drive |
 | `MOVE source dest` | As for `COPY` |
