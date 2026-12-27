@@ -7,623 +7,326 @@ nav_group: "Reference"
 
 # Appendix B. The ROM table and hardware services
 
-<!-- Checked against Tecos c8683f8, ROM 7a3727a2, ABI 6.4. Unprefixed
-     citations are to that revision's files; explicit prefixes retain their
-     stated revisions. Console captures use node tools/capture.mjs; the
-     historical cost figures name their build. -->
+_Tecos 0.1, starter 128, ABI 6.14._
 
-A program can use the board's displays, keyboard and other hardware through
-Tecos services as well as the CP/M file and console calls. The ROM table at
-`C003h` identifies the interface, and `TEC_SVC`, a jump at `BF40h` in RAM,
-reaches 28 numbered services. Numbers 0, 2, 3 and 6 control hardware, 9–11
-manage volumes and 12 registers a display driver. Numbers 13–14 read the
-registry, 16 sets the shell hook and 17 gives a character's rows. Numbers
-18–21 parse a file name, page output, print a drive's prompt and translate a
-matrix key, and 22–25 and 27 drive the character LCD. Numbers 1, 4, 5, 7, 8,
-15 and 26 are retired. Graphics routines have a separate table in the PICO
-record.
+For ordinary file and console operations use the [BDOS functions](appendix-a-bdos-functions.md).
+For a BIOS operation call its jump in RAM. For a Tecos service check the ROM
+header first, put the selector in C and call `TEC_SVC`. To use a driver
+extension, find its table with `TN_FIND` and call the address stored at
+the required offset.
 
-Chapter 12 contains complete hardware programs. Chapter 24 explains the
-numbered dispatcher and Chapter 14 gives the resident-service and registry
-contracts.
+## The BIOS jump table
 
-Each entry below specifies inputs, results, status and a stack bound for
-the caller. A stack bound is an allowance to reserve, not a claim that every
-path reaches it.
+Cold boot copies 17 three-byte jumps to classic RAM. Warm boot leaves
+the jumps and any installed hooks in place. The word at `0001h` points
+to `WBOOT`. Subtract three to find the start of the table.
+
+| Address | Entry | Operation |
+| --- | --- | --- |
+| BF00h | BOOT | Cold start. Read the card layout and run startup. |
+| BF03h | WBOOT | Warm start. Return to the command processor. |
+| BF06h | CONST | A = FFh if input is ready, otherwise 0. |
+| BF09h | CONIN | Wait for a console character and return it in A. |
+| BF0Ch | CONOUT | Send C to the console. |
+| BF0Fh | LIST | Discard C. There is no list device. |
+| BF12h | PUNCH | Send C to the serial port. |
+| BF15h | READER | Wait for a raw serial byte in A. |
+| BF18h | HOME | Select track 0. BC becomes 0. |
+| BF1Bh | SELDSK | C = drive, 0 to 2. HL returns the disk parameter header or 0 on failure. Tecos ignores E. |
+| BF1Eh | SETTRK | BC = track. |
+| BF21h | SETSEC | BC = sector, 0 to 63. |
+| BF24h | SETDMA | BC = address of the 128-byte transfer buffer. |
+| BF27h | READ | Read one record into the buffer. |
+| BF2Ah | WRITE | Write one record from the buffer. C = 0 for data, 1 for a directory or 2 for the first record of a new allocation block. |
+| BF2Dh | LISTST | A = FFh. Test A itself. |
+| BF30h | SECTRAN | HL returns the logical sector in BC unchanged. Tecos ignores DE. |
+
+`READ` and `WRITE` check the track and sector at transfer time. The
+record number is 64 × track + sector. Both calls restore the incoming
+interrupt state and return A = 0 for success or 1 for failure. A successful
+data write can still be in the cache. A successful directory write has
+reached the card. Use BDOS 48 to flush pending writes.
 
 ## The ROM table
 
-The interface is ABI 6.4. Before calling `TEC_SVC`, a program compares the
-three bytes at `ABITAB` with `TNA` and `ABIMAJ` with exactly 6. A new major
-may renumber services. A new minor adds service numbers at the end, so code
-using the 6.0 calls runs on 6.4. A caller of a later addition also checks
-`ABIMIN`: the LCD operations need 6.1 and `TN_LSAV` needs 6.3.
-
 | Address | Bytes | Name | Contents |
 | --- | ---: | --- | --- |
-| `C003h` | 3 | `ABITAB` | The signature, `TNA` |
-| `C006h` | 1 | `ABIMAJ` | The major version, 6 |
-| `C007h` | 1 | `ABIMIN` | The minor version, 4 |
-| `C008h` | 3 | | The retired entry: returns `TN_EBAD` with carry |
-| `BF40h` | 3 | `TEC_SVC` | `JP` to the numbered services, in RAM |
+| C003h | 3 | ABITAB | ASCII `TNA` |
+| C006h | 1 | ABIMAJ | 6 |
+| C007h | 1 | ABIMIN | 14 decimal (0Eh) |
+| C008h | 3 | Retired entry | Returns `TN_EBAD` with carry set |
+| BF40h | 3 | TEC_SVC | Jump in classic RAM to the dispatcher |
 
-Boot writes `TEC_SVC` and points it at the dispatcher. It is not an array of
-fixed addresses for individual routines. A resident service may replace its
-destination word and forward the numbers it does not handle; boot and the
-release of a service's pages restore it. `ABIEND` is `C00Bh`, and the read-only data block
-follows the table.
+Check all three signature bytes, require major version 6 and check that
+the minor version covers the operation you need. For example, the
+following routine returns the console size in L and H on ABI 6.14 or
+later in the same major version. Carry means the interface is unavailable
+or the call failed. The addresses and selector come from `ABI.INC`.
+
+```asm
+getSize:
+  ld hl,ABITAB
+  ld a,(hl)
+  cp 'T'
+  jr nz,.absent
+  inc hl
+  ld a,(hl)
+  cp 'N'
+  jr nz,.absent
+  inc hl
+  ld a,(hl)
+  cp 'A'
+  jr nz,.absent
+  ld a,(ABIMAJ)
+  cp 6
+  jr nz,.absent
+  ld a,(ABIMIN)
+  cp 14
+  ret c
+  ld c,TN_INFO
+  jp TEC_SVC
+.absent:
+  scf
+  ret
+```
+
+A foreground hook changes only the destination word at `BF41h`. Save
+the old destination and pass unhandled calls to it. Boot and service
+page release restore the ROM destination.
 
 ## Calling a service
 
-C selects the number. B, DE and HL carry the documented arguments. A is never an
-input because selection uses it. Except for FIND and LIST, success returns A = 0
-with Z set and carry clear. Failure returns a nonzero status with carry set. What a
-refusal leaves changed depends on the service. MOUNT/UNMNT, for example, can have
-completed some prerequisite writes before refusing. Failed acknowledged data
-stays queued and previous physical writes are not undone,
-as their section explains.
+C selects the service. Arguments go in B, DE and HL. Ordinary status
+calls return A = 0, Z set and carry clear on success. On failure carry
+is set and A holds `TN_EBAD` (1, invalid or refused operation) or
+`TN_ENODV` (2, device or route unavailable). Check the individual
+results below, especially FIND, PARSE, PAGE and ASCII. A failure can
+leave changes in memory, in the cache or on the device.
 
-| Status | `abi.inc` | Meaning |
-| ---: | --- | --- |
-| 0 | | Success |
-| 1 | `TN_EBAD` | No such number, a retired number, an out-of-range argument or a rejected request |
-| 2 | `TN_ENODV` | The device isn't fitted or isn't the console |
+Allow for changes to AF, BC, DE and HL unless an entry says otherwise.
+Calls preserve the incoming interrupt state, IX, IY and the alternate
+registers. MOUNT and DESC may change IX and the alternates. RES load
+and unload may change IX, IY and the alternates.
 
-Hardware failures and an invalid service number set NZ as well as carry. Volume
-and driver failures leave Z undefined so their callers test carry or A.
-FIND/LIST use carry and return a generation in A on success.
+The stack column gives the published upper bound in bytes below the
+return address, including dispatch. A dash means there is no published
+bound here. A transient starts with 54 bytes free below its warm boot
+return address. Allow two bytes for each CALL and space for any hooks
+and drivers. Set up a private stack before using more space.
 
-SVTAB holds one word per number. The dispatcher enters that routine with B, DE
-and HL restored and the caller's return address next on the stack. A number from
-`TN_COUNT`, 28, upwards returns status 1 with B, DE and HL unchanged.
-Outer entry attempts
-queued work first and owns the existing return slot through `APIRTPC` and
-`HKAPIRET`; nested calls inherit it. GLYPH, PARSE and ASCII skip that step.
+An outer call can run housekeeping on a separate worker stack. Nested
+calls share the outer context. GLYPH, PARSE and ASCII bypass housekeeping.
+Use these calls in foreground code. Keep MOUNT, PAGE, PRMPT, RES, LINE
+and BLOCK outside BDOS. Never print from an interrupt handler.
 
-Each numbered service handler uses the caller's stack; the outer housekeeping
-worker temporarily uses its own. Calls preserve their incoming interrupt state.
-IX, IY and the alternate registers are preserved except that MOUNT, UNMNT and
-DESC may change IX and the alternates. Treat registers not documented as
-results as destroyed.
+| C | Service | Arguments and result | Stack |
+| ---: | --- | --- | ---: |
+| 0 | TN_INFO | B = device flags, DE = ROM version, L = columns and H = rows. Serial gives zero for both dimensions. | 6 |
+| 2 | TN_LCD | B = row 0 to 3, HL points to 20 bytes. Writes all 20 including zeros and advances HL by 20. Keeps C, changes AF, B and DE. | 10 |
+| 3 | TN_VIDEO | B = 1 to claim the VDP or 0 to release it. An absent VDP gives TN_ENODV. | 12 |
+| 6 | TN_KEYS | HL points to eight writable bytes. Each set bit means a key is down. Advances HL by eight and changes AF and BC. | 4 |
+| 9 | TN_MOUNT | B = drive, E = container index. Replace the volume on A or B. | 24 |
+| 11 | TN_DESC | E = container index, HL points to a 32-byte buffer. Byte 14 gives the current drive or FFh if unmounted. | 24 |
+| 12 | TN_DRVR | B = 1 for CRT or 3 for UC1, HL points to the console table. Installation returns HL pointing to the shared row buffer. HL = 0 removes the table. | 4 |
+| 13 | TN_FIND | DE points to eight space-padded name bytes, B = minimum version. Carry clear gives the table in HL and removal generation in A. Carry set means no match. | 8 |
+| 17 | TN_GLYPH | B = character, HL points to eight writable bytes. Returns eight rows, top first. Advances HL by eight and keeps DE. | 4 |
+| 18 | TN_PARSE | HL points to a filename, DE to a 36-byte FCB. HL stops at the delimiter. Carry means a bad name or drive. Keeps C. | 10 |
+| 19 | TN_PAGE | Send E through the pager. Carry means stop listing. | — |
+| 20 | TN_PRMPT | E = drive number. Print the drive and volume label, for example `A:WORK`. | — |
+| 21 | TN_ASCII | E = matrix row × 8 + bit, D = 0 or 1 for Shift. Carry clear gives printable ASCII in A and changes D. Other input gives TN_EBAD. | 2 |
+| 22 | TN_LCMD | B = LCD command. Zero and function-set commands 20h to 3Fh are refused. | — |
+| 23 | TN_LWAIT | Wait for the LCD to become ready. | — |
+| 24 | TN_LBYTE | Write raw byte B at the current LCD address. | — |
+| 25 | TN_LSTR | HL points to a zero-terminated string. HL stops at the terminator or the first unsent byte. | — |
+| 27 | TN_LSAV | HL points to 81 bytes. B = 0 to save or 1 to restore. Advances HL by 81 on success, keeps DE and uses BC as scratch. | — |
+| 29 | TN_RES | B = 0 to load, 1 to unload or 2 to query. HL returns the current top and B the removal generation. | — |
+| 30 | TN_FRESH | Suppress the new row before the next prompt once. Keeps BC, DE and HL. | 6 |
+| 31 | TN_ROW | HL points to B cells. D = row, E = column. B = 0 positions the cursor. Changes AF, BC, DE and HL. | — |
+| 32 | TN_LINE | Begin a new output row. On the LCD stay at column zero if the row is already blank. Changes AF, BC, DE and HL. | — |
+| 33 | TN_UC1 | B = 1 for the ROM LCD or 0 for the GLCD driver. Select UC1 at the next output. Changes AF, BC and HL. | — |
+| 34 | TN_BLOCK | B = 0 to read or 1 to write. DE points to a four-byte little-endian absolute block number, HL to 512 bytes in classic RAM. | 24 |
 
-| `C` | Name | `abi.inc` | Takes | Stack bound |
-| ---: | --- | --- | --- | ---: |
-| 0 | `INFO` | `TN_INFO` | nothing | 6 |
-| 1 | | | retired: `DigScan` in `DIGTONE.INC` | |
-| 2 | `LCD` | `TN_LCD` | `B` = row, `HL` → 20 characters | 10 |
-| 3 | `VIDEO` | `TN_VIDEO` | `B` = 1 claim, 0 release | 12 |
-| 4 | | | retired: `PlayTone` in `DIGTONE.INC` | |
-| 5 | | | retired: a program reads the joystick | |
-| 6 | `KEYS` | `TN_KEYS` | `HL` → 8 bytes | 4 |
-| 7 | | | retired: the console's `ESC [ r; c H` | |
-| 8 | | | retired: `RtcClock` in `RTC.INC` | |
-| 9 | `MOUNT` | `TN_MOUNT` | `B` = drive, `E` = container index | 24 |
-| 10 | `UNMNT` | `TN_UNMNT` | `B` = drive | 24 |
-| 11 | `DESC` | `TN_DESC` | `E` = container index, `HL` → 32 bytes | 24 |
-| 12 | `DRVR` | `TN_DRVR` | `B` = 3 `UC1:`, `HL` = a driver's table | 4 |
-| 13 | `FIND` | `TN_FIND` | `DE` → a record's name, `B` = the least version | 8 |
-| 14 | `LIST` | `TN_LIST` | `B` = an index | 8 |
-| 15 | `FONT` | `TN_FONT` | retired: returns status 1 | 4 |
-| 16 | `SHELL` | `TN_SHELL` | `HL` = a shell's table or 0 | 4 |
-| 17 | `GLYPH` | `TN_GLYPH` | `B` = character, `HL` → 8 bytes | 4 |
-| 18 | `PARSE` | `TN_PARSE` | `HL` → a name, `DE` → a 36-byte FCB | 10 |
-| 19 | `PAGE` | `TN_PAGE` | `E` = a byte to print | |
-| 20 | `PRMPT` | `TN_PRMPT` | `E` = a drive | |
-| 21 | `ASCII` | `TN_ASCII` | `E` = a matrix key, `D` = Shift | 2 |
-| 22 | `LCMD` | `TN_LCMD` | `B` = an LCD command | |
-| 23 | `LWAIT` | `TN_LWAIT` | nothing | |
-| 24 | `LBYTE` | `TN_LBYTE` | `B` = a byte | |
-| 25 | `LSTR` | `TN_LSTR` | `HL` → a zero-ended string | |
-| 26 | | | retired: `FILEREC.INC` | |
-| 27 | `LSAV` | `TN_LSAV` | `B` = 0 save, 1 restore, `HL` → 81 bytes | |
+### Compatibility
 
-The names and bounds are defined in `src/abi.inc`; a blank bound is one the
-file does not state. The build's ABI check verifies the fixed table bytes,
-code locations of service entries and INFO's bits. Passing that check does
-not prove every routine's contract. Media generation publishes the include as
-`dist/abi.inc`.
-
-### Costs and depths
-
-A caller needs room for both its own saved state and the service call.
-The stack bounds in the table count bytes below the service's return
-address, including dispatcher use. The dispatcher removes its temporary
-pushes before entering the routine, so the two depths are not added
-together. The caller must also allow for its return word, saved registers
-and nested calls.
-
-The historical `57a8c38` cost figures, taken from the JP at the old entry to
-the final RET, were: an invalid number 58 T-states, INFO 234, LCD 4,905 and
-KEYS 571, with a VIDEO claim 1,210 and releases from 147,212 to 217,348 by
-console. They do not price current outer entry maintenance. A CALL adds 17
-T-states. No cost is recorded here for the other services.
-
-## The hardware services
-
-Ordinary outer service entry may service queued data and report its state
-before a handler checks arguments. The contracts below describe the requested
-operation; entry maintenance preserves its functional result.
-
-The hardware calls run without the BDOS. Their implementation in
-`src/services.asm` can still change resident state. VCLAIM holds the PICO
-claim flag. LCD can clear CONDEV's ROM-word bit and VIDEO release can reset
-the selected console's row and column. These fields belong to the resident
-workspace, not the transient program.
-
-### 0 INFO
-
-Returns B = device bits, DE = ROM product version, L = console columns and H =
-console rows. Serial dimensions are both zero. Status is always 0. Stack bound:
-6 bytes. D is the version's major and E its minor so `0001h` means product
-version 0.1 rather than ABI 6.4.
-
-| Bit | Value | `abi.inc` | Set when |
-| ---: | ---: | --- | --- |
-| 0 | `01h` | `HWBMTX` | The matrix keyboard is enabled |
-| 1 | `02h` | `HWBPICO` | A PICO9918 answered at cold boot |
-| 2 | `04h` | `HWBGLCD` | `GLCD.SVC` is in |
-| 3 | `08h` | `HWBRTC` | Never: reserved, once the clock's cold-boot probe |
-| 4 | `10h` | `HWBCLM` | The PICO9918 is claimed |
-| 7 | `80h` | `HWBWRD` | The ROM's word `GLCD?` is on LCD row 3 |
-
-B combines CONDEV with VCLAIM. INFO reads stored state and makes no device
-access. A program that needs the clock calls `RtcClock`, which probes it.
-
-### 2 LCD
-
-Takes B = row 0–3 and HL pointing to exactly 20 characters for the 20 × 4 LCD.
-Status is 0 on success or 1 for a row above 3, rejected before a write. Stack
-bound: 10 bytes.
-
-Writing row 3 clears HWBWRD. A later GLCD.SVC installation therefore preserves
-the program's replacement text instead of blanking it as the ROM's `GLCD?`
-message.
-
-### 3 VIDEO
-
-Takes B = 1 to claim the PICO9918 or 0 to release it. Another B returns status 1
-before any device test or claim change. For valid modes, status 2 means no
-PICO9918 answered at cold boot. Success returns 0. Stack bound: 12 bytes.
-
-A claim removes the selected PICO console's cursor and stores HWBCLM in VCLAIM.
-While claimed, PICO console output is discarded and its cursor and page-flip
-paths do not draw on the chip. The program can use its registers and video
-memory (VRAM) through the graphics entries or ports.
-
-Release with no claim returns status 0 without restoring anything. Otherwise it
-clears VCLAIM and calls the ROM PICO console's restore routine when that console
-started at cold boot. Mode, font and displayed page are restored. If PICO is
-selected, release also clears its screen and homes its cursor. With the
-Matrix switch disabled the ROM console did not start so release leaves the chip's
-programmed state alone. Warm boot first writes 80h to its register 1, blanking it,
-and releases an active claim before rebuilding page zero.
-
-### 6 KEYS
-
-Takes HL pointing to eight bytes and stores matrix rows 0–7, with a 1 for each
-pressed switch. Status is always 0. Stack bound: 4 bytes.
-
-Each input reads port `FEh` with one low bit in the high address byte, from
-`FEh` for row 0 to `7Fh` for row 7. KEYS does not test keyboard presence. INFO's
-HWBMTX bit reports whether the matrix keyboard is enabled.
-
-### The retired hardware numbers
-
-Numbers 1, 4, 5, 7 and 8 were the digits, the speaker, the joystick,
-positioned text and the clock. ABI 6.2 retired them, and each returns
-`TN_EBAD` with carry. The digits, speaker and clock are now routines a program
-assembles in from the include files on the card's ASM volume; the joystick is
-one port read, and positioned text is the console's.
-
-`DigScan`, in `DIGTONE.INC`, takes HL pointing to six segment patterns,
-leftmost first, scans once and advances HL by six. For each digit it writes
-the pattern to port `02h` and selects the digit through port `01h`, from bit
-5 for the leftmost to bit 0 for the rightmost. Bit 6 remains high for serial
-idle. The lit interval is 3,348 T-states, about 0.84 ms at 4 MHz, including
-3,323 T-states for a DJNZ count of 256. It turns the digit off after its
-interval and all six are off on return. These figures are counted from the
-instructions, not a physical brightness or refresh measurement.
-
-`PlayTone`, in `DIGTONE.INC`, takes B = delay count and DE = half-cycle count.
-It drives port `01h` bit 7 while holding bit 6 high and returns A = 0 with
-carry clear. Ordinary toggle spacing is 16 × B + 51 T-states, with B = 0
-meaning 256. DE = 0 returns immediately before writing the port. A nonempty
-tone ends with the speaker off.
-
-| Instructions | T-states |
-| --- | ---: |
-| `XOR $80`, `OUT (DGT_PORT),A`, `LD C,B` | 22 |
-| `DEC C`, `JR NZ` for `B` rounds, the last not taken | 16 × `B` − 5 |
-| `DEC DE`, `LD C,A`, `LD A,D`, `OR E`, `LD A,C` | 22 |
-| `JR NZ`, taken | 12 |
-
-The last half cycle is five T-states shorter between its bounding writes. At 4
-MHz the ordinary half period gives these calculated frequencies, not
-measurements of a physical oscillator:
-
-| `B` | T-states a half cycle | Frequency |
-| ---: | ---: | ---: |
-| 1 | 67 | 29,851 Hz |
-| 10 | 211 | 9,479 Hz |
-| 100 | 1,651 | 1,211 Hz |
-| 120 | 1,971 | 1,015 Hz |
-| 255 | 4,131 | 484 Hz |
-| 0 | 4,147 | 482 Hz |
-
-The joystick is read at port `FEh` with BC = `F7FEh`; complementing the byte
-gives a 1 for each active line, as the old JOY did. That address also selects
-matrix row 3. A pressed switch there can appear as a joystick bit and a
-joystick line can appear as a matrix key. The retired diagnostics ROM labelled
-the bits after MON-3 as `01h` up, `02h` down, `04h` left, `08h` right, `10h`
-fire 2, `20h` pin 9, `40h` fire 1 and `80h` fire 3. Those physical labels
-remain unconfirmed.
-
-Positioned text goes through the console: `ESC [ r; c H` moves the cursor to
-row r and column c, counted from 1, and `ESC [ 7 m` and `ESC [ 0 m` turn
-reverse video on and off. Chapter 17 lists the sequences.
-
-`RtcClock`, in `RTC.INC`, takes B = 0 to read the DS1302 into seven bytes at HL
-or B = 1 to set it from them, and advances HL by seven. Another B returns
-status 1 with carry before clock access. Each valid call probes the clock and
-returns status 2 with carry if it does not answer, before touching the buffer.
-Success returns 0. The seven bytes are BCD seconds, minutes, hours, date,
-month, weekday and year. Setting first disables write protection and then
-writes `80h` as the final control byte to enable it again. There is no BCD
-validation or rollback.
-
-## The volume services
-
-Numbers 9–11 use `src/volsvc.asm`. Drives count from 0 for A. Each returns A = 0
-with carry clear or TN_EBAD with carry. Z is undefined on failure. All three have
-a 24-byte source stack bound and may change IX and the alternate registers.
-Appendix E defines the 32-byte descriptor.
-
-| Condition | Rejected by |
+| ABI | Operations to check |
 | --- | --- |
-| An index past the table or an unreadable descriptor block | MOUNT, DESC |
-| A drive past D | MOUNT, UNMNT |
-| A volume already on any drive, including the requested drive | MOUNT |
-| A missing slot or one too small for the volume | MOUNT |
-| An attempt to leave drive A empty | UNMNT |
-| A failed cache flush | MOUNT, UNMNT |
-
-A failed flush leaves the drive mapping unchanged. It may already have written
-other dirty blocks. Each line whose write failed is kept dirty for the next
-flush, so a rejected operation leaves the cache's changes in place
-.
-
-A format 1.0 card reserves slots only for drives mounted at cold boot. A format
-1.1 card reserves a slot for each requested drive, mounted or not, that fits any
-volume on the card: 256 bytes when the card has a G8M volume, otherwise 64. A
-later mount must fit that reservation.
-
-MOUNT and UNMNT flush the card's dirty cache lines before changing a drive. They
-reset that drive through BDOS function 37 on the BDOS's own stack so its next
-access logs it in from the directory. When MOUNT changes the default drive it
-also selects it again through function 14, making functions 27 and 31 report the
-new volume immediately. They must be called from outside an active BDOS call.
-DESC makes no such BDOS call. The
-shell's `CD` uses MOUNT and DESC: it walks the card's descriptors with DESC
-and mounts by index.
-The starter recipe supplies no separate `MOUNT.COM` utility.
-
-### 9 MOUNT
-
-Takes B = drive 0–3 and E = container index. It mounts that volume in place of
-any volume on the selected drive. Status is 0 or TN_EBAD. Stack bound: 24 bytes.
-A volume already mounted anywhere is refused, including on the same drive.
-
-### 10 UNMNT
-
-Takes B = drive 1–3 and removes its mount. Drive A cannot be emptied. Status is
-0 or TN_EBAD. Stack bound: 24 bytes.
-
-### 11 DESC
-
-Takes E = container index and HL pointing to 32 destination bytes. It copies the
-descriptor and sets byte 14 to the drive on which the volume is currently
-mounted or `FFh` for none. Status is 0 or TN_EBAD. Stack bound: 24 bytes
-.
-
-## A display driver's table
-
-### 12 DRVR
-
-Takes B = 3 for UC1: and HL pointing to its driver table. Success returns A = 0,
-carry clear and HL = LINEBUF for the row read/write routines. HL = 0 instead
-drops UC1:'s table and returns A = 0 with carry clear and HL destroyed. Stack
-bound: 4 bytes.
-
-For an installation, TN_EBAD with carry means B is not 3, a UC1: table is already
-installed or the Matrix switch is disabled. TN_ENODV means a STARTUP.CMD line
-offered the table while the CON: field was CRT:. A drop with B = 3 is accepted
-before those installation checks. B = 1 is always refused because CRT:'s table
-belongs to the ROM. Failed calls leave the table unchanged and Z undefined.
-
-The table is eight words. Its first six are routines in this order: put, get,
-clear to end of line, restore, read row and write row. The seventh handles page
-functions and only CRT: calls it so the GLCD table uses 0. The last word stores
-columns then rows as bytes.
-GLCD.SVC installs from INIT and drops from REMOVE.
-
-Dropping the selected mode's table causes the next console call to choose its
-console again. Another selected mode and its screen are preserved.
-
-## The registry
-
-FIND and LIST locate tables published by installed services. Their handlers read
-records without themselves calling BDOS or BIOS and use the caller's stack within an
-eight-byte bound. Each 13-byte record contains a link word, an eight-byte
-name, a version byte and a table address
-.
-
-FIND examines at most 256 records. LIST's byte index selects 0–255. The loader
-admits at most 256 records in total and at most 255 from one new service,
-validating their locations before linking the chain
-. Both return the eight-bit SVCGEN on success.
-Successful removal increments it and can wrap it from 255 to 0
-. Chapter 14 explains pointer lifetime and
-generation checks.
-
-### 13 FIND
-
-Takes DE pointing to an eight-byte space-padded name and B = minimum version. It
-returns the newest matching record whose version is at least B, with carry
-clear, HL = table address and A = generation. Carry set means none. Stack bound:
-8 bytes.
-
-### 14 LIST
-
-Takes B = index from 0, newest first. It returns carry clear, HL = record
-address and A = generation or carry set past the end. Stack bound: 8 bytes.
-
-## The PICO record
-
-When the ROM PICO console starts at cold boot it publishes the permanent
-registry tail `PICO`, version 4, in PIBLK. UNLOAD removes resident owners rather
-than that tail. In the historical `57a8c38` starter layout, Chapter 14's retained RECS run
-found the table at `BBC4h`; on Tecos c8683f8's starter card it is at `BB32h`. That is a layout
-coordinate, not a fixed ABI address. Programs obtain the table through FIND. Its
-first eight words are the display table described under DRVR, followed by five
-entry words:
-
-| Offset | `abi.inc` | Takes | Effect |
-| ---: | --- | --- | --- |
-| 16 | `PICOREG` | `B` = register, `A` = value | Writes the register |
-| 18 | `PICOFIL` | `HL` = VRAM address, `DE` = count, `A` = value | Fills VRAM |
-| 20 | `PICOWR` | `HL` = VRAM address, `DE` = source, `BC` = count | Copies RAM to VRAM |
-| 22 | `PICORD` | `HL` = VRAM address, `DE` = destination, `BC` = count | Copies VRAM to RAM |
-| 24 | `PICOWID` | `A` = 80, 40 or 32 | Sets the console's width to `A` |
-
-The first four entries require the caller to hold VIDEO's claim. They perform no
-claim or argument validation and may change AF, BC, DE and HL. Zero count
-transfers no data bytes, though the address-setup routine still writes the
-control port.
-
-PICOWID was added in record version 3 and is the entry used by CON PICO 40. It
-requires an unclaimed chip. Any other width or an active claim returns carry
-with no width change. Success changes the saved width and marks selected CRT:
-for reselection so the next console call clears its screen at that width.
-
-Debugger offsets from the table are PICOVRB = 36 for the record version, PICOTPD
-= 41 for the drawn page and PICOTPS = 42 for the shown page.
-These are state bytes rather than routine entries.
-
-Version 4 adds no entry and keeps these offsets. It reserves VRAM
-`3000h–37FFh` from console writes at every width, though those pixels need not
-survive a width change. While the caller holds the claim, a PICOREG write to
-register 1 records its interrupt-enable bit. Mode restoration and release keep
-that bit and warm boot clears it. Writes made directly to the ports are not
-recorded. A client that needs only the width can still accept version 3.
-
-VTEST finds a version-2-or-later PICO
-record, claims the chip, writes four bytes to VRAM, reads them back, releases it
-and prints the buffer. Its ENTRY helper reads a word pointer, unlike COUNT's JP
-entry in Chapter 14. EX (SP),HL followed by RET enters that routine with HL
-restored. Chapter 24 explains the same dispatch technique. HWLIB.ASM comes from
-Chapter 12. The program performs no removal so it does not recheck the saved
-table's generation before these calls.
-
-```asm
-; VTEST: write four bytes to the PICO9918's VRAM and read them back through
-; the graphics entries of the ROM's PICO9918 console.
-BDOS	EQU	$0005
-VRAM	EQU	$3000		; an address the text modes leave alone
-%INCLUDE "ABI.INC"
-
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	DE,NAME		; the record's eight-byte name
-	LD	B,2		; version 2 has the graphics entries
-	LD	C,TN_FIND	; the registry's find
-	CALL	TEC_SVC
-	LD	DE,NONE
-	JP	C,SAY		; carry: no such record, so print and end
-	LD	(TABLE),HL	; good until this program exits
-	LD	B,1		; claim the PICO9918
-	LD	C,TN_VIDEO
-	CALL	TEC_SVC
-	LD	HL,VRAM		; PICOWR: BC bytes from DE to VRAM at HL
-	LD	DE,DATA		; the bytes to write
-	LD	BC,4
-	LD	A,PICOWR	; the entry's offset in the table
-	CALL	ENTRY
-	LD	HL,VRAM		; PICORD: BC bytes from VRAM at HL to DE
-	LD	DE,BACK		; where to put them
-	LD	BC,4
-	LD	A,PICORD	; the entry's offset in the table
-	CALL	ENTRY
-	LD	B,0		; give it back: the console's screen returns
-	LD	C,TN_VIDEO
-	CALL	TEC_SVC
-	LD	DE,BACK		; the four bytes, as text
-	JP	SAY		; prints and ends the program
-
-; Run the table's entry at offset A, with its arguments in BC, DE and HL.
-; Changes what the entry changes.
-ENTRY:	PUSH	HL		; the entry's HL
-	PUSH	DE		; and its DE
-	LD	E,A		; DE = the offset
-	LD	D,0
-	LD	HL,(TABLE)
-	ADD	HL,DE		; HL = the entry's word
-	LD	E,(HL)
-	INC	HL
-	LD	D,(HL)
-	EX	DE,HL		; HL = the routine
-	POP	DE		; the entry's DE back
-	EX	(SP),HL		; the routine goes on the stack, HL comes back
-	RET			; a jump to it, with HL free
-
-TABLE:	DW	0		; the table, once found
-NAME:	DB	"PICO    "	; the record to find
-NONE:	DB	"no PICO "	; printed when there is no record
-	DB	"record"
-	DB	13,10,"$"
-DATA:	DB	"VRAM"		; the four bytes to write
-BACK:	DB	"????"		; PICORD fills these four
-	DB	13,10,"$"
-%INCLUDE "HWLIB.ASM"
-```
-
-The following host-model run writes and reads back VRAM through the ROM
-console's PICO record. It is not a physical-board result. Its preparation
-is Chapter 14's `svc.img`, which holds ABI.INC and HWLIB.ASM, with VTEST's
-source beside them:
-
-```sh
-node tools/tecvol.mjs put svc.img B vtest.asm --text
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img --board pico B: 'TAS VTEST' VTEST. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS VTEST
-VTEST.COM written
-
-B:WORK>VTEST
-VRAM
-
-B:WORK>
-```
-
-Without a started ROM PICO console there is no PICO record. The existing program
-then takes its `no PICO record` branch, including on serial-only configuration
-or a PICO board with the Matrix switch disabled. A program using such a chip
-directly still claims it before writing its ports.
-
-## The font
-
-### 15 FONT
-
-Retired at ABI 5.2. The ROM's font is packed and has no eight-byte table to
-point at, so FONT returns `TN_EBAD`, status 1, with carry and HL unchanged. It
-was added in ABI 5.1 and returned the table's address.
-A program that
-draws text uses GLYPH, service 17.
-
-The selected font is TEC Compact from `format/font5x7.txt`, 96 characters
-from `20h`. The source package checks the selected font and retained notices.
-The retained sources and
-modifications are recorded in `format/FONT-NOTICES.txt`. The original Tecos
-bitmap's upstream authorship remains unresolved.
-
-## The shell hook
-
-### 16 SHELL
-
-`TN_SHELL` sets the shell hook. HL is a shell's table, its one word `LINE`, or
-0 to give the prompt back to the ROM's command processor. Before ABI 5.6, when
-the ROM took the pager and history, the table had four words, `LINE`, `PAGE`,
-`HREC` and `HSTORE`; the ROM still reads only the first. A table must lie in a resident's pages, at or above
-`PZTOP`'s page and below the stub's page, and must not cross a page, so L is
-at most `F8h`. Any other nonzero HL returns `TN_EBAD`, status 1, with carry and
-the hook unchanged. Otherwise it returns HL = the table it replaced, 0 for
-none, with A = 0 and carry clear. BC, IX and IY are kept and DE changes. It
-makes no BDOS call. Chapter 21 describes the hook's use, and
-`SHELL.SVC` is its one caller on the starter card.
-
-### 17 GLYPH
-
-`TN_GLYPH` gives one character's rows. B is the character and HL points to
-eight writable bytes. GLYPH writes the rows, top first, with the five pixels
-in bits 7–3, and returns HL advanced by eight, A = 0 and carry clear. Bit 7
-of B complements all eight rows, for inverse text. Codes whose low seven bits
-are below `20h` give a space. DE is kept and BC changes. Stack bound: 4 bytes.
-
-GLYPH is never a housekeeping point. The dispatcher sends service 17 to the
-glyph routine before any maintenance, so a driver drawing at depth 0 is not
-interrupted by the worker printing a notice through that same driver.
-It is a foreground call: an interrupt or NMI
-handler must not use it.
-
-The ROM holds the font packed, four bytes a glyph with two rows a byte and
-the upper row in the high nibble: 384 bytes at `FONT`. The four glyphs that
-light a fifth column, `#`, `$`, `+` and `7Fh`, are listed with those rows in
-the eight-byte `FONTW` table. The PICO
-console's pattern load and `GLCD.SVC` both take their glyphs through this
-routine. ABI 5.1
-and earlier have no service 17 and return status 1, so this GLCD driver
-refuses to install there.
-
-## Names, pages and keys
-
-### 18 PARSE
-
-`TN_PARSE` is the CCP's name parser. HL points to a name, as `d:NAME.TYP`, and
-DE to a 36-byte FCB, whose drive, name, type and the rest are cleared first; a
-`*` fills its field with `?`. Carry means a bad name or drive. It returns HL at
-the delimiter: a zero, a space, `=` or a byte a name cannot hold. AF, B and DE
-change; C keeps the number. It reads and writes memory only and is never a
-housekeeping point. Added at ABI 5.4. Stack bound: 10 bytes.
-
-### 19 PAGE and 20 PRMPT
-
-`TN_PAGE` prints E through the ROM's pager, as `TYPE` and `DIR` use it: it
-keeps the row and column and shows `[more]` one row short of a full screen.
-Carry means the listing stopped, and `^C` also drops the rest of the command
-line. Each prompt starts a page. `TN_PRMPT` prints drive E as `d:NAME`, its
-volume label from the resident table, which cold boot, mount and unmount
-update; it changes all registers. Both print through the BDOS's console calls
-and were added at ABI 5.6.
-
-### 21 ASCII
-
-`TN_ASCII` takes E = a decoded matrix key, row × 8 + bit, and D = Shift, 0 or 1.
-It returns printable ASCII in A with carry clear, or `TN_EBAD` with carry for
-another key. It follows the console's Caps Lock rules without scanning the
-keyboard or touching pending console input, so a program handles control keys
-and shortcuts before calling it. Stack bound: 2 bytes. Added at ABI minor 7 of
-the 5 series.
-
-## The character LCD's operations
-
-Numbers 22–25 were added at ABI 6.1 and 27 at 6.3. They keep BC and DE, and a
-busy timeout returns `TN_EBAD` with carry with the selected byte not sent.
-
-| C | Name | Takes | Does |
-| ---: | --- | --- | --- |
-| 22 | `TN_LCMD` | `B` = a controller command | Sends it. Zero and function-set commands, `20h`–`3Fh`, are refused so the controller stays connected to the bus |
-| 23 | `TN_LWAIT` | nothing | Waits until the controller is ready |
-| 24 | `TN_LBYTE` | `B` = a byte | Writes it raw at the current address |
-| 25 | `TN_LSTR` | `HL` → a zero-ended string | Writes it; HL returns at the terminator, or at the first byte not sent after a timeout |
-| 27 | `TN_LSAV` | `B` = 0 or 1, `HL` → 81 bytes | B = 0 saves the four 20-byte rows and the address, then leaves incrementing writes, the display on, the cursor off and no shift. B = 1 writes them back and restores the entry mode, display control and shift that `TN_LCMD` and the ROM last set |
-
-A string may have sent earlier characters when a later write times out. The ROM
-records the entry mode, display control and shift as commands pass through
-`TN_LCMD` and its own set-up; a program that writes the command port directly
-is not tracked. TBUG uses `TN_LSAV` around a stop.
-
-Number 26, one-record file I/O at ABI 6.2 and 6.3, is retired at 6.4: it is
-library code over the BDOS. A program assembles in `FILEREC.INC` from the ASM
-volume, which takes the same registers and modes and leaves the error mode 0
-and the DMA `0080h`.
+| 6.4 | Already includes INFO, LCD, VIDEO, KEYS, MOUNT, DESC, DRVR, FIND, GLYPH, PARSE, PAGE, PRMPT, ASCII and the LCD calls 22–25 and 27 |
+| 6.6 | Current display routing, DRVR for UC1 and LCD console loan |
+| 6.7 | INFO bit 7 always clear |
+| 6.8 | RES |
+| 6.9 | FRESH |
+| 6.11 | ROW with a non-zero count |
+| 6.12 | ROW with a zero count |
+| 6.13 | LINE and UC1 |
+| 6.14 | BLOCK |
+
+The following selectors and all numbers from 35 to 255 return
+`TN_EBAD` with NZ and carry set. BC, DE and HL stay unchanged.
+
+| Retired in | Selectors | What to use now |
+| --- | --- | --- |
+| 6.2 | 1 digits, 4 tone, 5 joystick, 7 cursor, 8 clock, 15 FONT | `DIGTONE.INC`, direct joystick input, console cursor positioning, `RTC.INC` and GLYPH |
+| 6.4 | 26 file record | `FILEREC.INC` |
+| 6.10 | 10 UNMNT, 14 LIST, 16 SHELL, 28 SCRPT | Replace a volume with MOUNT and look up a record with FIND. The shell manages its own prompt and scripts. |
+
+## Displays and input
+
+Read B after INFO to distinguish a fitted display from the one in use.
+
+| Bit | Meaning when set |
+| ---: | --- |
+| 0 | Matrix keyboard enabled |
+| 1 | VDP detected at cold boot |
+| 2 | GLCD console |
+| 3 | Character LCD console |
+| 4 | VDP claimed |
+| 5 | LCD selected by `CON LCD` |
+| 6 | VDP console |
+| 7 | Always clear |
+
+At most one of bits 2, 3 and 6 is set. All three clear means serial.
+A VDP claim suppresses console drawing on the VDP. UC1 output continues.
+Release a held claim when you finish. The driver restores its display
+mode and Tecos clears the screen if CRT is the console.
+
+ROW copies cells without interpreting control bytes, wrapping or scrolling.
+Bit 7 reverses a cell. Count rows and columns from zero. A start outside
+the display gives `TN_EBAD`. A run that reaches the right edge stops there.
+The cursor follows the run and stays hidden until the next key wait.
+Serial output or a claimed VDP gives `TN_ENODV`.
+
+GLYPH puts five pixels in bits 7 to 3 of each row. A character below
+20h in the low seven bits gives a space. Bit 7 of B complements the
+whole row. ASCII applies Caps Lock without scanning or consuming input.
+Handle shortcuts and control keys before translating printable keys.
+
+PAGE uses every row on a display. A block in the last cell marks the
+pause. Serial pauses after 23 rows with `[more]`. Q, Esc and Ctrl-C
+stop the listing. Ctrl-C also drops the rest of the command line.
+Any other key continues. Each prompt starts a fresh page.
+
+### Character LCD
+
+LCMD, LWAIT, LBYTE and LSTR preserve BC and DE. A busy timeout gives
+`TN_EBAD` and leaves the pending byte unsent. LCD and LSAV continue
+after a bounded wait, so success alone cannot confirm a panel write.
+
+LSAV saves four rows of 20 bytes followed by the address. Saving leaves
+the panel unshifted with incrementing writes, display on and cursor off.
+Restoring uses the entry mode, display control and shift last set through
+the ROM. A mode other than 0 or 1 gives `TN_EBAD`.
+
+When the LCD is the console, saving lends the panel to the caller.
+Console output continues to update the text in memory. Returning the
+panel redraws that live text in place of the saved screen. Warm boot
+also ends the loan.
+
+## Files and volumes
+
+PARSE initialises the file control block and reads a name such as
+`B:NOTE.TXT`. An asterisk fills the rest of its field with question marks.
+Check the delimiter at HL before using the result. A space, zero, equals
+sign or a byte that cannot fit in the name can end the scan.
+
+Close files before replacing a volume. MOUNT accepts A (0) or B (1).
+C (2) is fixed to SYSTEM. Tecos refuses the drive of an open script,
+a volume already mounted, an invalid descriptor or a volume too large
+for the drive's allocation vector. It flushes changed blocks before
+replacing the mapping, resets the drive with BDOS 37 and selects it
+again with BDOS 14 if it was the default.
+
+**If MOUNT fails, check DESC before retrying.** With returned BDOS
+errors, selection can fail after the new volume is in place. If byte
+14 names the intended drive, retry BDOS 14. Mounting the same volume
+again will fail. Start a new directory search with BDOS 17. A failed
+DESC leaves the caller's buffer untouched.
+
+### Absolute card transfers
+
+BLOCK addresses the whole card. Block zero contains the header.
+Check physical capacity separately, protect mounted volumes and SYSTEM
+and exclude other writers throughout a table update. Close files and
+check that BDOS 48 returns zero before starting.
+
+Each BLOCK call flushes pending writes and masks interrupts during the
+transfer. A write invalidates cached blocks and directory and table
+buffers. A bad operation, flush failure or card error gives `TN_EBAD`.
+A failed write may have changed the card. Read back and verify each
+block.
+
+After a table change, verify the table, flush and jump to BIOS cold
+boot before any further file or mount operation. Warm boot and BDOS
+13 or 37 leave the old table in memory.
+
+## Resident services
+
+Call RES only when other activity has stopped, with interrupts disabled
+and outside any BDOS, BIOS or console callback.
+
+| B | Operation | Inputs and results |
+| ---: | --- | --- |
+| 0 | RES_LOAD | DE points to a 36-byte FCB. HL is the exclusive end of protected program memory. E returns the loader result and D holds INIT's A when valid. |
+| 1 | RES_UNLD | HL is the expected current top. |
+| 2 | RES_TOP | Query without changing IX, IY or the alternate registers. |
+
+On every ordinary return, including failure, use HL for the actual top
+and B for the generation. Warm boot abandons the operation.
+
+FIND searches newest first and examines at most 256 records. Pad
+`VDP` with five spaces or `GLCD` with four. A pointer into a removed
+service is invalid. Look it up again after removal. The generation
+wraps after 256 removals, so equality alone cannot prove a pointer valid.
+
+### Console table
+
+Offsets are decimal bytes from the start of the table. Each routine
+entry holds a little-endian address. The last two entries are bytes.
+
+| Offset | Entry |
+| ---: | --- |
+| 0 | Put a character |
+| 2 | Get a character |
+| 4 | Clear to end of line |
+| 6 | Restore the display |
+| 8 | Read a row |
+| 10 | Write a row |
+| 12 | Page function or zero |
+| 14 | Columns |
+| 15 | Rows |
+
+DRVR refuses an occupied slot or installation without the matrix
+keyboard. During startup, if another display service has the console
+and the IOBYTE does not request this mode, installation gives
+`TN_ENODV`. Removing a table leaves the next output to select the
+route again. UC1 without a driver uses the ROM LCD. UC1 selection
+alone loads no driver.
+
+`GLCD.SVC` publishes GLCD version 1 with 21 columns, eight rows, a
+zero page entry and no graphics extensions. The CRT page routine
+takes A = 0 to show a completed move, 1 to begin moving rows B to C,
+2 to end the move and 3 to end the interrupt session at warm boot.
+
+### VDP version 4
+
+`VDP.SVC` publishes the following words after its console table.
+Removing the driver removes the record. Claim the VDP before using
+offsets 16 to 22. These routines change AF, BC, DE and HL. A zero
+count transfers nothing.
+
+| Offset | Name | Operation |
+| ---: | --- | --- |
+| 16 | VDPREG | Write A to register B. |
+| 18 | VDPFIL | Fill DE bytes from VRAM address HL with A. |
+| 20 | VDPWR | Copy BC bytes from RAM at DE to VRAM at HL. |
+| 22 | VDPRD | Copy BC bytes from VRAM at HL to RAM at DE. |
+| 24 | VDPWID | Set A columns and clear the console. Choose 80, 40 or 32. |
+
+Release the claim before changing width. An invalid width or an active
+claim returns carry set with the width unchanged. Read the new geometry
+and redraw. Version 3 introduced width selection. Version 4 keeps
+console writes out of VRAM `3000h–37FFh` at every width. A width change
+can still erase those pixels.
+
+For a debugger, byte 36 (`VDPVRB`) holds the record version. Bytes 41
+(`VDPTPD`) and 42 (`VDPTPS`) hold the high bytes of the page being
+drawn and the page on display respectively.

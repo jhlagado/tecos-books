@@ -48,16 +48,16 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 
 ### 1.3 BIOS jump table, ROM table and numbered services (supplies Appendix B)
 
-- **Authoritative table** · Single BIOS jump table, ROM ABI 6.12 table (`C003h`), `TEC_SVC` (`BF40h`) selectors 0–31 and driver records (`VDP` v4, `GLCD` v1), revising [appendix-b-rom-services.md](../content/tec-os/appendix-b-rom-services.md).
+- **Authoritative table** · Single BIOS jump table, ROM ABI 6.14 table (`C003h`), `TEC_SVC` (`BF40h`) selectors 0–34 and driver records (`VDP` v4, `GLCD` v1), revising [appendix-b-rom-services.md](../content/tec-os/appendix-b-rom-services.md).
 - **Starting file** · `src/abi.inc`, `src/bios.asm`, `src/services.asm`, `docs/rom-services.md` and `docs/services.md`.
 - **Reader knows** · How to check `ABITAB` (`"TNA"`) and call `TEC_SVC` ([system-programming.md](system-programming.md) Ch 4).
-- **Question** · Which ROM services, BIOS entries and driver-table offsets exist in ABI 6.12, what stack depth do they need and which selectors are retired?
-- **Action** · Tabulate the 17 RAM BIOS jumps at `BF00h`, the `C003h` header (verifying `ABIMIN = 12` from `src/abi.inc`, correcting `docs/rom-services.md`'s stale table value `10`), active `TEC_SVC` selectors (0, 2, 3, 6, 9, 11, 12, 13, 17–25, 27, 29, 30, 31), retired selectors returning `TN_EBAD` (1, 4, 5, 7, 8, 10, 14, 15, 16, 26, 28) and `VDP` v4 / `GLCD` v1 record offsets.
+- **Question** · Which ROM services, BIOS entries and driver-table offsets exist in ABI 6.14, what stack depth do they need and which selectors are retired?
+- **Action** · Tabulate the 17 RAM BIOS jumps at `BF00h`, the `C003h` header (verify `ABIMIN = 14` against `src/abi.asm` and the ROM bytes), active `TEC_SVC` selectors (0, 2, 3, 6, 9, 11, 12, 13, 17–25, 27, 29–34), retired selectors returning `TN_EBAD` (1, 4, 5, 7, 8, 10, 14, 15, 16, 26, 28) and `VDP` v4 / `GLCD` v1 record offsets.
 - **Evidence** · Exact numbers, stack bounds, register preservation rules (`IX`/`IY`/alternates except `TN_MOUNT`, `TN_DESC` and `TN_RES` load/unload) and error codes (`TN_EBAD = 1`, `TN_ENODV = 2`) match `src/abi.inc` and `test/hwsvc.test.mjs`.
 - **Paragraph beats** ·
   1. Tabulate the 17 RAM BIOS entries at `BF00h` (`WBOOT` at `BF03h`), caller-stack usage and interrupt discipline.
-  2. Tabulate the ROM header at `C003h–C00Ah` (`ABITAB`, `ABIMAJ = 6`, `ABIMIN = 12`, retired `C008h`) and the `TEC_SVC` (`BF40h`) dispatcher contract and foreground hook rules.
-  3. Tabulate every selector `0` through `31` with exact inputs, results, flags, caller-stack upper bound, housekeeping participation and minimum ABI minor version, keeping retired selectors clearly flagged in one table.
+  2. Tabulate the ROM header at `C003h–C00Ah` (`ABITAB`, `ABIMAJ = 6`, `ABIMIN = 14`, retired `C008h`) and the `TEC_SVC` (`BF40h`) dispatcher contract and foreground hook rules.
+  3. Tabulate every selector `0` through `34` with exact inputs, results, flags, published caller-stack bounds, housekeeping participation and verified ABI versions, keeping retired selectors clearly flagged in one table.
   4. Tabulate `VDP` v4 (`VDPREG`, `VDPFIL`, `VDPWR`, `VDPRD`, `VDPWID`, state offsets `VDPVRB`/`VDPTPD`/`VDPTPS`, reserved VRAM `3000h–37FFh`) and `GLCD` v1 records, plus card include libraries (`DIGTONE.INC`, `RTC.INC`, `FILEREC.INC`). Link to [system-programming.md](system-programming.md) Ch 4 and [internals.md](internals.md) Ch 4.
 - **Figure R3** · Dispatch diagram from caller -> `TEC_SVC` (`BF40h`) -> ROM dispatcher -> hardware/volume/registry handler or `TN_FIND` driver table, showing stack ownership.
 
@@ -210,4 +210,4 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 - **KD-546 to KD-553 / B1–B5 / C1–C3** · Regenerate Section 1.1 command, `HELP`, `COPY`/`MOVE`/`DEL`, component-naming (`LIVE_DBG.SVC`), shared-clipboard (`C:CLIP.TXT`) and unified key tables, plus Section 1.4 sentence-case error catalogue, from the 0.1 candidate binaries.
 - **KD-562 / D1** · Add exact `VOL.COM` subcommands, flags, confirmation wording and error codes to Sections 1.1 and 1.4 once `VOL.COM` lands.
 - **KD-565 / G2 / G3** · Fill in the physical TEC-1G hardware column of Section 2.2 from the completed hardware acceptance run on LCD, GLCD, matrix keyboard and SD card.
-- **Documentation discrepancies to resolve during F5** · Correct `docs/rom-services.md` (`ABIMIN` listed as `10` vs actual `12` in `src/abi.inc`), add `/C` to `apps/tas/docs/language.md`, and update stale `A:SHELL.COM` / `A:SYSTEM` references in `docs/shell-interface.md`, `docs/services.md`, `docs/console.md`, `docs/firstboot.md`, `apps/cmdr/README.md` and `apps/live/README.md`.
+- **Documentation discrepancies to resolve during F5** · Correct the minor version comment in `src/abi.inc` against `src/abi.asm` (14), add `/C` to `apps/tas/docs/language.md`, and update stale `A:SHELL.COM` / `A:SYSTEM` references in `docs/shell-interface.md`, `docs/services.md`, `docs/console.md`, `docs/firstboot.md`, `apps/cmdr/README.md` and `apps/live/README.md`.
