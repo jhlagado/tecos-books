@@ -1,0 +1,34 @@
+{
+  "title": "The total from twelve rows and from six",
+  "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+  "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+  "sessions": [
+    { "display": "lcd", "steps": [
+      {"text":"cd b:basic\r","cycles":30000000},
+      {"text":"copy b:times.bas a:\r","cycles":30000000},
+      {"text":"base times\r","cycles":30000000},
+      {"matrix":[41,1],"cycles":3000000},
+      {"text":"200\r","cycles":4000000},
+      {"matrix":[6,1],"cycles":3000000},
+      {"text":"\r","cycles":3000000},
+      {"text":"205 INPUT \"MORE\"; a$","cycles":3000000},
+      {"matrix":[24,2],"cycles":6000000},
+      {"text":"SAM\r","cycles":4000000},
+      {"text":"3\r","cycles":12000000},
+      {"frame":"Twelve rows","expect":{"0":"THEY ADD UP TO 234","3":"MORE?"}},
+      {"text":"\r","cycles":4000000},
+      {"text":" ","cycles":8000000},
+      {"matrix":[41,1],"cycles":3000000},
+      {"text":"140\r","cycles":4000000},
+      {"matrix":[6,1],"cycles":3000000},
+      {"text":"\b\b6","cycles":3000000},
+      {"matrix":[41,1],"cycles":3000000},
+      {"text":"/ 12\r","cycles":4000000},
+      {"text":"\b\b6","cycles":3000000},
+      {"matrix":[24,2],"cycles":6000000},
+      {"text":"SAM\r","cycles":4000000},
+      {"text":"3\r","cycles":12000000},
+      {"frame":"Six rows","expect":{"0":"THEY ADD UP TO 63","3":"MORE?"}}
+    ] }
+  ]
+}

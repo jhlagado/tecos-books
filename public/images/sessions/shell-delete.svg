@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="264" viewBox="0 0 264 264" role="img" aria-labelledby="title description">
+<title id="title">Checking a batch before deleting it</title>
+<desc id="description">Tecos emulator.
+The question · 20 × 4 LCD. A:WORK&gt;del samp*.asm
+2 files on A:
+Enter delete
+Esc cancel
+Cursor at row 4, column 11.
+After Esc · 20 × 4 LCD. Esc cancel
+0 deleted
+Cancelled
+A:WORK&gt;
+Cursor at row 4, column 8.</desc>
+<style>
+  .paper { fill: #f8f8f4; }
+  .panel { fill: #ecf3e6; stroke: #537054; }
+  .label, .note, .cell { font: 14px monospace; fill: #17291e; }
+  .label { font-weight: bold; }
+  .note { font-size: 13px; }
+  .reverse, .pixel { fill: #17291e; }
+  .inverted { fill: #ecf3e6; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #181d19; }
+    .panel { fill: #222f26; stroke: #78947f; }
+    .label, .note, .cell, .reverse, .pixel { fill: #d9eddc; }
+    .inverted { fill: #222f26; }
+  }
+</style>
+<rect class="paper" x="0" y="0" width="264" height="264"/>
+<text class="label" x="12" y="21">The question · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="29" width="204" height="88"/>
+<text class="cell" x="24" y="53">A</text>
+<text class="cell" x="33" y="53">:</text>
+<text class="cell" x="42" y="53">W</text>
+<text class="cell" x="51" y="53">O</text>
+<text class="cell" x="60" y="53">R</text>
+<text class="cell" x="69" y="53">K</text>
+<text class="cell" x="78" y="53">&gt;</text>
+<text class="cell" x="87" y="53">d</text>
+<text class="cell" x="96" y="53">e</text>
+<text class="cell" x="105" y="53">l</text>
+<text class="cell" x="123" y="53">s</text>
+<text class="cell" x="132" y="53">a</text>
+<text class="cell" x="141" y="53">m</text>
+<text class="cell" x="150" y="53">p</text>
+<text class="cell" x="159" y="53">*</text>
+<text class="cell" x="168" y="53">.</text>
+<text class="cell" x="177" y="53">a</text>
+<text class="cell" x="186" y="53">s</text>
+<text class="cell" x="195" y="53">m</text>
+<text class="cell" x="24" y="69">2</text>
+<text class="cell" x="42" y="69">f</text>
+<text class="cell" x="51" y="69">i</text>
+<text class="cell" x="60" y="69">l</text>
+<text class="cell" x="69" y="69">e</text>
+<text class="cell" x="78" y="69">s</text>
+<text class="cell" x="96" y="69">o</text>
+<text class="cell" x="105" y="69">n</text>
+<text class="cell" x="123" y="69">A</text>
+<text class="cell" x="132" y="69">:</text>
+<text class="cell" x="24" y="85">E</text>
+<text class="cell" x="33" y="85">n</text>
+<text class="cell" x="42" y="85">t</text>
+<text class="cell" x="51" y="85">e</text>
+<text class="cell" x="60" y="85">r</text>
+<text class="cell" x="78" y="85">d</text>
+<text class="cell" x="87" y="85">e</text>
+<text class="cell" x="96" y="85">l</text>
+<text class="cell" x="105" y="85">e</text>
+<text class="cell" x="114" y="85">t</text>
+<text class="cell" x="123" y="85">e</text>
+<text class="cell" x="24" y="101">E</text>
+<text class="cell" x="33" y="101">s</text>
+<text class="cell" x="42" y="101">c</text>
+<text class="cell" x="60" y="101">c</text>
+<text class="cell" x="69" y="101">a</text>
+<text class="cell" x="78" y="101">n</text>
+<text class="cell" x="87" y="101">c</text>
+<text class="cell" x="96" y="101">e</text>
+<text class="cell" x="105" y="101">l</text>
+<rect class="pixel" x="114" y="103" width="9" height="2"/>
+<text class="label" x="12" y="150">After Esc · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="158" width="204" height="88"/>
+<text class="cell" x="24" y="182">E</text>
+<text class="cell" x="33" y="182">s</text>
+<text class="cell" x="42" y="182">c</text>
+<text class="cell" x="60" y="182">c</text>
+<text class="cell" x="69" y="182">a</text>
+<text class="cell" x="78" y="182">n</text>
+<text class="cell" x="87" y="182">c</text>
+<text class="cell" x="96" y="182">e</text>
+<text class="cell" x="105" y="182">l</text>
+<text class="cell" x="24" y="198">0</text>
+<text class="cell" x="42" y="198">d</text>
+<text class="cell" x="51" y="198">e</text>
+<text class="cell" x="60" y="198">l</text>
+<text class="cell" x="69" y="198">e</text>
+<text class="cell" x="78" y="198">t</text>
+<text class="cell" x="87" y="198">e</text>
+<text class="cell" x="96" y="198">d</text>
+<text class="cell" x="24" y="214">C</text>
+<text class="cell" x="33" y="214">a</text>
+<text class="cell" x="42" y="214">n</text>
+<text class="cell" x="51" y="214">c</text>
+<text class="cell" x="60" y="214">e</text>
+<text class="cell" x="69" y="214">l</text>
+<text class="cell" x="78" y="214">l</text>
+<text class="cell" x="87" y="214">e</text>
+<text class="cell" x="96" y="214">d</text>
+<text class="cell" x="24" y="230">A</text>
+<text class="cell" x="33" y="230">:</text>
+<text class="cell" x="42" y="230">W</text>
+<text class="cell" x="51" y="230">O</text>
+<text class="cell" x="60" y="230">R</text>
+<text class="cell" x="69" y="230">K</text>
+<text class="cell" x="78" y="230">&gt;</text>
+<rect class="pixel" x="87" y="232" width="9" height="2"/>
+</svg>

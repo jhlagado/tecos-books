@@ -3,9 +3,11 @@
 <desc id="description">Tecos emulator.
 TAS SAMPLE and SAMPLE output · 40-column VDP. B:ASM
 A:WORK&gt;copy b:sample.asm sample.asm
-COPIED 0023
+A:SAMPLE.ASM
+4480 bytes
 A:WORK&gt;copy b:digtone.inc digtone.inc
-COPIED 0008
+A:DIGTONE.INC
+1024 bytes
 A:WORK&gt;tas sample
 SAMPLE.COM written
 A:WORK&gt;dir
@@ -79,16 +81,27 @@ TAS writes SAMPLE.COM and SAMPLE.TBG beside the source.</desc>
 <text class="cell" x="312" y="87">a</text>
 <text class="cell" x="321" y="87">s</text>
 <text class="cell" x="330" y="87">m</text>
-<text class="cell" x="24" y="103">C</text>
-<text class="cell" x="33" y="103">O</text>
-<text class="cell" x="42" y="103">P</text>
-<text class="cell" x="51" y="103">I</text>
-<text class="cell" x="60" y="103">E</text>
-<text class="cell" x="69" y="103">D</text>
-<text class="cell" x="87" y="103">0</text>
-<text class="cell" x="96" y="103">0</text>
-<text class="cell" x="105" y="103">2</text>
-<text class="cell" x="114" y="103">3</text>
+<text class="cell" x="24" y="103">A</text>
+<text class="cell" x="33" y="103">:</text>
+<text class="cell" x="42" y="103">S</text>
+<text class="cell" x="51" y="103">A</text>
+<text class="cell" x="60" y="103">M</text>
+<text class="cell" x="69" y="103">P</text>
+<text class="cell" x="78" y="103">L</text>
+<text class="cell" x="87" y="103">E</text>
+<text class="cell" x="96" y="103">.</text>
+<text class="cell" x="105" y="103">A</text>
+<text class="cell" x="114" y="103">S</text>
+<text class="cell" x="123" y="103">M</text>
+<text class="cell" x="24" y="119">4</text>
+<text class="cell" x="33" y="119">4</text>
+<text class="cell" x="42" y="119">8</text>
+<text class="cell" x="51" y="119">0</text>
+<text class="cell" x="69" y="119">b</text>
+<text class="cell" x="78" y="119">y</text>
+<text class="cell" x="87" y="119">t</text>
+<text class="cell" x="96" y="119">e</text>
+<text class="cell" x="105" y="119">s</text>
 <text class="cell" x="24" y="135">A</text>
 <text class="cell" x="33" y="135">:</text>
 <text class="cell" x="42" y="135">W</text>
@@ -124,16 +137,28 @@ TAS writes SAMPLE.COM and SAMPLE.TBG beside the source.</desc>
 <text class="cell" x="330" y="135">i</text>
 <text class="cell" x="339" y="135">n</text>
 <text class="cell" x="348" y="135">c</text>
-<text class="cell" x="24" y="151">C</text>
-<text class="cell" x="33" y="151">O</text>
-<text class="cell" x="42" y="151">P</text>
+<text class="cell" x="24" y="151">A</text>
+<text class="cell" x="33" y="151">:</text>
+<text class="cell" x="42" y="151">D</text>
 <text class="cell" x="51" y="151">I</text>
-<text class="cell" x="60" y="151">E</text>
-<text class="cell" x="69" y="151">D</text>
-<text class="cell" x="87" y="151">0</text>
-<text class="cell" x="96" y="151">0</text>
-<text class="cell" x="105" y="151">0</text>
-<text class="cell" x="114" y="151">8</text>
+<text class="cell" x="60" y="151">G</text>
+<text class="cell" x="69" y="151">T</text>
+<text class="cell" x="78" y="151">O</text>
+<text class="cell" x="87" y="151">N</text>
+<text class="cell" x="96" y="151">E</text>
+<text class="cell" x="105" y="151">.</text>
+<text class="cell" x="114" y="151">I</text>
+<text class="cell" x="123" y="151">N</text>
+<text class="cell" x="132" y="151">C</text>
+<text class="cell" x="24" y="167">1</text>
+<text class="cell" x="33" y="167">0</text>
+<text class="cell" x="42" y="167">2</text>
+<text class="cell" x="51" y="167">4</text>
+<text class="cell" x="69" y="167">b</text>
+<text class="cell" x="78" y="167">y</text>
+<text class="cell" x="87" y="167">t</text>
+<text class="cell" x="96" y="167">e</text>
+<text class="cell" x="105" y="167">s</text>
 <text class="cell" x="24" y="183">A</text>
 <text class="cell" x="33" y="183">:</text>
 <text class="cell" x="42" y="183">W</text>

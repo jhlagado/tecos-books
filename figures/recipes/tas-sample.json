@@ -1,7 +1,7 @@
 {
   "title": "Assembling and running SAMPLE on WORK",
-  "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
-  "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+  "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+  "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
   "sessions": [
     { "display": "vdp40", "steps": [
       {"text":"cd b:asm\r","cycles":4000000},

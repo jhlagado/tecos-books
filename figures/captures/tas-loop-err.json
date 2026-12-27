@@ -3,14 +3,14 @@
   "title": "Conditional builds and a skipped & chain on error",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
-    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
-    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "starterRevision": "116",
-    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "preparedSha256": "c78c4ab8a9eb812cfda44fbdbfb46f395cf0accbe65c89e7ba445ea8fe1cd41a",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "b20a243f05067e86cacce93f93559827d56886938ca396dc17e95f27104fd9c2",
     "files": [
       {
         "volume": "WORK",
@@ -35,14 +35,14 @@
       }
     ],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "0fca22b12245cc4d1afb914fae44a939848863751e26f9477ce98e7953ebea11"
+    "recipe": "aed0943e45d1fbb6c02a28d21652cbe5eed8400b1d207946f64139702b99a750"
   },
   "frames": [
     {
       "label": "LOOP1, LOOP0 and LOOPBAD",
       "note": "A failed build exits with FF00h so &loopbad does not run.",
       "display": "vdp40",
-      "cycles": 102763079,
+      "cycles": 103844124,
       "cols": 40,
       "rows": 24,
       "chars": [

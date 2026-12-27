@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="300" viewBox="0 0 264 300" role="img" aria-labelledby="title description">
+<title id="title">A volume stays on its drive</title>
+<desc id="description">Tecos emulator.
+A: still holds ASM · 20 × 4 LCD. A:WORK&gt;cd asm
+A:ASM&gt;b:
+B:STORE&gt;a:
+A:ASM&gt;
+Cursor at row 4, column 7.
+ASM refused on B: · 20 × 4 LCD. B:STORE&gt;a:
+A:ASM&gt;cd b:asm
+ASM is on A:
+A:ASM&gt;
+Cursor at row 4, column 7.</desc>
+<style>
+  .paper { fill: #f8f8f4; }
+  .panel { fill: #ecf3e6; stroke: #537054; }
+  .label, .note, .cell { font: 14px monospace; fill: #17291e; }
+  .label { font-weight: bold; }
+  .note { font-size: 13px; }
+  .reverse, .pixel { fill: #17291e; }
+  .inverted { fill: #ecf3e6; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #181d19; }
+    .panel { fill: #222f26; stroke: #78947f; }
+    .label, .note, .cell, .reverse, .pixel { fill: #d9eddc; }
+    .inverted { fill: #222f26; }
+  }
+</style>
+<rect class="paper" x="0" y="0" width="264" height="300"/>
+<text class="label" x="12" y="21">A: still holds ASM · 20 ×</text>
+<text class="label" x="12" y="39">4 LCD</text>
+<rect class="panel" x="12" y="47" width="204" height="88"/>
+<text class="cell" x="24" y="71">A</text>
+<text class="cell" x="33" y="71">:</text>
+<text class="cell" x="42" y="71">W</text>
+<text class="cell" x="51" y="71">O</text>
+<text class="cell" x="60" y="71">R</text>
+<text class="cell" x="69" y="71">K</text>
+<text class="cell" x="78" y="71">&gt;</text>
+<text class="cell" x="87" y="71">c</text>
+<text class="cell" x="96" y="71">d</text>
+<text class="cell" x="114" y="71">a</text>
+<text class="cell" x="123" y="71">s</text>
+<text class="cell" x="132" y="71">m</text>
+<text class="cell" x="24" y="87">A</text>
+<text class="cell" x="33" y="87">:</text>
+<text class="cell" x="42" y="87">A</text>
+<text class="cell" x="51" y="87">S</text>
+<text class="cell" x="60" y="87">M</text>
+<text class="cell" x="69" y="87">&gt;</text>
+<text class="cell" x="78" y="87">b</text>
+<text class="cell" x="87" y="87">:</text>
+<text class="cell" x="24" y="103">B</text>
+<text class="cell" x="33" y="103">:</text>
+<text class="cell" x="42" y="103">S</text>
+<text class="cell" x="51" y="103">T</text>
+<text class="cell" x="60" y="103">O</text>
+<text class="cell" x="69" y="103">R</text>
+<text class="cell" x="78" y="103">E</text>
+<text class="cell" x="87" y="103">&gt;</text>
+<text class="cell" x="96" y="103">a</text>
+<text class="cell" x="105" y="103">:</text>
+<text class="cell" x="24" y="119">A</text>
+<text class="cell" x="33" y="119">:</text>
+<text class="cell" x="42" y="119">A</text>
+<text class="cell" x="51" y="119">S</text>
+<text class="cell" x="60" y="119">M</text>
+<text class="cell" x="69" y="119">&gt;</text>
+<rect class="pixel" x="78" y="121" width="9" height="2"/>
+<text class="label" x="12" y="168">ASM refused on B: · 20 × 4</text>
+<text class="label" x="12" y="186">LCD</text>
+<rect class="panel" x="12" y="194" width="204" height="88"/>
+<text class="cell" x="24" y="218">B</text>
+<text class="cell" x="33" y="218">:</text>
+<text class="cell" x="42" y="218">S</text>
+<text class="cell" x="51" y="218">T</text>
+<text class="cell" x="60" y="218">O</text>
+<text class="cell" x="69" y="218">R</text>
+<text class="cell" x="78" y="218">E</text>
+<text class="cell" x="87" y="218">&gt;</text>
+<text class="cell" x="96" y="218">a</text>
+<text class="cell" x="105" y="218">:</text>
+<text class="cell" x="24" y="234">A</text>
+<text class="cell" x="33" y="234">:</text>
+<text class="cell" x="42" y="234">A</text>
+<text class="cell" x="51" y="234">S</text>
+<text class="cell" x="60" y="234">M</text>
+<text class="cell" x="69" y="234">&gt;</text>
+<text class="cell" x="78" y="234">c</text>
+<text class="cell" x="87" y="234">d</text>
+<text class="cell" x="105" y="234">b</text>
+<text class="cell" x="114" y="234">:</text>
+<text class="cell" x="123" y="234">a</text>
+<text class="cell" x="132" y="234">s</text>
+<text class="cell" x="141" y="234">m</text>
+<text class="cell" x="24" y="250">A</text>
+<text class="cell" x="33" y="250">S</text>
+<text class="cell" x="42" y="250">M</text>
+<text class="cell" x="60" y="250">i</text>
+<text class="cell" x="69" y="250">s</text>
+<text class="cell" x="87" y="250">o</text>
+<text class="cell" x="96" y="250">n</text>
+<text class="cell" x="114" y="250">A</text>
+<text class="cell" x="123" y="250">:</text>
+<text class="cell" x="24" y="266">A</text>
+<text class="cell" x="33" y="266">:</text>
+<text class="cell" x="42" y="266">A</text>
+<text class="cell" x="51" y="266">S</text>
+<text class="cell" x="60" y="266">M</text>
+<text class="cell" x="69" y="266">&gt;</text>
+<rect class="pixel" x="78" y="268" width="9" height="2"/>
+</svg>

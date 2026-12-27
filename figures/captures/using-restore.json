@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "title": "Deleting and restoring TIMES.BAS",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "cc92a623a0c68aa7b2624cb792151d0b65efe8071a6ba3355fb2d4c2de76f1af"
+  },
+  "frames": [
+    {
+      "label": "The question",
+      "display": "lcd",
+      "cycles": 138126796,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "A:WORK>del times.bas",
+        "A:TIMES.BAS         ",
+        "Enter delete        ",
+        "Esc cancel          "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 10
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "WORK empty",
+      "display": "lcd",
+      "cycles": 156183538,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "0 files, 0 B        ",
+        "2080768 free        ",
+        "A:WORK              ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "The copy back",
+      "display": "lcd",
+      "cycles": 186476964,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "bas a:              ",
+        "A:TIMES.BAS         ",
+        "640 bytes           ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    }
+  ]
+}

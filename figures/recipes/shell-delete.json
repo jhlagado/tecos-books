@@ -1,0 +1,17 @@
+{
+  "title": "Checking a batch before deleting it",
+  "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+  "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+  "sessions": [
+    { "display": "lcd", "steps": [
+      {"text":"cd b:asm\r","cycles":30000000},
+      {"text":"copy b:sample.asm a:\r","cycles":40000000},
+      {"text":"cd b:store\r","cycles":10000000},
+      {"text":"copy sample.asm samp2.asm\r","cycles":40000000},
+      {"text":"del samp*.asm\r","cycles":10000000},
+      {"frame":"The question","expect":{"1":"2 files on A:"}},
+      {"matrix":[12],"cycles":6000000},
+      {"frame":"After Esc","expect":{"1":"0 deleted","2":"Cancelled"}}
+    ] }
+  ]
+}

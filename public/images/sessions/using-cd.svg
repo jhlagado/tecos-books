@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="411" viewBox="0 0 264 411" role="img" aria-labelledby="title description">
+<title id="title">The three pages of CD on the LCD</title>
+<desc id="description">Tecos emulator.
+First page · 20 × 4 LCD. WORK        A: 2 MiB
+STORE       B: 2 MiB
+SYSTEM      C: 8 MiB
+ASM         2 MiB
+Cursor at row 4, column 20.
+After Space · 20 × 4 LCD. BASIC       2 MiB
+CMDR-SRC    2 MiB
+TED-SRC     2 MiB
+TAS-SRC     2 MiB
+Cursor at row 4, column 20.
+After Space again · 20 × 4 LCD. BASIC-SRC   2 MiB
+LIVE-SRC    2 MiB
+TECOS-SRC   2 MiB
+A:WORK&gt;
+Cursor at row 4, column 8.</desc>
+<style>
+  .paper { fill: #f8f8f4; }
+  .panel { fill: #ecf3e6; stroke: #537054; }
+  .label, .note, .cell { font: 14px monospace; fill: #17291e; }
+  .label { font-weight: bold; }
+  .note { font-size: 13px; }
+  .reverse, .pixel { fill: #17291e; }
+  .inverted { fill: #ecf3e6; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #181d19; }
+    .panel { fill: #222f26; stroke: #78947f; }
+    .label, .note, .cell, .reverse, .pixel { fill: #d9eddc; }
+    .inverted { fill: #222f26; }
+  }
+</style>
+<rect class="paper" x="0" y="0" width="264" height="411"/>
+<text class="label" x="12" y="21">First page · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="29" width="204" height="88"/>
+<text class="cell" x="24" y="53">W</text>
+<text class="cell" x="33" y="53">O</text>
+<text class="cell" x="42" y="53">R</text>
+<text class="cell" x="51" y="53">K</text>
+<text class="cell" x="132" y="53">A</text>
+<text class="cell" x="141" y="53">:</text>
+<text class="cell" x="159" y="53">2</text>
+<text class="cell" x="177" y="53">M</text>
+<text class="cell" x="186" y="53">i</text>
+<text class="cell" x="195" y="53">B</text>
+<text class="cell" x="24" y="69">S</text>
+<text class="cell" x="33" y="69">T</text>
+<text class="cell" x="42" y="69">O</text>
+<text class="cell" x="51" y="69">R</text>
+<text class="cell" x="60" y="69">E</text>
+<text class="cell" x="132" y="69">B</text>
+<text class="cell" x="141" y="69">:</text>
+<text class="cell" x="159" y="69">2</text>
+<text class="cell" x="177" y="69">M</text>
+<text class="cell" x="186" y="69">i</text>
+<text class="cell" x="195" y="69">B</text>
+<text class="cell" x="24" y="85">S</text>
+<text class="cell" x="33" y="85">Y</text>
+<text class="cell" x="42" y="85">S</text>
+<text class="cell" x="51" y="85">T</text>
+<text class="cell" x="60" y="85">E</text>
+<text class="cell" x="69" y="85">M</text>
+<text class="cell" x="132" y="85">C</text>
+<text class="cell" x="141" y="85">:</text>
+<text class="cell" x="159" y="85">8</text>
+<text class="cell" x="177" y="85">M</text>
+<text class="cell" x="186" y="85">i</text>
+<text class="cell" x="195" y="85">B</text>
+<text class="cell" x="24" y="101">A</text>
+<text class="cell" x="33" y="101">S</text>
+<text class="cell" x="42" y="101">M</text>
+<text class="cell" x="132" y="101">2</text>
+<text class="cell" x="150" y="101">M</text>
+<text class="cell" x="159" y="101">i</text>
+<text class="cell" x="168" y="101">B</text>
+<rect class="reverse" x="195" y="89" width="9" height="16"/>
+<text class="label" x="12" y="150">After Space · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="158" width="204" height="88"/>
+<text class="cell" x="24" y="182">B</text>
+<text class="cell" x="33" y="182">A</text>
+<text class="cell" x="42" y="182">S</text>
+<text class="cell" x="51" y="182">I</text>
+<text class="cell" x="60" y="182">C</text>
+<text class="cell" x="132" y="182">2</text>
+<text class="cell" x="150" y="182">M</text>
+<text class="cell" x="159" y="182">i</text>
+<text class="cell" x="168" y="182">B</text>
+<text class="cell" x="24" y="198">C</text>
+<text class="cell" x="33" y="198">M</text>
+<text class="cell" x="42" y="198">D</text>
+<text class="cell" x="51" y="198">R</text>
+<text class="cell" x="60" y="198">-</text>
+<text class="cell" x="69" y="198">S</text>
+<text class="cell" x="78" y="198">R</text>
+<text class="cell" x="87" y="198">C</text>
+<text class="cell" x="132" y="198">2</text>
+<text class="cell" x="150" y="198">M</text>
+<text class="cell" x="159" y="198">i</text>
+<text class="cell" x="168" y="198">B</text>
+<text class="cell" x="24" y="214">T</text>
+<text class="cell" x="33" y="214">E</text>
+<text class="cell" x="42" y="214">D</text>
+<text class="cell" x="51" y="214">-</text>
+<text class="cell" x="60" y="214">S</text>
+<text class="cell" x="69" y="214">R</text>
+<text class="cell" x="78" y="214">C</text>
+<text class="cell" x="132" y="214">2</text>
+<text class="cell" x="150" y="214">M</text>
+<text class="cell" x="159" y="214">i</text>
+<text class="cell" x="168" y="214">B</text>
+<text class="cell" x="24" y="230">T</text>
+<text class="cell" x="33" y="230">A</text>
+<text class="cell" x="42" y="230">S</text>
+<text class="cell" x="51" y="230">-</text>
+<text class="cell" x="60" y="230">S</text>
+<text class="cell" x="69" y="230">R</text>
+<text class="cell" x="78" y="230">C</text>
+<text class="cell" x="132" y="230">2</text>
+<text class="cell" x="150" y="230">M</text>
+<text class="cell" x="159" y="230">i</text>
+<text class="cell" x="168" y="230">B</text>
+<rect class="reverse" x="195" y="218" width="9" height="16"/>
+<text class="label" x="12" y="279">After Space again · 20 × 4</text>
+<text class="label" x="12" y="297">LCD</text>
+<rect class="panel" x="12" y="305" width="204" height="88"/>
+<text class="cell" x="24" y="329">B</text>
+<text class="cell" x="33" y="329">A</text>
+<text class="cell" x="42" y="329">S</text>
+<text class="cell" x="51" y="329">I</text>
+<text class="cell" x="60" y="329">C</text>
+<text class="cell" x="69" y="329">-</text>
+<text class="cell" x="78" y="329">S</text>
+<text class="cell" x="87" y="329">R</text>
+<text class="cell" x="96" y="329">C</text>
+<text class="cell" x="132" y="329">2</text>
+<text class="cell" x="150" y="329">M</text>
+<text class="cell" x="159" y="329">i</text>
+<text class="cell" x="168" y="329">B</text>
+<text class="cell" x="24" y="345">L</text>
+<text class="cell" x="33" y="345">I</text>
+<text class="cell" x="42" y="345">V</text>
+<text class="cell" x="51" y="345">E</text>
+<text class="cell" x="60" y="345">-</text>
+<text class="cell" x="69" y="345">S</text>
+<text class="cell" x="78" y="345">R</text>
+<text class="cell" x="87" y="345">C</text>
+<text class="cell" x="132" y="345">2</text>
+<text class="cell" x="150" y="345">M</text>
+<text class="cell" x="159" y="345">i</text>
+<text class="cell" x="168" y="345">B</text>
+<text class="cell" x="24" y="361">T</text>
+<text class="cell" x="33" y="361">E</text>
+<text class="cell" x="42" y="361">C</text>
+<text class="cell" x="51" y="361">O</text>
+<text class="cell" x="60" y="361">S</text>
+<text class="cell" x="69" y="361">-</text>
+<text class="cell" x="78" y="361">S</text>
+<text class="cell" x="87" y="361">R</text>
+<text class="cell" x="96" y="361">C</text>
+<text class="cell" x="132" y="361">2</text>
+<text class="cell" x="150" y="361">M</text>
+<text class="cell" x="159" y="361">i</text>
+<text class="cell" x="168" y="361">B</text>
+<text class="cell" x="24" y="377">A</text>
+<text class="cell" x="33" y="377">:</text>
+<text class="cell" x="42" y="377">W</text>
+<text class="cell" x="51" y="377">O</text>
+<text class="cell" x="60" y="377">R</text>
+<text class="cell" x="69" y="377">K</text>
+<text class="cell" x="78" y="377">&gt;</text>
+<rect class="pixel" x="87" y="379" width="9" height="2"/>
+</svg>

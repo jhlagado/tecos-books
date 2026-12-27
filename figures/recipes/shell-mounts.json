@@ -1,0 +1,15 @@
+{
+  "title": "A volume stays on its drive",
+  "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+  "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+  "sessions": [
+    { "display": "lcd", "steps": [
+      {"text":"cd asm\r","cycles":30000000},
+      {"text":"b:\r","cycles":8000000},
+      {"text":"a:\r","cycles":8000000},
+      {"frame":"A: still holds ASM","expect":{"1":"A:ASM>b:","3":"A:ASM>"}},
+      {"text":"cd b:asm\r","cycles":8000000},
+      {"frame":"ASM refused on B:","expect":{"2":"ASM is on A:"}}
+    ] }
+  ]
+}

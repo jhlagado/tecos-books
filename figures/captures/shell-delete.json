@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "title": "Checking a batch before deleting it",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "29f7c9df31747e066270a2460ba1a10d97966c9187b7412dc808a9a197a5713a"
+  },
+  "frames": [
+    {
+      "label": "The question",
+      "display": "lcd",
+      "cycles": 158224861,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "A:WORK>del samp*.asm",
+        "2 files on A:       ",
+        "Enter delete        ",
+        "Esc cancel          "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 10
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "After Esc",
+      "display": "lcd",
+      "cycles": 164233543,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "Esc cancel          ",
+        "0 deleted           ",
+        "Cancelled           ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    }
+  ]
+}

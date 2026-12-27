@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "title": "The three pages of CD on the LCD",
+  "provenance": {
+    "source": "Tecos emulator",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
+    "clock": "2026-11-01T12:00:00Z",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "files": [],
+    "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
+    "recipe": "acbdea97b461fdce45b3de486543fd32bf477e5ad8e2cefdcd8bd5c7e1234e70"
+  },
+  "frames": [
+    {
+      "label": "First page",
+      "display": "lcd",
+      "cycles": 33111290,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "WORK        A: 2 MiB",
+        "STORE       B: 2 MiB",
+        "SYSTEM      C: 8 MiB",
+        "ASM         2 MiB   "
+      ],
+      "cursor": {
+        "mode": "blink",
+        "row": 3,
+        "col": 19
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "After Space",
+      "display": "lcd",
+      "cycles": 37118726,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "BASIC       2 MiB   ",
+        "CMDR-SRC    2 MiB   ",
+        "TED-SRC     2 MiB   ",
+        "TAS-SRC     2 MiB   "
+      ],
+      "cursor": {
+        "mode": "blink",
+        "row": 3,
+        "col": 19
+      },
+      "inverse": [],
+      "glyphs": {}
+    },
+    {
+      "label": "After Space again",
+      "display": "lcd",
+      "cycles": 41127151,
+      "cols": 20,
+      "rows": 4,
+      "chars": [
+        "BASIC-SRC   2 MiB   ",
+        "LIVE-SRC    2 MiB   ",
+        "TECOS-SRC   2 MiB   ",
+        "A:WORK>             "
+      ],
+      "cursor": {
+        "mode": "underline",
+        "row": 3,
+        "col": 7
+      },
+      "inverse": [],
+      "glyphs": {}
+    }
+  ]
+}

@@ -3,23 +3,23 @@
   "title": "Opening HELLO in LIVE",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
-    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
-    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "starterRevision": "116",
-    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "preparedSha256": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "a2e9a8fbe71219d3875c202bf029412c096efdf053fe6e5a5e8942f55315fc8c"
+    "recipe": "e3380176e908295c865faadfe3d56d25a5755a8e027b86419d1028f9c0bafdc3"
   },
   "frames": [
     {
       "label": "Before Return",
       "display": "lcd",
-      "cycles": 38956937,
+      "cycles": 40039685,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -40,7 +40,7 @@
       "label": "After Return",
       "note": "The arrow marks the program counter at 0100h.",
       "display": "lcd",
-      "cycles": 88964626,
+      "cycles": 90047370,
       "cols": 20,
       "rows": 4,
       "chars": [

@@ -3,14 +3,14 @@
   "title": "Intel HEX output for ONE.ASM and ONEB.ASM",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "d8e9d1fc75d399424a0cf25c13b986f396ea3d63",
+    "build": "2ed1e040f242c24a406a9824e5bae94abbb9fbaa",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "6bdd8d1e66eb81033f37725a435847a5ff20041466e0f5bf5eb84bc82ccb373c",
-    "symbols": "acc838876e5e3462618d1058b1adee045cf2509bb801404f156baed2f25e89d9",
-    "starter": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "starterRevision": "116",
-    "card": "8c37aafc30e0f2abe92b91ffec7b7d5f302e6f8150732d4fa5bfc7c928a03c17",
-    "preparedSha256": "bbc9b913cd6598891626ebee46277d0ef2e39900572d8ed517c992ad26ce15fd",
+    "rom": "719ab46e3bf820158a44006e3a40c89014cad0d51d1f84c86da7549460d57141",
+    "symbols": "ba1d3559515f00e06143787da9676b2bdf1526cef9c98816d0fc40ca4522e354",
+    "starter": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "starterRevision": "118",
+    "card": "035da57fbc7bff97feda21eb5a877f8ddf84f66dd8fb17f64d37fc63543054d2",
+    "preparedSha256": "07b72891f0082eb83d995219d39a8a47225f916fd5950d6f887eb811c383c370",
     "files": [
       {
         "volume": "WORK",
@@ -28,14 +28,14 @@
       }
     ],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "ed5794e66468bea6f43db87f3db30c7276c53b4999bcc1b7dab23f8731d42d09"
+    "recipe": "16026234c5776373ddeff550b02c36c107563ff86982bda53219669df5cc7e73"
   },
   "frames": [
     {
       "label": "ONE.HEX and ONEB.HEX",
       "note": "Byte 0101h changes from 41 to 42 and the checksum drops from ED to EC.",
       "display": "vdp40",
-      "cycles": 83819083,
+      "cycles": 84901663,
       "cols": 40,
       "rows": 24,
       "chars": [
