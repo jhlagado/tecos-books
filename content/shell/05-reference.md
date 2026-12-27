@@ -54,7 +54,7 @@ Volumes are 2 MiB or 8 MiB. `A:` and `B:` take either size. `C:` holds `SYSTEM`.
 
 | Form | Result |
 | --- | --- |
-| `one !two` | Run `two` after `one` whatever happened |
+| `one !two` | At the prompt, run `two` even if `one` failed. In a script, failure stops the script |
 | `one &two` | Run `two` only if `one` succeeded. The space before `&` is required |
 | `ECHO text` | Print the text |
 | `PAUSE [text]` | Print the text, or `[more]`, and wait for a key |
@@ -63,7 +63,7 @@ Volumes are 2 MiB or 8 MiB. `A:` and `B:` take either size. `C:` holds `SYSTEM`.
 | `EXIT` | Leave the shell for the ROM prompt |
 | `C:SHELL.COM` | Start the shell from the ROM prompt |
 
-A line can hold 127 characters. A failed line ends a script. `Ctrl+C` at a `PAUSE` ends it too.
+A line can hold 127 characters. A script stops at the first failed command, even before a `!` on the same line. `Ctrl+C` at a `PAUSE` ends it too.
 
 ## The search order
 
@@ -98,6 +98,10 @@ A question ignores keys pressed before it appeared. On the matrix keyboard, rele
 | --- | --- |
 | `NOSUCH not found` | No command, program or script has that name. After `CD`, no volume has it |
 | `CD [d:][volume]` | Check the drive and volume syntax |
+| `Line N failed` | The script stopped on line N. Count from 1, including comment lines |
+| `Script already open` | One script tried to run another |
+| `CON display [width]` | Check the display name and width |
+| `GLCD unavailable` or `VDP unavailable` | The requested display is unavailable. The current display stays in use |
 | `Script drive in use` | A script tried to change the volume it is running from |
 | `ASM is on A:` | The volume is on another drive |
 | `C: SYSTEM is fixed` | `C:` can't take another volume |

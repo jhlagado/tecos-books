@@ -7,6 +7,8 @@ nav_group: Commands together
 
 # 4. Chains, scripts and recovery
 
+<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+
 Building and running a program takes two commands, and you will type them many times. In this chapter you put them on one line, save them in a file and look at how Tecos starts and what it does when the shell is missing.
 
 Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC`.
@@ -33,7 +35,7 @@ tas nosuch &sample
 
 `TAS` prints `cannot read file` and the prompt returns. `SAMPLE.COM` was there and would have run, but the build failed, so Tecos skipped it. This is how you avoid running an old program after a failed build.
 
-A `!` also joins commands, and what follows it always runs. `echo` prints the rest of its piece, which makes the difference visible:
+At the prompt, `!` lets you run the next command even if the previous one failed. `echo` prints the rest of its piece, which makes the difference visible:
 
 ```text
 tas nosuch &sample !echo Finished
@@ -80,7 +82,7 @@ Tecos shows each command as if you had typed it. The program runs, then the scri
 Read, then press a key
 ```
 
-Press `Space`. `Finished` appears and the prompt returns. Run it again and press `Ctrl+C` at the pause. This time the script ends there and `Finished` never appears.
+Press `Space`. `Finished` appears and the prompt returns. Run it again and press `Ctrl+C` at the pause. You’ll see `Line 3 failed`. The shell counts the comment as line 1, so line 3 is the pause you cancelled. The script ends there and `Finished` never appears.
 
 ## Scripts and the current drive
 
@@ -91,7 +93,7 @@ b:
 check
 ```
 
-`CHECK?` means Tecos didn't find it. A script is read from the current drive only, without the second search on `C:`. Name its drive instead:
+The shell reports `CHECK not found`. A script is read from the current drive only, without the second search on `C:`. Name its drive instead:
 
 ```text
 a:check
@@ -99,7 +101,9 @@ a:check
 
 The script starts, but `TAS` prints `cannot read file`. The commands inside a script use the current drive just as typed ones do, and there is no `SAMPLE.ASM` on `B:`.
 
-A line that fails ends the script, so `pause` and `echo Finished` don't run. A script that builds a program and then installs it stops at a failed build. Return with `a:`.
+You’ll see `Line 2 failed`. The script stops before `pause` and `echo Finished`.
+
+A script stops at the first failed command, even in the middle of a line. If the line reads `tas nosuch &sample !echo Finished`, the script stops at `tas nosuch` and never prints `Finished`. Return with `a:`.
 
 Three limits are useful to know. One script can't start another. A script can't use `cd` to change the volume on the drive it is being read from. While it runs, it can't be deleted, moved or replaced, and Tecos reports `Script is running` if you try.
 
@@ -111,13 +115,13 @@ When you switch on, the shell runs a script of its own. Read it:
 type c:startup.cmd
 ```
 
-The lines `VDP.SVC` and `GLCD.SVC` load the drivers for the two optional displays. A board without one of those displays passes over its line. Tecos runs this script at a cold start and after a reset. Returning from a program doesn't run it.
+The lines `VDP.SVC` and `GLCD.SVC` load the drivers for the two optional displays. A board without one of those displays passes over its line. The last command, `WELCOME`, displays the startup message. Tecos runs this script at a cold start and after a reset. Returning from a program doesn't run it.
 
 ## Displays and loaded services
 
 `con` names the display in use. On the LCD it answers `CON: LCD`. With a graphics LCD fitted, `con glcd` and `con lcd` switch between the two. With a VDP card, `con vdp 40` and `con vdp 80` choose its width.
 
-If the display isn't fitted, the command is refused with a question mark and the screen you are using stays as it was.
+If the display isn’t fitted, you’ll see `GLCD unavailable` or `VDP unavailable`. Type `con` again to check that the original display is still in use.
 
 `con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back.
 
@@ -157,7 +161,7 @@ Tecos also starts at the ROM prompt if you hold a key on the hex keypad through 
 
 ## A card with no shell
 
-If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, it prints `Repair SYSTEM from B` and leaves you at the ROM prompt.
+If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, you’ll see `Repair SYSTEM from B` and a repair command split across two rows. Type the command as one line at the ROM prompt, as shown below.
 
 You can practise the repair. Use a spare copy of the starter card for this section. First type `COPY C:SHELL.COM B:`. Check the copy with `DIR B:SHELL.COM` and compare the size with `DIR C:SHELL.COM`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
 
