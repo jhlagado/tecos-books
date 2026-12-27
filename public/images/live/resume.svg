@@ -61,9 +61,9 @@
       <path d="M0,0.8 L10,5 L0,9.2 Z" fill="var(--sig)"/>
     </marker>
   </defs>
-  <text class="cap" x="40" y="30" text-anchor="start" xml:space="preserve">EDITOR   /   CHANGE THE COUNT, SAVE AND PRESS F6 TO RETURN TO AGAIN</text>
+  <text class="cap" x="40" y="30" text-anchor="start" xml:space="preserve">EDITOR   /   CHANGE THE COUNT, THEN ESC TO RETURN TO AGAIN</text>
   <rect class="bxs" x="40" y="48" width="640" height="55" rx="4"/>
-  <text class="tb" x="360" y="80" text-anchor="middle" xml:space="preserve">0100   LD A,03   →   LD A,02      Ctrl+S</text>
+  <text class="tb" x="360" y="80" text-anchor="middle" xml:space="preserve">0100   LD A,03   →   LD A,02      Esc, Ctrl+S</text>
   <line class="ln" x1="182" y1="103" x2="182" y2="140" marker-end="url(#ar)"/>
   <line class="ln" x1="538" y1="103" x2="538" y2="140" marker-end="url(#ar)"/>
   <rect class="bx" x="40" y="141" width="284" height="94" rx="4"/>
@@ -71,7 +71,7 @@
   <text class="nb" x="56" y="190" text-anchor="start" xml:space="preserve">Continue at 0105h</text>
   <text class="ns" x="56" y="214" text-anchor="start" xml:space="preserve">LD A,(LEFT) reads the old count.</text>
   <rect class="bx" x="396" y="141" width="284" height="94" rx="4"/>
-  <text class="cap" x="412" y="164" text-anchor="start" xml:space="preserve">RESTART   /   F10, Y THEN F5</text>
+  <text class="cap" x="412" y="164" text-anchor="start" xml:space="preserve">RESTART   /   CTRL+F5, ENTER, F5</text>
   <text class="nb" x="412" y="190" text-anchor="start" xml:space="preserve">Start again at 0100h</text>
   <text class="ns" x="412" y="214" text-anchor="start" xml:space="preserve">LD A,02 loads the new count.</text>
   <text class="nb" x="182" y="270" text-anchor="middle" xml:space="preserve">LEFT = 03    ·    Three greetings</text>

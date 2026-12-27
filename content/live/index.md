@@ -17,8 +17,12 @@ find the loop counter and repair a missing letter. Then follow
 [Your first stop](03-first-stop.md) and [Breakpoints and the loop counter](04-breakpoints.md)
 to see why three greetings take four visits to the same instruction.
 
-Chapters 5 to 7 describe an earlier edition with `.ENV` projects.
-Their keys and file names differ from those on starter 133.
+[Change the count during a run](05-changes.md) and compare resuming
+with restarting. Then [give the count a name](06-constants.md)
+and check that it survives a cold start.
+
+Chapter 7 describes an earlier edition with `.ENV` projects. Its
+keys and file names differ from those on starter 133.
 
 ## Chapters
 

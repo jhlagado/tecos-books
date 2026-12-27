@@ -7,54 +7,62 @@ nav_group: Using LIVE
 
 # 5. A change during a run
 
-You’ve stopped at `AGAIN` with three in `LEFT` and the breakpoint removed. Change the first instruction to load two and see whether you still get three greetings.
+Change the first instruction of GREET to load two instead of three.
+How many greetings will you see if you’ve already passed that
+instruction?
 
-## The choice about RAM
+## Stop after the count has been stored
 
-Press `F2`. The program has changed `LEFT` from the saved value `00` to `03`. When you see `Keep RAM data? Y/N`, press `Y` to take the current value into the Editor. The selection should be on `LD A,(LEFT)` under `AGAIN`.
+Use the saved greeting from [Chapter 4](04-breakpoints.md). At
+`A:WORK>` type `live greet` and press Enter. Press `F8` twice.
+The arrow stops at `0105h` beside `LD A,(LEFT)`. The first two
+instructions have put `03` in `LEFT`. Nothing has printed yet.
 
-You can keep changes to literal data on `DB` and `DW` lines. The next save includes those values. Press `N` to reload from disk and give up the stop. Press `Q` to quit without saving the changed data.
-
-For changes to code or lines containing references, your choices are reload or quit. For example, changing the address encoded in `LD DE,MSG` could leave the bytes pointing somewhere other than `MSG`.
+Press `E`. LIVE asks `Keep RAM data?` because the byte at `LEFT`
+has changed since you opened the project. Press Enter to keep
+the count at three.
 
 ## A patch to the stopped program
 
-Press `Up` twice to reach `LD A,03`. Press `Enter`, `Backspace`, `2` and `Up`. The new instruction is `LD A,02`. Both versions occupy two bytes and the following store still starts at `0102h`.
+Press Up three times. You’ll pass the label `AGAIN:` and the
+instruction that stored the count. At `0100~LD A,03` press Enter,
+press Backspace once, type `2` and press Down.
 
-<!-- live:patch | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:patch | Tecos 8d95ebe0, starter 133, Books 821ae01 | node studies/p11-books/evidence/changes-133/replay.mjs | patch-ld-a-02 -->
 ```text
- ORG 0100
->LD A,02
- LD (LEFT),A
-Patched. Ctrl+S F6
+ 0100 LD A,02
+ 0102~LD (LEFT),A
+ 0105 AGAIN:
+Patched. Esc
 ```
 
-Press `Ctrl+S`. You’ve saved the new instruction and the current count of three. When `F6 resume` appears, press `F6`. The Debugger should be back at `0105h`, waiting to run. The instruction you changed is five bytes behind the program counter.
+The new instruction fits in the same two bytes. LIVE has changed
+the second byte at `0101h`. The count at `011Ah` still holds `03`.
 
-Press `F5`. You’ll still see **three** greetings. The program took its count from `LEFT` and went round the loop without ever executing the changed instruction.
+Press Esc to return to the Debugger. Press `Ctrl+S` and wait for
+`Project saved`. Check that the arrow is still at `0105h`.
 
-Now press `F10`, `Y` and `F5`. This time execution begins with the changed instruction. You’ll see **two** greetings.
+![Resuming at 0105h prints three greetings. Restarting at 0100h prints two.](/images/live/resume.svg)
 
-![The saved instruction changes the next run. The stopped loop still has three greetings left.](/images/live/resume.svg)
+## Resume and restart
 
-## Changes that end a run
+Press `F5`. You’ll see three greetings. Execution continued at
+`AGAIN`, so the loop used the count you kept.
 
-You can replace an instruction with another of the same encoded length and keep its label unchanged. Check the effect on registers and the stack before continuing. A `PUSH` in place of a `POP` would fit, but it would move the stack pointer in the opposite direction.
+At `Program ended` press `Ctrl+F5` and confirm `Enter restarts RAM`
+with Enter. The arrow returns to `0100h`. Press `F5` again. This
+time `LD A,02` runs and the program prints two greetings.
 
-If you insert a line or change data, you’ll see `End run? Y/N`. Press `N` or `Esc` to abandon the proposed change. Pressing `Y` ends the run even if the edit later fails. After you finish editing, `F5` in the Editor starts afresh at `0100h`.
+## Save the finished program
 
-## A saved project and a runnable copy
+Both runs ended with zero in `LEFT`. The copy you saved halfway
+through still has three there. Press `E` and accept `Keep RAM data?`
+with Enter. Press `Ctrl+F`, type `LEFT` and press Enter. Press Down
+from the label and check for `011A~DB 00`.
 
-After the two greetings, press `F2`. The counter has returned to zero. Choose `Y` to keep that zero and press `Ctrl+S`. Find `LEFT` with `Ctrl+F` and check that the line reads `DB 00`.
+Press `Ctrl+S` to save the program and its names together. Press
+`F10` and Enter to quit. At `A:WORK>` type `greet` and press Enter.
+You’ll see two greetings. Keep `GREET.COM` and `GREET.TBG` for
+[Giving the count a name](06-constants.md).
 
-Press `F9` in the Editor. Look for `Exported`. You’ve written `GREET.COM`, a copy of the assembled program you can run from the Tecos prompt. Further changes to the project need another export to update that copy.
-
-Press `Ctrl+Q` to save and leave. At the prompt, type `greet` and press `Enter`. Check for two greetings and the return of the prompt.
-
-## The next visit
-
-Type `live greet.env` and press `Enter`. This time you have a runnable project, so the Debugger opens at `0100h`. Check for `LD A,02`. Press `F2` to see that instruction in the Editor. Find `MSG` to check the spelling and punctuation of the saved text.
-
-The project holds the lines and names you need for editing. Keep its files together on the card. To take the whole project away, save and quit with `Ctrl+Q`, wait for Workbench to finish saving and export the card. When you import it into the LIVE edition, open `live greet.env` again.
-
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

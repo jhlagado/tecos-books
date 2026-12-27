@@ -7,52 +7,61 @@ nav_group: Using LIVE
 
 # 6. Giving the count a name
 
-The greeting has two counts. One tells the program how many greetings to print at the start. The other tells it how many are left as it runs. You’ve already given the second one a name, `LEFT`. Now give the starting value a name of its own.
+The first instruction now reads `LD A,02`. Give that value a name
+so you can change the number of greetings without editing the
+instruction again.
 
 ## Inserting a definition
 
-Keep the project from [Chapter 5](05-changes.md). If you’re still in the Editor at `MSG`, press `Ctrl+F`, type `0100` and press `Enter` to return to the first instruction.
+Open the project you saved in [Chapter 5](05-changes.md) with
+`live greet`. Check for `LD A,02` at `0100h` and press `E`.
 
-If you’ve quit, type `live greet.env` at the Tecos prompt. When the Debugger stops on `LD A,02`, press `F2` and wait for the Editor.
+Press `Ctrl+F`, type `0100` and press Enter. You may land on a
+blank row with the same address as the first instruction. If so,
+press Down once. Check that `~` is beside `LD A,02`.
 
-Check that the Editor has `>` beside `LD A,02` before you insert the new line.
-
-Press `Ctrl+Enter` to open a new line **above** the instruction. Type the following line and press `Down`.
-
-```asm
-  COUNT EQU 04
-```
-
-If the Editor asks `End run? Y/N`, press `Y`. You’re changing the layout of the listing and will start a fresh run. The Editor writes the value as `0004`, with space for a full 16-bit word.
-
-`EQU` gives a name to a value. Leave the colon off `COUNT`. Compare that with `LEFT:`, where the colon ties the name to a place in memory. There’s a byte at `LEFT` that the program can change. There’s no byte set aside for `COUNT`.
+Press `Ctrl+Enter` to open a line above the instruction. Type
+`COUNT EQU 04` and press Down. At `End run? Enter/Esc` press Enter
+to accept the new definition. `EQU` gives the name a value without
+putting any bytes in the program.
 
 ## Using the name
 
-Select `LD A,02`. Press `Enter`, erase the two digits with `Backspace`, type `COUNT` and press `Up`. Here are the first three lines together.
+On `LD A,02` press Enter. Press Backspace twice to remove `02`,
+type `COUNT` and press Up.
 
-```asm
-  COUNT EQU 0004
-  LD A,COUNT
-  LD (LEFT),A
-```
-
-<!-- live:constant | LIVE 0a16916, Workbench ac35e2c, Pages 5c256d9 | node scripts/live-capture.mjs -->
+<!-- live:constant | Tecos 8d95ebe0, starter 133, Books 821ae01 | node studies/p11-books/evidence/changes-133/replay.mjs | constant-with-addrs -->
 ```text
- ORG 0100
->COUNT EQU 0004
- LD A,COUNT
- LD (LEFT),A
+ 0100
+     ~COUNT EQU 0004
+ 0100 LD A,COUNT
+ 0102 LD (LEFT),A
 ```
 
-Press `F4` to check the addresses. The load still starts at `0100h` and the store at `0102h`. Inserting the definition took no room in the program. Press `F4` again to hide the addresses.
-
-Press `Ctrl+S` and check for zero errors. Press `F5` to open the Debugger and `F5` again to run. Count the four new greetings.
+The definition has no address. The instruction below it still
+starts at `0100h`. Press `Ctrl+S` to save. In the Debugger check
+for `LD A,COUNT` and press `F5`. You’ll see four greetings.
 
 ## A change in one place
 
-Return to the Editor with `F2`. Use `Ctrl+F` to find `COUNT`. Press `Ctrl+N` to visit the instruction that uses it and `Ctrl+P` to come back to the definition. If you want just one greeting, change the last digit of the definition to `1`. Leave the instruction alone.
+At `Program ended` press `E`. Press `Ctrl+F` and type `COUNT`.
+The list can appear empty for a name you’ve just added. Press
+Enter anyway. You’ll land on `COUNT EQU 0004`.
 
-After saving, run the project again. If you also want the new version at the Tecos prompt, return to the Editor and export it with `F9`. Until you export, the `.COM` file still contains the earlier two-greeting program.
+Press `Ctrl+F`, then Down to visit `LD A,COUNT`. Press `Ctrl+F`,
+then Up to return to the definition. Press Enter, press Backspace
+once, type `1` and press Down. The definition now reads
+`COUNT EQU 0001`. The instruction still reads `LD A,COUNT`.
 
-_Checked against the LIVE test card in Tecos Workbench, 14 December 2026._
+Press `Ctrl+S` and then `F5`. You’ll get one greeting. Quit with
+`F10` and Enter. Type `greet` at the prompt and press Enter to
+run the saved program.
+
+## Check the saved name
+
+After a cold start with the same card, `dir` on WORK should show
+`GREET.COM` and `GREET.TBG`. Run `greet` again. You’ll see one
+greeting. Open `live greet`, press `E` and press Up from the first
+instruction. Look for `COUNT EQU 0001` above `LD A,COUNT`.
+
+_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
