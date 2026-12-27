@@ -29,7 +29,7 @@ DIGTONE.INC     1024
 2 files, 5504 bytes
 ```
 
-`SAMPLE.ASM` ends with `%INCLUDE "DIGTONE.INC"`. TAS looks for included files on the active volume and ignores any directory prefix, so keeping `DIGTONE.INC` beside `SAMPLE.ASM` lets the build find it.
+`SAMPLE.ASM` ends with `%INCLUDE "DIGTONE.INC"`. TAS looks for includes on the drive holding the main source file. Keep `DIGTONE.INC` beside `SAMPLE.ASM`, even when you run TAS from another drive.
 
 Now assemble `SAMPLE.ASM` and check `dir` again:
 

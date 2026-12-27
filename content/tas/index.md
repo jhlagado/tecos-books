@@ -8,7 +8,7 @@ nav_exclude: true
 
 TAS is the one-pass Z80 assembler for Tecos on the TEC-1G. It runs directly on the machine from the prompt and turns Z80 assembly source into runnable `.COM` programs, flat binaries for MON 3 or other origins, relocatable `.SVC` drivers and Intel `.HEX` files, together with `.TBG` symbol files for `LIVE`.
 
-This manual is written for a Z80 programmer who can edit and save text files with TED or Commander. Every chapter starts from a complete runnable program, makes one predictable change and checks the resulting bytes or output on the machine. The final chapter rebuilds `TAS.COM` itself from `TAS-SRC` and proves byte-for-byte identity with the shipped assembler.
+This manual is written for a Z80 programmer who can edit and save text files with TED or Commander. The first two chapters trace a change in a program through to the bytes TAS writes. In Chapter 3 you rebuild TAS, compare it with the shipped assembler and try a change you can reverse. Chapter 4 collects the language rules and error messages.
 
 ## Chapters
 

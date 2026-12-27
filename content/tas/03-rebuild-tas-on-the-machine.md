@@ -7,84 +7,88 @@ nav_group: Self-hosting
 
 # 3. Rebuild TAS on the machine
 
-Tecos ships the complete source of TAS on the `TAS-SRC` volume. In this chapter you build a private copy of `TAS.COM` on `TAS-SRC` without touching `C:TAS.COM`, verify that your build assembles `SAMPLE.ASM` and matches the shipped binary byte for byte and walk through the standard `BUILD.CMD`, `INSTALL.CMD` and `CLEAN.CMD` cycle.
+The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. You can use one to build the other. How do you know which assembler you’re running? You’ll change one word in the local copy, install it and then put the original back.
 
-## Building TAS locally on TAS-SRC
+<!-- Tecos fe2bdd7b, starter 133, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
 
-Work on a disposable copy of the starter card. Mount `TAS-SRC` on drive `A:` and inspect `BUILD.CMD`:
+Use a fresh **practice card** for this chapter. The installation exercise changes the assembler on `C:`. Keep your working card separate.
+
+## Building a second assembler
+
+Start at `A:WORK>`. Mount the source volume and read its build instructions.
 
 ```text
-cd tas-src
+cd a:tas-src
 type build.cmd
-```
-
-`BUILD.CMD` records the SHA-256 hash of the shipped 11,835-byte `TAS.COM` and runs one command:
-
-```text
-C:TAS TAS TAS.COM
-```
-
-Notice that `BUILD.CMD` invokes `C:TAS` explicitly and writes `TAS.COM` onto the active volume `A:TAS-SRC`, leaving `C:TAS.COM` on `C:SYSTEM` untouched. Every source file in `TAS-SRC` uses an 8.3 name and stays within 16 KiB so you can inspect or edit any module with TED or Commander.
-
-Run `build` from `A:TAS-SRC>`:
-
-```text
 build
 ```
 
-TAS prints a spinning progress bar while it assembles `TAS.ASM` and its 28 included modules. In the emulator at 4 MHz the self-build takes about 99 guest seconds (395 million cycles) and ends with `TAS.COM written`. On physical hardware the timing reflects card I/O as well as CPU speed.
+The command in `BUILD.CMD` is `C:TAS TAS TAS.COM`. The first name selects the assembler on `C:`. The second names `TAS.ASM` on the current drive, `A:`. The last tells TAS where to write the program. Wait for the prompt and check for errors before going on.
 
-Check the generated files with `dir tas.*`:
+Run `dir tas.*`. Look for the source, the new `TAS.COM` and its symbol file, `TAS.TBG`. The directory counts whole 128-byte records. The 93 records of `TAS.COM` occupy 11,904 bytes. The program uses the first 11,835 bytes. The remaining 69 bytes are padding.
 
-```text
-TAS.ASM         1536
-TAS.COM        11904
-TAS.TBG        67968
-3 files, 81408 bytes
-```
+## Running the local copy
 
-`A:TAS.COM` occupies 11,904 bytes on disk (93 CP/M 128-byte records holding the 11,835 logical bytes of the assembler) and `A:TAS.TBG` holds 67,968 bytes of symbols and statements.
-
-## Testing your build and checking byte identity
-
-To prove your local `A:TAS.COM` works independently of `C:TAS.COM`, mount `WORK` (carrying `SAMPLE.ASM` and `DIGTONE.INC`) on drive `B:` and run `a:tas` explicitly:
+Keep `TAS-SRC` on `A:`. The sample and its include file are on the `ASM` volume. Mount it on `B:` and ask the new assembler to build a program there.
 
 ```text
-cd b:work
+cd b:asm
 a:tas b:sample b:sampnew.com
 b:sampnew
 ```
 
-`a:tas` prints `SAMPNEW.COM written`, and `b:sampnew` prints the exact same `Hello from Tecos.`, `Screen: 40 by 24` and `Back to the prompt.` output as `SAMPLE.COM`.
+Look for `Hello from Tecos.` and the screen dimensions. On the 40-column VDP the size is `40 by 24`. The program is `B:SAMPNEW.COM`. Its symbols are in `B:SAMPLE.TBG`, named after the source.
 
-Even stronger, `A:TAS.COM` matches `C:TAS.COM` across all 11,835 logical bytes (`SHA-256 ff70bcf343b5479ca079db7c5f39676e716f51dffb6293a18e7bf7512aeb6150`). Assembling `TAS.ASM` again with `a:tas tas tas2.com` reproduces the same bytes: TAS is a fixed point under itself.
+## Comparing the programs
 
-To verify side-by-side isolation when you edit TAS itself, run `c:tas` with no arguments first:
+Can the new assembler reproduce itself? At `A:TAS-SRC>` run `a:tas tas tas2.com`. This time the assembler you just built reads the same source and writes a second program, `TAS2.COM`.
 
-```text
-c:tas
+Before editing anything, export the practice card as `practice.img`. On a computer with [Node.js](https://nodejs.org/) and the [Tecos tools](../tec-os/appendix-f-tecvol.md), put the image and the following program, `compare.mjs`, in the Tecos checkout beside the `tools` folder.
+
+```js
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
+
+function program(volume, name) {
+  const bytes = execFileSync(process.execPath, [
+    'tools/tecvol.mjs', 'get', 'practice.img', volume, name
+  ])
+  assert.equal(bytes.length, 11904)
+  return bytes.subarray(0, 11835)
+}
+
+const original = program('SYSTEM', 'TAS.COM')
+assert.deepEqual(program('TAS-SRC', 'TAS.COM'), original)
+assert.deepEqual(program('TAS-SRC', 'TAS2.COM'), original)
+console.log(createHash('sha256').update(original).digest('hex'))
 ```
 
-It prints `usage: TAS INPUT.ASM [OUTPUT.TYP]`. If you change a wording line in `MSG.ASM`, rebuild with `build` and run `a:tas` with no arguments, `a:tas` prints your updated message while `c:tas` still prints the original shipped line.
+Run `node compare.mjs`. If either comparison fails, stop here. Otherwise compare the printed hash with the two halves in `BUILD.CMD`, read together. You’ve checked the program bytes of all three copies.
 
-## Installing, reverting and cleaning a local build
+## A change you can see
 
-Standard source volumes ship four project files: `README.TXT`, `BUILD.CMD`, `INSTALL.CMD` and `CLEAN.CMD`. Keep your work local until `build` and your tests pass.
+Return to the practice card. At `A:TAS-SRC>`, type `ted msg.asm`. Press `Ctrl+G`, type `115` and press `Enter`. On the `DB` line change only `usage` to `USAGE`. The similar line above it is a comment. Save with `Ctrl+S` and leave TED with `F10`.
 
-Before replacing `C:TAS.COM`, keep a backup copy on `B:STORE` so you can revert at any time:
+Run `build` again. **If the build fails, stop.** An older `TAS.COM` can still be on `A:`. Correct the error and rebuild before continuing.
 
-```text
-copy c:tas.com b:tasold.com
-```
+Type `a:tas` without arguments. Its message should now contain `USAGE`. Type `c:tas` and check that it still says `usage`. Those five letters tell you which copy is running.
 
-`INSTALL.CMD` builds first and stops if assembly fails so a broken build never overwrites `C:SYSTEM`. When the build succeeds, `INSTALL.CMD` asks for a fresh `Enter` before copying `A:TAS.COM` onto `C:SYSTEM`. Test pressing `Esc` once to confirm `C:TAS.COM` stays unchanged, then run `install` again and confirm with `Enter`. Reboot the machine and run `tas` from `A:WORK>` to confirm the installed binary survives a cold start.
+## Installing and restoring TAS
 
-If you need to revert to the earlier assembler, copy your backup back to `C:SYSTEM`:
+`INSTALL.CMD` assembles the installation program, `SETUP.COM`. SETUP installs the existing `A:TAS.COM`. It skips an identical copy with `Nothing to change`, which is why you made the change first.
 
-```text
-copy b:tasold.com c:tas.com
-```
+1. Type `install`. Check the proposed replacement and press `Esc`. You’ll see `Cancelled` followed by `Line 2 failed`. That line of the script stopped because you declined the installation. Run `c:tas` again. You should still see `usage`.
+2. Type `install` again. Check the filename, release the keys and press `Enter`. The previous assembler stays on `C:` as `TAS.OLD`.
+3. Reset the machine. Type `cd a:tas-src`, then `c:tas`. This time look for `USAGE`.
+4. Type `revert` and press `Enter` to swap the two copies on `C:`. Run `c:tas` again and check for `usage`.
 
-Finally, run `clean` on `A:TAS-SRC>` to remove generated `.COM` and `.TBG` outputs while keeping every `.ASM` source file intact. Check `dir` afterwards to confirm that your source files remain and generated binaries are gone.
+Keep `SETUP.COM` until you’ve checked the original. If the new assembler can’t build SETUP for `REVERT.CMD`, run `setup /r` on `A:TAS-SRC` to use the existing copy.
 
-For complete reference tables of TAS switches, directives, operators, limits and error messages, see [Chapter 4](04-reference.md).
+After a power cut or `Rename failed`, keep both `.OLD` and `.SWP`. Check the card and read `README.TXT` on `TAS-SRC` before retrying. Confirm a pending `.SWP` swap only if you started a revert. Repeating a completed revert swaps the copies back.
+
+## Cleaning up
+
+Once the original is running again, type `clean` on `A:TAS-SRC`. `CLEAN.CMD` removes the local TAS and SETUP programs and their symbol files. Use `dir tas.*` and reopen `MSG.ASM` to check that your sources and the edit remain. Remove the extra comparison copy separately with `del tas2.com` after checking the name.
+
+[Chapter 4](04-reference.md) lists the directives, operators, limits and error messages.

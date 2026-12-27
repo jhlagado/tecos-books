@@ -25,6 +25,8 @@ With one filename, TAS reads `NAME.ASM` and writes `NAME.COM` (requiring `ORG $0
 | `.HEX` | Uppercase Intel HEX data records (up to 16 bytes per record, gaps omitted for bare `DS`, `ALIGN` and forward `ORG`, terminated by `:00000001FF`) |
 | Any other type | Flat binary starting at its first `ORG` |
 
+The symbol file takes its name from the source. An explicit output drive also selects the drive for the symbols. For example, `tas a:sample b:trial.com` writes `B:TRIAL.COM` and `B:SAMPLE.TBG`. Without an output drive the symbols stay on the source drive.
+
 The `/C` switch keeps comments and blank lines inside `NAME.TBG` for `LIVE` and `LIVEX`. TAS reserves `.TBG` and any extension starting with `$` (`$$O`, `$$D`, `$$S`, `$$H`) and refuses them on input or output.
 
 On a failed build TAS removes its work files, leaves any earlier output untouched and exits with `FF00h` through BDOS function 108 so `&` chains stop. When `TED.SES` is present, a failure writes its diagnostic line to `TED.ERR` and a successful build deletes `TED.ERR`.
