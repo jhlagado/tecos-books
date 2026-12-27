@@ -13,16 +13,16 @@ NOTES needs 2 MiB and BIGWORK needs 8 MiB. We’ll make a separate 41 MiB practi
 
 In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. Export the fresh card before making any changes. Put the exported file in a new folder and name it `starter.img`.
 
-Save the following program as `practice.mjs` in that folder. It checks that the file matches starter 128 and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
+Save the following program as `practice.mjs` in that folder. It checks that the file matches starter 131 and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
 
 ```js
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
 const starter = readFileSync('starter.img')
-const expected = '261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863'
+const expected = '54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9'
 if (createHash('sha256').update(starter).digest('hex') !== expected)
-  throw Error('Use a fresh copy of starter 128')
+  throw Error('Use a fresh copy of starter 131')
 
 const card = Buffer.alloc(41 * 1024 * 1024)
 starter.copy(card)
@@ -76,4 +76,4 @@ type sample.asm
 
 You can check the 8 MiB volume from either working drive. The file you copied to DRAFT should still open under its original filename. Press `Esc` to finish the listing. Leave these mounts in place for [the removal exercise](03-removing-a-scratch-volume.md).
 
-_Checked against starter 128 on the emulated TEC-1G, 27 December 2026._
+_Checked against starter 131 on the emulated TEC-1G, 27 December 2026._

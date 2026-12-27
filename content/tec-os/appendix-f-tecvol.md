@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix F. `tecvol`
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Interface checked against Tecos 88c6dab3 and starter 131 on 27 December 2026. -->
 
 A card image is a file you can prepare, inspect and copy on a PC before
 writing it to a physical card. `tecvol` creates its volumes, checks files
@@ -23,7 +23,7 @@ recovery precautions. Appendix E defines the container format.
 The nine commands have these arguments:
 
 ```text
-tecvol create IMAGE --volume G1M:SYSTEM:A [--volume G8M:WORK:B:ro] [--align N] [--drives N]
+tecvol create IMAGE --volume G2M:SYSTEM:A [--volume G8M:WORK:B:ro] [--align N] [--drives N]
 tecvol info IMAGE
 tecvol verify IMAGE
 tecvol dir IMAGE [DRIVE] [--user N]
@@ -71,11 +71,10 @@ Reset after returning a PC-changed card because
 Tecos's cached blocks and allocation maps otherwise describe its old contents.
 Chapter 6 gives the copy-first procedure.
 
-The examples construct a separate worked card in `build/my.img`. They use
-prepared `dist/` inputs and an existing `build/` directory. Their order is
-significant because later commands use the files created earlier. This is
-not Chapter 5's four-volume `my.img`. Its figures and hashes identify this
-build's media and change with that media.
+Use a fresh `build/my.img` for this three-volume example. Keep the
+four-volume image from Chapter 6 under a separate name. Start with
+the prepared `dist/` files and an existing `build/` directory. Run the
+commands in order so each step has the files it needs.
 
 ## create
 
@@ -85,9 +84,9 @@ one descriptor in the given order:
 
 | Part of `GEOMETRY:LABEL:DRIVE[:ro]` | Meaning |
 | --- | --- |
-| `GEOMETRY` | `G1M`, `G2M` or `G8M` |
-| `LABEL` | Capitalised and limited to 11 characters. The resulting labels must differ |
-| `DRIVE` | A–D or empty for a volume on no drive |
+| `GEOMETRY` | `G2M` or `G8M`. An empty field selects `G2M` |
+| `LABEL` | Converted to capitals and truncated to 11 characters. Use distinct labels after conversion |
+| `DRIVE` | A–C or empty for an unassigned volume |
 | `:ro` | Read-only volume |
 
 Any other flag, `:wb` among them, is refused. No volume is marked written
@@ -101,16 +100,17 @@ blocks or 1 MiB. A value outside the decimal range gives a usage error. A value
 inside it that is not a multiple of 8 fails container creation with
 `alignment must be a multiple of 8 blocks` and status 1.
 
-`--drives N` takes 1 to 4 and records the number of drive slots to reserve
-at cold boot. Supplying it or requesting more than eight volumes selects
-format 1.1. Otherwise creation uses 1.0. One volume must be assigned to A.
-Each payload is filled with `E5h`, producing an empty CP/M directory and data
-area.
+`--drives N` reserves one to three drive slots at cold boot. Supplying
+it or requesting more than eight volumes selects format 1.1. Otherwise
+creation uses 1.0. Assign one volume to A. Every assigned drive must fit
+within the requested count. A G8M volume on C requires `--drives 3`.
+Each payload starts filled with `E5h`, giving an empty CP/M directory
+and data area.
 
 This fixture has SYSTEM on A, WORK on B and a read-only ARCHIVE on no drive:
 
 ```sh
-node tools/tecvol.mjs create build/my.img --volume G1M:SYSTEM:A --volume G8M:WORK:B --volume G1M:ARCHIVE::ro
+node tools/tecvol.mjs create build/my.img --volume G2M:SYSTEM:A --volume G8M:WORK:B --volume G2M:ARCHIVE::ro
 ```
 
 Successful creation prints nothing.
@@ -123,20 +123,20 @@ Successful creation prints nothing.
 node tools/tecvol.mjs info build/my.img
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
-container: format 1.0, 22528 blocks (11534336 bytes), 3 volume(s)
-  A: SYSTEM      id 1 G1M start 2048 rw 0 file(s), 1040384 bytes free
-  B: WORK        id 2 G8M start 4096 rw 0 file(s), 8372224 bytes free
-  -: ARCHIVE     id 3 G1M start 20480 ro 0 file(s), 1040384 bytes free
+container: format 1.0, 26624 blocks (13631488 bytes), 3 volume(s)
+  A: SYSTEM      id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
+  B: WORK        id 2 G8M start 6144 rw 0 file(s), 8372224 bytes free
+  -: ARCHIVE     id 3 G2M start 22528 ro 0 file(s), 2080768 bytes free
 ```
 
 The container line gives format, block/byte length and volume count. A
 format-1.1 card gives its requested drive count when that field is nonzero. Each volume line gives
 drive or `-`, label, id, geometry, start block, protection, file count and
-free space. WORK ends at exclusive block 20,480, where ARCHIVE
-starts. G1M's free space is its 512 allocation blocks less four directory
-blocks, at 2 KiB each.
+free space. ARCHIVE starts at block 22,528, immediately after WORK.
+Each G2M volume has 512 allocation blocks of 4 KiB. Four hold the
+directory, leaving 508 for files.
 
 At the inspected source, directory faults are printed as `problem:` lines.
 If duplicate allocations or a block beyond DSM prevent a free-space count,
@@ -155,7 +155,7 @@ printf 'X' | dd of=build/badsum.img bs=1 seek=25 conv=notrunc status=none
 node tools/tecvol.mjs verify build/badsum.img
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 tecvol: header checksum mismatch
 ```
@@ -164,36 +164,48 @@ tecvol: header checksum mismatch
 
 `dir IMAGE [DRIVE]` lists A by default. Each line gives user area, filename and
 record-rounded byte length. `R/O` and `SYS` mark file attributes.
-CP/M records are 128 bytes so the listing includes
-padding rather than a PC file's original byte length. The starter card's A
-directory is:
+CP/M records are 128 bytes long, so the listing includes any padding.
+On starter 131, A:WORK and B:STORE are empty. List SYSTEM on C.
 
 ```sh
-node tools/tecvol.mjs dir dist/starter.img A
+node tools/tecvol.mjs dir dist/starter.img C
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
- 0 BAZ.COM         23296
- 0 BAZC.COM        18048
- 0 BAZC.RTL        13824
- 0 DIGTONE.INC      1024
- 0 GLCD.SVC          896
+ 0 BASC.COM        24704
+ 0 BASC.RTL        15744
+ 0 BASIC.COM       24832
+ 0 CMDR.COM        12288
+ 0 GLCD.SVC         1024
+ 0 HELP.COM          640
+ 0 HELP.TXT         3456
+ 0 LIVE_DBG.SVC    13696
+ 0 LIVE_DSK.SVC    10496
+ 0 LIVE_ED.SVC      8448
+ 0 LIVE_OV1.SVC     3200
+ 0 LIVE_OV2.SVC     3328
+ 0 LIVE_OV3.SVC     2432
+ 0 LIVE_OV4.SVC     3584
+ 0 LIVE_SAV.SVC    12800
+ 0 LIVE.HLP         6272
+ 0 LIVE.SVC          768
+ 0 LIVEX.COM       12928
  0 MON3.SVC         3200
- 0 MRUN.COM          640
- 0 SAMPLE.ASM       4480
- 0 SHELL.SVC        3456
+ 0 SHELL.COM        6016
  0 STARTUP.CMD       128
- 0 TAS.COM         11264
- 0 TBUG.HLP         4224
- 0 TBUG.SVC        11136
- 0 TED.COM         16256
- 0 TIMES.BAS         640
+ 0 TAS.COM         11904
+ 0 TED.COM         14464
+ 0 UNZIP.COM        5120
+ 0 VDP.SVC           896
+ 0 VOL.COM          2560
+ 0 XFER.COM         1408
+ 0 ZIP.COM          2176
 ```
 
-In this image SHELL.SVC is 3,445 bytes in `dist/files` and occupies 27
-records, 3,456 bytes, on the card. The fifteen files are SYSTEM's in
-`tools/media.mjs`, and STARTUP.CMD holds `SHELL.SVC` and `GLCD.SVC`.
+SYSTEM holds 28 files. `SHELL.COM` is 5,912 bytes in `dist/files` and
+occupies 47 records (6,016 bytes) on the card. `STARTUP.CMD` contains
+`VDP.SVC`, `GLCD.SVC` and `WELCOME`, one per line.
 
 ## put
 
@@ -214,10 +226,8 @@ commands make a text file and copy the prepared binaries:
 
 ```sh
 printf 'hello\nworld\n' > build/hello.txt
-printf 'SHELL.SVC\n' > build/startup.cmd
 node tools/tecvol.mjs put build/my.img A build/hello.txt --text
-node tools/tecvol.mjs put build/my.img A dist/files/SHELL.SVC
-node tools/tecvol.mjs put build/my.img A build/startup.cmd --text
+node tools/tecvol.mjs put build/my.img A dist/files/SHELL.COM
 node tools/tecvol.mjs put build/my.img B dist/files/TAS.COM --user 3
 ```
 
@@ -227,7 +237,7 @@ Copying to the read-only volume fails without changing the image:
 node tools/tecvol.mjs put build/my.img ARCHIVE build/hello.txt
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 tecvol: volume is read-only
 ```
@@ -238,7 +248,7 @@ The invalid user value is rejected with status 2 before opening the image:
 node tools/tecvol.mjs put build/my.img A build/hello.txt --user 1.5
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 tecvol: --user "1.5": a user number 0 to 15
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -261,7 +271,7 @@ and block in the error.
 node tools/tecvol.mjs get build/my.img A HELLO.TXT --text
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 hello
 world
@@ -278,7 +288,7 @@ node tools/tecvol.mjs era build/my.img B TAS.COM
 node tools/tecvol.mjs era build/my.img B TAS.COM --user 3
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 tecvol: TAS.COM not found
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -295,7 +305,7 @@ node tools/tecvol.mjs era build/my.img B NOTE.TXT
 node tools/tecvol.mjs era build/my.img B NOTE.TXT --force
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
 tecvol: 0/NOTE.TXT is read-only
 tecvol: 0/NOTE.TXT is read-only
@@ -308,11 +318,11 @@ NOTE.TXT with `--force`.
 
 `recipe RECIPE.json IMAGE` constructs an image from the
 `tecos-file-recipe-v1` JSON schema. A recipe lists volumes and components
-separately. Volume entries give geometry, label, `mount` and optional
-`readOnly`. A volume naming `writeBehind` is refused: write-behind follows
-the logged drive. Components contain files. File entries give
-name, URL/path, `drive`,
-byte size, SHA-256 and optional user area.
+separately. The top-level `drives` field requests the drive count. Each
+volume specifies its geometry, label, `mount` and optional `readOnly`.
+Tecos buffers writes on the logged drive, so a `writeBehind` field is
+refused. Each component lists files with `name`, `url`, `bytes` and
+`sha256`. The default `drive` is A and the default `user` is 0.
 Unlike `create`, this command can replace an existing output image.
 
 An `http://` or `https://` URL is fetched from that address. A relative
@@ -321,27 +331,25 @@ must match its size and SHA-256 before placement. Read-only volume flags
 are applied after the files are written. The web page uses the same recipe function
 for New starter card.
 
-`npm run media` prepares `dist/starter.recipe.json` and its image. That
-recipe, at revision 37, is the only one for this build: the web page builds
-the same card, and media removes a `dist/page.recipe.json` left by an older
-build. Chapter 27
-describes that preparation. The rebuild produced these matching hashes:
+`npm run media` prepares `dist/starter.recipe.json` and its image.
+Chapter 27 describes the process. Rebuilding the image from revision 131
+of the recipe gave the same SHA-256 as the original.
 
 ```sh
 node tools/tecvol.mjs recipe dist/starter.recipe.json build/book-fresh.img
 sha256sum build/book-fresh.img dist/starter.img
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
-26ae28be640066804e9414fce95f3416241b37277cb62dda0c1377840c576d3b  build/book-fresh.img
-26ae28be640066804e9414fce95f3416241b37277cb62dda0c1377840c576d3b  dist/starter.img
+54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9  build/book-fresh.img
+54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9  dist/starter.img
 ```
 
 The same recipe and matching inputs produce the same image bytes.
 Placement, fill bytes and file contents are fixed, so the PC's clock does
 not affect construction. The printed hashes identify the result for this
-recipe at `8e49cfd`.
+recipe at `88c6dab3`.
 
 ## install
 
@@ -366,50 +374,42 @@ Chapter 6 gives the backup and physical transfer procedure.
 
 ## The worked card
 
-Following the commands from create through era leaves HELLO, the shell and
-its startup file on A.
-The final directory is:
+After the last `era` command, check that A holds just `HELLO.TXT` and `SHELL.COM`.
 
 ```sh
 node tools/tecvol.mjs dir build/my.img A
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. Host-tool output of the command above. -->
 ```text
  0 HELLO.TXT         128
- 0 SHELL.SVC        3456
- 0 STARTUP.CMD       128
+ 0 SHELL.COM        6016
 ```
 
 The same card's Tecos capture reads the text and lists all volumes:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' 'CD ?'. Complete captured console transcript. -->
+<!-- Tecos 88c6dab3, ROM 9b78a683, starter 131. node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' CD. Serial console, trailing spaces removed. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
 B: WORK
 
-A:SYSTEM>SHELL.SVC
-
 A:SYSTEM>DIR
-
 HELLO.TXT        128
-SHELL.SVC       3456
-STARTUP.CMD      128
-3 files, 3712 bytes
-1032192 free on A:SYSTEM
+SHELL.COM       6016
+2 files, 6144 bytes
+2068480 free on A:SYSTEM
 A:SYSTEM>TYPE HELLO.TXT
 hello
 world
 
-A:SYSTEM>CD ?
+A:SYSTEM>CD
 
-SYSTEM      A:
-WORK        B:
-ARCHIVE
+SYSTEM      A: 2 MiB
+WORK        B: 8 MiB
+ARCHIVE     2 MiB
 A:SYSTEM>
 ```
 
-The startup file loads the shell, so the prompt shows the drive's volume and
-DIR lists sizes. `CD ?` lists ARCHIVE too, even though it has no assigned
-drive.
+On cold boot Tecos loads `SHELL.COM` from SYSTEM. Without arguments,
+`CD` lists all three volumes. ARCHIVE has no drive letter.
