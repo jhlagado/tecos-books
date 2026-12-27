@@ -40,7 +40,7 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `F2` | Rename one file |
 | `F3`, `F4` | View, edit |
 | `F5`, `F6` | Copy, move to the other panel |
-| `F7` | Choose a volume for this panel |
+| `F7` | Choose a volume. Enter switches immediately. Esc closes the list |
 | `F8` | Delete |
 | `F9` | Show the free space and whether the files fit |
 | `F10` | Leave Commander from the panels |

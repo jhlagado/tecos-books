@@ -47,7 +47,7 @@ Some commands don't bring you back. A script leaves you at the shell prompt when
 
 ## A new name
 
-`NOTES.TXT` could describe anything. Make it current and press `F2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter yes` and `Esc no` on the fourth.
+`NOTES.TXT` could describe anything. Make it current and press `F2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
 
 Press `Backspace` nine times, type `samp2.txt` and press `Enter`. Commander reports `Renamed`.
 
@@ -67,7 +67,7 @@ If the count is higher than you expect, press `Esc` twice. The first cancels the
 
 ## The finished work
 
-The program and its note belong on `WORK`. Press `Tab` to make `A:ASM` active and press `F7`. Press `Ctrl+Left` for the first volume, which is `WORK`, then `Enter`. The question should offer to replace `ASM` on `A:`. Press `Enter`.
+The program and its note belong on `WORK`. Press `Tab` to make `A:ASM` active and press `F7`. Press `Ctrl+Left` for the first volume, which is `WORK`, then `Enter`. The panel now shows `A:WORK`.
 
 Press `Tab` to return to `B:STORE`. Mark `SAMP2.COM` and `SAMP2.TXT` with `Space`. Press `Right` to check that the other volume is `A:WORK`, then press `F6`.
 
@@ -125,4 +125,4 @@ Before you press any keys, predict which panel is active, which file is current 
 
 `B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
 
-_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._
+_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 132, 27 December 2026._

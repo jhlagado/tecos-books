@@ -25,19 +25,42 @@ Press `Tab`. The arrow moves to `B:STORE`, which is empty too. Press `Tab` again
 
 The volume row gives way to a file as soon as you press another key. To see it again without changing panels, press the arrow for the side you are on. `Left` selects the left panel and `Right` selects the right one.
 
+## What the drive letter means
+
+Read `A:WORK` as “drive A currently holds the volume called WORK”.
+A panel shows a volume through a drive. Left and Right are the two
+places you can look. They can even show the same drive.
+
+Starting from `A:WORK>` on a fresh card, here’s what happens if you
+open `F7` on the left, choose one volume and press `Enter` once.
+Each example starts from the same setup.
+
+| Choose | Left panel | Right panel | Shell after `F10` |
+| --- | --- | --- | --- |
+| STORE | `B:STORE` | `B:STORE` | `A:WORK>` |
+| SYSTEM | `C:SYSTEM` | `B:STORE` | `A:WORK>` |
+| BASIC | `A:BASIC` | `B:STORE` | `A:BASIC>` |
+
+STORE and SYSTEM already have drives. Commander uses those drives
+where they are. BASIC needs a drive, so in this example Commander
+puts it on A. Select WORK again to bring it back. The switch leaves
+the files on both volumes intact.
+
+If both panels show STORE, there is still only one copy of STORE.
+Pressing `F5` asks for a new filename so you can make a second copy
+beside the original.
+
 ## A volume for the panel
 
 The supplied assembly programs are on a volume called `ASM`. With `A:WORK` active, press `F7`.
 
 Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, `Left` and `Right` (or `Both`) show which panel has it and the arrow marks the volume that `Enter` will choose.
 
-The list is longer than the LCD (starter 128 carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
+The list is longer than the LCD (starter 132 carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
-Press `F7` again, move down to `ASM` and press `Enter`. `ASM` has no drive yet, and `A:` and `B:` are both in use, so Commander opens a four-row question asking whether to replace `WORK` on `A:` with `ASM`, with `Enter yes` and `Esc no` on the bottom row.
+Press `F7` again, move down to `ASM` and press `Enter` once. Commander switches `A:` from `WORK` to `ASM`. The files on `WORK` stay intact. The panel fills with the first three files on `ASM`: `HELLO.COM` at `128`, `HELLO.TBG` at `384` and `SAMPLE.ASM` at `4480`, with a hollow triangle beside `HELLO.COM`. The bottom row shows the arrow beside `A:ASM` with `B:STORE` on the right.
 
-Read the drive letter first. `A:` is the active panel's drive, which is the one you mean to change. Press `Enter`. `WORK` leaves the drive with its files untouched, and the panel fills with the first three files on `ASM`: `HELLO.COM` at `128`, `HELLO.TBG` at `384` and `SAMPLE.ASM` at `4480`, with a hollow triangle beside `HELLO.COM`. The bottom row shows the arrow beside `A:ASM` with `B:STORE` on the right.
-
-`B:STORE` is still on the other side. `C:` always holds `SYSTEM`, so Commander never offers to replace it.
+`B:STORE` is still on the other side. `C:` always holds `SYSTEM`, so it stays on that drive.
 
 ## The current file
 
@@ -96,4 +119,4 @@ Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer 
 
 The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
 
-_I checked the file and volume exercises on starter 128 and the F1 lists on starter 131 using the emulated TEC-1G with the four-line LCD and matrix keyboard, 27 December 2026._
+_I checked the original exercises on starter 128, the F1 lists on starter 131 and the one-Enter volume switch on starter 132 using the emulated TEC-1G with the four-line LCD and matrix keyboard, 27 December 2026._

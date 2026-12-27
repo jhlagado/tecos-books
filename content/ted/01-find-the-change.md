@@ -33,7 +33,7 @@ ted sample.asm
 
 TED leaves the original bytes on the card and reads them in place through a piece table, keeping only new edits in RAM. On the 20 × 4 LCD the top three rows show the start of `SAMPLE.ASM` and row 4 is the status row. On a 40-column or 80-column VDP display the status row sits at the bottom of the screen with room for longer hints.
 
-Read the status row from left to right. TED prints the active filename (`SAMPLE.ASM`), the cursor line and column (`L1 C1`) and a right-aligned help hint that adapts to the width of the display (`F1` on 20 columns, `F1 Help` on 40 columns and `F1 Help  ^Q Quit` when space allows).
+On the LCD, look for the shortened name `SAMPL` on the left and `L1 C1` on the right. The help hint between them shortens from `F1 Help` to `F1` as the line and column numbers grow. Messages such as `Found` temporarily take the place of the position.
 
 ## The help screen
 
@@ -43,7 +43,7 @@ Press `Esc` or `F1` to close the help screen. TED returns to `SAMPLE.ASM` with t
 
 ## Searching for the greeting
 
-`SAMPLE.ASM` is 226 lines long, so scrolling down one row at a time is slow. Use Find to jump straight to the text the program prints.
+`SAMPLE.ASM` is 225 lines long, so scrolling down one row at a time is slow. Use Find to jump straight to the text the program prints.
 
 Press `Ctrl+F`. The status row switches to reverse video and asks `Find: `. Type `Hello` and press `Enter`. Predict what TED will show before you press `Enter`: `SAMPLE.ASM` contains a greeting string for the console and a second string for row 2 of the LCD, so the first match should land on the console greeting.
 
@@ -67,11 +67,11 @@ Before changing anything, read the `HELLO:` and `LCDTXT:` lines and predict what
 
 On a 20 × 4 LCD a single source line is often wider than the screen. TED never wraps or clips bytes to fit the LCD. Instead, it slides the visible 20-column window horizontally across the current line as the cursor moves.
 
-Move the cursor onto the `LCDTXT:` line and press `Ctrl+Left` to jump to column 1. Note a distinctive character near the right edge of the LCD, such as the `f` in `from`, and check the column number on the status row.
+Move the cursor onto the `LCDTXT:` line and press `Ctrl+Left` to jump to column 1. Note a distinctive character near the right edge of the LCD, such as the opening quote in column 17, and check the column number on the status row.
 
 Now step right past column 20 using the `Right` arrow key. Watch the viewport shift left while the column number on the status row climbs past `C20`. The characters before the window have only scrolled out of view. They are still in the file.
 
-Press `Ctrl+Right` to jump straight to the end of the line, then `Ctrl+Left` to return to column 1. Every character of `LCDTXT:   DB    "Hello from SAMPLE   "` is back in place.
+Press `Ctrl+Right` to jump straight to the end of the line, then `Ctrl+Left` to return to column 1. The start of the line comes back into view.
 
 ## Moving across a long file
 
@@ -79,6 +79,6 @@ When you know roughly where a routine sits, move by pages or jump directly to a 
 
 - Press `Ctrl+Down` to move down one page (the visible text rows minus one) and `Ctrl+Up` to move up one page.
 - Press `Ctrl+G`, type `1` and press `Enter` to jump to line 1. A line number larger than the file length lands on the last line.
-- Press `Ctrl+F`, then `Enter` to return straight to `HELLO:` for the next chapter.
+- Press `Ctrl+G`, type `189` and press `Enter` to return to `HELLO:` for the next chapter.
 
 Leave `SAMPLE.ASM` open at `HELLO:` or note its line number before continuing to [Chapter 2](02-keep-a-second-version.md).

@@ -47,7 +47,7 @@ The question needs a fresh key press. If you are still holding `Enter` when it a
 
 ## A copy under a new name
 
-Now make the version you are going to change. With `SAMPLE.ASM` still current, press `Ctrl+F5`. Commander opens a four-row prompt headed `Copy SAMPLE.ASM`, with a `to` line prefilled with `SAMPLE.ASM_` ready to edit, `on B:STORE` on the third row and `Enter yes` and `Esc no` on the fourth.
+Now make the version you are going to change. With `SAMPLE.ASM` still current, press `Ctrl+F5`. Commander opens a four-row prompt headed `Copy SAMPLE.ASM`, with a `to` line prefilled with `SAMPLE.ASM_` ready to edit, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
 
 Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Commander shows names in capitals whichever way you type them.
 
@@ -112,4 +112,4 @@ Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading 
 
 The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
-_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._
+_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 132, 27 December 2026._

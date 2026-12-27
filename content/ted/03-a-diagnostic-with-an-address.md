@@ -11,7 +11,7 @@ TED does more than save text. When you press `F9` or `F5`, TED saves your draft,
 
 ## Introducing one error and building with F9
 
-Open `SAMP2.ASM` on `A:WORK` if it is not already open (`ted samp2.asm`). Near `START:`, find the instruction that loads the greeting address:
+Open `SAMP2.ASM` on `A:WORK` if it is not already open (`ted samp2.asm`). Press `Ctrl+G`, type `49` and press `Enter` to find the instruction that loads the greeting address:
 
 ```asm
 START:
@@ -19,34 +19,36 @@ START:
   call SAY
 ```
 
-Change `ld` to `ldx` so the line reads `ldx de,HELLO`. Predict what will happen when you press `F9`: `TAS` should reject `ldx` as an unknown instruction or directive, refuse to write `SAMP2.COM` and send TED back to the `ldx` line with the diagnostic on the status row.
+From column 1 press `Right` four times and type `x` so the line reads `ldx de,HELLO`. Predict what will happen when you press `F9`: `TAS` should reject `ldx` as an unknown instruction or directive, refuse to write `SAMP2.COM` and send TED back to the `ldx` line with the diagnostic on the status row.
 
 Press `F9` (`Fn+9` on the matrix keyboard). Because `SAMP2.ASM` is not yet stored as the session's root file in `TED.SES`, the status row prompts `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
 
 Watch the automatic chain run:
 
 1. TED saves `SAMP2.ASM` and writes `TED.SES` plus a placeholder `TED.ERR`.
-2. TED chains `C:TAS A:SAMP2.ASM!C:TED`.
-3. `TAS` prints `SAMP2.ASM:<line>:<col>: unknown instruction or directive`, writes that line into `TED.ERR` and exits with status `FF00h`.
-4. TED starts again, reads `TED.ERR` and reopens `SAMP2.ASM` with the cursor on `ldx` and the error text on the status row.
+2. TED chains `C:TAS SAMP2.ASM!C:TED`.
+3. `TAS` prints `SAMP2.ASM:49:3: unknown instruction or directive` and writes the diagnostic to `TED.ERR`.
+4. TED starts again, reads `TED.ERR` and reopens `SAMP2.ASM` with the cursor on the `l` of `ldx`. The LCD shows only the start of the message. TED records the result in `TED.SES` and normally removes `TED.ERR`.
 
 If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column instead, while still keeping `SAMP2.ASM` as the root file to build when you press `F9` again.
 
 ## Repairing, building and running with F5
 
-Correct `ldx` back to `ld` so the line reads `ld de,HELLO` again.
+Press `Right` three times, then `Backspace`. Check that the line reads `ld de,HELLO` again.
 
-Predict what `F5` (`Fn+5`) will do: it saves `SAMP2.ASM`, runs `TAS` on the root, clears `TED.ERR` once assembly succeeds, runs `SAMP2` printing `Hello from WORK.`, waits for a key so you can read the output and then returns to TED at the line you were editing. If a build ever fails under `F5`, TED stops at the error and never runs a stale `.COM` file.
+`F5` (`Fn+5`) saves the source, builds the root and runs the program only if the build succeeds. A failed build returns to the error even if an older program is on the card.
 
-Press `F5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Read the program output on the display:
+Press `F5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Watch for these three lines as the output scrolls past. The dimensions describe the active console.
+
+<!-- Tecos c73afd89, starter 132, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
 
 ```text
 Hello from WORK.
-Screen: 40 by 24
+Screen: 20 by 4
 Back to the prompt.
 ```
 
-Row 2 of the LCD shows `Hello from SAMPLE`, the seven-segment display scans `123456` and the speaker beeps. Press any key when the run finishes to return straight to `SAMP2.ASM` in TED.
+The program also writes `Hello from SAMPLE` to the LCD during the run. Further console output scrolls it away. At `Press a key`, press `Space` when the run finishes to return straight to `SAMP2.ASM` in TED.
 
 Quit TED with `F10` or `Ctrl+Q`, check `dir` on `A:WORK` and run `samp2` directly from the prompt:
 
@@ -69,16 +71,16 @@ To replace text safely, find it first with `Ctrl+F` so the cursor sits at an exa
 
 ## Copy, cut and paste
 
-TED shares a plain-text clipboard file named `TED.CLP` on TED's load drive (usually `C:`).
+TED shares a plain-text clipboard file named `CLIP.TXT` on SYSTEM (`C:` on starter 132).
 
-- Select text with `Shift` and a move key, then press `Ctrl+C` to copy it to `TED.CLP` and clear the selection.
-- Press `Ctrl+X` to write the selection to `TED.CLP` and then remove it from the buffer. TED deletes the selected text only after `TED.CLP` is written and closed cleanly, so a write failure rings the bell and leaves your text intact.
-- Move to the destination and press `Ctrl+V` to insert `TED.CLP` at the cursor. If a selection is active, `Ctrl+V` replaces it.
+- Select text with `Shift` and a move key, then press `Ctrl+C` to copy it to `CLIP.TXT` and clear the selection.
+- Press `Ctrl+X` to write the selection to `CLIP.TXT` and then remove it from the buffer. TED deletes the selected text only after `CLIP.TXT` is written and closed cleanly, so a write failure rings the bell and leaves your text intact.
+- Move to the destination and press `Ctrl+V` to insert `CLIP.TXT` at the cursor. If a selection is active, `Ctrl+V` replaces it.
 
 ## Limits and failed-save recovery
 
 TED's piece table holds files up to 65,535 bytes because offsets are 16-bit. Opening a larger file stops at the prompt with `EDIT error 04`. The piece table holds 400 pieces and typed text shares the RAM added-text arena. If either fills up during a long editing session, the status row shows `Full`. Press `Ctrl+S` to save, collapse the pieces back into one file piece and reclaim the arena.
 
-When you save, TED writes the complete file to `NAME.$$$`, closes it, reopens it for reading and only then renames the old file to `NAME.BAK` and `NAME.$$$` to `NAME.EXT`. Because of this staging, a failed save reports `Save failed` with a two-digit code on the status row while leaving both the original file on disk and your edited draft in RAM intact. If a volume is full or a target file is read-only, you can use `Ctrl+Shift+S` to save under another name or free space without losing your edits.
+When you save, TED writes the complete file to `NAME.$$$`, closes it, reopens it for reading and only then renames the old file to `NAME.BAK` and `NAME.$$$` to `NAME.EXT`. If a save fails, TED keeps your draft in RAM and attempts to restore the original. The status code is hexadecimal. `Save failed 16` means the target is read-only. Use `Ctrl+Shift+S` with a different writable name on the same volume. If you see `Save failed 15`, the rollback failed. Keep your draft open and check `NAME.BAK` before reusing the original name.
 
 For the complete tables of keys, status messages, limits and error codes, see [Chapter 4](04-reference.md).

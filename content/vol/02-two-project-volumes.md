@@ -13,16 +13,19 @@ NOTES needs 2 MiB and BIGWORK needs 8 MiB. We’ll make a separate 41 MiB practi
 
 In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. Export the fresh card before making any changes. Put the exported file in a new folder and name it `starter.img`.
 
-Save the following program as `practice.mjs` in that folder. It checks that the file matches starter 131 and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
+Save the following program as `practice.mjs` in that folder. It checks that the file matches starter 131 or 132 and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
 
 ```js
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
 const starter = readFileSync('starter.img')
-const expected = '54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9'
-if (createHash('sha256').update(starter).digest('hex') !== expected)
-  throw Error('Use a fresh copy of starter 131')
+const expected = [
+  '54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9',
+  'c620607400b96ef7e122e3aa31d98656aea5e15cf69d5d6c0dcdb4e87a9385b5'
+]
+if (!expected.includes(createHash('sha256').update(starter).digest('hex')))
+  throw Error('Use a fresh copy of starter 131 or 132')
 
 const card = Buffer.alloc(41 * 1024 * 1024)
 starter.copy(card)

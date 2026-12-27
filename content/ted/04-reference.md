@@ -27,7 +27,7 @@ On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1`
 | --- | --- |
 | `F1` | Open the command screen. `Up` and `Down` scroll, `Left` and `Right` page, `Esc` or `F1` returns |
 | `Ctrl+N` | Start a new empty unnamed document |
-| `Ctrl+O` | Open another file. The prompt prefills the previous filename so `Enter` flips back at its saved line |
+| `Ctrl+O` | Open another file. When a previous filename is offered, `Enter` returns to its saved line. Clear the name with `Backspace` before typing another |
 | `Ctrl+S` | Save the current document (prompts `Save as:` when unnamed) |
 | `Ctrl+Shift+S` | Save As under a new 8.3 filename. Asks before replacing an existing file |
 | `F5` | Build the root with `TAS`, run the program on success, wait for a key and return to TED |
@@ -44,7 +44,7 @@ On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1`
 | `Enter` | Split the line and carry the current indentation to the new line |
 | `Tab`, `Shift+Tab` | Insert two spaces or indent/outdent selected lines by two. `Shift+Tab` alone outdents the current line |
 | `Backspace`, `Delete` | Erase the character left or right of the cursor, or replace the active selection |
-| `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Copy, cut and paste plain text through `TED.CLP` on TED's load drive |
+| `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Copy, cut and paste plain text through `CLIP.TXT` on SYSTEM |
 
 ## Confirmations and prompts
 
@@ -79,8 +79,8 @@ Every confirmation prompt drains queued input before reading your answer. Releas
 | Maximum file size | 65,535 bytes |
 | Piece-table entries | 400 pieces |
 | Backing file cache | Four 512-byte page slots read in place from the card |
-| Clipboard file | `TED.CLP` on TED's load drive, plain text terminated by `^Z` |
-| Session files | `TED.SES` (remembered root and cursor place) and `TED.ERR` (last build diagnostic) |
+| Clipboard file | `CLIP.TXT` on SYSTEM, plain text terminated by `^Z` |
+| Session files | `TED.SES` (remembered root and cursor place) and `TED.ERR` (temporary diagnostic from TAS) |
 
 ## Startup and save error codes
 
@@ -95,7 +95,7 @@ Startup errors return to the prompt as `EDIT error NN`:
 | `05` | Storage error while reading or reopening the file |
 | `06` | TPA too small to start TED |
 
-Save failures keep both the original file on disk and your edited draft in RAM, and report `Save failed NN` on the status row:
+A failed save keeps your draft in RAM. TED attempts to restore the original file. If rollback fails, check `NAME.BAK`. The two digits in `Save failed NN` are hexadecimal.
 
 | Code | Meaning |
 | --- | --- |

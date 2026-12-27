@@ -33,7 +33,7 @@ Save? Enter/N/Esc
 
 Predict what will happen if you press `Esc`: TED should cancel the quit, keep `Hello from WORK.` on screen and leave `SAMPLE.ASM` on disk untouched.
 
-Press `Esc`. The prompt clears and the edited `HELLO:` line stays in view. Pressing `N` at that prompt would discard the draft and exit, while a fresh press of `Enter` would save `SAMPLE.ASM` first and then exit.
+Press `Esc`. The prompt clears and the edited `HELLO:` line stays in view. Pressing `N` at that prompt would discard the draft and exit, while a fresh press of `Enter` would save `SAMPLE.ASM` and exit if the save succeeds.
 
 ## Saving under a second 8.3 name
 
@@ -41,17 +41,17 @@ Keep `SAMPLE.ASM` intact as your reference copy and write the edited draft to a 
 
 Press `Ctrl+Shift+S` (Save As). The status row prompts `Save as: `. Type `SAMP2.ASM` and press `Enter`. If `SAMP2.ASM` already exists on the volume, TED asks `Replace SAMP2.ASM` and waits for a fresh `Enter` to overwrite or `N` or `Esc` to cancel. Here `SAMP2.ASM` is new, so TED stages the file through `SAMP2.$$$`, renames it into place, collapses the piece table into one file piece and shows `Saved` on the status row.
 
-Check the filename on the status row now. It reads `SAMP2.ASM`, not `SAMPLE.ASM`. From this point on, `Ctrl+S` saves directly to `SAMP2.ASM`.
+Move the cursor one place to clear `Saved`. Look for `SAMP2` on the status row. From this point on, `Ctrl+S` saves directly to `SAMP2.ASM`.
 
 If you ever start a fresh file from scratch with `Ctrl+N`, TED opens an empty unnamed buffer and prompts `Save as: ` the first time you press `Ctrl+S`.
 
 ## Flipping between two files with Ctrl+O
 
-Press `Ctrl+O` to open another file without leaving TED. Because you moved from `SAMPLE.ASM` to `SAMP2.ASM`, the `Open: ` prompt offers the previous filename automatically. The first printable character you type replaces the offered name, while `Backspace` edits it.
+Press `Ctrl+O`. Save As changed the current name, so on a fresh card the `Open:` field is empty. If an earlier session left a name there, clear it with `Backspace` first. Typing adds characters to the name in this field.
 
-Press `Enter` to accept `SAMPLE.ASM`. TED reopens `SAMPLE.ASM` at its remembered cursor line. Check the `HELLO:` line: it still reads `"Hello from Tecos."`, confirming that Save As left the original file untouched.
+Type `sample.asm` and press `Enter`. Press `Ctrl+G`, type `189` and press `Enter`. The line still says `"Hello from Tecos."`.
 
-Press `Ctrl+O` and `Enter` once more to flip straight back to `SAMP2.ASM`. Confirm the status row shows `SAMP2.ASM` and the `HELLO:` line reads `"Hello from WORK."`.
+Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press `Enter` to return to your edit. Check for `SAMP2` in the status row and `"Hello from WORK."` in the greeting.
 
 ## Checking both files from the prompt
 
