@@ -7,6 +7,13 @@
     "description": "Copy, run, change and save a first program on the TEC-1G, then find it again after switching off."
   },
   {
+    "id": "workbench",
+    "title": "Workbench and the SD card",
+    "label": "Workbench",
+    "parent": "Workbench",
+    "description": "Keep a separate starter card, find its files and choose the display for the Tecos prompt."
+  },
+  {
     "id": "shell",
     "title": "At the Tecos prompt",
     "label": "Shell book",

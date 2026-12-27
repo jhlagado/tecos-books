@@ -11,7 +11,7 @@ Commander has two panels, and the LCD has room for only one of them. Before you 
 
 ## Two panels, one display
 
-Start Commander from `A:WORK>`:
+At `A:WORK>`, type the following command and press `Enter`.
 
 ```text
 cmdr
@@ -31,7 +31,7 @@ The supplied assembly programs are on a volume called `ASM`. With `A:WORK` activ
 
 Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, `Left` and `Right` (or `Both`) show which panel has it and the arrow marks the volume that `Enter` will choose.
 
-The list is longer than the LCD (starter 128 carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You are back at `A:WORK` and nothing has changed.
+The list is longer than the LCD (starter 128 carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
 Press `F7` again, move down to `ASM` and press `Enter`. `ASM` has no drive yet, and `A:` and `B:` are both in use, so Commander opens a four-row question asking whether to replace `WORK` on `A:` with `ASM`, with `Enter yes` and `Esc no` on the bottom row.
 
@@ -61,7 +61,7 @@ Finish on `SAMPLE.ASM`. Before any action that writes to the card, check three t
 
 ## Reading a file
 
-With `SAMPLE.ASM` current, press `F3`. The viewer opens at the top of the file. The arrows move through it, and `Ctrl` with an arrow moves by a page or to the start or end of a line. A letter typed here changes nothing.
+With `SAMPLE.ASM` current, press `F3`. The viewer opens at the top of the file. The arrows move through it, and `Ctrl` with an arrow moves by a page or to the start or end of a line. Try typing `x`. The bottom row says `View only` and the file stays unchanged.
 
 Look for the message that reports the screen size. Press `Ctrl+F`, type `Screen` with a capital `S` and press `Enter`. The cursor moves to the first match and the bottom row shows `Match   Esc Back`.
 
@@ -88,3 +88,5 @@ On these displays the active volume's name is in inverse video and stays in view
 Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer from its size in the panel. Then restore `ASM` to the left panel.
 
 The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
+
+_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._

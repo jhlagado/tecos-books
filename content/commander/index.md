@@ -18,7 +18,7 @@ Begin with a fresh Tecos starter card at `A:WORK>`. The chapters follow one anot
 
 The lessons use the TEC-1G's 20 × 4 LCD and matrix keyboard. The same keys work on the GLCD and the VDP, which show more files at once. Commander needs one of these displays. On a serial terminal use [the shell](../shell/index.md).
 
-This first-publication draft describes Commander on starter 128. Its lessons have not yet been replayed end to end on the release candidate, so screens are described in prose rather than printed as captures. Recorded screen figures will follow once the candidate replay is complete.
+I’ve checked chapter 1 on the four-line LCD in the emulator with starter 128. The remaining lessons are drafts and still need a complete run on the release candidate.
 
 ## The keys
 

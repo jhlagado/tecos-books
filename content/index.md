@@ -18,7 +18,8 @@ then **New starter card**. Keep your existing cards for the work you’ve
 already saved. [Using Tecos](using/index.md) takes you through your first
 session, from copying a program to finding it again after switching off.
 
-For everyday tasks, try [At the Tecos prompt](shell/index.md),
+[Workbench and the SD card](workbench/index.md) shows how to find your card
+and move the prompt between displays. For everyday tasks, try [At the Tecos prompt](shell/index.md),
 [Working in Commander](commander/index.md) or [Finding help](help/index.md).
 [Managing volumes with VOL](vol/index.md) includes a practice card exercise.
 To change and build a program, start with [Editing with TED](ted/index.md)

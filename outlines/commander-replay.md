@@ -1,6 +1,6 @@
 # Commander replay list
 
-`content/commander/` was drafted from the source and tests at Tecos cfadebec, starter 128 (`starter.img` 261bb2ae…, ROM 9b78a683…, `CMDR.COM` 12,209 bytes). The lessons have not been replayed as written. Reconstructed screens were replaced with concise prose descriptions of what to look for, and `index.md` flags the outstanding replay. Replay every lesson on the candidate, on the 20 × 4 LCD with the matrix keyboard, before closing F3 or adding recorded screen figures.
+`content/commander/` was drafted from the source and tests at Tecos cfadebec, starter 128 (`starter.img` 261bb2ae…, ROM 9b78a683…, `CMDR.COM` 12,209 bytes). All six chapter 1 sequences passed on Tecos 70c518a4 on 27 December 2026. No SD writes or machine violations occurred and the card hash stayed unchanged. Reconstructed screens were replaced with concise prose descriptions of what to look for, and `index.md` flags the outstanding replay. Replay every lesson on the candidate, on the 20 × 4 LCD with the matrix keyboard, before closing F3 or adding recorded screen figures.
 
 File names, sizes, directory order and the text searched for in `SAMPLE.ASM` were read from the starter 128 image.
 
@@ -13,7 +13,7 @@ Run these in order from a fresh card.
 | `01-which-pane-owns-the-next-action.md` | `cmdr`, `Tab`, `Tab`, `Left` | `No files`, then the volume row with the arrow on the active side |
 | `01-which-pane-owns-the-next-action.md` | `F7`, `Down` past row 4, `Esc` | First four rows (`A:WORK Left`, `B:STORE Right`, `C:SYSTEM`, `ASM`), twelve volumes scrolling and both panels unchanged |
 | `01-which-pane-owns-the-next-action.md` | `F7`, `ASM`, `Enter`, `Enter` | The `Replace A:` question (`WORK` with `ASM`), then `HELLO.COM`, `HELLO.TBG`, `SAMPLE.ASM` and the volume row |
-| `01-which-pane-owns-the-next-action.md` | `F3` on `SAMPLE.ASM`, `Ctrl+F` `Screen` `Enter`, `Down`, `Down`, `Esc`, `Esc` | Two matches, `Match   Esc Back`, `No more hits`, then the panel |
+| `01-which-pane-owns-the-next-action.md` | `F3` on `SAMPLE.ASM`, type `x` for `View only`, `Ctrl+F` `Screen` `Enter`, `Down`, `Down`, `Esc`, `Esc` | Two matches, `Match   Esc Back`, `No more hits`, then the panel |
 | `01-which-pane-owns-the-next-action.md` | `F3` and `F4` on `HELLO.COM` | `Not text` both times |
 | `01-which-pane-owns-the-next-action.md` | `F7` to `BASIC`, `F3` on `CAVERNS.BAS`, `F7` to `ASM` | Size 28288, `File too large`, a question at each volume change |
 | `02-one-file-in-two-places.md` | `Space` on `SAMPLE.ASM` and `DIGTONE.INC`, `F9`, any key, `Left`, `F5` | `Free A:`, `Free B:`, `2 files` 5504, `Fits`, marks kept until each copy, `Copied` and `2/2` |
