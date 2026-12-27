@@ -4,6 +4,8 @@
 
 File names, sizes, directory order and the text searched for in `SAMPLE.ASM` were read from the starter 128 image.
 
+Chapter 2 passed on 27 December 2026 after correcting the search start. From the second copied line, one Up to DONE gave No match. Two Up presses to CRLF then Ctrl+Left allowed replacement. The five STORE files matched expectations with 63 writes and no machine violations.
+
 ## Lessons to replay
 
 Run these in order from a fresh card.
@@ -20,7 +22,7 @@ Run these in order from a fresh card.
 | `02-one-file-in-two-places.md` | `F5` on `SAMPLE.ASM` with `Enter` tested held, then `Esc` | The `Replace SAMPLE.ASM` question on `B:STORE`, no answer from a held key, `Cancelled` |
 | `02-one-file-in-two-places.md` | `Ctrl+F5`, six `Backspace`, `2.asm`, `Enter`. `Shift+F5`, `spare.asm`, `Enter` | A filled then an empty name, four files on `STORE` |
 | `02-one-file-in-two-places.md` | `F4` on `SAMP2.ASM`, `Ctrl+F` `Back to the prompt.`, `Esc`, `Ctrl+Left`, `Shift+Down`, `Ctrl+C` | All 19 characters accepted, one match, `*` on both rows, `Copied`. Record where the cursor rests after the copy |
-| `02-one-file-in-two-places.md` | `Up` to `DONE:`, `Ctrl+Left`, `Ctrl+R`, `Enter`, `Built in Commander.`, `Enter`, `Enter`, `Ctrl+S` | The search text offered again, `Enter Replace N Skip`, `Replaced`, `Saved` |
+| `02-one-file-in-two-places.md` | `Up` twice to `CRLF:`, `Ctrl+Left`, `Ctrl+R`, `Enter`, `Built in Commander.`, `Enter`, `Enter`, `Ctrl+S` | The search text offered again, `Enter Replace N Skip`, `Replaced`, `Saved` |
 | `02-one-file-in-two-places.md` | `X`, `Esc`, `N`, then `F3` | The save question (`SAMP2.ASM`, `Esc Back`, `Enter Save N Discard`). The saved message kept and no `X` |
 | `02-one-file-in-two-places.md` | `Ctrl+N`, `notes.txt`, `Old message:`, `Enter`, `Ctrl+V`, `Ctrl+S`, `Esc` | Pasting into a new unsaved file works, `Saved`, `NOTES.TXT` listed |
 | `02-one-file-in-two-places.md` | The exercise | The file unchanged after `N`, five files on `STORE` |

@@ -64,6 +64,13 @@
     "description": "Turn Z80 source into runnable programs, trace bytes and labels and rebuild TAS on the machine."
   },
   {
+    "id": "basic",
+    "title": "BASIC on the TEC-1G",
+    "label": "BASIC",
+    "parent": "BASIC",
+    "description": "Run a program, save two versions, repair an error and reopen both copies after switching off."
+  },
+  {
     "id": "basc",
     "title": "From BASIC listing to Tecos command",
     "label": "BASC",

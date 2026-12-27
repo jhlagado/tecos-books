@@ -84,7 +84,7 @@ Hold `Shift` and press `Down`. Both lines show `*` in the last column. Press `Ct
 
 Now change the message:
 
-1. Press `Up` until the cursor is on the `DONE:` line, then `Ctrl+Left`.
+1. Press `Up` twice. The first press takes you to `DONE:` and the second to the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
 2. Press `Ctrl+R`. The search text is still there from last time, so press `Enter`.
 3. At `Replace with`, type `Built in Commander.` and press `Enter`.
 4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
@@ -110,3 +110,5 @@ The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use th
 Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading line and leave with `N`. Then view the file with `F3`.
 
 The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
+
+_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._

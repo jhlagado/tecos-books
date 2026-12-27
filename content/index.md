@@ -23,7 +23,7 @@ and move the prompt between displays. For everyday tasks, try [At the Tecos prom
 [Working in Commander](commander/index.md) or [Finding help](help/index.md).
 [Managing volumes with VOL](vol/index.md) includes a practice card exercise.
 To change and build a program, start with [Editing with TED](ted/index.md)
-and [Assembling with TAS](tas/index.md). For BASIC, try
+and [Assembling with TAS](tas/index.md). [BASIC on the TEC-1G](basic/index.md) starts with a three-line program. Then try
 [building a command with BASC](basc/index.md).
 
 These manuals are first drafts. Some figures show earlier starter cards. The longer technical book and the original

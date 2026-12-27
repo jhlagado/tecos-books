@@ -16,7 +16,7 @@ place to keep files and C:SYSTEM holds the tools.
 | Browse both drives | `cmdr` | [Working in Commander](../commander/index.md) |
 | Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
-| Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [Using Tecos](../using/index.md) |
+| Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [BASIC on the TEC-1G](../basic/index.md) |
 | Compile a saved BASIC listing | `basc b:trial` | [Build TRIAL.COM](../basc/01-which-version-did-i-build.md) |
 | Open the LIVE example | `cd asm` then `live hello` | [Using LIVE](../live/index.md) |
 | List the volumes | `vol` | [Managing volumes with VOL](../vol/index.md) |

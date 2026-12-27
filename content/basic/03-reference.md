@@ -1,0 +1,81 @@
+---
+title: Keys, prompts and errors
+parent: BASIC
+nav_order: 3
+nav_group: Reference
+---
+
+# 3. Keys, prompts and errors
+
+This page gathers the commands, editor keys, prompts and error messages introduced in Chapters 1 and 2.
+
+## Starting BASIC
+
+| Command | Result |
+| --- | --- |
+| `basic` | Open a new `Untitled` listing |
+| `basic tri` | Open `TRI.BAS` on the current drive (`.BAS` is added when omitted) |
+| `basic b:test` | Open `TEST.BAS` on drive `B:` |
+
+At the Tecos prompt, `basic` appends `.BAS` when no file type is given. Inside BASIC's `File:` and `Open:` prompts, type the full name with its type, such as `tri.bas` or `b:test.bas`.
+
+## Editor keys
+
+| Keys | Action |
+| --- | --- |
+| `F1` (`Fn+1`) | Show the key summary. `Esc` returns to the listing |
+| `F5` (`Fn+5`) | Run the current listing from memory |
+| `F9` (`Fn+9`) | Save the `.BAS` file and compile it to `.COM` with `BASC` |
+| `F10` (`Fn+0`) or `Ctrl+Q` | Quit to the Tecos prompt |
+| `Ctrl+S` | Save the current file. An `Untitled` listing asks `File:` |
+| `Ctrl+Shift+S` | Save As under a new name or drive |
+| `Ctrl+O` | Open another file by full name |
+| `Ctrl+F` | Find text |
+| `Ctrl+R` | Find and replace text |
+| Arrows | Move by character or line |
+| `Ctrl+Left`, `Ctrl+Right` | Jump to the start or end of the line |
+| `Ctrl+Up`, `Ctrl+Down` | Move one screen of source |
+| `Shift` with arrows or `Ctrl`+arrows | Select whole lines in reverse video |
+| `Ctrl+A` | Select all lines |
+| `Ctrl+C` | In the editor, copy selected lines or the current line to `C:CLIP.TXT`. During a run, break out of a loop, `WAIT` or `INPUT` |
+| `Ctrl+X` | Cut selected lines or the current line to `C:CLIP.TXT` |
+| `Ctrl+V` | Paste from `C:CLIP.TXT` above the current line |
+| `Enter` | Split the line or open a new line |
+| `Backspace` | Delete the preceding character, or remove selected lines |
+| `Esc` | Clear the selection or cancel a prompt |
+
+The matrix keyboard has no forward `Delete` key. Press `Right` then `Backspace` to remove the character under the cursor.
+
+## Prompts and confirmations
+
+| Prompt | Action |
+| --- | --- |
+| `File:` | Type a file name such as `tri.bas` or `b:test.bas` and press `Enter`. An empty line, `Esc` or `Ctrl+C` cancels |
+| `Open:` | Type a file name with its type and press `Enter`. `Esc` cancels |
+| `Save? Enter/N/Esc` | Shown on `Ctrl+O`, `Ctrl+Q` or `F10` when `*` marks unsaved changes. `Enter` saves first, `N` discards changes and `Esc` returns to editing |
+| `Replace? Enter/Esc` | Shown when Save As names an existing file. `Enter` replaces it and `Esc` cancels |
+
+Every confirmation prompt discards queued keys before reading your answer. On the matrix keyboard, release `Enter` and press it again to confirm.
+
+## Messages during editing and running
+
+| Message | Meaning |
+| --- | --- |
+| `*` before the title | The listing in memory differs from the file on the card |
+| `[Edit]` | The run has ended. Press a key (other than `Ctrl+C`) to return to the editor |
+| `Break in <line>` | `Ctrl+C` interrupted the run at `<line>`. Returning places the cursor on that line |
+| `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
+| `?ILLEGAL QUANTITY ERROR IN <line>` | A function argument was out of range (such as `SQR` of a negative number) on `<line>` |
+| `?SYNTAX ERROR IN <line>` | A statement on `<line>` could not be parsed while running |
+| `Unfinished line` | A line could not be tokenised before running, for example when a line number is missing |
+| `No match` | Find or Replace found no occurrence of the search text |
+| `Line too long` | A typed, replaced or pasted line exceeded the 255-character limit |
+| `FILE I/O` | A disk open, read or write failed. The listing in memory stays open |
+| `Clipboard error` | The shared clipboard on `SYSTEM` could not be read or written |
+| `Out of memory` | The program, names, variables, arrays or strings exceeded available RAM |
+
+## Memory and saving on F5
+
+For small programs (up to 16,997 bytes of program and names together), both the editor and the interpreter stay in memory at once. `F5` starts immediately without writing to the card, and returning from `[Edit]` is immediate.
+
+Larger programs keep only one part in memory and load the other from `BASIC.COM` on the card. On a larger program, `F5` saves any unsaved changes first (asking for a name if the listing is `Untitled`) before loading the interpreter. Leave the card in place while editing a larger program.
