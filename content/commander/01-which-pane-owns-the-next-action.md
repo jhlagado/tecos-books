@@ -81,7 +81,12 @@ The GLCD shows one panel of six files, with both volumes on the top row and a co
 
 On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, showing `>` for the current file and `*` for a marked one. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, while the editor keeps its four-row, 20-column window.
 
-`F1` opens Help on every display. `Up` and `Down` scroll it and `Esc` or `F1` closes it.
+Press `F1` to see one action per line. The LCD shows four lines at a time.
+Press `Down` to scroll past `F10 Quit`. The next four shortcuts start with
+`Ctrl` and offer the selected filename. Scroll further for the four
+`Shift` shortcuts, which start with a blank name. Press `Up` to go back
+a line or `Esc` to return to the panels. The viewer and editor have
+their own Help lists.
 
 ## Exercise
 
@@ -89,4 +94,4 @@ Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer 
 
 The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
 
-_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._
+_I checked the file and volume exercises on starter 128 and the F1 lists on starter 131 using the emulated TEC-1G with the four-line LCD and matrix keyboard, 27 December 2026._
