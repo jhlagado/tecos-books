@@ -24,7 +24,7 @@ retrieve it.
 Tecos uses the SD card as a disk containing source files, executable programs
 and data. From its command prompt you can find and run a program or open a
 file for editing. Programs use operating-system calls to read and write files
-on the card. TED supplies the text editor, TAS the assembler and BAZC the
+on the card. TED supplies the text editor, TAS the assembler and BASC the
 BASIC compiler. You can edit, build and test a program on the board without
 transferring each revision from a PC.
 
@@ -35,29 +35,24 @@ existing software can run alongside programs written specifically for the
 TEC-1G. Compatibility depends on the memory available and the operating-system
 calls, terminal features and hardware a program uses.
 
-The current cooperative housekeeping implementation is qualified at Tecos
-`b95b2a9`: operating-system calls give pending data a bounded chance to reach
-the card, and failed acknowledged data remains available for retry. The
-current starter card has six volumes. SYSTEM, on drive A, has fifteen files,
-and the BASIC volume holds the Caverns source.
-[Chapter 1](01-first-session.md) shows its fresh PICO boot and directory;
-[Chapter 19](19-cache-and-persistence.md#current-retained-data-observation)
-shows what happens when the card refuses a write.
+Starter 133 has twelve volumes. A: starts on WORK, B: on STORE and
+C: on SYSTEM. Start with [Work with files](04-work-with-files.md)
+and [Commands at startup](08-commands-at-startup.md) for exercises
+on this card. [Appendix J](appendix-j-command-reference.md) lists
+the current commands.
 
-Older console examples remain labelled `57a8c38`, and older timing and stack
-measurements keep their stated source and workload. They have not all been
-rerun or repriced. Source citations similarly identify their revision;
-unprefixed references retain the baseline in the page header. New current
-observations name `b95b2a9` separately. The model and browser evidence does
-not stand in for physical-board qualification.
+Earlier examples in this book use SYSTEM on A: and WORK on B:.
+Check the drive assignments before following a file operation.
+Measurements and captures apply to the revisions and equipment
+named in each chapter. [Chapter 19](19-cache-and-persistence.md#current-retained-data-observation)
+describes the retained data test on an earlier build.
 
 ## Starting with a prepared machine
 
-The examples use a 40-column PICO9918 display and the matrix keyboard
+The earlier display examples use a 40-column PICO9918 display and the matrix keyboard
 with the Matrix switch enabled. The board needs a 32,768-byte RAM chip in U9,
 the 4 MHz FAST setting, the Tecos ROM and a prepared starter card. The keypad
-non-maskable interrupt (NMI) jumper is off. SYSTEM is on drive A and WORK is on
-drive B. [Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
+non-maskable interrupt (NMI) jumper is off. [Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
 
 No previous experience of CP/M or BASIC is needed. You can copy and change
 the [greeting program](02-make-a-small-program.md) without prior assembly

@@ -7,6 +7,10 @@ nav_group: "Writing programs"
 
 # 13. Results and command chains
 
+> The captured examples use an earlier shell with SYSTEM on A:.
+> For starter 133 see [command chains](appendix-j-command-reference.md#several-commands)
+> and [startup failure](08-commands-at-startup.md#a-deliberate-failure).
+
 <!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 A build sequence should run a program only after a successful build. An editor
@@ -549,4 +553,7 @@ fails with `GLCD.SVC?`.
 
 The ROM reads the first startup line before the shell is installed so that
 line executes whole. Installing SHELL.SVC there lets the shell process later
-lines as shown. Chapter 8 explains the two startup readers.
+lines as shown. On starter 133 the ROM loads
+`SHELL.COM`. The shell reads the entire startup script without
+echoing it. A failed piece stops the script, even before `!CD`.
+See [Chapter 8](08-commands-at-startup.md).

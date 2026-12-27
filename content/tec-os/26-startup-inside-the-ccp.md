@@ -7,6 +7,10 @@ nav_group: "Inside Tecos"
 
 # 26. Startup inside the CCP
 
+> This chapter describes the earlier two-reader implementation.
+> On starter 133 the ROM starts `C:SHELL.COM` and the shell reads
+> `C:STARTUP.CMD`. See [Chapter 8](08-commands-at-startup.md).
+
 <!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
 
 Startup must survive a program's normal warm boot yet avoid repeating a
@@ -82,7 +86,7 @@ Without bypass, the ROM constructs an explicit A reference. It copies
 twelve bytes from `STFCB` to `CMDFCB`: drive 1 and `STARTUP CMD`.
 Cold boot has zeroed the remaining FCB. Recognised reset has
 already called `RESEL`, so A means its retained volume assignment. It
-need not be the card's original SYSTEM volume. Chapter 8 demonstrates this with SPARE.
+need not be the card's original SYSTEM volume. This behaviour belongs to the earlier card layout.
 
 Three BDOS calls acquire the record:
 

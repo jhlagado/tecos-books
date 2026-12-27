@@ -490,6 +490,9 @@ the same sizes and SHA-256 hashes.
 
 ## A protection example
 
+> This earlier fixture uses `SHELL.SVC` and the retired 1 MiB geometry.
+> For a starter 133 backup and restore exercise, use [Chapter 8](08-commands-at-startup.md).
+
 This example separates protection of a volume from protection of a
 file. It requires prepared media files and an existing `build/` directory.
 SYSTEM on A holds only the shell, for its COPY. WORK on B is writable but

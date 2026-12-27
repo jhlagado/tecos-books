@@ -171,7 +171,9 @@ is written beside TIMES.BAS on B.
 
 Keeping your version on WORK preserves the supplied source on SYSTEM.
 At `A:SYSTEM>`, this `COPY` command copies TIMES.BAS from A to B and
-reports `COPIED` with the record count. Chapter 4 explains the other forms:
+reports `COPIED` with the record count on this earlier card. Starter 133
+reports the destination and bytes. See [Chapter 4](04-work-with-files.md#copy-rename-and-selectively-erase)
+for the current procedure. The following command uses the older layout.
 
 ```text
 A:SYSTEM>COPY A:TIMES.BAS B:TIMES.BAS

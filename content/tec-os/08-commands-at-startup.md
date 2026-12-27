@@ -7,555 +7,137 @@ nav_group: "Using the machine"
 
 # 8. Commands at startup
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
-
-> **Starter 133** loads `C:SHELL.COM` from SYSTEM. The shell reads
-> `C:STARTUP.CMD` at cold startup. The examples below describe an
-> earlier card. See [the current startup and recovery instructions](appendix-j-command-reference.md#the-shell-and-the-rom-prompt)
-> before editing your card.
-
-Commands in `A:STARTUP.CMD` repeat your usual setup after reset.
-Tecos runs them before accepting keyboard commands. They can load
-the shell or a graphics LCD driver and select a display width. They
-can also set the starting drive and put a named volume on a drive. You
-can keep those choices on the card instead
-of typing them each session.
+A message that appears once when you turn on the machine can tell you
+whether your startup commands ran. You’ll add one to a practice card,
+deliberately stop the script on its fourth line and restore the
+original file.
 
 ## A short file of commands
 
-The file contains a command per line in user area 0 of A. You can
-edit it in TED as in Chapter 2 or use the
-[PC card tools](06-cards-on-the-pc.md).
-`TYPE A:STARTUP.CMD` displays the saved text for checking. Changes take
-effect at the next reset.
+On starter 133 the ROM starts `C:SHELL.COM`. The shell reads
+`STARTUP.CMD` in user area 0 on SYSTEM, even when A: holds a volume
+other than WORK. At `A:WORK>` type `type c:startup.cmd` to read the file
+without running it. On an unmodified card you’ll see the three lines
+shown in [Chapter 4](04-work-with-files.md#read-a-text-file).
 
-After saving, exit the editor normally and check the file result. After
-`Write pending`, a prompt alone does not establish a complete file. Resolve
-the original backend failure and await `Cache clear` before reset; queue
-clearance does not repair rejected metadata or finish an unclosed FCB.
-
-If bootstrap reset or saved-drive selection fails, Disk reset failed / Enter
-retries replaces normal command input. Only CR retries reset; LF, ordinary keys
-and input Ctrl-C do not. A previously buffered cold-start line waits and runs
-once after success, not inside recovery. Printing/input can still service queued
-writes but run no SDINIT and authorise no replay onto an inserted stranger.
-
-The starter card's file has two lines:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'TYPE STARTUP.CMD'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>TYPE STARTUP.CMD
-SHELL.SVC
-GLCD.SVC
-
-A:SYSTEM>
-```
-
-`SHELL.SVC` loads the shell used in [Chapter 1](01-first-session.md).
-`GLCD.SVC` is the graphics LCD service from
-[Chapter 5](05-drives-and-user-areas.md). Its startup effect depends
-on the console selected at cold boot. The PICO9918 console needs no
-service file because its code is in ROM.
-
-The ROM runs the first command. `SHELL.SVC` must be that command so
-the installed shell can run the remaining lines. It can follow empty
-lines or comments beginning with `;`. Any other first command runs
-alone, leaving the rest of the file unread.
-
-Startup commands use the same syntax as typed commands. Each completed
-command is followed by a prompt and the next command. Chapter 13
-explains command chains and conditional execution within a line.
-
-This recipe copies the starter image before replacing its startup file
-with seven lines. The shell is first. `tecvol put` replaces the existing
-file and `--text` converts its line endings to CRLF with a final CP/M
-text-end marker, `^Z`:
-
-```sh
-printf 'SHELL.SVC\nB:\ncd\nDIR\nNOSUCH\nCD D:GAMES\nD:\n' > startup.cmd
-cp dist/starter.img lines.img
-node tools/tecvol.mjs put lines.img A startup.cmd --text
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card lines.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>B:
-B:WORK>cd
-B:WORK
-B:WORK>DIR
-
-0 files, 0 bytes
-2080768 free on B:WORK
-B:WORK>NOSUCH
-NOSUCH?
-
-B:WORK>CD D:GAMES
-D:GAMES
-B:WORK>D:
-D:GAMES>
-```
-
-The startup text is echoed as written, so `cd` appears in lower case.
-The shell folds the command word to capitals for matching and runs it
-as CD. An earlier line has selected B, so DIR lists WORK, which is empty.
-NOSUCH fails without stopping the next line. `CD D:GAMES` then puts the
-GAMES volume on D and `D:` selects it, leaving the first interactive prompt
-at `D:GAMES>`. A program on a startup line completes before the next line
-runs.
-
-A file without the `SHELL.SVC` line shows the ROM's single line:
-
-```sh
-printf 'B:\ncd\nDIR\n' > startup.cmd
-cp dist/starter.img bare.img
-node tools/tecvol.mjs put bare.img A startup.cmd --text
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card bare.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>B:
-B:WORK>
-```
-
-Only `B:` ran. With no shell installed, the remaining lines were
-left unread.
+`VDP.SVC` tries the video display first. `GLCD.SVC` gives way if the
+VDP is already in use. An absent display can be passed over quietly
+during startup. `WELCOME` clears the console and shows the version,
+drive assignments and free program space.
 
 ## Display commands in the file
 
-The supplied GLCD line allows the same card to start on different
-displays. A responding PICO9918 with the Matrix switch enabled starts
-its ROM console first. The later `GLCD.SVC` command has these effects:
+Workbench prepares a copy of the card for your chosen screen. You may
+see `CON VDP 40` or `CON GLCD` in place of the service lines. The
+character LCD needs no display line. See
+[Appendix I](appendix-i-web-page.md#startup-preparation) before
+changing the display commands yourself.
 
-- With no active PICO9918 console, the line selects GLCD if its controller
-  responds and the Matrix switch is enabled.
-- With PICO9918 already selected, the startup line installs nothing and
-  passes quietly. `CON UC1` can later load the service and select GLCD.
-- An absent graphics LCD controller also makes the startup line pass quietly.
+For the exercise use the Tecos checkout with its built ROM and starter
+image. The commands below run on the PC in a fresh working directory
+under that checkout. They use the serial machine model directly, so
+Workbench won’t rewrite the practice file.
 
-A quiet line prints no error and permits the next startup command.
-It may leave the driver uninstalled. A responding GLCD with the Matrix
-switch off instead produces `GLCD.SVC?`, after which startup still
-continues. Typing `GLCD.SVC` at the prompt can install it while leaving
-PICO9918 selected, as in Chapter 5. The quiet startup path differs
-from that typed command.
+## A deliberate failure
 
-The host-model configurations give these startup results:
-
-| Board | `GLCD.SVC` | Console at the first prompt |
-| --- | --- | --- |
-| Serial terminal only, `--board serial` | Passes quietly | `TTY:` |
-| Graphics LCD and matrix keyboard, `--board glcd` | Installs | `UC1:` |
-| Both displays and matrix keyboard, `--board pico` | Passes quietly | `CRT:` |
-
-With both displays configured, startup leaves no resident GLCD driver.
-`SERVICES` lists only the shell and `CON` reports CRT:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico SERVICES CON. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>SERVICES
-SHELL 8
-A:SYSTEM>CON
-CON: CRT:
-A:SYSTEM>
-```
-
-Serial and GLCD configurations first display the banner and volume
-names on serial and the 20 × 4 character LCD. The GLCD becomes the
-console only after its service loads.
-
-A width command in the file reapplies your choice after reset. The
-PICO9918 starts at 40 columns before startup, then an explicit command
-can select 80, 40 or 32. Bare `CON CRT` and `CON PICO` retain the width
-and any program claim. This recipe places a 32-column selection between
-the shell and GLCD lines:
+From the Tecos directory, make a new directory for the experiment.
+If it already exists, choose a fresh name. Keep the original card and
+the backup file untouched.
 
 ```sh
-printf 'SHELL.SVC\nCON PICO 32\nGLCD.SVC\n' > startup.cmd
-cp dist/starter.img w32.img
-node tools/tecvol.mjs put w32.img A startup.cmd --text
+mkdir startup-practice
+cp dist/starter.img startup-practice/practice.img
+node tools/tecvol.mjs get startup-practice/practice.img C STARTUP.CMD startup-practice/original.bin
 ```
 
-The banner and volumes first appeared at 40 columns. Selecting 32
-cleared the screen before the reply. A later DIR produced this display:
+Save these five lines as `startup-practice/practice.txt`, including the
+empty second line and a line ending after the last command.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card w32.img --board pico --screen DIR. Full screen; trailing empty rows omitted. -->
 ```text
-CON: CRT:
-A:SYSTEM>GLCD.SVC
+; Startup practice
 
-A:SYSTEM>DIR
-
-STARTUP.CMD      128
-SHELL.SVC       3456
-GLCD.SVC         896
-TED.COM        16256
-TBUG.SVC       11136
-TBUG.HLP        4224
-TAS.COM        11264
-BAZC.RTL       13824
-MON3.SVC        3200
-MRUN.COM         640
-SAMPLE.ASM      4480
-DIGTONE.INC     1024
-TIMES.BAS        640
-BAZC.COM       18048
-BAZ.COM        23296
-15 files, 112512 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>
+echo First marker
+NOSUCH !echo Same line
+echo Last marker
 ```
 
-[Appendix J](appendix-j-command-reference.md#programs-on-the-starter-card)
-describes the card's programs.
-
-A startup width command passes quietly if the ROM PICO console did
-not start. The typed equivalent would print the width followed by `?`,
-such as `32?`. This serial-only run of the same card printed each
-startup command without an error:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card w32.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>CON PICO 32
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>
-```
-
-The web page's Display control prepares the startup file at power-on.
-Successful preparation places the selected display command after the
-`SHELL.SVC` line. Every
-PICO width has an explicit line: `CON PICO 80`, `CON PICO 40` or `CON PICO 32`.
-The page's default remains 80 columns, selected through that startup line
-after the ROM's 40-column cold start. GLCD selection puts `GLCD.SVC` in that place.
-Other commands are kept. If preparation fails, the page reports the problem
-and boots the card unchanged.
-[Appendix I](appendix-i-web-page.md) gives the exact rewrite and failure rules.
-
-## Bypassing a bad startup file
-
-A program that hangs or resets the board can prevent startup from reaching an
-interactive prompt. With the keypad non-maskable interrupt (NMI) jumper off,
-hold any hex-keypad key from reset until the prompt appears. Tecos samples the
-keypad once just before opening the file and skips startup when a key is down.
-On the host model with the starter card that sample comes about 2.67
-seconds after reset on the web page's board, and about 2.66 seconds on the
-serial board.
-
-The NMI jumper must be off for this bypass. A key press with it fitted
-causes a non-maskable interrupt at an address Tecos uses for other data
-and can crash the system. [Appendix G](appendix-g-tec-1g.md#the-hex-keypad-and-its-nmi)
-gives the board requirement.
-
-Skipping startup leaves the ROM prompt with no services installed.
-DIR and TYPE run without pauses. COPY, DEL and SERVICES are unavailable
-until `SHELL.SVC` installs the shell. A started
-PICO9918 console remains selected. Otherwise output is on serial and
-the 20 × 4 LCD until the GLCD driver loads. Selecting that console
-also enables matrix input if the Matrix switch is on.
-
-At the serial prompt you can erase the bad file with `ERA STARTUP.CMD` or
-replace it with corrected text then reset. The startup file is on
-A so recovery must address that drive. Without a usable terminal, the Chapter
-6 card tools can replace or erase it on a PC. A recognised reset with a skip
-retains valid drive assignments just as it does without a skip.
-
-The web page has no hex keypad. Its Copy file to drive and New starter card
-controls provide recovery from a bad file, as Appendix I explains.
-
-## The ROM's line and the shell's lines
-
-The ROM finds its first command within the first 128-byte CP/M record.
-It skips empty lines and lines beginning with `;`. The record boundary
-also ends a command, so text crossing it is cut short. In this example,
-sixty CRLF blank lines occupy 120 bytes. The remaining eight bytes
-contain only the beginning of `DIR *.CMD`:
+Put the text on the copy, read it back and compare it with the file
+you wrote. Stop if a command reports an error or `cmp` finds a difference.
 
 ```sh
-printf '\n%.0s' $(seq 60) > startup.cmd
-printf 'DIR *.CMD\nCD ?\n' >> startup.cmd
-cp dist/starter.img cut.img
-node tools/tecvol.mjs put cut.img A startup.cmd --text
+node tools/tecvol.mjs put startup-practice/practice.img C startup-practice/practice.txt STARTUP.CMD --text
+node tools/tecvol.mjs get startup-practice/practice.img C STARTUP.CMD startup-practice/check.txt --text
+cmp startup-practice/practice.txt startup-practice/check.txt
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card cut.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>DIR *.CM
-0 files, 1888K free
-A:SYSTEM>
-```
-
-The shortened command, `DIR *.CM`, runs and `CD ?` is never read.
-The shell reads as many records as the file contains. Putting SHELL.SVC
-first moves both commands into its part of the file. The sixty blank
-lines place them in the second record and both run in full:
+Start the model and ask it to run `tas` once the prompt appears.
 
 ```sh
-printf 'SHELL.SVC\n' > startup.cmd
-printf '\n%.0s' $(seq 60) >> startup.cmd
-printf 'DIR *.CMD\nCD ?\n' >> startup.cmd
-cp dist/starter.img long.img
-node tools/tecvol.mjs put long.img A startup.cmd --text
+node tools/capture.mjs --board serial --card startup-practice/practice.img tas
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card long.img. Complete captured console transcript. -->
+Look for this part of the startup output.
+
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | failure from First marker -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+First marker
 
-A:SYSTEM>SHELL.SVC
+NOSUCH not found
 
-A:SYSTEM>DIR *.CMD
-
-STARTUP.CMD      256
-1 file, 256 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>CD ?
-
-SYSTEM      A:
-WORK        B:
-ASM
-BASIC
-MON3
-GAMES
-A:SYSTEM>
+Line 4 failed
+A:WORK>
 ```
 
-The parser applies these line and file limits:
-
-- CR or LF ends a line. Empty lines are passed over, and so is a line
-  whose first character is `;`, which holds a comment. A `;` after blanks
-  is not a comment: the line is rejected as a bad command.
-- `^Z` or a zero byte ends startup text. For the ROM's line the end of the
-  first record ends it too.
-- A line supplies at most its first 127 characters, matching the typed-line
-  limit. Further characters on that line are skipped.
-- A first line of only spaces or tabs is neither empty nor a comment, so it
-  is the ROM's one line and a `SHELL.SVC` after it never loads.
-
-Comment lines can explain a startup choice without running a command.
-Here they identify why the shell is first and why B is selected:
-
-```sh
-printf '; Shell first.\nSHELL.SVC\n; Start on B.\nB:\n' > startup.cmd
-cp dist/starter.img semi.img
-node tools/tecvol.mjs put semi.img A startup.cmd --text
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card semi.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>B:
-B:WORK>
-```
-
-Comments are not echoed. The ROM's command echo has a separate limit:
-a `$` ends its display early, although the complete command still runs.
-The shell echoes complete lines. [Chapter 26](26-startup-inside-the-ccp.md)
-explains the ROM echo with an example.
+The semicolon makes the first line a comment. The blank line counts
+as line two. The shell runs `echo First marker` on line three without
+echoing the command itself. On line four it can’t find `NOSUCH`.
+Neither `Same line` nor `Last marker` appears. A failed command stops
+the script, even before a `!` on the same line.
 
 ## Program exits and resets
 
-A program exit lets the shell continue at the next unread startup line.
-Reset instead begins startup again. These routes retain different state:
+With no filename, TAS prints its usage and returns to the prompt.
+Look for the single occurrence of `First marker`. The return from TAS
+causes a warm boot. The shell resumes without opening the startup file
+again. Reset starts the cold boot sequence again. A recognised reset
+can retain your drive assignments. SYSTEM stays on C: on this card.
 
-- An ordinary program return or a `^C` that ends a program causes a warm
-  boot. Installed services, the shell among them, and mounted volumes
-  remain, and startup continues at its next unread line. [Chapter 9](09-call-tec-os.md) explains the
-  program-exit routes.
-- A recognised reset finds Tecos's retained marks in RAM. It rebuilds the
-  working state and can restore the previous drive-to-volume assignments
-  when the card and retained selection are valid.
-- An unrecognised reset, including normal power-on, has no valid retained
-  selection. The drives take the assignments in the card's header.
+Typing `c:startup.cmd` at a shell prompt runs the file as an ordinary
+script. This time you see the commands echoed as they run. The shell
+can read more than one 128-byte record. It uses the first 127
+characters of each line. See [Scripts](appendix-j-command-reference.md#scripts)
+for line endings and error handling.
 
-Both reset paths perform a cold boot. They remove the installed
-services, select A and area 0 and run startup once. A responding
-PICO9918 with the Matrix switch enabled starts at 40 columns. Other
-configurations start on serial. A width or GLCD startup line can then
-select another layout or display.
+## Bypassing a bad startup file
 
-Startup is read from whichever volume is on A at reset.
-A recognised reset can restore another volume there and run its file.
-No startup commands run if that file is absent.
-[Chapter 5](05-drives-and-user-areas.md) explains retained assignments
-and the card-header defaults.
+A missing command leaves you at a usable prompt. A program that hangs
+during startup may prevent you from getting that far. On a TEC-1G,
+leave the hex keypad NMI jumper off and hold a hex keypad key through
+reset until the prompt appears. This bypasses both the shell and the
+startup file. [Appendix G](appendix-g-tec-1g.md#the-hex-keypad-and-its-nmi)
+explains the signal and the remaining hardware check.
 
-This separate card has a SPARE volume with another startup file.
-SYSTEM initially loads the shell and runs `CD ?`. After `CD A:SPARE`
-and reset, the file on SPARE runs instead. It contains only `DIR`
-and installs no shell:
+The ROM prompt can look just like the shell prompt. Try `dir`.
+A reply of `DIR?` means the shell’s directory command is unavailable.
+With a working shell file, type `c:shell.com type c:startup.cmd` to
+inspect the file from the ROM prompt. If the shell itself cannot
+start, follow [the shell recovery procedure](appendix-j-command-reference.md#recovery-from-a-missing-shell).
 
-```sh
-node tools/tecvol.mjs create spare.img --volume G1M:SYSTEM:A --volume G8M:WORK:B --volume G1M:SPARE --drives 4
-node tools/tecvol.mjs put spare.img A dist/files/SHELL.SVC
-printf 'SHELL.SVC\nCD ?\n' > startup.cmd
-node tools/tecvol.mjs put spare.img A startup.cmd --text
-printf 'DIR\n' > startup.cmd
-node tools/tecvol.mjs put spare.img SPARE startup.cmd --text
-```
+## Restore the original
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card spare.img 'CD A:SPARE' @reset. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>CD ?
-
-SYSTEM      A:
-WORK        B:
-SPARE
-A:SYSTEM>CD A:SPARE
-A:SPARE>
-Tecos 0.1 for TEC-1G
-A: SPARE
-B: WORK
-
-A:SPARE>DIR
-STARTUP.CMD
-1 file, 1014K free
-A:SPARE>
-```
-
-The reset has kept SPARE on A, so its `DIR` lists SPARE's one file and the
-final prompt is `A:SPARE>`. SYSTEM
-is no longer mounted, so its shell and tools cannot be loaded yet.
-The ROM's CD remains available: `CD ?` lists the named directories and
-`CD A:SYSTEM` restores SYSTEM. `SHELL.SVC` then loads the starter's shell.
-A recognised
-reset repeats the retained assignment while it remains valid. Power cycle
-restores the header's default drive assignments and startup.
-
-## An older card's display file
-
-An older card may name its driver `GLCD.DRV`. This ROM treats that name
-as a program command and reports `GLCD.DRV?`. Changing the name to
-`GLCD.SVC` and updating the startup line can work when the file is already
-service format 4. Renaming does not convert an incompatible format.
-[Appendix H](appendix-h-service-file-format.md#the-header) gives the
-service-format fields and checks.
-
-An old `PICO.SVC` cannot install under another name because the PICO9918
-console is now in ROM. [Appendix D](appendix-d-error-messages.md#a-card-from-an-older-tecos)
-retains the complete old-card renaming example.
-
-## Recovery words on the character LCD
-
-The last row of the 20 × 4 LCD can display failure information without
-a terminal. `GLCD?` means `CON UC1` could not load or install the driver
-and left the console unchanged. A fatal card-read failure instead
-prints a BDOS disk error and ends the command. `CARD?` accompanies a
-mount failure at the diagnostic prompt in
-[Chapter 28](28-diagnose-the-machine.md).
-
-The next recipe removes the startup file. On the serial board, `CON UC1`
-then fails to install GLCD and leaves `GLCD?` on that LCD row:
+With the model stopped, put the saved binary file back. Omit `--text`
+to keep every byte, including the padding in the last record.
 
 ```sh
-cp dist/starter.img nostart.img
-node tools/tecvol.mjs era nostart.img A STARTUP.CMD
+node tools/tecvol.mjs put startup-practice/practice.img C startup-practice/original.bin STARTUP.CMD
+node tools/tecvol.mjs get startup-practice/practice.img C STARTUP.CMD startup-practice/restored.bin
+cmp startup-practice/original.bin startup-practice/restored.bin
+node tools/capture.mjs --board serial --card startup-practice/practice.img tas
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card nostart.img --lcd 'CON UC1'. Complete captured console transcript and LCD rows. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Check that the welcome screen returns and the line 4 error is gone.
+Keep the original backup until you’ve seen the restored card start.
 
-A:SYSTEM>CON UC1
-CON: TTY:
-A:SYSTEM>
---- LCD
-Tecos 0.1  TEC-1G
-A: SYSTEM
-B: WORK
-GLCD?
-```
-
-A successful driver installation clears `GLCD?` whether it selects
-GLCD or leaves PICO9918 selected. This next image names the driver
-`G.SVC`. CON UC1 fails to find GLCD.SVC, then G.SVC installs the
-driver and clears the word:
-
-```sh
-cp nostart.img gname.img
-node tools/tecvol.mjs put gname.img A dist/files/GLCD.SVC G.SVC
-node tools/tecvol.mjs era gname.img A GLCD.SVC
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card gname.img --board glcd --lcd 'CON UC1' G.SVC CON. Complete captured console transcript and LCD rows. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>CON UC1
-CON: TTY:
-A:SYSTEM>G.SVC
-
-A:SYSTEM>CON
-CON: UC1:
-A:SYSTEM>
---- LCD
-Tecos 0.1  TEC-1G
-A: SYSTEM
-B: WORK
-```
-
-The `CON UC1` reply and the typed `G.SVC` line are on serial. The later
-prompt and `CON: UC1:` report are on GLCD.
-
-Clearing `GLCD?` writes blanks over only its five characters.
-[Chapter 12](12-use-the-boards-devices.md#the-lcd-and-the-speaker) explains
-how a program replaces the row through the LCD service.
-[Chapter 26](26-startup-inside-the-ccp.md#recovery-words-and-row-ownership)
-explains when later console changes preserve or clear its text.
-
-`R` at the diagnostic prompt reinitialises the LCD before another
-card-mount attempt. This clears `CARD?` on success. A failed attempt
-writes the word again.
+_The startup, warm return and keypad bypass were checked in the
+TEC-1G model with a serial console. Physical keypad timing remains
+to be checked._

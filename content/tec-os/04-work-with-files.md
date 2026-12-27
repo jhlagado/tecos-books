@@ -7,295 +7,164 @@ nav_group: "Using the machine"
 
 # 4. Work with files
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+You can try a change to a program without touching the original.
+In this exercise you’ll take an assembly source file from ASM, copy
+it to STORE and give the copy a new name. At the end you’ll delete
+just the copy and check that the original is still there.
 
-> **Starter 133** uses `MOVE` to rename a file and `DEL` to delete it.
-> The examples below show an earlier shell. For current commands and
-> confirmation keys, see [Appendix J](appendix-j-command-reference.md#copy).
-
-A saved source file can be read, copied or renamed without rebuilding its
-program. You can keep an original and edit a copy, then erase the copy
-when it is no longer useful. The file listing identifies names before
-you change them. BANNER.ASM and its outputs can remain on B throughout.
-
-## Names in a listing
-
-`DIR` lists the current drive's files. `DIR B:` lists B while leaving
-the current drive selected. The startup shell displays each file on a
-row: its name and type together, as you would type them, then its size in
-bytes at the right.
-The totals below give the file count, combined bytes and free space
-for that drive and volume. With no visible file matched, the totals
-read `0 files, 0 bytes`.
-`DIR /W` selects the ROM's wide listing instead.
-
-Names follow the same form as BANNER.ASM: up to eight characters, a full
-stop and a type of up to three characters. You can omit the full stop and
-type. A drive prefix selects another location, so `A:SAMPLE.ASM` refers
-to the supplied source on A. Without a prefix, the current drive applies.
-Tecos processes DIR as a command without loading a program file.
-Running TAS instead reads its COM file from the card.
-
-Wildcards select a group of files for a listing. `DIR B:*.ASM` lists B's
-ASM files. `*` matches the rest of the name or type containing it and `?`
-matches a character at its position. `G*.*` therefore matches names
-beginning with G, with any type. TYPE, COPY and REN require unambiguous
-names. [Appendix J](appendix-j-command-reference.md) gives the complete
-name and wildcard rules.
+Use a fresh starter 133 card. At `A:WORK>` type `cd`. A: holds WORK,
+B: holds STORE and C: holds SYSTEM. If you use an existing card, check
+that `TRIAL.ASM` and `TEST.ASM` are both absent from STORE before
+continuing. If either name is in use, switch to a fresh practice card.
 
 ## Read a text file
 
-`TYPE A:SAMPLE.ASM` displays the supplied source without changing it.
-TYPE stops at the first `^Z` text-end marker or the end of the recorded
-contents. Displaying a file neither assembles its source nor executes
-commands written in it.
+Try `type c:startup.cmd`. Here and below the first line is the command
+you type. The final line is the prompt for your next command. These
+examples use the serial terminal.
 
-`STARTUP.CMD` is short enough to display before the next prompt. It
-contains the two automatic startup commands from Chapter 1. This serial
-terminal run is separate from both your BANNER session and the later
-40-column capture:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'TYPE STARTUP.CMD'. Complete captured console transcript. -->
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | short -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>TYPE STARTUP.CMD
-SHELL.SVC
+type c:startup.cmd
+VDP.SVC
 GLCD.SVC
+WELCOME
 
-A:SYSTEM>
+A:WORK>
 ```
 
-The file's carriage returns and line feeds end each displayed line.
-The command processor adds the blank line before the prompt. A missing
-file or omitted name produces `NO FILE`. Correcting a mistyped name and
-trying TYPE again changes no file.
+The drive prefix lets you read a file on SYSTEM while you’re still
+on WORK. [Chapter 8](08-commands-at-startup.md) explains the three
+commands. Workbench may have changed the display lines on your card.
+
+## Names in a listing
+
+Type `cd asm`. The prompt changes to `A:ASM>`. Now look up the example
+program with `dir a:sample.asm`.
+
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | list -->
+```text
+dir a:sample.asm
+SAMPLE.ASM      4480
+1 file, 4480 bytes
+1908736 free on A:ASM
+A:ASM>
+```
+
+`SAMPLE` is the name and `ASM` is the file type. You can use up to
+eight characters for the name and three for the type. With ASM on
+the current drive, `dir sample.asm` gives the same result.
+
+The size counts complete 128-byte records. This file occupies 35
+records, including any padding at the end. Free space changes in
+larger units when the card allocates or releases a block.
+
+Try `dir *.asm` to see the other assembly sources. The star matches
+the rest of a name or type. A question mark matches a single position.
+`dir /w` packs names across the screen and leaves out the sizes.
 
 ## Read a screenful
 
-SAMPLE.ASM needs more than a screenful. Tecos pauses TYPE and DIR at
-`[more]` so you can read before continuing. On the prepared
-40-column PICO console, 23 listing rows precede the pause. A long source
-line can wrap across several rows. The pause is in ROM, so these commands
-still pause without `SHELL.SVC`, as after the startup bypass in Chapter 8.
+Type `type a:sample.asm`. The first comments tell you how to assemble
+and run the program. When the listing pauses, look for `[more]` on
+a serial terminal. On the video display or either LCD, look in the
+bottom right corner for the page marker.
 
-The first paused screen contains these 24 rows. The typed command has
-already scrolled off the display:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'TYPE A:SAMPLE.ASM'. Full screen; trailing empty rows omitted. -->
-```text
-; A first program for Tecos. Build it
-; with TAS SAMPLE. Run it with SAMPLE.
-
-; Say hello through CP/M BDOS, then
-; check for the Tecos ABI 6 table.
-; Print the screen size, write to LCD
-; row 2, show 123456 and beep.
-
-; Tecos's table and service numbers use
-; the names from abi.inc. ABITAB points
-; to "TNA", then the major version.
-
-ABITAB    EQU   $C003
-
-; The major version this speaks: 6.
-
-ABIMAJ    EQU   $C006
-
-; CALL here with the service in C.
-
-TEC_SVC   EQU   $BF40
-
-; INFO returns L=columns, H=rows.
-[more]
-```
-
-Space clears the pause and displays the next rows. The complete next
-paused screen is:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'TYPE A:SAMPLE.ASM' '@key  '. Full screen; trailing empty rows omitted. -->
-```text
-
-TN_INFO   EQU   0
-
-; HL points to six digit patterns.
-
-
-; B=row 0-3, HL points to 20 characters.
-
-TN_LCD    EQU   2
-
-; B=pitch, DE=length.
-
-
-; CP/M's entry for the console.
-
-BDOS      EQU   5
-
-; CP/M runs a program from here.
-
-  ORG $0100
-
-; Say hello: BDOS function 9 prints from
-; DE up to the $.
-[more]
-```
-
-Space continues at each pause until the end. Esc, Q, q or `^C` ends
-the listing before the remaining text. Each clears `[more]` from the screen.
-
-Two prompt keys can help with the line you are typing. `^R` marks it
-with `#` and reprints it on a new line. `^E` starts a new screen line
-without discarding the command. Both affect the display, leaving stored
-files unchanged.
+Press `Q` to stop here. Space continues to the next page. Esc stops
+the listing too. Ctrl+C also cancels any later commands on the same
+line. `TYPE` expects one filename. Use `DIR` first if you need to
+choose from several matches.
 
 ## Copy, rename and selectively erase
 
-COPY creates a second file. Its destination can specify a new name, a
-drive or both. A drive alone, as in `COPY STARTUP.CMD B:`, keeps the
-source's name. COPY and the DEL command below require the startup shell.
-Without it, Tecos searches for programs with those names and normally
-prints `COPY?` or `DEL?`. An existing destination of that name is erased before the
-replacement is made. Check the source and destination before copying over work
-you need to keep.
+Type `copy a:sample.asm b:trial.asm`. Check the drive and name on the
+second line. The number underneath is the size of the copy in bytes.
 
-A working copy of SAMPLE's source on B gives you a file of your own to read
-or edit. `COPY A:SAMPLE.ASM B:SAMPLE.ASM` names both source and destination.
-Keep an existing B:SAMPLE.ASM rather than overwriting it for this exercise.
-
-This capture uses a fresh starter card with B empty. It is separate
-from the BANNER session. The command writes only B:SAMPLE.ASM, whose
-name differs from the BANNER files on your working card:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'COPY A:SAMPLE.ASM B:SAMPLE.ASM'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | copy -->
 ```text
-
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>COPY A:SAMPLE.ASM B:SAMPLE.ASM
-COPIED 0023
-
-A:SYSTEM>
+copy a:sample.asm b:trial.asm
+B:TRIAL.ASM
+4480 bytes
+A:ASM>
 ```
 
-The hexadecimal count `0023` means 35 records of 128 bytes. These
-records contain the 4,437-byte SAMPLE.ASM, including line endings and
-its end marker. The source stays on A. `TYPE B:SAMPLE.ASM` displays
-the copy without selecting B as the current drive.
+Repeat the same command. This time the destination exists. Release
+Enter and press Esc when the question appears.
 
-REN changes a file's name on its existing drive. `REN NEW=OLD` puts
-the new name first, with no spaces around `=`. An existing new name
-produces `FILE EXISTS` and leaves both files unchanged. ERA removes
-a named file or prints `NO FILE` for an absent one. The shell's DEL
-command invokes ERA with the same arguments.
-
-The following complete example begins on a separate starter card with
-B empty. It does not contain BANNER.ASM, BANNER.COM or BANNER.TBG. Read it as
-that separate session, not as a sequence to repeat on your current card. It
-copies A's STARTUP.CMD under two names, renames one copy and erases only
-NOTES.TXT. The listings and free-space figures belong to that card:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'COPY STARTUP.CMD B:' 'COPY STARTUP.CMD B:COPY.TXT' B: DIR 'REN NOTES.TXT=COPY.TXT' 'REN NOTES.TXT=STARTUP.CMD' DIR 'ERA NOTES.TXT' 'ERA NOTES.TXT' DIR. Complete captured console transcript. -->
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | cancelCopy -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>COPY STARTUP.CMD B:
-COPIED 0001
-
-A:SYSTEM>COPY STARTUP.CMD B:COPY.TXT
-COPIED 0001
-
-A:SYSTEM>B:
-B:WORK>DIR
-
-STARTUP.CMD      128
-COPY.TXT         128
-2 files, 256 bytes
-2072576 free on B:WORK
-B:WORK>REN NOTES.TXT=COPY.TXT
-B:WORK>REN NOTES.TXT=STARTUP.CMD
-FILE EXISTS
-B:WORK>DIR
-
-STARTUP.CMD      128
-NOTES.TXT        128
-2 files, 256 bytes
-2072576 free on B:WORK
-B:WORK>ERA NOTES.TXT
-B:WORK>ERA NOTES.TXT
-NO FILE
-B:WORK>DIR
-
-STARTUP.CMD      128
-1 file, 128 bytes
-2076672 free on B:WORK
-B:WORK>
+copy a:sample.asm b:trial.asm
+B:TRIAL.ASM
+Enter replace
+N skip  A all
+Esc cancel
+Cancelled
+A:ASM>
 ```
 
-`COPIED 0001` means a 128-byte record was copied. `000A` would mean ten
-records, 1,280 bytes. This count describes transferred records. The card
-allocates storage in larger units, explained in
-[Cards on the PC](06-cards-on-the-pc.md#record-sizes-and-allocated-space).
+Enter replaces one file. In a batch, `N` skips the current file and
+`A` accepts this replacement and all later ones. Esc stops the batch.
+Any earlier copies remain. Use a drive alone as the destination of a
+pattern, as in `copy *.asm b:`, to keep the names.
 
-The first REN renames COPY.TXT to NOTES.TXT. The second changes nothing
-because NOTES.TXT already exists. ERA then removes NOTES.TXT and its
-repetition reports `NO FILE`. STARTUP.CMD remains on B and the original
-on A is unchanged.
+Now rename just the copy. Both names need `B:` because you’re still
+on A. Type `move b:trial.asm b:test.asm`.
 
-On starter 133, use `DEL` with the exact name of a disposable copy.
-The shell asks once before deleting the matching files. Check the
-drive and count before pressing Enter. A pattern can include files
-hidden from `DIR`. See [DEL](appendix-j-command-reference.md#del).
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | rename -->
+```text
+move b:trial.asm b:test.asm
+B:TEST.ASM
+4480 bytes
+A:ASM>
+```
+
+On one volume `MOVE` changes the name. Between drives it copies the
+file and closes the destination before deleting the source. If that
+last step fails, check both drives for a copy.
+
+Type `del b:test.asm` and press Esc at the question.
+
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | cancelDel -->
+```text
+del b:test.asm
+B:TEST.ASM
+Enter delete
+Esc cancel
+0 deleted
+Cancelled
+A:ASM>
+```
+
+Check with `dir b:test.asm`. The file is still there. Repeat
+`del b:test.asm`. Check that the question names `B:TEST.ASM`, then
+press Enter again.
+
+<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | del -->
+```text
+del b:test.asm
+B:TEST.ASM
+Enter delete
+Esc cancel
+1 deleted
+A:ASM>
+```
+
+Type `dir b:test.asm` and then `dir a:sample.asm`. You should find
+zero matches for the copy and the original 4,480 bytes on ASM.
+
+**Use an exact name for a disposable file.** A pattern can include
+system files hidden from `DIR`. One confirmation applies to the whole
+set. Cancel if you’re unsure which files it includes.
 
 ## Recognise a failed file command
 
-A command can fail because a file is missing, a destination name is
-already used or an argument is invalid. These cases do not establish
-card damage. The messages distinguish them:
-
-| Message | Meaning for these commands |
+| Message | What to check |
 | --- | --- |
-| `NO FILE` | TYPE, REN or ERA found no file. TYPE with no name gives it too. |
-| `FILE EXISTS` | REN's new name already exists. Nothing is renamed. |
-| `NAME?` | A command name or argument is invalid or a named program could not be found or loaded. |
-| `NO SOURCE` | COPY did not find its source. |
-| `CANNOT MAKE DEST` | COPY could not make the destination. An old destination may already have been erased. |
-| `WRITE ERROR` | COPY could not write a record and attempted to close the partial destination. |
-| `CLOSE ERROR` | COPY could not close the completed copy. |
+| `Same file` | Compare the two drives and names. An omitted drive means the current one. |
+| `Read-only` | The command would change a protected file. Make a copy under a different name to work on it. |
+| `Disk full` or `Directory full` | A replacement copy needs space for both versions and a free directory entry. |
+| `Both files remain` | The destination was written but the source could not be deleted. Check the new file before removing either copy. |
 
-The word before `?` may be the invalid argument. TYPE with a wildcard
-prints that argument, whereas COPY prints `COPY?`. Appendix J lists
-the exact grammar and other built-ins.
-[Appendix D](appendix-d-error-messages.md) gives complete messages, causes
-and recovery actions.
-
-After COPY's `WRITE ERROR`, a successful close preserves the records already
-written. The message does not prove that the close succeeded. Check a failed
-copy before you depend on it. Keep the source until the copied file has been
-checked.
-
-A card-operation failure can instead produce `Bdos Err On`, a drive letter and a
-cause such as `Bad Sector`, `Select`, `R/O` or `File R/O`. In the normal command
-environment it waits for a key before ending the command. The warm boot restarts
-the command processor. Repeating an erase or copy can change more files or
-replace an incomplete destination. Keep the card and any recoverable original
-while checking the cause in Appendix D. Pending-write failures and recovery are
-explained there without assuming that every failed operation was rolled back.
+Type `cd work` to put WORK back on A. See
+[Appendix J](appendix-j-command-reference.md#copy) for the full
+command forms and the precautions after a write failure.
