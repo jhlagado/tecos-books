@@ -1,0 +1,153 @@
+---
+title: Keys, messages and recovery
+parent: Commander
+nav_order: 4
+nav_group: Reference
+---
+
+# 4. Keys, messages and recovery
+
+This page gathers Commander's keys, the ways to start it and the messages you may see.
+
+## Starting Commander
+
+| Command | Result |
+| --- | --- |
+| `cmdr` | Open the current drive on the left and another drive on the right |
+| `cmdr b: c:` | Open `B:` on the left and `C:` on the right |
+| `cmdr b: a:note.txt` | Make the right panel active with `NOTE.TXT` current |
+
+If one of the drives you name has no volume, Commander starts as if you had typed `cmdr` alone.
+
+## Panel keys
+
+| Keys | Action |
+| --- | --- |
+| `Up`, `Down` | Move one file |
+| `Ctrl+Up`, `Ctrl+Down` | Move a page: 4 files on the LCD, 6 on the GLCD, 21 on the VDP |
+| `Ctrl+Left`, `Ctrl+Right` | First and last file |
+| `Tab` | Change to the other panel |
+| `Left`, `Right` | Select that panel and show its volume |
+| `Space` | Mark or unmark a file and move down |
+| `Shift+Up`, `Shift+Down` | Mark a range |
+| `Esc` | Clear the marks, or cancel a question |
+| `Enter` | Run a `.COM`, `.SVC`, `.MN3` or `.CMD` file, or open another file |
+| Any printable character (other than `Space`) | Start a command on the active drive |
+| `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `TC.EXT` command |
+| `Ctrl+N` | Edit a file by name, starting empty |
+| `Ctrl+O` | Edit a file by name, starting with the current one |
+| `F1` | Help |
+| `F2` | Rename one file |
+| `F3`, `F4` | View, edit |
+| `F5`, `F6` | Copy, move to the other panel |
+| `F7` | Choose a volume for this panel |
+| `F8` | Delete |
+| `F9` | Show the free space and whether the files fit |
+| `F10` or `Ctrl+Q` | Leave Commander |
+
+`Ctrl` with `F3` to `F6` asks for a name that starts with the current one. `Shift` starts with an empty name. Both use the current file and ignore marks.
+
+A `.MN3` program needs `MON3.SVC` loaded first.
+
+To stop a batch, press a key. Commander finishes the file it is working on, and the files not yet done keep their marks.
+
+Confirmation questions ignore keys pressed before the prompt appeared. On the matrix keyboard, release `Enter` and press it again.
+
+With the same volume in both panels, `F5` asks for a new name and plain `F6` is refused (`Ctrl+F6` and `Shift+F6` rename in place, as `F2` does).
+
+## Viewer and editor keys
+
+| Keys | Action |
+| --- | --- |
+| Arrows | Move the cursor |
+| `Ctrl+Up`, `Ctrl+Down` | Move a page |
+| `Ctrl+Left`, `Ctrl+Right` | Start and end of the line |
+| `Shift` with arrows | Select whole lines (also with `Ctrl` for a page or line end) |
+| `Ctrl+C` | Copy the selected lines, or the current line |
+| `Ctrl+F` | Find text of up to 19 characters |
+| `F1` | Help |
+| `Esc` | Drop the selection, or return to the panel |
+| `F10` or `Ctrl+Q` | Leave Commander |
+
+These work in the editor only:
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl+X` | Cut the selected lines, or the current line |
+| `Ctrl+V` | Paste above the current line |
+| `Backspace` | Delete a character, or the selected lines |
+| `Ctrl+R` | Replace text, asking at each match |
+| `Ctrl+S` | Save and keep editing |
+
+Typing a character while lines are selected replaces those lines.
+
+The editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
+
+## A program for each type of file
+
+`Enter` on any other file opens the quick editor. You can choose a different program with a file called `TC.EXT` on `SYSTEM`. The starter card doesn't have one. Each line gives a type and a command, and `$` stands for the file with its drive:
+
+```text
+ASM=TED $
+TXT=TED $
+```
+
+A line that starts with `*=` covers every type not listed above it. `F3` and `F4` still open Commander's own viewer and editor.
+
+## Messages
+
+| Message | Meaning |
+| --- | --- |
+| `No files` | The volume has no files to show |
+| `Reading` | Commander is reading the volume. Wait before pressing a key |
+| `Read error` | The volume couldn't be read. Select the panel again to retry |
+| `Not text` | The file isn't plain text and can't be viewed or edited |
+| `File too large` | The text won't fit in memory. Use TED |
+| `Low memory` | Programs in memory have left too little room |
+| `View only` | The file is open in the viewer, or is one the editor protects |
+| `Text full` | The editor has no room for more text |
+| `Unchanged` | There was nothing to save, or the new name is the old one |
+| `Changed` | The file or its volume isn't the one the panel listed |
+| `Not saved: text kept` | The save failed and your text is still in the editor |
+| `Bad name` | The name isn't valid, is one Commander reserves or isn't listed for `F3` |
+| `Exists` | The volume already has a file of that name |
+| `Same file` | The source and the destination are the same |
+| `Many marks` | The action takes one file and several are marked |
+| `Read-only` | The file or the volume is protected |
+| `Panel full` | The panel already lists its maximum of 512 files |
+| `Dir full` | The volume can't hold any more file names |
+| `Disk full` | The volume has no room |
+| `Too big` | In `F9`, the files won't fit. After a copy, move or rename, the file is 8 MiB or larger |
+| `No drive` | Neither drive can take the volume you chose in `F7` |
+| `Not mapped` | The volume couldn't be put on the drive |
+| `Clipboard error` | The clipboard couldn't be read, written or used here |
+| `Cancelled` | You pressed `Esc`, or a key stopped the batch |
+
+At the prompt, `CMDR: LCD/GLCD/VDP only.` means that you started Commander on a serial terminal. `CMDR: need ABI 6.12` means that the machine's Tecos ROM is too old for it.
+
+## Recovery
+
+After a failed copy, move, rename or save, the rows around the message can name a file with one of these words:
+
+| Word | Meaning |
+| --- | --- |
+| `Left` | An unchecked or leftover file was left behind |
+| `Kept` | The source of a move, or a file being deleted, is still there. Part of it may be missing |
+| `Old`, `New` | The original file (`Old`) and the renamed or verified new copy (`New`) |
+| `File` | A file already using a name that a save needed |
+| `Check` | Commander couldn't read the directory to find out |
+
+| Message | State of the files | Action |
+| --- | --- | --- |
+| `Write fail` with `Left` | The source is whole | Check the source, then remove the leftover and copy again |
+| `Write fail` with `Kept` after `F6` | The copy is complete. The source may not be | Check the copy before you delete the source |
+| `Write fail` with `Kept` after `F8` | Part of the file may be gone | Press `F8` again if you still want it deleted |
+| `Bad copy` | The copy didn't match its source | Check the source, remove any leftover `$$$` file and copy again |
+| `Split name` after `F2` | The file is divided between two names | Press `F2` on the old name and give the same new name, before doing anything else (the same applies after `Ctrl+F6` or `Shift+F6` on one volume) |
+| `Split name` after a replacement | The destination is incomplete. The source is whole | Remove what is left at the destination and copy again |
+
+After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card, then returns to the editor with `Not saved: text kept` after you press a key. Your edited text remains in memory until you leave the editor.
+
+If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe. Make an image of the card before trying a repair.
+
+The check after a copy is mostly made against Tecos's memory of what it has just written. It catches errors in the files and can't prove that the card itself is sound. Keep an image of the whole card on a PC.

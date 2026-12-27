@@ -1,0 +1,112 @@
+---
+title: One file in two places
+parent: Commander
+nav_order: 2
+nav_group: Changing files
+---
+
+# 2. One file in two places
+
+The files on `ASM` came with the card, and a safe change starts with a copy. In this chapter you copy a program to `STORE`, make a second version under a new name and edit that version without leaving Commander.
+
+Start with `A:ASM` active and `B:STORE` in the other panel.
+
+## Two marked files
+
+`SAMPLE.ASM` uses a second file, `DIGTONE.INC`, when it is built. Both have to go to `STORE`.
+
+Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and the cursor moves down to `DIGTONE.INC`. Press `Space` again to mark `DIGTONE.INC` as well. When the cursor rests on a marked file its hollow triangle fills in. An action now applies to the two marked files, wherever the cursor is.
+
+`Space` on a marked file clears its mark, and `Esc` clears them all. For files next to each other, hold `Shift` and press `Up` or `Down`.
+
+## Room for the copy
+
+Press `F9` before copying. Commander opens a four-row summary. The first two rows show the free space on each drive (`Free A:` and `Free B:`, with the active drive first). The third row shows `2 files` and their combined size, `5504`, and the fourth row reports `Fits`.
+
+`Fits` means that the other volume has room for both files. The answer allows for the way a volume hands out space in whole blocks, so many small files can need more than their total size. If there were too little room you would see `Too big`.
+
+Press any key to close it. The key does nothing else.
+
+## The copy
+
+Press `Left` to confirm the direction: `A:ASM` is active and `B:STORE` is the other volume. Then press `F5`.
+
+The copy starts at once. A line flashes under the last cell of the LCD while Commander works. Each file loses its mark as it is finished, and the bottom row reports `Copied` with `2/2` on the right.
+
+Commander compares each copy with its original before giving it its final name. Press `Tab` to see `SAMPLE.ASM` and `DIGTONE.INC` on `B:STORE`, with the same sizes. Press `Tab` again to return to `ASM`, where the originals remain.
+
+## A name already in use
+
+Make `SAMPLE.ASM` current and press `F5` once more. This time `STORE` already has a file of that name, so Commander opens a four-row replacement question naming `SAMPLE.ASM` on the top row and `B:STORE` on the second. The third row offers `N skip` and `A all`, and the fourth offers `Enter yes` and `Esc no`.
+
+The second row names the volume whose file will be lost if you go on. `Enter` replaces it. `N` keeps it and goes on to the next marked file. `A` replaces it and any others in the batch without asking again. `Esc` stops.
+
+Press `Esc`. Commander reports `Cancelled` and the copy on `STORE` stays as it was.
+
+The question needs a fresh key press. If you are still holding `Enter` when it appears, release the key and press it again.
+
+## A copy under a new name
+
+Now make the version you are going to change. With `SAMPLE.ASM` still current, press `Ctrl+F5`. Commander opens a four-row prompt headed `Copy SAMPLE.ASM`, with a `to` line prefilled with `SAMPLE.ASM_` ready to edit, `on B:STORE` on the third row and `Enter yes` and `Esc no` on the fourth.
+
+Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Commander shows names in capitals whichever way you type them.
+
+`Shift+F5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. You will delete `SPARE.ASM` in Chapter 3.
+
+The same rule holds for `F3`, `F4`, `F5` and `F6`:
+
+| Press | Commander |
+| --- | --- |
+| The key alone | Uses the current name |
+| `Ctrl` with the key | Asks for a name, starting with the current one |
+| `Shift` with the key | Asks for a name, starting empty |
+
+A copy or move started with `Ctrl` or `Shift` uses the current file alone. Marks on other files are left as they are.
+
+Press `Tab`. `STORE` now holds `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM` and `SPARE.ASM`.
+
+## A small edit
+
+Make `SAMP2.ASM` current on `B:STORE` and press `F4`. The quick editor has four rows of 20 columns on every display. A longer line scrolls sideways as you move along it.
+
+The program ends by printing `Back to the prompt.` You will change that message and keep a note of the old one.
+
+Press `Ctrl+F`, type `Back to the prompt.` with its full stop and press `Enter`. Press `Esc` to stay at the match, then `Ctrl+Left` for the start of the line.
+
+The message and its line end take two rows of source:
+
+```asm
+DONE:     DB    "Back to the prompt."
+  DB 13,10,"$"
+```
+
+Hold `Shift` and press `Down`. Both lines show `*` in the last column. Press `Ctrl+C`. The bottom row says `Copied`, and the two lines are on the clipboard.
+
+Now change the message:
+
+1. Press `Up` until the cursor is on the `DONE:` line, then `Ctrl+Left`.
+2. Press `Ctrl+R`. The search text is still there from last time, so press `Enter`.
+3. At `Replace with`, type `Built in Commander.` and press `Enter`.
+4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
+
+`Replaced` means that no matches remain. The change is only in memory until you press `Ctrl+S`, which answers `Saved` and leaves the editor open.
+
+## Leaving without a mistake
+
+Type a stray `X` and press `Esc`. Because the text has changed since you saved it, Commander opens a four-row prompt naming `SAMP2.ASM` on the top row, `Esc Back` on the third row and `Enter Save N Discard` on the fourth.
+
+`Esc` would take you back to the text. Press `N` to throw away the `X`. The version you saved is still on the card. View it with `F3` and search for `Built` if you want to be sure.
+
+## The clipboard and a new file
+
+Press `Ctrl+N` in the `STORE` panel. Commander opens a `New file` prompt for `B:STORE` with an empty `name` field. Type `notes.txt` and press `Enter`.
+
+The editor opens empty. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines you copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` to save and `Esc` to leave.
+
+The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use the same one, and it is still there after a restart. Commander always copies and pastes whole lines.
+
+## Exercise
+
+Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading line and leave with `N`. Then view the file with `F3`.
+
+The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.

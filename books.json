@@ -21,6 +21,20 @@
     "description": "Look up a command, read the keys in an editor and track down a missing file."
   },
   {
+    "id": "commander",
+    "title": "Working in Commander",
+    "label": "Commander",
+    "parent": "Commander",
+    "description": "Use two file panels to copy, edit, assemble and run a program, then clear away the spare files."
+  },
+  {
+    "id": "vol",
+    "title": "Managing volumes with VOL",
+    "label": "VOL",
+    "parent": "VOL",
+    "description": "Inspect the starter card and practise creating, renaming and removing volumes on a separate copy."
+  },
+  {
     "id": "tec-os",
     "title": "Tecos on the TEC-1G",
     "label": "Tecos book",

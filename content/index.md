@@ -18,10 +18,13 @@ then **New starter card**. Keep your existing cards for the work you’ve
 already saved. [Using Tecos](using/index.md) takes you through your first
 session, from copying a program to finding it again after switching off.
 
-The first drafts of [Using Tecos](using/index.md),
-[At the Tecos prompt](shell/index.md), [Finding help](help/index.md), [Editing with TED](ted/index.md)
-and [Assembling with TAS](tas/index.md) are ready to read. Some figures
-show earlier starter cards. The longer technical book and the original
+For everyday tasks, try [At the Tecos prompt](shell/index.md),
+[Working in Commander](commander/index.md) or [Finding help](help/index.md).
+[Managing volumes with VOL](vol/index.md) includes a practice card exercise.
+To change and build a program, start with [Editing with TED](ted/index.md)
+and [Assembling with TAS](tas/index.md).
+
+These manuals are first drafts. Some figures show earlier starter cards. The longer technical book and the original
 LIVE lessons describe earlier editions.
 
 <BookShelf />
