@@ -33,15 +33,15 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 
 ### 1.2 BDOS functions and sequential-read model entry (supplies Appendix A)
 
-- **Authoritative table** · Single CP/M 2.2 + Tecos BDOS function table (functions 0–47 and 108), revising [appendix-a-bdos-functions.md](../content/tec-os/appendix-a-bdos-functions.md).
+- **Authoritative table** · Single CP/M 2.2 + Tecos BDOS function table (functions 0–40, 44–48, 99 and 108), revising [appendix-a-bdos-functions.md](../content/tec-os/appendix-a-bdos-functions.md).
 - **Starting file** · `src/cpm/bdos.asm`, `src/cpm/bdosfn.asm`, `src/cpm/bdosfile.asm`, `src/cpm/bdosrec.asm`, `src/cpm/bdoscon.asm`, `src/cpm/bdoslog.asm` and the tested caller `SHOW.ASM` ([system-programming.md](system-programming.md) Ch 2).
 - **Reader knows** · How to invoke `call 0005h` with function number in `C`.
 - **Question** · What are the exact register inputs, clobbers, return values, buffer rules and end conditions of each supported BDOS function?
 - **Action** · Present the complete BDOS table by function number and by task, anchored by one fully worked model entry for BDOS 20 (Sequential Read) verified against `SHOW.ASM`.
 - **Evidence** · Every function's inputs, return codes, DMA/FCB mutations and ABI 6.11/6.12 behaviours (preserved key typed during output, no `^S` pause or `^P` echo, BDOS 10 history on first prompt load, BDOS 47 chaining, BDOS 108 return code) match the ROM source and tests.
 - **Paragraph beats** ·
-  1. State the global BDOS contract (`C` = function, `DE`/`E` = argument, `A`/`HL` = result, `AF`/`BC`/`DE`/`HL` clobbered, `IX`/`IY` preserved, BDOS uses its own 64-byte stack, non-reentrant).
-  2. Give the full model entry for **BDOS 20 (Sequential Read)**: inputs (`C = 20`, `DE` -> opened 36-byte FCB with `CR` set), outputs (`A = 0` record copied to current DMA, `A = 1` EOF, other nonzero error), clobbers, DMA ownership (caller owns the 128-byte buffer set by BDOS 26), FCB mutation (`CR` incremented, extent auto-opened across 16 KiB boundaries), end conditions (nonzero `A` vs `1Ah` text sentinel) and link to `SHOW.ASM` in [system-programming.md](system-programming.md) Ch 2.2.
+  1. State the global BDOS contract (`C` = function, `DE`/`E` = argument, `A`/`HL` = result, no register preservation guarantee, including `IX` and `IY`, BDOS uses its own 64-byte stack, non-reentrant).
+  2. Give the full model entry for **BDOS 20 (Sequential Read)**: inputs (`C = 20`, `DE` -> opened 36-byte FCB with `CR` set), outputs (`A = 0` record copied to current DMA, `A = 1` no record read, transfer errors follow function 45), clobbers, DMA ownership (caller owns the 128-byte buffer set by BDOS 26), FCB mutation (`CR` incremented, `CR = 128` after record 127, next call changes extent), end conditions (nonzero `A` vs `1Ah` text sentinel) and link to `SHOW.ASM` in [system-programming.md](system-programming.md) Ch 2.2.
   3. Supply the complete function-by-function table covering console, disk/file, drive/allocation, chain (47) and return-code (108) calls, noting any unsupported CP/M calls explicitly.
   4. Link each group back to its first worked example in [system-programming.md](system-programming.md) Chapters 1, 2 and 5.
 - **Figure R2** · Model-entry FCB and DMA state diagram for BDOS 20 showing `EX`, `RC`, `CR` and the 128-byte DMA transfer before and after reading record 127 -> extent rollover.

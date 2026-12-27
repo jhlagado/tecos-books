@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix A. BDOS functions
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+_Console, drive selection, sequential read and chaining entries revised for Tecos 0.1, ABI 6.14, starter 128._
 
 BDOS calls give a program a common interface to files and the console.
 The table identifies the registers for each function number. The numbered
@@ -29,7 +29,7 @@ the file control block (FCB) used by these calls.
 | 7 | Get IOBYTE | | `A` = IOBYTE |
 | 8 | Set IOBYTE | `E` = IOBYTE | |
 | 9 | Print string | `DE` → string ending `$` | |
-| 10 | Read console buffer | `DE` → buffer | the line in the buffer |
+| 10 | Read console buffer | `DE` → buffer | `A` = 0, count and text in the buffer |
 | 11 | Get console status | | `A` = 1 or 0 |
 | 12 | Return version number | | `HL` = `0022h` |
 | 13 | Reset disk system | | `A` = 0 |
@@ -80,13 +80,15 @@ A byte result has 0 in `H` and `B`.
 The value is 0 for entries labelled “returns nothing”.
 
 A caller tests the documented result instead of using carry as a general
-success flag. Other registers and result flags have no preservation
-guarantee. The call places its
+success flag. Save any registers you need across the call, including `IX` and `IY`.
+Function 46, for example, uses `IX` for the disk parameter block.
+Result flags have no preservation guarantee. The call places its
 two-byte return address on the program's stack. BDOS then switches to its
 own 64-byte stack allocation.
 
 A function that takes an FCB uses its first byte to select a drive: 0 for
-the default drive, 1 to 16 for A to P. The FCB is a 36-byte file control
+the default drive, 1 to 16 for A to P. The standard Tecos BIOS accepts
+only mounted drives A to C. The FCB is a 36-byte file control
 block, laid out in [Chapter 20](20-a-file-through-the-bdos.md). Selection
 precedes functions 15, 16, 17, 19 to 23, 30, 33 to 35 and 40.
 A `?` in the drive byte
@@ -107,9 +109,8 @@ maintenance does not replace the function's documented result.
 
 A disk operation that cannot proceed gives one of four BDOS errors. By
 default the BDOS prints the message, takes a key and warm boots without
-returning. An ordinary key retained during output can satisfy that wait.
-Output-time `^S` and `^P` have their separate console effects. The remaining
-command chain is dropped. Function 45 instead permits silent or printed
+returning. A key retained during output can satisfy that wait.
+The remaining command chain is dropped. Function 45 instead permits silent or printed
 returns with `A` = `L` = `FFh` and `H` = `B` = the error code. Those returns
 preserve the chain. They are distinct from an ordinary not-found, end-of-file
 or full-directory result listed under a function.
@@ -119,7 +120,7 @@ or full-directory result listed under a function.
 | 1 | `Bdos Err On d: Bad Sector` | A failed data/directory transfer or a read/write allocation-block reference beyond the volume |
 | 2 | `Bdos Err On d: R/O` | A change by function 19, 21, 22, 23, 30, 34 or 40 to a drive protected by function 28 or by the mounted volume's flag. Close instead succeeds without writing |
 | 3 | `Bdos Err On d: File R/O` | Function 19 or 23 reached a read-only directory entry or function 21, 34 or 40 received an FCB with that attribute |
-| 4 | `Bdos Err On d: Select` | An unmounted drive, a drive past D or an FCB's `?` drive outside function 17 |
+| 4 | `Bdos Err On d: Select` | An unmounted drive, a drive from D onwards or an FCB's `?` drive outside function 17 |
 
 A failed transfer can follow successful or partial physical writes. Those
 writes are not rolled back.
@@ -139,12 +140,10 @@ differs from CP/M 2.2's restricted echo of printing characters, CR, LF, tab
 and backspace.
 
 **2 Console output.** Prints the character in `E`. A tab becomes spaces to the
-next multiple of 8 columns. Before each character the BDOS checks for a key.
-`^S` stops the output until the next key. A `^C` then ends the program by warm
-boot and any other key resumes the output and is discarded. `^P` turns the
-copy of the output to the list device on or off. Any other key is kept for the
-next input call. Returns nothing. The `^C` after `^S` ends the
-program in CP/M 2.2 too.
+next multiple of 8 columns. The output routine polls for a key and keeps one
+pending byte for the next input call. This includes `^S`, `^P` and `^C`.
+Output continues with list copying unchanged. The input routine handles
+the key when the program next reads it. Returns nothing.
 
 **3 Reader input.** Waits for a byte from the reader device, the serial port.
 Returns it in `A`.
@@ -156,10 +155,10 @@ Returns nothing.
 Returns nothing.
 
 **6 Direct console I/O.** With `E` = `FFh`, reads a waiting character without
-echo. With any other `E`, sends `E` to the console with no tab expansion, no
-`^S` check and no copy to the list device.
-Returns the character in `A` or 0 if none is waiting. The values `FEh` and
-`FDh`, which CP/M 3 gives a meaning of their own, are sent as characters.
+echo. Input returns the character in `A` or 0 if none is waiting.
+With any other `E`, sends the byte directly and returns 0. Direct output
+skips input polling, tab expansion, list copying and column tracking.
+The values `FEh` and `FDh`, which CP/M 3 gives a meaning of their own, are sent as characters.
 
 **7 Get IOBYTE.** Reads the byte at `0003h`.
 Returns it in `A`.
@@ -171,31 +170,29 @@ nothing. Tecos acts only on the IOBYTE's console field.
 printed, as function 2 prints each. Returns
 nothing.
 
-**10 Read console buffer.** Reads a line into the buffer at `DE`. The buffer's
-first byte is the maximum number of characters it takes. Return or LF ends the
-line. Reaching the buffer's maximum ends it too. The editing keys are
-backspace, Delete, `^U`, `^R`, `^X`, `^E`, `^P` and `^C` while the line is
-empty. At the CCP's prompt `^W` and `^N` recall lines from command history.
-For a program they are characters.
-Returns the number
-read in the buffer's second byte, with the characters from the third on.
-Returns 0 in `A`. The returned line excludes the editing controls. Backspace
-erases the removed character on screen while Delete echoes it. `^C` is
-ignored while the line contains characters. On an empty line it ends the
-program by warm boot and drops the remaining command chain. Deleting or
-clearing all characters restores that abort condition.
-[Chapter 23](23-the-history-ring.md) explains the history storage. The recall works only for the one function 10 that reads a prompt's
-line, the bare CCP's own or the one after the shell's `LINE` call, and the
-history ring is the ROM's. With no shell installed `^W` and `^N` still
-recall lines at the prompt.
+**10 Read console buffer.** Set `DE` to the buffer and put its capacity
+in bytes in the first byte. Allow two extra bytes for the capacity and
+count. Return, LF or filling the buffer ends the line. On return `A` is 0.
+The second byte holds the count. The text starts at the third byte and
+has no terminator.
 
-Function 10 consumes terminal key sequences before storing or echoing them.
-At the prompt, with or without the shell, plain Up/Down recalls older/newer
-commands, like Ctrl-W/Ctrl-N. Recall replaces partial input; down past the newest gives
-an empty line. Program line input ignores navigation. A lone Escape is
-ignored. `ESC [` and `ESC O` begin sequences, including when typed manually.
-CR and editing controls recover from an incomplete prefix. Raw character
-input remains available to editors and games.
+Left and Right move the cursor. A printable character or Tab goes in
+at the cursor. Tab occupies one byte and displays as one space.
+Backspace and Delete both remove the character before the cursor.
+On an empty line `^C` warm boots and drops the remaining command chain.
+With text on the line it has no effect. Function 10 ignores `^U`, `^R`,
+`^X`, `^E`, `^P`, `^W` and `^N`.
+
+At the command prompt, Up and Down recall older and newer commands.
+Recall replaces partial input. Down past the newest entry gives an empty
+line. The ROM enables [history](23-the-history-ring.md) for a prompt
+read, including the recovery prompt. A program’s ordinary function 10
+call ignores Up and Down.
+
+The line editor reads a second byte after Escape. With `ESC [` or
+`ESC O` it then consumes bytes below `40h` until it receives a byte of
+`40h` or above. A Return in that incomplete sequence is consumed too.
+Use raw character input when the program needs the individual bytes.
 
 **11 Get console status.** Tests for a waiting character. A character the BIOS
 has is read and kept for the next input call.
@@ -211,7 +208,7 @@ dirty flag and a matching allocation-vector sum then stay logged in.
 
 **14 Select disk.** Makes the drive in `E`, 0 to 15 for A to P, the default
 drive, logging it in if it is not. Returns
-nothing. A drive past D or with no volume gives the `Select` error.
+nothing. Selecting D or higher, or an unmounted drive, gives the `Select` error.
 
 **15 Open file.** Searches for the FCB's file and logical extent and copies
 the entry's name through allocation map into the FCB, replacing any `?` in
@@ -250,12 +247,19 @@ left the card unchanged. Returns 0 or `FFh` if no file matched. A matching
 file with its read-only attribute set gives the `File R/O`
 error. The entries erased before it stay erased.
 
-**20 Read sequential.** Reads the record at the FCB's `CR` into the DMA
-address and moves on to the next extent after record 127.
-Returns 0 on success. It returns 1 when CR
-reaches RC, when a needed map block is missing, when the next extent is
-absent or when closing the extent returns `FFh`. A transfer failure instead
-takes the BDOS error path.
+**20 Read sequential.** Set `DE` to an open 36-byte FCB. Set its current
+record field, `CR`, to 0 to start at the beginning of the extent. Provide
+a 128-byte DMA buffer with function 26 or use the default buffer.
+
+On success BDOS places one record in the DMA buffer, increments `CR`
+and returns 0 in `A`. After reading record 127, `CR` is 128. The next
+call closes that extent and tries to open the next one before reading
+record 0. A `1Ah` byte in a text file is data to this function.
+
+A return of 1 means no record was read. This happens at the record
+count `RC`, with a missing allocation block or next extent, or if closing
+the extent returns `FFh`. A transfer failure follows the error mode
+selected by function 45.
 
 **21 Write sequential.** Writes the record at the DMA address at the FCB's
 `CR` and moves on. It takes a new allocation block or a new extent when the
@@ -394,19 +398,19 @@ the FCB on the record it didn't read or write, as in CP/M 3.
 **46 Get disk free space.** Selects the drive in `E`, 0 to 15 for A to P, as
 it selects an FCB's drive. It puts the drive's free space in records in the
 three bytes at the DMA address, low byte first.
-The default drive stays as it was. Returns 0. A drive past D or with no volume
-gives the `Select` error.
+The default drive stays as it was. Returns 0. Selecting D or higher, or an
+unmounted drive, gives the `Select` error.
 
 **47 Chain to program.** Replaces what is left of the CCP's command line with
 the command at the DMA address, which ends with a 0 within its first 128
 bytes. It ends the program by warm boot and the CCP runs the command next.
-The command may hold `!` and `&`. `E` is ignored.
-The shell splits the command at `!` and `&` and its first
-piece runs whatever the program's result was. With no shell the ROM runs the
-command whole as one command.
-Warm boot attempts pending records before the next command. Failure retains
-acknowledged data but cancels the chain; reporting uses its separate episode
-state. Does not return on success.
+The call ignores `E`. The recovery CCP splits the line at `!` and keeps
+the next piece across a warm boot. With `SHELL.COM`, `!` also separates
+commands. An `&` after a space or tab runs the next command only on
+success. Within a word it is part of the word. The shell rejects a
+leading `&`.
+Warm boot attempts pending records before the next command. A failed write cancels
+the chain. The cache retains the acknowledged data for retry. Does not return on success.
 Returns `FFh` in `A` for a command with no 0 in its first 128 bytes or with
 a CR or LF before the 0. The program then continues with the line unchanged.
 
@@ -452,17 +456,12 @@ encounter the following differences.
   vector sums still match. Dirty drives rebuild from the directory up to
   the retained bound while an unmarked sum mismatch requires a full scan.
   A program's function 13 resets every drive.
-- `^P` during output toggles the list copy. Digital Research's BDOS retains
-  that key for input and handles the toggle in line input. Tecos also
-  echoes every character in function 1, including control characters,
-  rather than restricting the echo to printing characters, CR, LF, tab and
-  backspace.
-- Function 10 uses `^W` and `^N` for history only at the CCP's prompt. A
-  program receives those keys as characters.
-- Function 10 discards CSI and SS3 terminal key sequences rather than storing
-  their escape bytes. Plain Up/Down invokes the history at the prompt.
-  Other prompt and program navigation is ignored. Raw
-  BIOS and BDOS character input retain their byte behaviour.
+- Functions 2 and 9 retain a pending input byte even when it is `^S`,
+  `^P` or `^C`. Function 1 echoes control characters as well as printing
+  characters.
+- Function 10 supports cursor movement and insertion in program and
+  prompt input. Only the prompt recalls history with Up and Down.
+  Raw character input preserves the individual bytes of arrow keys.
 - Neither geometry uses the check vector: both set CKS to 0. This mechanism
   therefore does not detect a card exchanged while Tecos is running.
 Follow the card-change procedure in

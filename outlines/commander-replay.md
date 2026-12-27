@@ -6,6 +6,8 @@ File names, sizes, directory order and the text searched for in `SAMPLE.ASM` wer
 
 Chapter 2 passed on 27 December 2026 after correcting the search start. From the second copied line, one Up to DONE gave No match. Two Up presses to CRLF then Ctrl+Left allowed replacement. The five STORE files matched expectations with 63 writes and no machine violations.
 
+All seven chapter 3 sequences passed on 27 December 2026 with 34 additional writes and no machine violations. The chapter 2 image matched before continuing. F10 returned to B:STORE. DIR B: paused for Space. The final F3 view on B showed Old message: and the copied lines. Sound and physical displays remain unchecked.
+
 ## Lessons to replay
 
 Run these in order from a fresh card.

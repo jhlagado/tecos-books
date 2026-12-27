@@ -21,7 +21,7 @@ tas samp2
 
 Press `Enter`. The panels give way to the command's output. `TAS` reports `SAMP2.COM written`, and Commander prints `[key]` and waits so that you can read it.
 
-Press a key. The panel is read again, and `STORE` has two more files. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
+Press `Space`. The panel refreshes with `NOTES.TXT` current. Scroll down to find the two new files on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
 
 If `TAS` reports an error instead, note the line number and press a key. Correct `SAMP2.ASM` with `F4`, then type the command again.
 
@@ -73,7 +73,7 @@ Press `Tab` to return to `B:STORE`. Mark `SAMP2.COM` and `SAMP2.TXT` with `Space
 
 `F6` moves files. Commander copies each one, checks the copy and only then deletes the original. The result is `Moved` with `2/2`.
 
-Press `F10` to leave.
+Press `F10` to leave. The prompt reads `B:STORE>`.
 
 ## A check from the prompt
 
@@ -84,7 +84,7 @@ dir a:
 dir b:
 ```
 
-The files should be divided like this:
+On the four-line LCD, `dir a:` finishes in one go. When the block blinks at the bottom right during `dir b:`, press `Space` to finish the listing. Check the files against this table.
 
 | Drive | Files |
 | --- | --- |
@@ -123,4 +123,6 @@ cmdr b: a:samp2.txt
 
 Before you press any keys, predict which panel is active, which file is current and where `F5` would send it. Press `Right` to check.
 
-`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Try it, switch to `B:STORE` to view the copy with `F3` and leave with `F10`.
+`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
+
+_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._

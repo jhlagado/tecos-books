@@ -32,4 +32,6 @@ Which cards will still have the note if you remove it from the import?
 
 The exported `Practice.img` on your computer still contains the note. You can import it again to recover the card as it was when you exported it.
 
+Next, [check what survives a power cycle](03-what-survives-power-on.md).
+
 _Checked in desktop Chromium with Workbench c562e12 and starter 128, 27 December 2026._
