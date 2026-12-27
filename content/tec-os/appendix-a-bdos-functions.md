@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix A. BDOS functions
 
-_Console, drive selection, sequential read and chaining entries revised for Tecos 0.1, ABI 6.14, starter 128._
+_Tecos 0.1, ABI 6.14, starter 133._
 
 BDOS calls give a program a common interface to files and the console.
 The table identifies the registers for each function number. The numbered
@@ -25,7 +25,7 @@ the file control block (FCB) used by these calls.
 | 3 | Reader input | | `A` = byte |
 | 4 | Punch output | `E` = byte | |
 | 5 | List output | `E` = byte | |
-| 6 | Direct console I/O | `E` = `FFh` or character | `A` = character or 0 |
+| 6 | Direct console I/O | `E` = `FFh` to read, otherwise the byte to send | `A` = character or 0 on input, 0 on output |
 | 7 | Get IOBYTE | | `A` = IOBYTE |
 | 8 | Set IOBYTE | `E` = IOBYTE | |
 | 9 | Print string | `DE` → string ending `$` | |
@@ -51,7 +51,7 @@ the file control block (FCB) used by these calls.
 | 29 | Get read-only vector | | `HL` = vector |
 | 30 | Set file attributes | `DE` → FCB | `A` = 0 or `FFh` |
 | 31 | Get disk parameter block address | | `HL` = address |
-| 32 | Set or get user code | `E` = `FFh` or user | `A` = user or 0 |
+| 32 | Set or get user code | `E` = `FFh` to read, otherwise the low five bits select the area | `A` = user number on read, 0 on set |
 | 33 | Read random | `DE` → FCB | `A` = 0, 1, 3, 4 or 6 |
 | 34 | Write random | `DE` → FCB | `A` = 0, 2, 3, 5 or 6 |
 | 35 | Compute file size | `DE` → FCB | `R0` to `R2` in the FCB, `A` = `FFh` |
@@ -330,11 +330,11 @@ hides. Returns 0 or `FFh` if there is no such file.
 default drive's DPB. After a `MOUNT` onto that
 drive it is the new volume's at once, as for function 27.
 
-**32 Set or get user code.** With `E` = `FFh`, reads the user number. With any
-other `E`, sets the user number to the low five bits of `E`, as in CP/M 2.2.
-Returns the user number in `A` or 0 after a
-set. The area lasts while the program runs: warm boot clears it, and the
-command processor works in area 0 only.
+**32 Set or get user code.** Set `E` to `FFh` to read the current user number in `A`.
+Any other value selects the user area given by the low five bits of `E`
+(0 to 31) and returns 0 in `A`. For example, `E` = `21h` selects area 1.
+Warm boot clears the selection. The command processor also restores
+area 0 before the prompt when a service returns without a warm boot.
 
 **33 Read random.** Reads the record numbered by the FCB's `R0` and `R1`
 into the DMA address. The FCB's extent and `CR` remain at that record, so a
