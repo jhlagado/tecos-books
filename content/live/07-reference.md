@@ -27,7 +27,7 @@ undefined name and discards them when you quit without saving.
 | `N Retry Enter drops` | Press `N` to retry the disk operation. Enter abandons the edits. |
 | `Save? Enter/N/Esc` | Enter saves and quits. `N` quits without saving your edits. Esc lets you carry on. |
 | `Quit LIVE? Enter` | Enter quits a clean project. Esc cancels. |
-| `Enter reloads disk` | Enter replaces the program and names in memory with the saved pair. Esc cancels. |
+| `Enter reloads disk` | Enter restores the saved program, names and breakpoints and returns to `0100h`. You lose unsaved changes. Esc keeps your changes and the current run. |
 | `End run? Enter/Esc` | Enter ends the stopped run so LIVE can accept the change. Esc cancels the change. |
 | `Enter restarts RAM` | Enter starts again at the beginning of the program in memory, including your edits. |
 
