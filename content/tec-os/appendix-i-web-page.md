@@ -7,324 +7,189 @@ nav_group: "Reference"
 
 # Appendix I. The web page
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
-
-The browser page lets you use a software TEC-1G and exchange files with
-your PC. The machine's working card and the browser's saved copy are
-separate, so preserving work involves both Tecos and the page controls.
-This reference explains input, card transfers and startup preparation for
-the selected display.
-[Chapter 29](29-the-host-model-as-evidence.md) gives the model's evidence
-limits. [Chapter 8](08-commands-at-startup.md) explains STARTUP.CMD and
-[Chapter 26](26-startup-inside-the-ccp.md) follows its ROM path.
+<!-- Workbench 86ce8fd, Tecos fe2bdd7b, starter 133. -->
 
 ## Workbench {#the-current-standalone-viewer}
 
-[Workbench](https://workbench.tec-os.org/) runs the TEC-1G in the
-browser. [Build details](https://workbench.tec-os.org/build.json)
-identify the Workbench and Tecos revisions. Choose **Cards**, then
-**New starter card**. On starter 128, A: holds WORK, B: holds STORE
-and C: holds SYSTEM. Type `cd` to list the other volumes.
+Open [Workbench](https://workbench.tec-os.org/) and choose **Cards**.
+Choose **New starter card** for a fresh copy of the current software.
+To use a card you already have, click its name. You can inspect the
+volumes, upload files and download them with the machine switched off.
+Choose **Run in emulator** to start Tecos.
 
-For a first session on this card, see [Using Tecos](../using/index.md).
-The following sections describe the earlier development page.
+On starter 133, A: and B: point to two empty volumes, WORK and STORE.
+C: points to SYSTEM, which holds the shell and programs such as
+`BASIC.COM`. Type `cd` to list the volumes. Look on BASIC for
+`TIMES.BAS` and `BOUNCE.BAS` and on ASM for `HELLO3.ASM`.
 
+[Build details](https://workbench.tec-os.org/build.json) identifies the
+software on the site. Your own card may have older programs. Starting
+it leaves your choice of programs intact, including any tools you
+removed. You can keep that card and make a new starter card to try a
+later release.
 
-The `web/` source and `npm run web` instructions below
-describe a different page: the development page in the Tecos repository.
-That page defaults to 80 columns and routes keys by focus, as
-[Typing](#typing) describes.
+See [Using Tecos](../using/index.md) for a first session and the
+[Workbench manual](../workbench/index.md) for the card library and
+emulator controls.
 
-Both pages save card-image bytes separately from Tecos's pending RAM data;
-a browser save is not confirmation that a failed guest write reached the card.
+## Controls and displayed state
+
+On a first visit Workbench starts with a 40-column VDP display.
+The screen follows the Tecos console. Try `con vdp 80` for a wider
+screen or `con vdp 40` to return. The VDP also supports 32 columns.
+The other displays are the graphics LCD (GLCD) and the four-line,
+20-column LCD.
+
+| Control | Effect |
+| --- | --- |
+| **Pause** | Stops the processor with the current session in memory. |
+| **Run** | Resumes the paused session. |
+| **Reset** | Restarts the machine with the same card and RAM contents. |
+| **Power cycle** | Clears RAM and restarts with the same card. |
+| **Change card** | Lets you choose another card or **Power off and take the card out**. |
+
+Close any open files in Tecos before you restart or change cards.
+A reset can interrupt a write even though it leaves RAM intact.
+
+## Typing
+
+Click the machine display before typing. Workbench sends key presses
+and releases to the emulated keyboard matrix. Hold a key down for the
+machine's own repeat. Workbench ignores the browser's repeated presses.
+If a button, link or form field has focus, click back on the display.
+The serial input has its own keyboard handling. Enter there sends a
+carriage return.
+
+On a touch screen use the on-screen modifiers and function keys.
+In Commander, **Ctrl+F4** offers the selected name for editing.
+**Shift+F4** gives you a blank name for a new file.
+
+## Saving the card
+
+**Saved** means Workbench has stored the card image in this browser.
+A program may still have text in its editor or Tecos may have a write
+pending in RAM. Neither appears in an exported image.
+
+1. Save the file in the program and close it. Return to the Tecos prompt.
+2. If Tecos reports **Write pending**, correct the cause and wait for
+   **Cache clear**. Reopen the file and check the last change. Clearing
+   the cache alone cannot tell you whether the program finished closing
+   the file. If you see **Write lost**, check what survived and save
+   again from any copy you still have.
+3. Wait for **Saved** in Workbench. Choose **Export image** to keep a
+   copy outside the browser. The download takes the card name with an
+   `.img` extension.
+
+Workbench saves changes automatically after about two seconds. It keeps
+up to three versions per card in the browser's `tecos-workbench` IndexedDB
+database. Inserting the card starts a version. Further saves during that
+run update it. Deleting the card removes its versions. Clearing site data
+can remove the entire library.
+
+When you change cards or take one out, Workbench tries to save first.
+If saving fails, choose **Keep it in** to continue working or **Export
+image** to rescue the current card bytes. **Discard unsaved changes**
+loses changes since the last successful browser save. Exporting a card
+while it is out of the machine gives you the last saved image.
+
+To check a backup, choose **Cards**, then **Import image…** and select
+the download. Workbench checks the card metadata and requires all the
+bytes declared by the image. It ignores extra bytes beyond that length.
+The imported copy gets its own entry. If **Practice** already exists,
+look for **Practice 2**. Open that copy and check your file before
+deleting anything.
+
+## Importing a file safely
+
+For a single file, take the card out of the emulator, open it in
+**Cards** and select the destination volume. Choose **Upload…**.
+Use a name with up to eight characters and an optional extension of up
+to three characters. Uploads go to user 0. **Download** reads the file
+in the user area shown in the listing.
+
+| Transfer setting | When to use it |
+| --- | --- |
+| **text or binary, by file** | A mixed selection. Workbench treats `.COM`, `.SVC`, `.RTL` and `.BIN` as binary and examines the contents of other files. |
+| **text** | Source or prose. Upload converts line endings to CR LF and pads with Ctrl+Z. Download converts line endings to LF. |
+| **binary, as it is** | An exact copy, including any padding in the last record. |
+
+Automatic detection accepts Ctrl+Z as the end of text only if every
+following byte is `1Ah` or `00h`. Without Ctrl+Z it can strip trailing
+zeroes from the last record unless that whole record is zero. Forced
+text uses the full file when it cannot identify an end. Choose binary
+whenever those last bytes matter.
+
+Check the results for skipped names. Workbench can accept the other
+files in the same selection. Read-only files and volumes are protected.
+Workbench prepares the accepted files together and saves the new image
+before making it available. If preparation or saving fails, none of that
+batch takes effect.
+
+For an inserted card, Workbench needs the Tecos prompt and must be able
+to read the current drive assignments. It cannot check the Tecos write
+cache for you. Finish the writes first. A successful upload restarts
+the machine. If the restart fails, inspect the volume before repeating
+the upload. The files may already be there.
+
+## Startup preparation
+
+At power-on Workbench prepares a copy of the card. It looks for
+`STARTUP.CMD` in user 0 on SYSTEM, normally C: and on older cards A:.
+It adjusts the display commands for the selected screen.
+
+| Screen | Required file | Command written |
+| --- | --- | --- |
+| VDP | `VDP.SVC` | `CON VDP 32`, `CON VDP 40` or `CON VDP 80` |
+| GLCD | `GLCD.SVC` | `CON GLCD` |
+| LCD | None | None. The ROM starts on the LCD. |
+
+If you maintain your own startup file, put the shell and display
+commands on separate lines. Put commands you want to keep below them.
+The following rules explain what happens to an existing file.
+
+* Workbench reads up to the first Ctrl+Z. It preserves comment lines
+  beginning with `;` and lines beginning with a conditional `&`.
+* A `!` separates commands unconditionally. An `&` separates them at
+  the start or after a space, tab or separator. Inside a word it is
+  ordinary text. A group of separators containing `!` is unconditional.
+* Workbench leaves conditional chains and chains containing the shell
+  intact, with two exceptions. It recognises the older `& :` form
+  when rewriting commands. It also recognises a shell followed solely
+  by unconditional display commands as a display template.
+* On lines it can rewrite, Workbench keeps the first shell selection
+  ahead of the new display command if `SHELL.COM` exists. It recognises
+  `SHELL`, `SHELL.` and `SHELL.COM` with an optional `A:` or `C:`.
+  It adds no shell selection to a card that had none.
+* Workbench removes old display selections from those lines. It
+  recognises `PICO`, `PICO40`, `PICO32`, `VDP` and `GLCD` with either
+  `.SVC` or `.DRV`. It also recognises `CON` with `VDP`, `CRT`, `GLCD`,
+  `LCD` or `UC1` and width commands for `PICO`, `VDP` or `CRT`.
+  The device name can end in a colon. Matching ignores case.
+* The remaining commands keep their order. The first runs
+  unconditionally. Each later command keeps its preceding separator,
+  with a legacy leading colon converted to `&`. Empty lines drop out.
+  Workbench writes CR LF after each line and Ctrl+Z at the end.
+
+## Preparation notices and protected cards
+
+If the chosen service is missing or has an incompatible format, the
+card boots with its existing startup file. Try the LCD or use a fresh
+starter card to check the display. A protected card can start without a
+write if the startup text already matches. If a change is needed and
+the file or volume is read-only, or there is too little space, Workbench
+reports the problem and keeps the original image. Export a backup before
+changing protection or making space.
 
 ## Serving the page
 
-After the PC setup from [Chapter 6](06-cards-on-the-pc.md) and the ROM/media
-preparation from [Chapter 27](27-build-the-rom-and-media.md), `npm run web`
-builds the page into web/dist. The build copies the ROM, its symbols and the
-starter card's recipe and files. `npm start` serves that directory with the
-installed esbuild development server, so Python is not needed:
+The Tecos repository includes a separate development page. Its controls
+and defaults differ from the public Workbench. To run it locally, follow
+[Chapter 6](06-cards-on-the-pc.md) and prepare the ROM and media as in
+[Chapter 27](27-build-the-rom-and-media.md). In the Tecos directory run
 
 ```sh
 npm run web
 npm start
 ```
 
-The page is then at `http://localhost:8765`. These commands are preparation
-instructions, not a new build or browser result.
-
-## Controls and displayed state
-
-At the inspected source a page without stored preferences selects the
-PICO9918 at 80 columns. Width and display selections use the browser's local
-storage. A reload retains them when that storage is available. Otherwise
-they last only for the open page. Successful
-startup preparation selects that width explicitly after the ROM's raw
-40-column cold start.
-
-| Control | Effect |
-| --- | --- |
-| "ROM" | Selects the PICO9918 width: 80, 40 or 32 columns. Changing it power-cycles the emulated board. |
-| "Display" | Selects the PICO9918 board, which also has a graphics LCD, or a board with only the graphics LCD. Changing it power-cycles the board. |
-| "Reset" | Restarts the board with RAM and card contents retained. The serial terminal shows `[reset]`. |
-| "Power cycle" | Creates a fresh machine with fresh RAM and the same card. |
-| "Pause" | Stops Z80 execution. The button reads "Run" and the speed reads "paused" while stopped. It has no effect during file import. |
-| "New starter card" | Builds a fresh card from the starter recipe, checks each file's length and SHA-256, attempts to save the image and power-cycles the board. |
-| "Open image" | Checks a PC image as a container, selects it, attempts to save it and power-cycles the board. A rejected image produces `Not opened` with the reason under "SD card". |
-| "Download image" | Downloads the in-memory card as `tecos-card.img`, independently of browser storage. |
-| "Drive" | Selects the volume for the file list and file imports. |
-| "Copy file to drive" | Stages the selected PC files for that volume, with text conversion when selected, then resets after publication. The import and save conditions are described below. |
-| "as text" | Selects text conversion for imports and individual file downloads, as with tecvol's `--text`. |
-| "Download" on a file | Downloads that file from its listed user area, with text conversion when selected. |
-
-Reset and power-on have different memory effects. Neither control flushes the ROM's pending writes
-before restarting. The safe-copy procedure below applies before either one.
-
-The historical recovery-baseline page's card is the starter card, built
-from the same recipe, with thirteen files at recipe revision 14. The file
-account below retains that scope; later media needs separate receipts. Among them are the shell, SHELL.SVC,
-which its STARTUP.CMD loads, TIMES.BAS, BAZC.COM and BAZC.RTL for
-[Chapter 3](03-build-a-basic-program.md) and these demonstrations:
-
-| File | Use |
-| --- | --- |
-| `DEMO.ASM` | The source of DEMO, which includes `DIGTONE.INC` and `RTC.INC`. `TAS DEMO` builds DEMO.COM and `DEMO` then runs it, showing the LCD, the digits, the 8 × 8 LEDs and the PICO9918, as [Chapter 12](12-use-the-boards-devices.md) describes. `TED DEMO.ASM` opens the source |
-| `BOUNCE.BAS` | A BASIC sprite game for the PICO9918. `BAZC BOUNCE` compiles it and `BOUNCE` runs it. Tap W, A, S and D, or the arrow keys, to steer and Q to quit |
-| `MON3.SVC`, `MRUN.COM` | Run MON-3 programs: `MON3.SVC` installs the service and `MRUN NAME.BIN` runs a program under it, as [Chapter 5](05-drives-and-user-areas.md#a-mon-3-session) describes |
-| `HELLO3.ASM` | A MON-3 program's source. At the CP/M prompt, `TAS HELLO3 HELLO3.BIN` builds its binary; then `MON3.SVC` and `MRUN HELLO3.BIN` write four lines on the LCD and count on the digits. With the matrix keyboard enabled, as on this page, Esc returns to the prompt. With the Matrix switch off, AD on the keypad does |
-
-On today's starter card these sources are not on SYSTEM. DEMO.ASM, its two
-include files and HELLO3.ASM are on ASM, BOUNCE.BAS is on BASIC and
-HELLO3.ASM is also on MON3, so `CD A:ASM` or `CD A:BASIC` comes first.
-The card does not hold DEMO.COM until you build it. BOUNCE needs the
-PICO9918 and draws through `CALL`, as Chapter 3 explains.
-Building a starter fetches
-each recipe file and checks its byte count and SHA-256 before returning the
-image. The file list shows user area, name and size.
-It refreshes every five seconds and after the reset and power-cycle buttons.
-
-The execution loop targets 4 MHz. Host timing and a per-frame execution budget
-can reduce the achieved rate. The MHz value beside "Pause" updates about once
-a second and reports the achieved rate, not a guaranteed board speed.
-
-## Typing
-
-keyboard routing follows the focused element, and clicking a video display
-gives it focus. The serial terminal becomes the console after `CON TTY`.
-`CON CRT` selects the PICO9918 and `CON UC1` selects the graphics LCD when
-available.
-
-| Focus | Route | Arrow keys |
-| --- | --- | --- |
-| PICO9918 screen or graphics LCD | Matrix keyboard for ordinary characters and recognised matrix keys | Native matrix arrow keys |
-| Serial terminal | Serial port | `ESC [` followed by a letter |
-
-The page's serial display removes escape sequences sent by Tecos and handles
-backspace. On a phone or tablet tapping a video
-display or the terminal focuses a hidden text field for the on-screen keyboard.
-The extra buttons supply Ctrl, Esc, Tab and four arrows. Ctrl latches for the
-next key.
-
-## Saving the card
-
-Closing or reloading the page can discard card bytes that exist only in
-memory. The saved copy is an IndexedDB image in database `tecos`, store
-`cards`, key `current`. Startup reads and validates
-that record. An absent record causes a fresh starter card to be built.
-A read or parse failure instead disables saving for the session, as the
-notices below explain.
-
-There are two preservation steps. Tecos first flushes its block cache
-into the working card image. The browser can then save those image bytes.
-A successful browser save cannot include changes still held in the ROM's
-cache.
-
-Writes by Tecos mark the model card dirty. Every two seconds a timer
-attempts a save when the card is dirty and no import is active. Saving
-copies the current image into an IndexedDB write transaction and completes
-with that transaction.
-
-Ordinary saves use a single in-flight guard. A save requested during another
-marks the card dirty for a later timer tick. Writes after a snapshot also mark
-it dirty so an older completed save need not contain the newest card bytes. A
-failed ordinary save retains the in-memory image and the dirty mark for another
-attempt.
-
-The status under "SD card" lists volume labels and save problems. The
-following strings are source-defined notices, not a new page capture:
-
-| Notice | Cause | Consequence |
-| --- | --- | --- |
-| `Card not saved in this browser: ` and the reason | An ordinary browser save failed. | The card remains in memory and the timer can retry. During import the timer defers saving. |
-| `Saving the card in this browser keeps failing` and the reason | At least three ordinary saves have failed consecutively. | Retry remains possible. "Download image" preserves a PC copy of the current image. |
-| `The saved card couldn't be read, so this card isn't saved; reload to try again.` | Loading or parsing the stored card failed. | The existing record is left untouched and a starter runs in memory. Saving remains disabled until reload, including for new or opened cards and file imports. |
-
-A later status refresh can replace the detailed save error with
-`Card not saved in this browser: it is kept in memory and saved again shortly.`
-while the unsaved flag remains set. Reloading
-before a successful save restores the last readable stored image. A PC
-download preserves the current card bytes but performs no ROM cache flush.
-
-Whole-image opening differs from file import. After container validation,
-"Open image" publishes the new image, waits for any save of the previous
-card to finish and then attempts an ordinary save of the new one. A failed
-save does not stop its power-on. "New starter card" uses that same path
-once its recipe has been built. Either can therefore run a card that is
-newer than the saved record. Power-on detaches
-the previous machine before preparing the card, so that machine cannot
-write the card while it is prepared.
-
-The model uses a high-capacity card. Opening an image
-also checks its full declared length. A truncated image produces
-`Not opened: image is truncated` followed by the lengths.
-This excludes
-the standard-card byte-addressing limit and that particular truncated-image
-case. It does not exclude every `27h` mount error or every `Bad Sector`:
-the ROM also checks arithmetic overflow and volume ends against the container
-length. [Appendix D](appendix-d-error-messages.md) explains
-those errors and recovery actions.
-
-## Importing a file safely
-
-Close guest files and await successful writes before importing PC files.
-After Write pending, the prompt alone is insufficient: resolve the original
-initialised backend refusal and await Cache clear. An import's later reset
-still discards pending RAM. Queue clearance neither completes an unclosed file
-nor repairs rejected metadata, browser storage or physical durability.
-Import itself does not flush the guest cache; browser persistence remains a
-separate stage and housekeeping does not by itself deliver later Viewer controls.
-
-"Copy file to drive" pauses the machine and reads all selected PC files.
-It uppercases their names while reading them. The import then joins the
-card-operation queue and stages the files on a copy of the card current at
-that turn. These staged writes validate each CP/M 8.3 name and use user 0
-of the selected volume, where the prompt works.
-The file list can show other user areas but there is no import user-area
-selector.
-
-The volume's descriptor read-only flag and an existing file's read-only
-attribute are enforced. Import supplies no force option. Text conversion
-changes line endings to CRLF, appends `^Z` and pads text records with `^Z`.
-File downloads in text mode stop at the first `^Z` and convert CRLF to LF.
-
-With saving enabled, import waits for any older save to finish and then saves
-the staged image under the same guard. Only after that transaction succeeds
-does it publish the staged bytes to the running card and reset. A staging or
-save error produces `Not copied` with the reason and leaves those imported
-edits unpublished. No partial selection of files is published. In the
-storage-read failure mode, saving is disabled and import instead publishes
-in memory without a storage transaction.
-
-A second import is rejected with `Not copied: file import in progress`.
-Whole-image selection during import is rejected with
-`Not opened: file import in progress`. The machine resumes its previous
-running or paused state when import finishes.
-
-A successful import does not include startup changes queued after it.
-Power-on preparation and import publication share a queue. A display or
-width change made during import can therefore trigger a later startup
-rewrite. That rewrite marks the card dirty and needs a subsequent save.
-An import failure also leaves other queued operations intact.
-
-## Startup preparation
-
-Each power-on calls `prepareCard` for the selected display and width. It
-stages any STARTUP.CMD rewrite on a whole-card copy and publishes that copy
-only after preparation succeeds. It reads drive A's user 0, as the ROM does
-for startup, and passes the volume's read-only flag to file access.
-The page writes no display driver. The PICO9918
-console is in ROM and the graphics LCD requires GLCD.SVC on the card.
-
-A card saved before the shell was introduced is upgraded at power-on. Such a card has no
-`SHELL.SVC` in A's user 0. Any `MON3.SVC` present also lacks an execution
-record marked for entry on installation. For it the page first fetches the starter card, then
-copies the starter's `SHELL.SVC` onto the card, and the starter's `MON3.SVC`
-in place of the card's own if it has one. A card with no `MON3.SVC` gets
-none. `SHELL.SVC` then goes first in `STARTUP.CMD`, so the card's later
-lines, which the ROM alone never ran, now run under the shell. The card's
-other files stay as they were, and the serial pane says which files the
-page wrote. If they can't be written, for a full A: or a read-only
-`MON3.SVC`, the card gets its display line alone and the note says the
-shell was not added. A card whose `SHELL.SVC` was removed but whose
-`MON3.SVC` is the newer one counts as current and is left without the shell.
-
-The selected display determines the display line. When drive A holds
-SHELL.SVC the new text starts with a `SHELL.SVC` line and the display line
-follows it, since the ROM runs only the first line and the shell the rest.
-Without SHELL.SVC the display line comes first:
-
-| Display | Display line |
-| --- | --- |
-| PICO9918 at 80 columns | `CON PICO 80` |
-| PICO9918 at 40 columns | `CON PICO 40` |
-| PICO9918 at 32 columns | `CON PICO 32` |
-| Graphics LCD only | `GLCD.SVC` |
-
-No line for the other display is inserted. On the board with both displays,
-GLCD.SVC in startup cannot take the console while CRT is selected. Later
-`CON UC1` loads A:GLCD.SVC when needed.
-
-Preparation removes recognised display pieces, and any `SHELL.SVC` piece,
-from the old startup text and keeps the remaining command pieces. It splits
-lines as the shell does: `!` always separates and `&` separates after a
-space, a tab or another separator. Recognition ignores case and surrounding
-space. Driver names are PICO.SVC, PICO40.SVC, PICO32.SVC and GLCD.SVC, plus
-their.DRV forms. Width pieces are `CON PICO` or `CON CRT`, optionally with
-a colon after the device name, followed by spaces and decimal digits.
-Each recognised piece may also have a leading `:`, from an older card's
-startup file. Removing old width pieces prevents them from overriding the
-selector.
-
-A kept piece keeps the separator before it. An older card's `:` before a
-kept piece becomes `&`, and a piece that now starts its line starts
-unconditionally:
-
-| Original text | Result | Rule |
-| --- | --- | --- |
-| `X!:PICO.SVC!Y` | `X!Y` | The piece after the removed one keeps its own `!`. |
-| `X!PICO.SVC!:Y` | `X &Y` | An older card's `:` becomes `&`. |
-| `X &PICO.SVC &Y` | `X &Y` | A kept `&` piece stays conditional. |
-| `PICO.SVC`, then `:VOLS` | `VOLS` | A line's first piece runs whatever the last line returned, so its `:` goes. |
-
-A line with nothing left is dropped. The new text uses CRLF line endings and a final `^Z`.
-Identical text causes no write so a protected file or volume does not itself
-cause an error when no rewrite is needed. Replacing STARTUP.CMD can reuse its
-existing directory entries and blocks. A full directory causes failure only when
-the replacement needs more entries than are available, including reusable
-entries. Data capacity is checked separately.
-
-For the starter's `SHELL.SVC` and `GLCD.SVC` lines, GLCD preparation leaves
-the text unchanged. PICO preparation keeps the `SHELL.SVC` line and replaces
-the GLCD line with the selected width line at 80, 40 or 32 columns, followed
-by CRLF and `^Z`. The source assertion checks `SHELL.SVC`, then `CON PICO 80`,
-each followed by CRLF. That assertion is not
-a newly executed browser result. An old startup file with no width line now
-requires a rewrite even at 80. Its read-only attribute can prevent that write
-and produce the notice below.
-
-## Preparation notices and protected cards
-
-Preparation first checks drive A and, for the GLCD choice, GLCD.SVC in user 0.
-The format-byte check is not complete service validation. An inaccessible A
-directory also enters the no-drive-A notice path. These checks and failed
-writes leave the staged startup edits unpublished.
-The serial terminal prints the notice in brackets
-after `[power on]`. These literal messages retain
-the wording defined by that source:
-
-| Condition | Terminal notice |
-| --- | --- |
-| Drive A cannot be opened and listed | `This card has no drive A: the diagnostic prompt is on the serial terminal below. A new starter card has one.` |
-| GLCD selected without GLCD.SVC or an old display.DRV file | `This card has no GLCD.SVC: it boots as its STARTUP.CMD says. A new starter card has it.` |
-| An old.DRV display file is found instead of GLCD.SVC | `This card is from an older Tecos: this ROM doesn't load NAME.DRV, so the card boots as its STARTUP.CMD says. A new starter card has GLCD.SVC.` |
-| GLCD.SVC has another format byte | `This card's GLCD.SVC is format n, from an older Tecos, and this ROM refuses it. A new starter card has the driver.` |
-| A needed rewrite fails, for example on a read-only volume or insufficient directory space | `This card couldn't be prepared for the page (` the reason `), so it boots as it is.` |
-| A needed rewrite encounters STARTUP.CMD's read-only attribute | `This card's STARTUP.CMD is read-only, so the page can't set its display line; it boots as it is` |
-
-`NAME.DRV` is GLCD.DRV when present, otherwise the first recognised.DRV
-display file in the directory. `n` is the file's second byte.
-These notices describe preparation's outcome.
-Subsequent ROM execution can still write to the card. The page does not force
-a protected startup rewrite. A PC copy made before opening the image
-preserves its original startup text.
+Open `http://127.0.0.1:8765`. The server serves `web/dist`.
