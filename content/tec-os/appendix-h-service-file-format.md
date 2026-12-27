@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix H. The service file format
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos fe2bdd7b and starter 133. The od commands below use the files from npm run media. -->
 
 A resident service must fit into the RAM available when it is loaded.
 Its file records the bytes to install, required registry records and
@@ -38,9 +38,7 @@ outside the relocation data. It is not decoded as another gap.
 
 ## The header
 
-The final
-column gives the check applied to each field. Any failed check rejects the
-load. A name has no content check.
+Offsets count from zero. Read each two-byte field in little-endian order, low byte first. The loader rejects a file if any check fails.
 
 | Offset | Bytes | Contents | The loader's check |
 | ---: | ---: | --- | --- |
@@ -50,7 +48,7 @@ load. A name has no content check.
 | 3 | 1 | Flags: bit 0 removable. Bit 7 claims `RST 7`. Bits 1 to 6 must be 0 | A claim of `RST 1` to `RST 6` is refused, and an `RST 7` claim is refused while `0038h` holds a `JP` already |
 | 4 | 2 | `REMOVE`, from the header's start | From 25 to below the size at offset 6 |
 | 6 | 2 | The size of the header and image | The header and image end within the records read |
-| 8 | 2 | Extra memory after the image, not cleared | The pages for the image and the extra memory start at a page from `7Ah` up and below the page containing the top of the transient program area (TPA) |
+| 8 | 2 | Extra memory after the image, not cleared | Adding the image size and extra RAM must fit in 16 bits. The loader rounds up to whole pages below the current ceiling. The base must be at least `7A00h` and at or above the memory limit set by the caller |
 | 10 | 2 | The size of the relocation data | The data ends within the records read |
 | 12 | 3 | Stack bytes added: BDOS, BIOS, CCP | Each is at most the room left on that stack, `SVCLIM`'s figure less what the services in have taken |
 | 15 | 2 | `INIT`, from the header's start | As `REMOVE` |
@@ -67,8 +65,8 @@ measured fields and routine offsets:
 | Field | Written by |
 | --- | --- |
 | The letter `D` | The source, as `DB 'D',SVCFMT,0,1` with `abi.inc` included |
-| The format | The source. `makeSvc` overwrites it with 4. Pinned TAS preserves it |
-| The number of dependencies | `makeSvc` writes the count. Pinned TAS writes it when `DEPS` exists |
+| The format | The source. `makeSvc` overwrites it with 4. TAS preserves it |
+| The number of dependencies | `makeSvc` writes the count. TAS writes it when `DEPS` exists |
 | The flags | The source |
 | `REMOVE` and `INIT` | The tool |
 | The two sizes | The tool |
@@ -79,9 +77,7 @@ measured fields and routine offsets:
 Leave the measured sizes, dependency count and routine-offset fields zero in the
 source. Supply `SVCFMT` in the format byte. `makeSvc` overwrites that byte with
 its own format value.
-TAS at Thorium `dbee66a` preserves it. That TAS writes the dependency count only
-when the source has `DEPS` so the zero in a source without dependencies must
-already be correct.
+The TAS on starter 133 preserves the supplied format byte. It writes the dependency count only when the source defines `DEPS`. Leave the count at zero for a service without dependencies.
 
 ## The dependencies
 
@@ -96,9 +92,7 @@ or one below the minimum version rejects the load.
 
 ## The execution record
 
-A service can carry an application that Tecos enters,
-as `SHELL.SVC` does. Its image then starts with a 16-byte
-*execution record*, at file offset 25, directly after the header:
+`LIVE.SVC` carries an application that Tecos can enter. Its image begins with a 16-byte *execution record* at file offset 25, immediately after the header. The offsets in this table count from the start of that record.
 
 | Offset | Bytes | Contents |
 | --- | --- | --- |
@@ -109,24 +103,34 @@ as `SHELL.SVC` does. Its image then starts with a 16-byte
 | 6 | 8 | The name the service was installed by, written by INIT |
 | 14 | 2 | The service's own version, for its own use |
 
-The entry is an offset, never a relocated label: Tecos adds the service's
-page itself, and the loader rejects a staged record whose entry lies
-outside the image. A format-4 service without a record must not start its
-image with `45h 58h 01h`.
+The loader recognises the three signature bytes and checks that the
+two entry bytes fit in the image and point inside it. The service
+must supply the full 16-byte record. The entry is an offset from the
+start of the header. Tecos adds the base address when it enters the
+service. A service without a record must avoid the signature at the
+start of its image.
 
-Typing `NAME.SVC` compares `NAME` with the name in each installed service's
-ready record that has bit 1. One match is entered without reading a file.
-None installs the file and, if its record has bit 1 and its INIT set it
-ready, enters it. An install that never became ready is removed again and
-the line is rejected. Two or more matches are rejected. A service with no
-record, or with bit 1 clear, only installs, and text after the name is the
-entry's command tail. The
-entry receives A = `FFh` for a line of `STARTUP.CMD` and 0 otherwise, with
-HL its own address and page zero prepared as for a `.COM`. It returns with
-a warm boot, which leaves the service installed unless it set state bit 2.
-The shell's record is
-`DB "EX",1`, then the state byte 2, then the entry offset 41 and the name
-field.
+When you type `NAME.SVC`, Tecos looks for a ready execution record
+with that name and bit 1 set. One match runs directly. Two or more
+matches cause an error. With no match, Tecos loads the file. If there
+is no execution record or bit 1 is clear, installation ends there.
+
+If the new record requests execution, Tecos looks again for exactly
+one ready match. If that fails, it tries to unload the service and
+rejects the command. The service can refuse removal.
+
+Text after the filename becomes the command tail. Tecos prepares
+page zero as for a `.COM` program. On entry HL holds the entry address
+and A holds `FFh` for a startup command or zero otherwise. At warm
+boot Tecos checks bit 2 on the lowest resident only. It clears the
+bit before attempting removal. A refusal leaves the service installed
+with the bit clear.
+
+On starter 133, `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` gives
+`45 58 01 02 29 00 20 20 20 20 20 20 20 20 00 01`. The state byte
+`02h` requests execution and the entry offset is `0029h`, or 41.
+The ROM loads `SHELL.COM` as a transient program. It takes no resident
+pages.
 
 ## The relocation data
 
@@ -139,9 +143,9 @@ is therefore written as bytes of 255 and then the rest:
 
 | Fixups, as image bytes | Gap list |
 | --- | --- |
-| 2 and 9 |  |
-| 600 |  |
-| 509 |  |
+| 2 and 9 | `3, 7` |
+| 600 | `255, 255, 91` |
+| 509 | `255, 255, 0` |
 
 Image byte 600 is 601 bytes from header byte 24, which is 255 and 255 and 91
 more. When the rest is 0, as for image byte 509,
@@ -154,101 +158,62 @@ gap. An out-of-bounds position rejects the load.
 A first gap of 0 is different: it reaches header byte 24, the final name
 byte, so it passes the bounds check. The loader does not reject it.
 `makeSvc` produces no such gap because all its fixups lie in the image.
-The example below shows the resulting name change.
-
-The repository also has bitmap and 16-bit-offset encoders for comparison.
-`makeSvc` writes the gap list unless its options
-name another. The loader reads only the gap list.
-
-### A first gap of 0
-
-This example uses `COUNT.SVC` from Chapter 14's PC `makeSvc` route, on that
-chapter's `svc.img`. It inserts a zero at the front of the gap list and raises the size
-at offset 10 by one:
-
-```sh
-node -e '
-const { readFileSync, writeFileSync } = require("node:fs");
-const f = readFileSync("COUNT.SVC");
-const out = Buffer.concat([f.subarray(0, 100), Buffer.from([0]), f.subarray(100)]);
-out[10] += 1;
-writeFileSync("GAPZERO.SVC", out);
-'
-node tools/tecvol.mjs put svc.img B GAPZERO.SVC
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: GAPZERO.SVC SERVICES. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>GAPZERO.SVC
-
-B:WORK>SERVICES
-COUNTP 1
-SHELL 8
-B:WORK>
-```
-
-In this run the service loaded at page `B0h`, below the shell. The inserted
-zero gap relocated header byte 24, adding that page to a space, `20h`, to
-give `D0h`. The shell's `PUTTRIM` masks bit 7
- so the name prints with a `P`.
+For example, suppose the last name byte is a space (`20h`) and
+the base page is `B0h`. A first gap of zero changes the space to
+`D0h`. The shell masks bit 7 when displaying the name, so the final
+character appears as `P` (`50h`).
 
 ## GLCD.SVC
 
 This dump is of the starter card's graphics LCD driver. The first command prints its header and initial image bytes. The second
-starts at its relocation data, offset 777.
+starts at its relocation data, offset 918.
 
 ```sh
 od -A x -t x1 -N 48 dist/files/GLCD.SVC
-od -A x -t x1 -j 777 dist/files/GLCD.SVC
+od -A x -t x1 -j 918 dist/files/GLCD.SVC
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: host-tool output of the command above. -->
+<!-- Tecos fe2bdd7b, starter 133. Run both od commands above and collapse repeated spaces. -->
 ```text
-000000 44 04 00 01 59 00 09 03 00 00 44 00 02 00 06 2b
-000010 00 47 4c 43 44 20 20 20 20 fd 00 1c 01 21 01 d4
-000020 00 b2 00 c1 00 00 00 15 08 00 00 3a 06 c0 fe 06
-000030
-000309 02 02 02 02 02 02 14 09 09 09 08 29 08 04 0a 03
-000319 03 07 03 03 09 04 0c 04 09 03 04 06 0d 13 1e 09
-000329 13 03 04 04 04 03 06 03 06 08 04 0c 04 05 03 04
-000339 04 03 09 04 03 08 04 08 0f 03 06 03 0c 0a 06 05
-000349 10 06 18 05
-00034d
+0000000 44 04 00 01 67 00 96 03 00 00 55 00 02 00 06 38
+0000010 00 47 4c 43 44 20 20 20 20 31 01 56 01 5b 01 fd
+0000020 00 a8 00 b7 00 00 00 15 08 00 00 47 4c 43 44 20
+0000030
+0000396 02 02 02 02 02 02 11 18 0b 09 03 16 08 04 0a 03
+00003a6 03 07 03 03 09 04 0c 04 0b 19 03 18 04 06 09 0f
+00003b6 13 07 1d 09 0f 05 0b 03 03 09 06 16 04 04 04 03
+00003c6 05 07 0a 04 04 04 04 0c 06 06 03 05 09 03 13 03
+00003d6 03 05 04 03 05 03 09 05 04 03 09 04 03 06 03 07
+00003e6 03 07 06 03 04
+00003eb
 ```
 
 The header's fields are:
 
 | Offset | Bytes | Field |
 | ---: | --- | --- |
-| 0 |  | `D` and format 4 |
-| 2 |  | No dependencies |
-| 3 |  | Removable, no restart vector claimed |
-| 4 |  | `REMOVE` at offset `0059h` |
-| 6 |  | Header and image, `0309h` or 777 bytes |
-| 8 |  | No extra memory |
-| 10 |  | Relocation data, `0044h` or 68 bytes |
-| 12 |  | Stack bytes over the base: 2 on the BDOS's, none on the BIOS's, 6 on the CCP's |
-| 15 | `2b 00` | `INIT` at offset `002Bh` |
+| 0 | `44 04` | `D` and format 4 |
+| 2 | `00` | No dependencies |
+| 3 | `01` | Removable, no restart vector claimed |
+| 4 | `67 00` | `REMOVE` at offset `0067h` |
+| 6 | `96 03` | Header and image, `0396h` or 918 bytes |
+| 8 | `00 00` | No extra memory |
+| 10 | `55 00` | Relocation data, `0055h` or 85 bytes |
+| 12 | `02 00 06` | Two extra BDOS stack bytes, none for BIOS and six for CCP |
+| 15 | `38 00` | `INIT` at offset `0038h` |
 | 17 | `47 4c 43 44 20 20 20 20` | The name, `GLCD` |
 
-GLCD.SVC has no dependencies, so the relocation data begins immediately
-after the image at offset 777, `309h`. The image itself begins at offset
-25, `19h`, with the word table passed to service 12. Its entries include
-`00FDh`, `011Ch` and `0121h`, the addresses assembled for page 0.
+With no dependencies, the 85 relocation bytes follow the 918 bytes
+of header and image. The file occupies eight 128-byte records on the
+card. The last 21 bytes are padding after the 1,003 bytes of service data.
 
-The first gap, 2, advances from offset 24 to 26, the high byte of `00FDh`. Each
-of the next five 2s reaches the next word's high byte. None of the 68 gaps is
-255 so all 68 mark fixups. The last reaches file offset 541. A bitmap with one
-bit for each of the 752 image bytes would take 94 bytes.
+The image begins at offset 25 with the table passed to `TN_DRVR`
+(service 12). Its first three words are `0131h`, `0156h` and `015Bh`.
+The first gap of 2 advances from offset 24 to 26, the high byte of
+`0131h`. Each of the next five gaps advances to the high byte of the
+next word. All 85 gaps mark fixups. The last reaches file offset 645.
+A bitmap for the 893 image bytes would take 112 bytes.
 
-The driver contains no font. It takes each character's rows from the ROM
-through service 17, `GLYPH`, and its `INIT` checks for that service first.
+The driver reads character rows from the ROM through `TN_GLYPH`
+(service 17). Before installing the table, `INIT` checks for ABI
+major version 6, a matrix keyboard and a responding panel.
