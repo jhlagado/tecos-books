@@ -1,0 +1,188 @@
+---
+title: Chains, scripts and recovery
+parent: Shell
+nav_order: 4
+nav_group: Commands together
+---
+
+# 4. Chains, scripts and recovery
+
+Building and running a program takes two commands, and you will type them many times. In this chapter you put them on one line, save them in a file and look at how Tecos starts and what it does when the shell is missing.
+
+Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC`.
+
+## Earlier commands
+
+Press `Up` at the prompt. The last command returns and you can run it again with `Enter`. `Up` goes further back and `Down` comes forward. `Left`, `Right` and `Backspace` let you correct the line first.
+
+Tecos keeps about 95 characters of history, which is a few commands of ordinary length. A line of more than 93 characters is not kept.
+
+## Two commands on one line
+
+An `&` after a space joins two commands. The second runs only if the first succeeds:
+
+```text
+tas sample &sample
+```
+
+`TAS` builds `SAMPLE.COM`, then the program runs and prints `Hello from Tecos.` Now ask `TAS` to build a file that doesn't exist:
+
+```text
+tas nosuch &sample
+```
+
+`TAS` prints `cannot read file` and the prompt returns. `SAMPLE.COM` was there and would have run, but the build failed, so Tecos skipped it. This is how you avoid running an old program after a failed build.
+
+A `!` also joins commands, and what follows it always runs. `echo` prints the rest of its piece, which makes the difference visible:
+
+```text
+tas nosuch &sample !echo Finished
+```
+
+```text
+cannot read file
+A:WORK>echo Finished
+Finished
+```
+
+`&sample` was skipped and `!echo Finished` ran. Tecos shows each later command after its own prompt as it starts.
+
+The space before `&` is required. Without it the `&` is part of the word.
+
+## A script
+
+A script is a text file of commands with the type `CMD`. Create one with TED:
+
+```text
+ted check.cmd
+```
+
+Type these four lines, then save with `Ctrl+S` and quit with `Ctrl+Q`:
+
+```text
+; Build and run SAMPLE
+tas sample &sample
+pause Read, then press a key
+echo Finished
+```
+
+A line that begins with `;` is a comment and is not run. `pause` prints its message and waits for a key.
+
+Run the script by name:
+
+```text
+check
+```
+
+Tecos shows each command as if you had typed it. The program runs, then the script waits:
+
+```text
+Read, then press a key
+```
+
+Press `Space`. `Finished` appears and the prompt returns. Run it again and press `Ctrl+C` at the pause. This time the script ends there and `Finished` never appears.
+
+## Scripts and the current drive
+
+Go to `B:` and try the script:
+
+```text
+b:
+check
+```
+
+`CHECK?` means Tecos didn't find it. A script is read from the current drive only, without the second search on `C:`. Name its drive instead:
+
+```text
+a:check
+```
+
+The script starts, but `TAS` prints `cannot read file`. The commands inside a script use the current drive just as typed ones do, and there is no `SAMPLE.ASM` on `B:`.
+
+A line that fails ends the script, so `pause` and `echo Finished` don't run. A script that builds a program and then installs it stops at a failed build. Return with `a:`.
+
+Three limits are useful to know. One script can't start another. A script can't use `cd` to change the volume on the drive it is being read from. While it runs, it can't be deleted, moved or replaced, and Tecos reports `Script is running` if you try.
+
+## The startup script
+
+When you switch on, the shell runs a script of its own. Read it:
+
+```text
+type c:startup.cmd
+```
+
+The lines `VDP.SVC` and `GLCD.SVC` load the drivers for the two optional displays. A board without one of those displays passes over its line. Tecos runs this script at a cold start and after a reset. Returning from a program doesn't run it.
+
+## Displays and loaded services
+
+`con` names the display in use. On the LCD it answers `CON: LCD`. With a graphics LCD fitted, `con glcd` and `con lcd` switch between the two. With a VDP card, `con vdp 40` and `con vdp 80` choose its width.
+
+If the display isn't fitted, the command is refused with a question mark and the screen you are using stays as it was.
+
+`con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back.
+
+A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Load it and list what is in memory:
+
+```text
+mon3.svc
+services
+```
+
+```text
+MON3 12
+```
+
+The number is the memory it occupies in pages of 256 bytes, so `MON3` takes 3,072 bytes. On a GLCD or VDP the display's own service is listed too. `unload` removes the service loaded last. Remove `MON3` before running a program that needs the memory.
+
+## The prompt without the shell
+
+The shell is a file called `SHELL.COM` on `SYSTEM`. The ROM contains a simpler prompt for the times when the shell can't run. Visit it with `exit`:
+
+```text
+exit
+dir
+```
+
+![The ROM prompt refuses DIR, and starting the shell brings it back.](/images/sessions/shell-exit.svg)
+
+The prompt looks the same, but `DIR?` shows that the shell's commands have gone. The ROM prompt can change drives and start programs by name. That is enough to start the shell again:
+
+```text
+c:shell.com
+```
+
+`dir` works once more. When `dir` or `copy` comes back with a question mark at an ordinary prompt, this is the first thing to try.
+
+Tecos also starts at the ROM prompt if you hold a key on the hex keypad through a reset. That skips the startup script, which helps when a line in it stops the machine from starting properly.
+
+## A card with no shell
+
+If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `SHELL.COM?` and starts Commander, so you can still reach your files. If Commander is missing too, it prints `Repair SYSTEM disk` and leaves you at the ROM prompt.
+
+You can practise the repair. Use a spare copy of the starter card for this section. Put a copy of the shell on `STORE`, then delete the original:
+
+```text
+copy c:shell.com b:
+del c:shell.com
+```
+
+Press `Enter` to confirm and reset the machine. `SHELL.COM?` appears briefly and Commander opens. Press `Fn+0` to leave it. You are at the ROM prompt, where `copy` isn't available.
+
+The shell can run one command for you and finish. Put the command after its name:
+
+```text
+b:shell.com copy b:shell.com c:
+```
+
+```text
+C:SHELL.COM
+5120 bytes
+```
+
+You have restored the shell on `C:` from the copy on `B:`. Start it with `c:shell.com` and check that `dir` works. Then remove the spare with `del b:shell.com` and reset the machine to see an ordinary start.
+
+## Exercise
+
+Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the two greetings and their order before you run it.
+
+You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot read file` before it reaches the pause. Give the file its old name back when you have finished.

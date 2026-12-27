@@ -1,0 +1,116 @@
+---
+title: Where will the next edit go?
+parent: Using Tecos
+nav_order: 1
+nav_group: First session
+---
+
+# 1. Where will the next edit go?
+
+Under MON 3 a program lives at an address in memory. Under Tecos it lives in a named file on the card, so the first question to settle is where a new file will land. In this chapter you read the prompt, look at an empty work area and find the tools that came with the card.
+
+## The prompt
+
+Put the starter card in and switch on. The startup screen names the Tecos version and mentions `HELP` and `CMDR`, two commands you will meet shortly. The last row holds the prompt:
+
+```text
+A:WORK>
+```
+
+The prompt has two parts. `A:` is a **drive**, a place where Tecos looks for files. `WORK` is a **volume**, a named collection of files on the card. The prompt says that drive `A:` currently shows the volume called `WORK`.
+
+The `>` means Tecos is waiting for a command. A new file goes to the drive in the prompt unless you name another one, so the next edit will go to `WORK`.
+
+## An empty work area
+
+`dir` lists the files on the current drive. Type it and press `Enter`:
+
+```text
+dir
+```
+
+![The WORK prompt before and after DIR on the 20 by 4 LCD.](/images/sessions/work-dir.svg)
+
+`WORK` holds no files. `B` stands for bytes, so there are 2,080,768 bytes free. The third row repeats the drive and volume that `dir` examined and the fourth row is a new prompt.
+
+This raises a puzzle. `WORK` is empty, yet Tecos found something that knows how to list files. The commands you type must be stored somewhere else.
+
+## Three drives
+
+Tecos has three drives and each has a job.
+
+| Drive | Volume | Use |
+| --- | --- | --- |
+| `A:` | `WORK` | The files you are working on |
+| `B:` | `STORE` | A second work area, used here for backup copies |
+| `C:` | `SYSTEM` | The tools |
+
+Type a drive letter and a colon to move to that drive. Go to `B:`, then return:
+
+```text
+b:
+a:
+```
+
+The prompt changes to `B:STORE>` and back to `A:WORK>`. Moving between drives changes where Tecos looks. The files stay where they are.
+
+## The tools on SYSTEM
+
+You can list a drive without moving to it. Give its letter after `dir`:
+
+```text
+dir c:
+```
+
+The first files appear and the listing stops:
+
+```text
+STARTUP.CMD      128
+SHELL.COM       5120
+HELP.COM         512
+```
+
+A block blinks in the bottom-right corner of the LCD. This is the **pager**. A listing longer than the screen waits there so that you can read it. Press `Space` for the next screen and `Esc` to stop the listing. Press `Space` once now, then `Esc`.
+
+The pager can appear after a short listing too, when its last row still has to be shown. The key you press there only turns the page. Look for the blinking block before you type the next command.
+
+Each name has two parts. `TED` in `TED.COM` is the name of the file and `COM` is its type. A `COM` file is a program, and you run it by typing its name alone.
+
+When you type a command, Tecos looks for a program of that name on the current drive and then on `C:`. The tools on `SYSTEM` are therefore available from `WORK`, from `STORE` or from any other volume. `C:` always holds `SYSTEM` so that they stay within reach.
+
+## Commander
+
+`CMDR` is Commander, a program that shows your files on the screen and lets you work on them with keys instead of typed commands. Start it from `A:WORK>`:
+
+```text
+cmdr
+```
+
+`No files` appears because Commander opened on `WORK`. The bottom row shows both work areas, with a marker beside the active one:
+
+```text
+ No files
+
+
+ A:WORK      B:STORE
+```
+
+Press `Tab` to move to `B:STORE`. Hold `Fn` and press `0` to leave. You are back at `A:WORK>`, where you started.
+
+Commander came from `C:` but opened on `A:`. The tool and the work have separate homes, and most of what you do in Tecos follows that pattern.
+
+## Help at the prompt
+
+`help` opens a list of topics:
+
+```text
+help
+```
+
+Use `Up` and `Down` to move, `Enter` to open a topic and `Esc` to go back. Press `Esc` at the list to return to the prompt. You can also go straight to a topic by naming it, as in `help cd`.
+
+## Exercise
+
+Move to `B:` and start Commander from there. Leave it with `Fn+0`. Before you type anything else, predict which volume a plain `dir` will list. Then run `dir` and read the third row.
+
+You should see `B:STORE`, because leaving a program returns you to the drive you started it from. Type `a:` to go back to `A:WORK>` for the next chapter.

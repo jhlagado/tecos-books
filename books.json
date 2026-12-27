@@ -1,5 +1,19 @@
 [
   {
+    "id": "using",
+    "title": "Using Tecos",
+    "label": "Using Tecos",
+    "parent": "Using Tecos",
+    "description": "Copy, run, change and save a first program on the TEC-1G, then find it again after switching off."
+  },
+  {
+    "id": "shell",
+    "title": "At the Tecos prompt",
+    "label": "Shell book",
+    "parent": "Shell",
+    "description": "Put volumes on drives, copy, move and delete files safely, write scripts and recover the shell."
+  },
+  {
     "id": "tec-os",
     "title": "Tecos on the TEC-1G",
     "label": "Tecos book",

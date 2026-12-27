@@ -1,0 +1,101 @@
+---
+title: Removing the right files
+parent: Shell
+nav_order: 3
+nav_group: Files and volumes
+---
+
+# 3. Removing the right files
+
+A deleted file can't be brought back, so the time to catch a mistake is before the key press that confirms it. In this chapter you delete one file, check a pattern before using it and clear the leftovers from `STORE`.
+
+Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
+
+## One file
+
+`SAMP1.TXT` was only there to test a pattern. Ask to delete it:
+
+```text
+del samp1.txt
+```
+
+```text
+A:SAMP1.TXT
+Enter delete
+Esc cancel
+```
+
+`del` asks before every deletion, even for a single file. The first row names the file and its drive. Press `Esc` and Tecos reports:
+
+```text
+0 deleted
+Cancelled
+```
+
+`dir samp1.txt` confirms that the file is still there. Repeat the command and press `Enter`. The answer is `1 deleted`.
+
+## A fresh key press
+
+The command ends with `Enter` and so does the answer. If one long press could do both, the question would give no protection.
+
+The question therefore needs a new press. Keys pressed before it appeared are thrown away. On the matrix keyboard you must release `Enter` and press it again. A serial terminal can't report that a key has been released, so there the question waits until no key has arrived for half a second.
+
+You can test this safely. Type `del samp2.asm` and keep `Enter` held down. The question stays on the screen. Release the key and press `Esc`.
+
+## A pattern that matches nothing
+
+Try a pattern with no matching files:
+
+```text
+del *.zzz
+```
+
+The reply is `No matches` and there is no question, because there is nothing to delete.
+
+## A pattern that matches several files
+
+With more than one match, `del` gives you a count:
+
+```text
+del samp*.asm
+```
+
+![The question for two files on A, cancelled with Esc.](/images/sessions/shell-delete.svg)
+
+The count and the drive are your last check, but they don't show the names. Press `Esc`. Nothing has been deleted.
+
+Use `dir` with the same pattern to see the names first. Suppose you want to clear `B:` of everything to do with `SAMPLE` and `SAMP2`:
+
+```text
+dir b:samp*.*
+```
+
+```text
+SAMPLE.TBG      2048
+SAMP2.ASM       4480
+SAMPLE.COM       384
+SAMPLE.ASM      4480
+4 files, 11392 B
+```
+
+The `.COM` file is the program `TAS` built and the `.TBG` file holds its symbols for a debugger. These four are the files you mean to delete. Bring the line back with `Up`, or type the new one:
+
+```text
+del b:samp*.*
+```
+
+`4 files on B:` agrees with the listing. The number and the drive both match, so press `Enter`. Tecos reports `4 deleted`.
+
+One question covers the whole pattern, and `Esc` cancels all of it. If a file can't be deleted, for instance because it is marked read-only, the command stops. It then reports how many files went and how many remain.
+
+## Exercise
+
+Clear `B:` until only `DIGTONE.INC` is left. Use `dir b:` to see what is there, then delete the rest with two commands and no pattern that matches `DIGTONE.INC`.
+
+One command should report `3 deleted` and the other `1 deleted`. The final listing should be:
+
+```text
+DIGTONE.INC     1024
+1 file, 1024 B
+2076672 free
+```
