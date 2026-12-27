@@ -7,11 +7,13 @@ nav_group: Building programs
 
 # 1. What did TAS make?
 
+<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
+
 When you type `tas sample` at the Tecos prompt, the assembler reads your text file and writes machine code to disk. In this chapter you check which files TAS creates, trace a single character from source to one exact byte offset in the output and build non-`.COM` outputs including Intel HEX and a MON-3 binary.
 
 ## From SAMPLE.ASM to SAMPLE.COM and SAMPLE.TBG
 
-Start on `A:WORK>` with a fresh starter card. Mount `ASM` on `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`:
+Start at `A:WORK>` with a fresh starter card. On the four-line LCD, `cd` fills three screens. Press `Space` at each pause until the prompt returns. Mount `ASM` on `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`:
 
 ```text
 cd
@@ -26,12 +28,13 @@ dir
 ```text
 SAMPLE.ASM      4480
 DIGTONE.INC     1024
-2 files, 5504 bytes
+2 files, 5504 B
+2068480 free
 ```
 
 `SAMPLE.ASM` ends with `%INCLUDE "DIGTONE.INC"`. TAS looks for includes on the drive holding the main source file. Keep `DIGTONE.INC` beside `SAMPLE.ASM`, even when you run TAS from another drive.
 
-Now assemble `SAMPLE.ASM` and check `dir` again:
+Now assemble `SAMPLE.ASM` and check `dir` again. On the LCD, press `Space` after the four filenames to see the totals.
 
 ```text
 tas sample
@@ -45,7 +48,8 @@ SAMPLE.ASM      4480
 DIGTONE.INC     1024
 SAMPLE.TBG      2048
 SAMPLE.COM       384
-4 files, 7936 bytes
+4 files, 7936 B
+2060288 free
 ```
 
 `SAMPLE.COM` is the executable program starting at `0100h` (384 bytes on disk in 128-byte CP/M records). `SAMPLE.TBG` is the version-4 symbol and statement file read by `LIVE`. During assembly TAS stages output under temporary work files (`SAMPLE.$$O`, `SAMPLE.$$D` and `SAMPLE.$$S`) and renames or removes them automatically when assembly succeeds.
@@ -70,7 +74,7 @@ At the same time it writes `Hello from SAMPLE` to row 2 of the LCD, scans `12345
 
 ## Predicting one changed byte
 
-To see how source text maps directly to machine-code bytes, write a complete five-instruction program `ONE.ASM` on `A:WORK` using TED:
+To see how source text maps directly to machine-code bytes, use TED to write `ONE.ASM` on `A:WORK`. The first line sets the origin. The four instructions that follow produce eight bytes.
 
 ```asm
   ORG $0100
@@ -134,7 +138,7 @@ copy b:m3demo.asm a:
 tas m3demo
 ```
 
-TAS refuses the build and prints:
+TAS refuses the build. On the four-line LCD the start of a long message can scroll out of view. Here is the full diagnostic.
 
 ```text
 M3DEMO.ASM:18:1: COM output selected. COM must start at 0100H.
@@ -151,7 +155,10 @@ TAS prints `M3DEMO.MN3 written` and creates `M3DEMO.MN3` alongside `M3DEMO.TBG`.
 By default `TAS` records statements and symbols in `.TBG` without comments or blank lines. Add `/C` on the command line when you want `LIVE` or `LIVEX` to preserve comments and blank lines in the `.TBG` file:
 
 ```text
-tas one /c
+tas sample /c
+dir sample.tbg
 ```
+
+Compare the size with the first listing. The comments and blank lines in `SAMPLE.ASM` bring `SAMPLE.TBG` from 2,048 to 5,504 bytes. The program in `SAMPLE.COM` stays byte for byte the same.
 
 With one output byte verified and multiple output formats working, continue to [Chapter 2](02-where-does-a-label-point.md) to trace how TAS resolves labels, relative branches and build-time conditions in a single pass.

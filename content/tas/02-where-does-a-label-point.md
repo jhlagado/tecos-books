@@ -7,6 +7,8 @@ nav_group: Building programs
 
 # 2. Where does a label point?
 
+<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
+
 TAS is a one-pass assembler. When it reads `jr DONE` before it has seen `DONE:`, it emits a placeholder displacement, remembers the pending fixup and patches the byte as soon as `DONE:` is defined. In this chapter you calculate a relative displacement by hand, reuse private loop labels safely across routines, switch build options with `%IF` and guard against running a stale `.COM` after a failed build.
 
 ## Tracing a relative branch
@@ -37,7 +39,7 @@ tas skip
 skip
 ```
 
-`type skip.hex` prints:
+On the four-line LCD, the first record wraps across three rows. Press `Space` at the pause to see the final record. Do the same for `type skip2.hex` below. Here are the three records from `type skip.hex`.
 
 ```text
 :1001000018071E580E02CD05001E210E02CD050057
@@ -145,7 +147,7 @@ TAS prints:
 LOOPBAD.ASM:23:1: private label not defined before this global label
 ```
 
-Line 23 is `PRINTB:`, the global label that closed the scope. Notice that `loopbad` did not execute. If an earlier `LOOPBAD.COM` had already existed on `A:WORK`, TAS would have left it intact on disk and deleted its temporary `$$O`/`$$D` work files. Running `loopbad` on a separate line after a failed build would silently run that older binary. Chaining with `&` (or pressing `F5` in TED) prevents a failed build from executing stale code.
+On the four-line LCD the filename and position may have scrolled away by the time the prompt returns. Line 23 is `PRINTB:`, the global label that closed the scope. Notice that `loopbad` did not execute. If an earlier `LOOPBAD.COM` had already existed on `A:WORK`, TAS would have left it intact on disk and deleted its temporary `$$O`/`$$D` work files. Running `loopbad` on a separate line after a failed build would silently run that older binary. Chaining with `&` (or pressing `F5` in TED) prevents a failed build from executing stale code.
 
 ![Assembling and running LOOP1, LOOP0 and the failing LOOPBAD with & chaining on a 40-column VDP display.](/images/sessions/tas-loop-err.svg)
 
