@@ -9,7 +9,7 @@ nav_group: Self-hosting
 
 The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. You can use one to build the other. How do you know which assembler you’re running? You’ll change one word in the local copy, install it and then put the original back.
 
-<!-- Tecos fe2bdd7b, starter 133, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
+<!-- Tecos 42b5396d, starter 134, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
 
 Use a fresh **practice card** for this chapter. The installation exercise changes the assembler on `C:`. Keep your working card separate.
 

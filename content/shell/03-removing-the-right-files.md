@@ -7,13 +7,13 @@ nav_group: Files and volumes
 
 # 3. Removing the right files
 
-<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+<!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. The serial question comes from the same card after CON TTY. -->
 
 A deleted file can't be brought back, so the time to catch a mistake is before the key press that confirms it. In this chapter you delete one file, check a pattern before using it and clear the leftovers from `STORE`.
 
 Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
 
-**On a serial terminal, tap and release `Enter` as soon as you send a deletion command.** Holding it down can delete the file before you’ve read the question. Wait for both choices before answering.
+On a serial terminal the question takes two keys, `Y` and then `Enter`. [The serial question](#the-serial-question) shows the difference. The other steps are the same.
 
 ## One file
 
@@ -42,7 +42,28 @@ Cancelled
 
 On the matrix keyboard, the press that sends the command can’t also confirm it. Release `Enter`, check the name and press `Enter` again to delete or `Esc` to cancel.
 
-A serial terminal sends characters without telling Tecos when you release a key. You may see the filename alone while the shell waits for about half a second of silence. If the terminal starts repeating `Enter` after that pause, the shell can accept the repeat as confirmation while it’s still printing the choices.
+## The serial question
+
+After `con tty` the screen and keyboard are on a serial terminal. A terminal repeats a held key and sends nothing when you release it, so `Enter` alone can't confirm there. `del samp1.txt` asks for `Y` first:
+
+```text
+A:SAMP1.TXT
+Y then Enter delete
+Esc cancel
+>
+```
+
+Wait for the `>` and press `Y`. The file is still there, and a second `>` appears:
+
+```text
+>Y
+Enter confirms
+>
+```
+
+Wait for that `>`, then press `Enter` to delete the file. `Esc` cancels at either `>`. Keys sent before a `>` appears are discarded, so pause briefly before each answer. `Enter` at the first `>` does nothing, and a different key at the second returns you to the first.
+
+You can test this safely. Type `del samp1.txt` on the terminal and keep `Enter` held down. The question stays on the screen and the file stays on the card. Release the key and press `Esc`.
 
 ## A pattern that matches nothing
 

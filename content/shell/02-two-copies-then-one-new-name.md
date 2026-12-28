@@ -7,7 +7,7 @@ nav_group: Files and volumes
 
 # 2. Two copies, then one new name
 
-<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+<!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
 Two files on different volumes can have the same name and different contents. In this chapter you make such a pair, find out which is which, rename one of them and copy several files with a single command.
 
@@ -154,6 +154,8 @@ The top row is the file that would be lost. You have four choices:
 | `N` | Keep this file and go on |
 | `A` | Replace this file and every later one without asking |
 | `Esc` | Stop here |
+
+On a serial terminal, press `Y` at the first `>` and `Enter` at the second to replace the file. `N` and `Esc` work at either `>`. `A` appears only when the command covers several files, and it needs no `Y`.
 
 Press `N`. `SAMPLE.ASM` is kept and the question returns for `SAMP2.ASM`. Press `Esc`.
 

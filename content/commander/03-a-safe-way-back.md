@@ -127,4 +127,4 @@ Before you press any keys, predict which panel is active, which file is current 
 
 `B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
 
-_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 133, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._

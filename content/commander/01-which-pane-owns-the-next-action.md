@@ -56,7 +56,7 @@ The supplied assembly programs are on a volume called `ASM`. With `A:WORK` activ
 
 Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, `Left` and `Right` (or `Both`) show which panel has it and the arrow marks the volume that `Enter` will choose.
 
-The list is longer than the LCD (starter 132 carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
+The list is longer than the LCD (the starter card carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
 Press `F7` again, move down to `ASM` and press `Enter` once. Commander switches `A:` from `WORK` to `ASM`. The files on `WORK` stay intact. The panel fills with the first three files on `ASM`: `HELLO.COM` at `128`, `HELLO.TBG` at `384` and `SAMPLE.ASM` at `4480`, with a hollow triangle beside `HELLO.COM`. The bottom row shows the arrow beside `A:ASM` with `B:STORE` on the right.
 
@@ -119,4 +119,4 @@ Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer 
 
 The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
 
-_I checked the original exercises on starter 128, the F1 lists on starter 131 and the one-Enter volume switch on starter 132 using the emulated TEC-1G with the four-line LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._

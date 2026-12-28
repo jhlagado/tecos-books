@@ -40,7 +40,7 @@ Press `Right` three times, then `Backspace`. Check that the line reads `ld de,HE
 
 Press `F5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Watch for these three lines as the output scrolls past. The dimensions describe the active console.
 
-<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
+<!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
 
 ```text
 Hello from WORK.

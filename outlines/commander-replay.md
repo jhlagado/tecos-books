@@ -1,6 +1,8 @@
 # Commander replay list
 
-`content/commander/` was drafted from the source and tests at Tecos cfadebec, starter 128 (`starter.img` 261bb2ae…, ROM 9b78a683…, `CMDR.COM` 12,209 bytes). All six chapter 1 sequences passed on Tecos 70c518a4 on 27 December 2026. No SD writes or machine violations occurred and the card hash stayed unchanged. Reconstructed screens were replaced with concise prose descriptions of what to look for, and `index.md` flags the outstanding replay. Replay every lesson on the candidate, on the 20 × 4 LCD with the matrix keyboard, before closing F3 or adding recorded screen figures.
+Chapters 1 to 3 and their exercises passed on Tecos 42b5396d, starter 134, 28 December 2026, on the 20 × 4 LCD with the matrix keyboard. `CMDR.COM` is 12,216 bytes. The run also covered the F7 table in chapter 1, F3 and F4 with Ctrl and Shift, and a held Enter at each question. The one-Enter volume switch and the four-row questions match the text. The items under **Checked in the source only** remain open. The notes below record the starter 128 draft.
+
+`content/commander/` was drafted from the source and tests at Tecos cfadebec, starter 128 (`starter.img` 261bb2ae…, ROM 9b78a683…, `CMDR.COM` 12,209 bytes). All six chapter 1 sequences passed on Tecos 70c518a4 on 27 December 2026. No SD writes or machine violations occurred and the card hash stayed unchanged. Reconstructed screens were replaced with concise prose descriptions of what to look for.
 
 File names, sizes, directory order and the text searched for in `SAMPLE.ASM` were read from the starter 128 image.
 
@@ -73,4 +75,4 @@ These statements have tests at cfadebec, mostly on small prepared cards. I read 
 
 ## Figures
 
-No figures are included. `commander-glcd` is pinned to starter 118 and predates the command prompt on the GLCD's bottom row. Regenerate it before use. Recipes to add are the LCD panel before and after `Tab` (C1), `F7` (C2), the replacement question (C5), the save question (C6), `F8` (C7) and the return from `tas samp2` (C8).
+No figures are included. `commander-glcd` matches starter 135 and is not embedded. The planned recipes are the LCD panel before and after `Tab` (C1), `F7` (C2), the replacement question (C5), the save question (C6), `F8` (C7) and the return from `tas samp2` (C8).

@@ -179,4 +179,4 @@ Open `basic times` again. Change the loop limit on line 140 and the divisor on l
 
 You should see `THEY ADD UP TO 135` and `THAT IS 15 ON AVERAGE.` Finish the run and return to the listing. Press `Ctrl+Q`, then `Esc` to check that line 140 still ends in `9`. Press `Ctrl+Q` again and `N` to discard the edits. Open `basic times` once more and find line 140. It should still end in `6`. The saved file is the six-row version that the next chapter needs.
 
-_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, 20 × 4 LCD and matrix keyboard, 28 December 2026._

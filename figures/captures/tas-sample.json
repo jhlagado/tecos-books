@@ -3,24 +3,24 @@
   "title": "Assembling and running SAMPLE on WORK",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "cfadebec0b5623cac9249f04ce21133f3b24c418",
+    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "9b78a683093c51e332b48a6219d992cb65c18d408aa93d166c779dcb6e5e843a",
-    "symbols": "33fd5dfbbeba5b8870df4ccc6a4636729da47f5ae6b6839659083b866d3cc1ab",
-    "starter": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
-    "starterRevision": "128",
-    "card": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
-    "preparedSha256": "261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863",
+    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
+    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
+    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+    "starterRevision": "135",
+    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+    "preparedSha256": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "c139b56c589af89248276b3a048e442664358ebc3873ded19707f1022c83a1ca"
+    "recipe": "2596141da13f387ea25bb283c440fcaaf2f12254b7fc8091475781fe3083b32a"
   },
   "frames": [
     {
       "label": "TAS SAMPLE and SAMPLE output",
       "note": "TAS writes SAMPLE.COM and SAMPLE.TBG beside the source.",
       "display": "vdp40",
-      "cycles": 142266941,
+      "cycles": 142548650,
       "cols": 40,
       "rows": 24,
       "chars": [

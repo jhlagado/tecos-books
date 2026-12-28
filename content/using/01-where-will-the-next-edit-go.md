@@ -109,4 +109,4 @@ Move to `B:` and start Commander from there. Leave it with `Fn+0`. Before you ty
 
 You should see `B:STORE>`, because leaving a program returns you to the drive you started it from. Type `a:` to go back to `A:WORK>` for the next chapter.
 
-_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, 20 × 4 LCD and matrix keyboard, 28 December 2026._

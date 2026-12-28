@@ -116,4 +116,4 @@ Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading 
 
 The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
-_I replayed the lesson on starter 128 with the emulated TEC-1G, four-line LCD and matrix keyboard. The prompts here follow starter 133, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._

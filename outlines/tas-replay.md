@@ -1,6 +1,8 @@
 # TAS replay list
 
-Repeat these checks on a disposable candidate card. Use a fresh card for Chapter 3.
+All three chapters passed on Tecos 42b5396d, starter 134. Chapters 1 and 2 used the 20 × 4 LCD. Chapter 3 used the 40-column VDP and a fresh card. The rebuilt program matched all 11,835 bytes, Esc left C:TAS.COM intact, and install, reset, revert and clean gave the files described.
+
+Use a disposable card to repeat these checks.
 
 ## Commands to replay
 

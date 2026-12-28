@@ -7,7 +7,7 @@ nav_group: Commands together
 
 # 4. Chains, scripts and recovery
 
-<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+<!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
 Building and running a program takes two commands, and you will type them many times. In this chapter you put them on one line, save them in a file and look at how Tecos starts and what it does when the shell is missing.
 
@@ -123,7 +123,7 @@ The lines `VDP.SVC` and `GLCD.SVC` load the drivers for the two optional display
 
 If the display isn’t fitted, you’ll see `GLCD unavailable` or `VDP unavailable`. Type `con` again to check that the original display is still in use.
 
-`con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back.
+`con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back. Deleting and replacing files from the terminal takes [`Y` and then `Enter`](03-removing-the-right-files.md#the-serial-question).
 
 A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Load it and list what is in memory:
 

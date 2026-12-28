@@ -7,7 +7,7 @@ nav_group: Building programs
 
 # 1. What did TAS make?
 
-<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
+<!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
 
 When you type `tas sample` at the Tecos prompt, the assembler reads your text file and writes machine code to disk. In this chapter you check which files TAS creates, trace a single character from source to one exact byte offset in the output and build non-`.COM` outputs including Intel HEX and a MON-3 binary.
 

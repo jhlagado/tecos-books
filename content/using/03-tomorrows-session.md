@@ -118,4 +118,4 @@ Press `Enter` to replace the spoiled file. Run the program with `3`. You have fi
 
 [At the Tecos prompt](../shell/index.md) covers volumes, copying, moving and deleting in full, along with scripts and what to do when Tecos starts without its usual prompt. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) take the same path of copy, edit, save and run through Z80 assembly. [Using LIVE](../live/index.md) lets you stop an assembly program part-way and look inside it.
 
-_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, 20 × 4 LCD and matrix keyboard, 28 December 2026._

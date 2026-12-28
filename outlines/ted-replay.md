@@ -1,6 +1,6 @@
 # TED replay list
 
-Commands and screens in `content/ted/` that must be replayed once the `agreed-keys` build of `TED.COM` and the 0.1 shell commands (KD-546 to KD-552) land on a starter card.
+All three chapters passed on Tecos 42b5396d, starter 134, 28 December 2026, on the 20 × 4 LCD with the matrix keyboard. The shared clipboard is `C:CLIP.TXT`.
 
 ## Commands to replay
 
@@ -16,12 +16,12 @@ Commands and screens in `content/ted/` that must be replayed once the `agreed-ke
 | `content/ted/02-keep-a-second-version.md` | `del oldname.asm` | Names the file, requires a fresh `Enter` to delete or `Esc` to cancel and reports count deleted (KD-550) |
 | `content/ted/03-a-diagnostic-with-an-address.md` | `F9` on `ldx de,HELLO` in `SAMP2.ASM` | Prompts `Build: SAMP2.ASM`, runs `TAS`, writes `TED.ERR` and reopens `SAMP2.ASM` with cursor on `ldx` and diagnostic on status row |
 | `content/ted/03-a-diagnostic-with-an-address.md` | `F5` after restoring `ld de,HELLO` | Builds `SAMP2.COM` and `SAMP2.TBG`, clears `TED.ERR`, runs `SAMP2` printing `Hello from WORK.`, pauses for a key and returns to TED |
-| `content/ted/03-a-diagnostic-with-an-address.md` | `Shift+arrows`, `Ctrl+A`, `Tab`, `Shift+Tab`, `Ctrl+R`, `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Reversed selection, two-space indent/outdent, exact-match replacement (`Replaced`) and clipboard round trip via `TED.CLP` (re-check against `C:CLIP.TXT` when KD-553 lands) |
+| `content/ted/03-a-diagnostic-with-an-address.md` | `Shift+arrows`, `Ctrl+A`, `Tab`, `Shift+Tab`, `Ctrl+R`, `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Reversed selection, two-space indent/outdent, exact-match replacement (`Replaced`) and clipboard round trip via `C:CLIP.TXT` |
 | `content/ted/04-reference.md` | Filename containing `_` (for example `LIVE_DBG.ASM`) | Confirm whether `apps/ted/src/command.asm` (`comNchr`) is updated to accept `_` per KD-552 |
 
-## Deferred figure recipes
+## Optional figure recipes
 
-These recipes wait until the `agreed-keys` build of `TED.COM` is installed on a starter card. Move each JSON into `figures/recipes/`, update the `starter` hash, run `TECOS=../tecos npm run figures` and embed the generated SVG in the corresponding chapter.
+TED on the current card has the agreed keys, so these can be captured. No chapter embeds them. To add one, move the JSON into `figures/recipes/`, add the current `rom` and `starter` hashes, run `TECOS=../tecos npm run figures` and embed the generated SVG in the corresponding chapter.
 
 ### `ted-find` (for `content/ted/01-find-the-change.md`)
 

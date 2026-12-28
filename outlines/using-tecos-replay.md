@@ -1,5 +1,9 @@
 # Using Tecos replay list
 
+All four chapters passed in reading order on Tecos 42b5396d, starter 134, 28 December 2026. The run used the 20 × 4 LCD and matrix keyboard, two cold starts and 34 card writes, with no machine violations. The saved and restored 768-byte files matched, and the original on BASIC was unchanged. The full `dir c:` listing now ends with `28 files, 209152 B`. SHELL.COM is 6,272 bytes.
+
+The four screen recipes match starter 135, which has the same programs. The tables below record the earlier starter 128 runs.
+
 ## Starter 128 LCD replay
 
 The replay used the emulated 20 × 4 LCD and matrix keyboard. The log identifies ROM `9b78a683093c51e3…` and card `261bb2aeeb0a30e4…`.
@@ -36,4 +40,3 @@ EXPAND 1 violations.
 
 The four screen recipes cover startup and DIR, three pages of CD,
 the two MORE? pauses and restoration of the edited 768-byte file.
-Repeat on the final candidate.

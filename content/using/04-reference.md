@@ -55,4 +55,4 @@ This page gathers the commands, keys and messages from the three chapters.
 | `0 files, 0 B` | The volume is empty | Check that the right volume is on the drive |
 | `?SYNTAX ERROR IN 10` in BASIC | The interpreter could not read the statement on line 10 | Press a key at `[Edit]` and correct line 10 |
 
-_Checked on the emulated TEC-1G with starter 128, 20 × 4 LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, 20 × 4 LCD and matrix keyboard, 28 December 2026._

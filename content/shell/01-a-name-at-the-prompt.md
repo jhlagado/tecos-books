@@ -7,7 +7,7 @@ nav_group: Files and volumes
 
 # 1. A name at the prompt
 
-<!-- Tecos 3e39f5a0, starter 133, emulated 20 × 4 LCD and matrix keyboard. -->
+<!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
 A command such as `ted sample.asm` contains two names, and Tecos looks for them in different places. This chapter shows where. You list drives and volumes, change what a drive holds and bring a working copy of `SAMPLE.ASM` to `WORK`.
 

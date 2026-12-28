@@ -7,7 +7,7 @@ nav_group: Building programs
 
 # 2. Where does a label point?
 
-<!-- Tecos 3e39f5a0, starter 133, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
+<!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
 
 TAS is a one-pass assembler. When it reads `jr DONE` before it has seen `DONE:`, it emits a placeholder displacement, remembers the pending fixup and patches the byte as soon as `DONE:` is defined. In this chapter you calculate a relative displacement by hand, reuse private loop labels safely across routines, switch build options with `%IF` and guard against running a stale `.COM` after a failed build.
 
