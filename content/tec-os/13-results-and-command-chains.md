@@ -7,17 +7,13 @@ nav_group: "Writing programs"
 
 # 13. Results and command chains
 
-> The captured examples use an earlier shell with SYSTEM on A:.
-> For starter 133 see [command chains](appendix-j-command-reference.md#several-commands)
-> and [startup failure](08-commands-at-startup.md#a-deliberate-failure).
-
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A build sequence should run a program only after a successful build. An editor
 must also reopen after the build tool ends. Tecos supports both through
-command chains and program return codes. The starter card installs `SHELL.SVC`
-to interpret several commands on a line. Without it the ROM prompt executes a
-single command per line as CP/M 2.2 does.
+command chains and program return codes. `SHELL.COM` interprets the line. The
+ROM prompt that remains without it accepts `!` between programs but has no
+conditional form.
 
 ## Several commands on one line
 
@@ -26,32 +22,27 @@ prompt and echoes each later command before running it. This is CP/M 3's
 command-chain form. The first captured line runs two commands and the second
 includes empty pieces:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'DIR *.CMD!TYPE STARTUP.CMD' 'cd!!  ! dir b:!'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR *.CMD!TYPE STARTUP.CMD
-
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>DIR C:*.CMD!TYPE C:STARTUP.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>TYPE STARTUP.CMD
-SHELL.SVC
+8101888 free on C:SYSTEM
+A:WORK>TYPE C:STARTUP.CMD
+VDP.SVC
 GLCD.SVC
+WELCOME
 
-A:SYSTEM>cd!!  ! dir b:!
-A:SYSTEM
-A:SYSTEM>dir b:
-
+A:WORK>dir!!  ! dir b:!
 0 files, 0 bytes
-2080768 free on B:WORK
-A:SYSTEM>
+2080768 free on A:WORK
+A:WORK>dir b:
+0 files, 0 bytes
+2080768 free on B:STORE
+A:WORK>
 ```
 
 A *piece* is the text between separators or the line's edges. Spaces and
@@ -64,26 +55,20 @@ before capitalising them. The displayed `dir b:` therefore executes as
 Each piece executes as a complete command. A drive change carries
 into later pieces. Here `B:` makes B current before COPY creates `NOTES.TXT`:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'B:!COPY A:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:!COPY A:STARTUP.CMD NOTES.TXT!DIR
-B:WORK>COPY A:STARTUP.CMD NOTES.TXT
-COPIED 0001
-
-B:WORK>DIR
-
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:!COPY C:STARTUP.CMD NOTES.TXT!DIR
+B:STORE>COPY C:STARTUP.CMD NOTES.TXT
+B:NOTES.TXT
+128 bytes
+B:STORE>DIR
 NOTES.TXT        128
 1 file, 128 bytes
-2076672 free on B:WORK
-B:WORK>
+2076672 free on B:STORE
+B:STORE>
 ```
 
 Only the current piece's tail reaches a program. Spaces immediately before a
@@ -91,9 +76,9 @@ separator are excluded. An argument cannot include `!` because it always
 separates pieces. An ordinary program exit leaves the later pieces available.
 
 A full line may contain 127 characters. That fits 32 three-letter commands
-with 31 separators. History stores a typed chain of up to 94 characters once in
-its original form and `^W` recalls the whole line. A longer line is not kept.
-Startup lines can contain chains too. Their pieces finish before the next file
+with 31 separators. History stores a typed chain of up to 93 characters once in
+its original form and Up recalls the whole line. A longer line is not kept.
+Script and startup lines can contain chains too. Their pieces finish before the next file
 line begins.
 
 ## Conditional pieces
@@ -102,48 +87,35 @@ An ampersand after a space, `&`, makes the next piece conditional on success.
 Failure skips that piece without echoing it. Skipping preserves the failure
 result so another `&` also skips. A following `!` executes regardless:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'NOSUCH &DIR *.CMD !DIR *.SVC' 'DIR *.SVC &DIR *.CMD' 'NOSUCH &DIR *.CMD &DIR *.SVC'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>NOSUCH &DIR C:*.CMD !DIR C:*.RTL
+NOSUCH not found
 
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>NOSUCH &DIR *.CMD !DIR *.SVC
-NOSUCH?
-
-A:SYSTEM>DIR *.SVC
-
-SHELL.SVC       3456
-GLCD.SVC         896
-TBUG.SVC       11136
-MON3.SVC        3200
-4 files, 18688 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>DIR *.SVC &DIR *.CMD
-
-SHELL.SVC       3456
-GLCD.SVC         896
-TBUG.SVC       11136
-MON3.SVC        3200
-4 files, 18688 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>DIR *.CMD
-
+A:WORK>DIR C:*.RTL
+BASC.RTL       15744
+1 file, 15744 bytes
+8101888 free on C:SYSTEM
+A:WORK>DIR C:*.RTL &DIR C:*.CMD
+BASC.RTL       15744
+1 file, 15744 bytes
+8101888 free on C:SYSTEM
+A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>NOSUCH &DIR *.CMD &DIR *.SVC
-NOSUCH?
+8101888 free on C:SYSTEM
+A:WORK>NOSUCH &DIR C:*.CMD &DIR C:*.RTL
+NOSUCH not found
 
-A:SYSTEM>
+A:WORK>
 ```
 
-In the first line NOSUCH fails, skipping `DIR *.CMD` before `!` permits
-`DIR *.SVC`. The second line succeeds at `DIR *.SVC` and runs `&DIR *.CMD`.
+In the first line NOSUCH fails, skipping `DIR C:*.CMD` before `!` permits
+`DIR C:*.RTL`. The second line succeeds at `DIR C:*.RTL` and runs
+`&DIR C:*.CMD`.
 The third failure skips both conditional pieces.
 
 The shell treats `&` as a separator only after a space, tab or another
@@ -153,27 +125,22 @@ run any `!` makes continuation unconditional. A run containing only `&`
 remains conditional.
 
 A new line starts independently of the preceding result. It cannot begin with
-`&` because that would depend on the previous line. Such a line is rejected in
-full. Tecos also omits CP/M 3's `:` conditional prefix and rejects a first
-piece beginning with `:` as a bad name:
+`&` because that would depend on the previous line. The shell rejects such a
+line in full and prints the form it expects. Tecos also omits CP/M 3's `:` conditional prefix and rejects a first
+piece beginning with `:`:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>&DIR *.CMD
+command &command
 
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>&DIR *.CMD
-&DIR?
-
-A:SYSTEM>:DIR *.CMD
-:DIR?
-
-A:SYSTEM>
+A:WORK>:DIR *.CMD
+Cannot run
+:DIR
+A:WORK>
 ```
 
 The conditional test uses a result code rather than displayed text. Built-ins
@@ -194,11 +161,12 @@ is taken the ROM processor clears the code to 0. A program therefore starts
 with 0. A successful built-in leaves it unchanged, as does a CP/M 2.2 program
 using no return-code call. Reset clears it too.
 
-Command-processor failures set `FF00h`, including missing commands, load
-failures and rejected service installations. Their messages include `NAME?`,
-`NO FILE`, `FILE EXISTS` and COPY errors. Declining `ERA *.*` with
-`N` counts as success because nothing was erased. Startup's quiet
-absent-device rule is explained below.
+A command that fails sets `FF00h`. That covers missing programs, load failures,
+rejected service installations, wrong operands and errors from COPY, MOVE and
+DEL. Pressing Esc at a question counts as failure too. In the startup file, a
+display driver that finds no display counts as success.
+[Appendix J](appendix-j-command-reference.md) gives the result of each
+command.
 
 ## A program that reports failure
 
@@ -236,64 +204,57 @@ node tools/tecvol.mjs put chain.img B exists.asm --text
 node tools/tecvol.mjs put chain.img B run.asm --text
 ```
 
-At `B:WORK>`, `A:TAS EXISTS` and `A:TAS RUN` create `EXISTS.COM` and
+At `B:STORE>`, `TAS EXISTS` and `TAS RUN` create `EXISTS.COM` and
 `RUN.COM`. The chain `EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM` displays
 and lists only when the file exists. The capture repeats it before and after
 COPY creates the file:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card chain.img B: 'A:TAS EXISTS' 'A:TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY A:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD &DIR *.COM'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>A:TAS EXISTS
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS EXISTS
 EXISTS.COM written
 
-B:WORK>A:TAS RUN
+B:STORE>TAS RUN
 RUN.COM written
 
-B:WORK>EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM
+B:STORE>EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM
 
-B:WORK>COPY A:STARTUP.CMD NOTES.TXT
-COPIED 0001
+B:STORE>COPY C:STARTUP.CMD NOTES.TXT
+B:NOTES.TXT
+128 bytes
+B:STORE>EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM
 
-B:WORK>EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM
-
-B:WORK>TYPE NOTES.TXT
-SHELL.SVC
+B:STORE>TYPE NOTES.TXT
+VDP.SVC
 GLCD.SVC
+WELCOME
 
-B:WORK>DIR *.COM
-
+B:STORE>DIR *.COM
 EXISTS.COM       128
 RUN.COM          128
 2 files, 256 bytes
-2052096 free on B:WORK
-B:WORK>EXISTS NONE.TXT !DIR *.COM
+2052096 free on B:STORE
+B:STORE>EXISTS NONE.TXT !DIR *.COM
 
-B:WORK>DIR *.COM
-
+B:STORE>DIR *.COM
 EXISTS.COM       128
 RUN.COM          128
 2 files, 256 bytes
-2052096 free on B:WORK
-B:WORK>EXISTS NONE.TXT &DIR *.COM !CD &DIR *.COM
+2052096 free on B:STORE
+B:STORE>EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM
 
-B:WORK>CD
-B:WORK
-B:WORK>DIR *.COM
-
+B:STORE>CD B:
+B:STORE 2 MiB
+B:STORE>DIR *.COM
 EXISTS.COM       128
 RUN.COM          128
 2 files, 256 bytes
-2052096 free on B:WORK
-B:WORK>
+2052096 free on B:STORE
+B:STORE>
 ```
 
 EXISTS is silent but the command processor still prints its normal
@@ -301,7 +262,7 @@ post-program new line. At first the failure skips TYPE and DIR without echo.
 Once COPY creates NOTES.TXT both conditional pieces run.
 
 `EXISTS NONE.TXT !DIR *.COM` runs DIR despite failure. In the final chain the
-first conditional DIR skips. `!CD` then runs successfully, resetting the
+first conditional DIR skips. `!CD B:` then runs successfully, resetting the
 result to 0 so the final `&DIR *.COM` executes.
 
 Set a failure code whenever your program's task fails, including after
@@ -317,36 +278,31 @@ warm boot. The following events cancel them:
 
 - `^C` is typed while a line read with function 10 is empty. At the
   shell's prompt there is already no remaining piece.
-- `^C` ends a `^S` pause during a program's output.
 - `^C` ends the `[more]` pause in a TYPE or DIR listing.
 - A key ends a BDOS error in the default error mode.
-- A warm pass fails: continuation is cancelled but acknowledged dirty data
-  stays queued.
+- A write fails at warm boot. The data stays queued for another attempt.
 - A reset clears the pending commands.
 
 Reset restarts startup from its beginning. After the other cancellations the
-shell advances to the next startup or script line or waits for typed input.
-Cancellation removes the current line's remainder while leaving later startup
-lines available.
+shell takes the next line of an open script if the command's result was
+success. Otherwise the script stops, and the shell waits for typed input.
 
-Here D has no mounted volume. The key `x` ends the default BDOS error and the
-following CD is cancelled:
+Tecos has no drive D. TAS cannot open a file there. The key `x` ends the default
+BDOS error and the following CD is cancelled:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs '@start DIR D:!CD' '@key x'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR D:!CD
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>TAS D:X !CD
 
 Bdos Err On D: Select
-A:SYSTEM>
+A:WORK>
 ```
+
+The shell's own commands handle a missing drive themselves. `DIR D: !CD` prints
+`No such drive D:` and CD still runs.
 
 At `[more]`, Esc or `Q` stops the current listing while allowing its next
 piece to run. `^C` instead cancels the remainder of the line.
@@ -363,11 +319,9 @@ function 26. Function 47 validates and copies the line immediately, then ends
 the program through warm boot. It replaces all remaining commands from the
 original line. Acceptance does not return to the caller.
 
-The next load still depends on warm boot's write attempt. Failure retains
-acknowledged data but cancels continuation, including a function-47 replacement.
-Its pending/clear notice concerns the data queue, not command execution or file
-closure.
-An accepted line may therefore never execute.
+Warm boot first writes any queued blocks. If a write fails, Tecos keeps the
+data for another attempt and drops the replacement line. An accepted line may
+therefore never execute.
 
 RUN uses its own command tail as the replacement:
 
@@ -393,46 +347,40 @@ zero. Its leading space is permitted and skipped, so `RUN DIR` supplies
 ` DIR`. Function 26 receives the text address rather than the length byte at
 `0080h`.
 
-Later pieces were never part of that tail. In `RUN CD!DIR *.COM`, RUN supplies
-` CD` only. Replacing the original line removes its later DIR:
+Later pieces were never part of that tail. In `RUN CD B:!DIR *.COM`, RUN
+supplies ` CD B:` only. Replacing the original line removes its later DIR:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card chain.img B: 'A:TAS RUN' 'RUN DIR *.COM' 'RUN CD!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>A:TAS RUN
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS RUN
 RUN.COM written
 
-B:WORK>RUN DIR *.COM
+B:STORE>RUN DIR *.COM
 
-B:WORK>DIR *.COM
-
+B:STORE>DIR *.COM
 RUN.COM          128
 1 file, 128 bytes
-2064384 free on B:WORK
-B:WORK>RUN CD!DIR *.COM
+2064384 free on B:STORE
+B:STORE>RUN CD B:!DIR *.COM
 
-B:WORK>CD
-B:WORK
-B:WORK>RUN NOSUCH!DIR *.COM
+B:STORE>CD B:
+B:STORE 2 MiB
+B:STORE>RUN NOSUCH!DIR *.COM
 
-B:WORK>NOSUCH
-NOSUCH?
+B:STORE>NOSUCH
+NOSUCH not found
 
-B:WORK>RUN
+B:STORE>RUN
 
-B:WORK>
+B:STORE>
 ```
 
 A supplied command is echoed after its prompt. A missing or unloadable program
-fails with its name and a question mark just as typed input does. RUN with no
+fails just as typed input does. RUN with no
 argument supplies an empty line, ending the program without another command
 before the next prompt.
 
@@ -443,8 +391,8 @@ Immediate copying permits source text in memory that the next program will
 reuse. Tecos ignores the E parameter used by CP/M 3's function 47. The
 drive comes from `0004h` as on an ordinary exit.
 
-Without SHELL.SVC the ROM echoes and executes the supplied line as a single
-command. `TYPE X!TYPE Y` then invokes TYPE with the literal tail `X!TYPE Y`.
+At the ROM prompt the supplied line can name programs separated by `!`. An `&`
+there is part of the tail.
 
 A line must contain a zero within its first 128 bytes and no preceding CR or
 LF. Otherwise function 47 returns `A = FFh` and preserves the original line.
@@ -458,102 +406,15 @@ reaches the shell.
 
 ## TED's build and return
 
-TED uses function 47 for its function keys. A build saves the editor state and
-supplies a line that runs the build tool followed by TED. The `!` separator
-reopens TED whether the build succeeds or fails. The new invocation restores
-the file and position. `.ASM` selects TAS and `.BAS` selects BAZC. For another
-type the build keys use the source named by `TED.PRJ`, if present. The
-function keys include the build and run operations from Chapters 2 and 3.
-On the matrix keyboard each is Fn with its digit:
-
-| Key | Effect |
-| --- | --- |
-| Fn+1 | Help on the status row, ten pages in turn |
-| Fn+3 | Opens another file, named at a prompt. Return at the prompt goes back to the previous file at its place |
-| Fn+5 | Runs the program. An `.ASM` file is built with `TAS` first if the program is out of date. A `.BAS` file runs in `BAZ`, the interpreter |
-| Fn+9 | Saves the file and builds it with `TAS` or `BAZC`. A failed build opens at the error |
-
-For a project with its own Editor and Debugger, see
-[Using LIVE](../live/index.md). TED's old `^T` prefix is retired: `^T` only rings the bell.
-
-These keys require the shell. Without it the ROM passes the entire rest
-of the line as the build tool's tail. The tool still builds but the prompt
-returns instead of TED.
-
-TED places file names and `TED.PRJ`'s `ARGS` value on the command line. It
-truncates either at a shell separator: any `!` or an `&` following a blank.
-Thus `ARGS X &Y` makes Fn+5 run the program once with tail ` X` and nothing afterwards.
-An embedded `&` in `/M:&HE000` remains literal.
+TED uses function 47 for its build keys. F9 saves the file and supplies a line
+that runs TAS and then TED. The `!` separator reopens TED whether the build
+succeeds or fails. The new invocation restores the file and position from
+`TED.SES`, and a failed build opens at the error. F5 does the same and then
+runs the program if the build succeeded.
+[A diagnostic with an address](../ted/03-a-diagnostic-with-an-address.md)
+follows both keys from end to end.
 
 The load-drive byte at `0050h`, explained in Chapter 11, identifies TED's tool
-drive. With tools loaded from A and source on current drive B, TED supplies
-`A:TAS` or `A:BAZC` followed by `A:TED`. The files stay on their separate
-drives and each return to the editor is a new invocation through the command
-processor.
-
-TAS writes `.TBG` and `.COM` beside the source, giving `HELLO.TBG` and
-`HELLO.COM` for Chapter 27's example. In this setup TED also stores `TED.PRJ`
-and `TED.SES` there. After the first successful compilation and project
-update TED.PRJ identifies the source for later build keys. TED.SES retains
-the file and position from the preceding exit. Chapter 27 contains the full
-error, repair and run capture and its recipe.
-
-## Chains in the startup file
-
-Shell-read STARTUP.CMD lines use the same `!` and `&` rules. A line's pieces
-run before the next file line. A program started there can replace its
-remainder through function 47, subject to the same failed-flush cancellation.
-`^C` cancels the current line while preserving the next startup line.
-
-Startup treats absent devices separately from other failures. A service
-reporting device absence passes quietly with a success result. Display
-commands with no operation on that board can do the same. A following
-conditional piece then runs. Other rejected installations set a failure result
-and skip it.
-
-This recipe puts the shell and three chained lines into STARTUP.CMD on a
-separate starter-card copy:
-
-```sh
-printf 'SHELL.SVC\nGLCD.SVC &CD\nNOSUCH.SVC &CD\nNOSUCH.SVC !CD\n' > startup.cmd
-cp dist/starter.img schain.img
-node tools/tecvol.mjs put schain.img A startup.cmd --text
-```
-
-On the serial-only model those lines produced:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card schain.img. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC &CD
-
-A:SYSTEM>CD
-A:SYSTEM
-A:SYSTEM>NOSUCH.SVC &CD
-NOSUCH.SVC?
-
-A:SYSTEM>NOSUCH.SVC !CD
-NOSUCH.SVC?
-
-A:SYSTEM>CD
-A:SYSTEM
-A:SYSTEM>
-```
-
-The shell echoes each startup line and each later piece. GLCD.SVC reports
-absent hardware quietly so `&CD` runs. The missing NOSUCH.SVC is an ordinary
-failure and skips its `&CD`. Joining the same failure with `!CD` instead runs
-CD. Quiet device absence is a startup policy. A typed GLCD.SVC on this board
-fails with `GLCD.SVC?`.
-
-The ROM reads the first startup line before the shell is installed so that
-line executes whole. Installing SHELL.SVC there lets the shell process later
-lines as shown. On starter 133 the ROM loads
-`SHELL.COM`. The shell reads the entire startup script without
-echoing it. A failed piece stops the script, even before `!CD`.
-See [Chapter 8](08-commands-at-startup.md).
+drive. With the tools on C and the source on B, TED supplies
+`C:TAS HELLO.ASM!C:TED`. The files stay on their separate drives and each
+return to the editor is a new invocation through the shell.

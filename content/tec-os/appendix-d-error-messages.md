@@ -48,7 +48,7 @@ Codes `05h` to `0Ah` are the SD card driver's codes for a block read or write.
 They do not reach this prompt directly.
 The driver stores them in `SDERR`, with no later reader in the ROM. A failed
 table read during mounting becomes code `20h`. A failed BDOS transfer gives
-a disk error; failed acknowledged warm-flush data remains queued with separate
+a disk error. Failed acknowledged warm-flush data remains queued with separate
 pending/clear/error notices. The
 `CD` command's refusals are in their own table below.
 

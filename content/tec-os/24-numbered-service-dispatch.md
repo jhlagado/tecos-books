@@ -20,7 +20,7 @@ therefore use the same call path without an argument buffer.
 
 The stable entry is `TEC_SVC`, a three-byte jump at `BF40h` in RAM. Boot
 writes the JP opcode and points it at `SVCDSP`. A resident service may replace the destination word to see
-calls first and pass the rest on; boot and the release of a service's pages
+calls first and pass the rest on. Boot and the release of a service's pages
 restore it. The ROM's own table at `C003h` holds the signature `TNA`, ABI
 version bytes 6 and 14, and at `C008h` the retired entry, three bytes that
 return `TN_EBAD` with carry. The caller
@@ -44,8 +44,7 @@ exclusive bound `TN_COUNT`, 35. Numbers 35 and above reach `HWBAD`, which
 loads `TN_EBAD` and falls into `HWERR` without altering `B`, `DE` or `HL`. The
 result is status 1 with carry set and Z clear. The retired numbers have
 `HWSNO`, the same address, in the table and return the same way. They are 1,
-4, 5, 7, 8, 10, 14, 15, 16, 26 and 28. A retired number is never given to a
-new service.
+4, 5, 7, 8, 10, 14, 15, 16, 26 and 28.
 
 Valid dispatch needs four temporary stack bytes. It pushes `HL` and
 `DE`, doubles the service number in `DE` and adds that offset to `SVTAB`.
@@ -131,7 +130,7 @@ Shared port wiring constrains both digit and sound output. Port `01h`
 also carries serial transmission, whose bit 6 must stay high while either
 routine changes other bits. Every `DigScan` and `PlayTone` write includes
 `DGT_IDLE`, `40h`. This avoids a false serial start
-bit. The rule is why these routines were once the ROM's; they now keep it as
+bit. The rule is why these routines were once the ROM's. They now keep it as
 library code.
 
 `DigScan` scans six patterns from `HL`, leftmost first. It starts `C` at
@@ -163,7 +162,7 @@ through `HL` then rotates `B` left. Returned
 that position for the eighth read, after which carry is clear and the
 loop ends. The buffer contains eight row bytes. The joystick is read with
 `F7FEh`, the fourth select value in that scan, so it shares row 3. Its
-service, `JOY`, is retired; a program makes the single read and complements
+service, `JOY`, is retired. A program makes the single read and complements
 the byte itself, as Chapter 12's ROWS does.
 
 ## Clock transfers

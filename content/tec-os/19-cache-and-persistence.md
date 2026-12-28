@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 19. Cache and persistence
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A save operation can return while the newest file bytes still exist only
 in RAM. The cache collects 128-byte records into 512-byte card blocks before
@@ -20,15 +20,13 @@ individually, as Chapter 18 explains. Directory scans revisit the same
 blocks, so a cached copy in EXPAND 1 replaces later card reads with memory
 copies. Writes use those same lines. Data on the logged drive accumulates
 in several lines. Other drives share a pending block until a flush point.
-Ordinary outer calls now give pending writes an earlier opportunity: one eligible
-line is attempted before the call's normal work. A successful record call can
-still leave its newest bytes only in RAM if the program makes no further call.
-No timer progresses the queue while the program owns the CPU.
+Ordinary calls also give finished blocks an earlier opportunity: one is written
+before the call's normal work. A successful record call can still leave its
+newest bytes only in RAM. No timer writes them while the program owns the CPU.
 
-The existing numeric and capture receipts in this chapter retain their stated
-historical firmware. They have not been rerun under these housekeeping paths.
-Current source explanations identify their own revision. The current
-retained-data observation below is separate from those historical costs.
+The timings in this chapter were measured on early Tecos builds and have not
+been repeated on starter 135. They show relative cost. The behaviour described
+around them, and the failed-write capture, are current.
 
 ## Thirty lines and their table
 
@@ -59,7 +57,8 @@ in the resident workspace: `CNEXT` and `CWTYPE` above the RAM BIOS table,
 - `CWTYPE`, the write type of the current BIOS `WRITE` in its low bits,
   with bit 5 set for a data write held to coalesce
 - `CIFF`, the saved flags containing the interrupt state at the BIOS call's entry
-- `CANY`, nonzero while a data line may be held behind on the logged drive
+- `CANY`, nonzero while a data line may be held behind on the logged drive. It
+  also names the line still being filled
 - `CPEND`, the pending block's line plus one, 0 for none
 
 Table access briefly selects EXPAND 1. `CXON` supplies `LATCHV` ORed with
@@ -90,49 +89,27 @@ When all lines are dirty, it instead tries one bounded first-dirty pass.
 Any clean slot freed can serve the allocation even if another line refused.
 If none is freed, the operation fails without discarding acknowledged data.
 
-The write queue is separate from that clean-line replacement policy. Each
-dirty cache line retains its full absolute block tag in CTAB; its queue entry
-keeps the first-dirty position. Received rewrites merge without moving or
-duplicating that entry. `HKROUND` freezes
-eligible line numbers for a round; failure advances the round too, and later
-arrivals wait for the next round. Successful removal invalidates stale round
-slots before line reuse.
+The write queue is separate from that clean-line replacement policy. A dirty
+line keeps its place in the order in which lines first became dirty. Writing it
+again does not move it. A pass over the queue works from a fixed copy of that
+order, so a line that fails is passed and later lines still get their turn.
 
-### Historical read costs
+### Read costs
 
-The following directory/READ measurements and their exact workloads remain
-historical receipts. Equal low-level transfer code alone does not reprice a
-containing call that can now perform queued work.
+A cached read is far cheaper than a card read. On the model a directory record
+found in the cache took 13,538 T-states including the lookup and the copy to
+`DIRBUF`. A miss took about 235,000, or 59 milliseconds at 4 MHz.
 
-The recorded directory scan shows the difference. On the four-drive
-starter, a hit during `DIR /W` takes 13,538 T-states including lookup and
-the copy to `DIRBUF`. Misses in `DIR /W B:` take 235,235–235,280. All four
-reads on A hit. Scanning the empty WORK directory produces 32 misses and
-96 hits.
+The copy cost depends on the DMA address. `CRDREC` and `CWRREC` select source
+and destination banks through `XMSRC` and `XMDST`: 0 is the program view and 1 is
+EXPAND 1. They call `MVCOPY`. Below `8000h` the program's memory stays visible
+with EXPAND 1 selected, so that part of a copy uses `LDIR`. A buffer in EXPAND 0,
+such as `DIRBUF`, shares the window with the cache. The copy must then switch the
+latch between each byte read and write. A hit copied to `0080h` took 4,565 to
+6,334 T-states. Programs that read whole files gain from a buffer below `8000h`.
 
-Lookup alone is much cheaper than those complete BIOS calls. `CLOOK`
-takes 264 T-states for a line-0 hit in the READ workload. Across the READ and
-directory workloads and the historical SAVE workload described below, misses
-take 1,977–2,021. The trace distinguishes
-hit and miss through the saved Z flag.
-
-The copy cost depends on the DMA address. `CRDREC` and `CWRREC` select
-source and destination banks through `XMSRC` and `XMDST`: 0 is the program
-view and 1 is EXPAND 1. They call `MVCOPY`. Within
-a bank, it performs an `LDIR` with that bank selected. Below `8000h`, the program view remains visible
-with EXPAND 1 selected so that part also uses an `LDIR`.
-
-A destination in EXPAND 0, such as `DIRBUF`, shares the window with EXPAND 1.
-The copy must switch the latch between each byte read and write.
-It uses no stack under EXPAND 1 because the
-caller's stack may be in EXPAND 0. `MVEND` restores
-`LATCHV` and enables interrupts only if enabled on entry.
-In the READ workload below, the faster fixed-RAM
-copy to `0080h` gives 4,565–6,334 T-states on hits and 226,345–226,346 on
-misses. These cannot replace the slower `DIRBUF` timings.
-
-The effect over a whole file is measured with READ. Its 24-byte binary
-opens the command-line file and repeats function 20 reads to `0080h`:
+READ measures the effect over a whole file. It opens the command-line file and
+repeats function 20 reads to `0080h`:
 
 ```asm
 ; READ: open the file named on the command line and read it to the end.
@@ -152,38 +129,12 @@ NEXT:   LD      DE,FCB
         JP      $0000
 ```
 
-The PC recipe assembles READ with TAS, using the process in Chapter 27.
-It places READ and a 12,288-byte file on A and provides a G8M volume on B
-for the write comparison:
-
-```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' read.asm read.com
-head -c 12288 /dev/zero > data.bin
-node tools/tecvol.mjs create time.img --volume G1M:SYSTEM:A --volume G8M:WORK:B
-node tools/tecvol.mjs put time.img A read.com
-node tools/tecvol.mjs put time.img A data.bin
-```
-
-The timing script uses `Machine` in the same way as `tools/capture.mjs`,
-which prints no cycle count. Its card is `time.img`, with no startup file
-or shell. It samples `cycles` after the command
-`READ DATA.BIN` has been typed and echoed but before Return. The second
-sample is at the next prompt. The first run after cold boot takes 6,617,943
-T-states, or 1.65 seconds. The next takes 1,318,031, or 0.33 seconds, about
-a fifth as long. Both include loading READ from A. The trace counts that
-loader separately: one READ.COM record and its EOF. The program then makes
-one function-20 call per data record followed by its own EOF call.
-
-A file that fills the cache loses that repeat-read advantage. On a copy
-of `time.img`, 15,360-byte `BIG.BIN` takes 8,165,728 T-states, or 2.04
-seconds, then 8,388,441, or 2.10 seconds. Its data alone fills all thirty
-lines. Directory and program reads also need lines, so `CTAKE` evicts each
-data block before the next run reaches it.
+With a 12,288-byte file the first run after cold boot took 1.65 seconds and the
+second 0.33, about a fifth as long. Both include loading READ. A file that fills
+the cache loses that advantage. With a 15,360-byte file the two runs took 2.04
+and 2.10 seconds. Its data alone fills all thirty lines. Directory and program
+reads also need lines, so each data block is replaced before the next run
+reaches it.
 
 ## Two kinds of drive
 
@@ -192,10 +143,13 @@ the drive selected at the prompt. Prompt drive changes set it, as does warm
 boot using the drive left at 0004h. A program's function 14 leaves it
 unchanged. That drive can retain several dirty blocks. All other volumes
 share one pending-block boundary in `CPEND`, and changing blocks flushes it.
-Read-only volumes reject writes. Ordinary entry service supplements both
-policies, so the next public write can commit the previous same-block update.
-Four separate record calls can therefore cause four SD writes; merging received
-updates no longer promises batching across public calls.
+Read-only volumes reject writes.
+
+Ordinary entry service writes finished blocks between calls. It passes over the
+logged drive's block until its fourth record arrives, and passes over the other
+drives' pending block. Four records written in order to one block therefore cost
+one card write. While an earlier write has failed and is waiting to be retried,
+this hold is off and blocks may be written partly filled.
 
 Both policies use the same directory and console boundaries:
 
@@ -206,13 +160,11 @@ Both policies use the same directory and console boundaries:
 2. **Every console read attempts to write every changed line.** Functions 1, 6 with
    `E = FFh`, 10 and 11 and the BIOS's `CONIN` write every changed line, on
    every drive, before they read, subject to errors. BIOS `CONST` and the raw
-   reader get ordinary entry opportunities rather than newly promised complete
-   drains. A long raw-reader call has no new progress deadline.
+   reader give only the ordinary entry opportunity.
 
-The following table retains the historical flush-point account. The ordinary
-outer entry attempt is now an additional opportunity for both data rows, and
-all-dirty pressure now attempts a bounded pass. Neither cold reset nor power
-loss preserves dirty RAM.
+The table gives the latest point at which each write reaches the card. Ordinary
+entry service may write it sooner. Neither cold reset nor power loss preserves
+dirty RAM.
 
 | Write | Reaches the card | A reset before then loses |
 | --- | --- | --- |
@@ -221,11 +173,10 @@ loss preserves dirty RAM.
 | A directory write, on any volume | before the call returns, after every changed and kept data line; refused if one fails | nothing that the call reported done |
 | Any write to a read-only volume | never: refused | nothing |
 
-The starter boots with A logged. Its writes can be accepted into RAM, but
-an admitted outer BDOS, hardware or returning BIOS entry can attempt a queued
-line before its normal operation. Nested entries inherit that context rather
-than starting recursive workers. `OUTCHAR` and `READDIR` supply selected private
-opportunities.
+The starter boots with A logged. A BDOS, ROM service or returning BIOS call can
+write one finished block before its normal operation. Printing through the BDOS
+and reading the directory give further opportunities. Calls made inside another
+call do not start a second pass.
 A prompt after `Write pending` is not proof that the card is current.
 
 ## Writes off the logged drive
@@ -238,9 +189,7 @@ writes leave the bit clear. Both continue through `CWRBH`.
 
 `CWRBH` merges the record and marks its line dirty. With bit 5 set, `CWCO`
 stores the line number plus one in `CPEND` and returns. Zero means no pending
-block. This retains one
-pending-block boundary shared across drives. Required flush points include
-the following events; ordinary outer entry can attempt the line earlier:
+block. One pending block is shared across drives. These events write it:
 
 - the file's close and any other directory request: an open, make, search,
   delete, rename, attribute change, size, login or the extent change inside
@@ -254,47 +203,14 @@ the following events; ordinary outer entry can attempt the line earlier:
   BIOS `CONIN`. All call `CKEY`
 - a drive change at the prompt, which calls `VFLUSH` before it moves the
   logged drive
-- function 48, `CD`'s mount, an unmount and warm boot
-
-Received records still merge in a block and preserve their neighbours.
-Completed clean lines remain useful for program and directory reads. Ordinary
-entry service can end the merge interval between public record calls, however;
-there is no deliberate wait for future updates and no cross-call one-write-per-
-block guarantee.
+- function 48, `CD`'s mount and warm boot
 
 Before the pending block reaches the card, power loss or a cold reset can
 discard its newest records: at most four records, or 512 bytes. Warm boot
-retains failed acknowledged data. The card retains the previous contents. A rejected write leaves the block pending. Close or another
+retains data whose write failed. The card retains the previous contents. A rejected write leaves the block pending. Close or another
 directory request reports `Bad Sector` or returns function 45's error.
-Input still returns according to its own API. Failed acknowledged data stays
-queued through warm boot; the separate notice reporter does not borrow an
-unrelated call's result registers. An unmodified or read-only close need not
-globally drain every dirty line.
-
-### Historical off-drive SAVE costs
-
-The following retained SAVE timings, committed-byte observations and write
-counts describe their old firmware, not current housekeeping traffic. SAVE
-was a ROM command of that firmware, CP/M 2.2's, which wrote memory pages from
-`0100h` to a file. It has since left the ROM. Fresh measurements need a
-program that writes the same 8, 16 and 160 pages, with the same byte and
-end-of-file checks.
-
-The recorded SAVE runs each start from a fresh `time.img` containing READ
-and DATA on A. SAVE counts 256-byte pages. Counts 8, 16 and 160 therefore
-mean 2,048, 4,096 and 40,960 bytes, or 16, 32 and 320 records. With A
-logged, `SAVE 8 B:X.COM` takes 2.782 seconds, `SAVE 16` takes 3.069 and
-`SAVE 160` takes 8.607. Timing begins before Return and ends at the next
-prompt, including B's initial directory login. Every recorded SDWRITE
-succeeds and the resulting files match the saved RAM bytes.
-
-The 8-page trace writes directory block 4096, data blocks 4128–4131 and
-directory block 4096 again: six writes. The four data blocks each transfer
-once after record collection. The 16-page run uses eight data writes and
-two directory writes, ten in total. The 160-page run uses 80 data writes
-and five directory writes, 85 in total, including extent transitions.
-These counts describe the measured workload. Other workloads can write a
-block more than once.
+Input still returns its key. The failed data stays queued through warm boot.
+Closing an unmodified file or one on a read-only volume does not write anything.
 
 ## Collecting records on the logged drive
 
@@ -331,76 +247,55 @@ Extent transitions also close changed state. Each successful
 directory write therefore brings changed cache data to the card first,
 on every drive.
 
-Required input still attempts pending data. `CANY` selects a complete bounded
-pass when logged-drive lines may remain; otherwise `CPOUT` checks the single
-pending block. Ordinary entry service can commit a line even before these
-required boundaries.
+At a console read `CANY` selects a complete pass when logged-drive lines may
+remain. Otherwise `CPOUT` checks the single pending block.
 
-### Historical logged-drive SAVE costs
+### Write costs
 
-The comparison and line-number ordering below remain their original measured
-receipts, taken with the same removed SAVE command. New first-dirty service
-changes traffic and scheduling; fresh results must write the same page counts
-and check the bytes written.
+An early build timed the same files written with A logged and with B logged. In
+every case the destination was B. The number of card writes was the same:
 
-Selecting `B:` first changes the policy for the same destination. The
-fresh two-volume card measurements compare both cases:
+| Bytes written | A logged, seconds | B logged, seconds | Card writes |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 2.782 | 0.488 | 6 |
+| 4,096 | 3.069 | 0.767 | 10 |
+| 40,960 | 8.607 | 6.205 | 85 |
 
-| SAVE pages | Bytes | A logged, seconds | B logged, seconds | SDWRITE calls in either run |
-| ---: | ---: | ---: | ---: | ---: |
-| 8 | 2,048 | 2.782 | 0.488 | 6 |
-| 16 | 4,096 | 3.069 | 0.767 | 10 |
-| 160 | 40,960 | 8.607 | 6.205 | 85 |
-
-The faster B-logged totals include a different starting state. The drive
-change has already logged B's directory outside the timed interval, so the
-comparison does not isolate write policy. The larger logged-drive trace
-also writes data in cache-line order rather than block order. It still has
-80 data writes and five directory writes and the file matches saved RAM.
-
-The close time shows where the work moved. With B logged, the 8-page
-close writes four retained data blocks plus the directory update in
-1,129,449 T-states. With A logged, earlier block transitions have already
-written preceding pending blocks. Close then takes 477,956 T-states.
-Both paths persist data before the directory update.
+The A-logged times include B's first directory scan, which the B-logged runs had
+already done, so most of the constant difference is that scan. The 40,960-byte
+file needed 80 data writes and five directory writes. Eight records share a
+kilobyte and four share a card block, so the write count follows the file's size
+rather than its number of record calls.
 
 ## Flush order and interrupted updates
 
-A full pass snapshots first-dirty order and attempts each eligible line once,
-advancing past refusals so healthy lines can progress. New arrivals cannot
-extend a frozen round, and successful removal invalidates its old slot before
-reuse. `CFLUSH` excludes the caller's directory line; `CFLALL` is the same
-no-exclusion warm pass.
+A full pass takes a copy of the first-dirty order and attempts each line once.
+It moves past a refusal so that other lines can progress. `CFLUSH` excludes the
+caller's directory line. `CFLALL`, used by warm boot, excludes none.
 
-Directory publication remains after its data prerequisites. Either a failed
-prerequisite or a failed metadata write rejects and drops that unpublished
-directory image. It must never be replayed later. Failed acknowledged data has
-a different lifetime: it stays queued, including through warm boot. All-dirty
-allocation can use any clean slot its bounded pass freed; if none was freed it
-fails without discarding that data.
+The directory block is written only after its data. If either fails, the
+directory image is dropped and is never written later. Failed data has a
+different lifetime. It stays queued, including through warm boot. When every line
+is dirty, a new block can use any line the pass managed to clean. If none was
+cleaned the operation fails without discarding data.
 
 This ordering provides no rollback. Completed overwrites stay changed even if
 the directory update fails. Newly allocated data can be on SD without a completed
 file entry, and a cut during one block transfer can leave old, new or mixed bytes.
-A directory block can damage sixteen entries. Acknowledgement is not proof of
-physical power-loss durability.
+A directory block cut short can damage sixteen entries.
 
 `CWRITE` still performs the individual transfer from the tagged line, with
 SDXB selecting EXPAND 1 for SDWRITE. A successful write makes the line clean;
-a refused write leaves acknowledged data dirty. The new queue removal and
-error-event bookkeeping accompany that transfer rather than replacing its
-physical byte path.
+a refused write leaves it dirty.
 
 <a id="seven-flush-occasions"></a>
 
-### Required and ordinary opportunities
+### When blocks are written
 
-Ordinary outer BDOS, hardware and returning BIOS calls attempt one eligible
-line before their own work; nested calls inherit that operation. Selected
-OUTCHAR/READDIR points also attempt work. Required input, explicit function 48,
-warm boot, directory publication and valid selection changes keep their own
-bounded flush paths. Invalid or same-selection paths can return earlier.
-These are cooperative opportunities, not a timer or wall-clock deadline.
+Console input, function 48, warm boot, a directory write and a change of drive
+or volume write everything they need before they continue. Between those points,
+ordinary BDOS, ROM service and returning BIOS calls write at most one finished
+block each. These opportunities depend on the program making calls.
 
 <a id="a-failed-flush"></a>
 
@@ -408,147 +303,72 @@ These are cooperative opportunities, not a timer or wall-clock deadline.
 
 ## A failed write
 
-A delayed write can fail after its data call succeeded. Warm boot retains the
-acknowledged bytes and queue entry, while cancelling remaining command text
-through `CHPOS`. `HKNOTICE` reports the failure episode separately:
+A delayed write can fail after its data call succeeded. Warm boot keeps the
+bytes and drops the rest of the command line. A notice reports the failure
+separately:
 
-- `Write pending` warns once while an episode has dirty retries.
-- `Cache clear` follows a reported episode when the queue drains successfully.
-- `Write error` identifies an otherwise unreported failure with no dirty retry,
-  such as rejected metadata; it is not successful recovery.
+- `Write pending` appears once while blocks are waiting to be retried.
+- `Cache clear` follows when every waiting block has been written.
+- `Write error` reports a failure that left nothing to retry, such as a
+  directory block that was dropped.
 
-Function 45's silent `FFh` mode defers notices without losing the event. A
-previously reported episode retains its own state; an operation's metadata
-error is not interchangeable with the queue notice.
+In function 45's silent `FFh` mode the notice waits until a later mode allows
+it.
 
-`Cache clear` covers cached record writes. It does not close an FCB, repair
-rejected metadata, finish browser persistence or prove physical durability.
-After `Write pending`, a prompt alone is insufficient: resolve the original
-initialised backend failure and await successful cache completion. Cold reset
-still discards retained RAM.
+`Cache clear` covers cached records. It does not close a file or rewrite a
+dropped directory entry. After `Write pending` a prompt alone does not mean the
+card is current. Put the same card back and wait for `Cache clear`. A cold reset
+discards the waiting data.
 
-Reinserting a card neither initialises it nor identifies it. Warm boot and
-the bootstrap Enter-retry path run no `SDINIT`; Enter is not permission to
-replay the queue onto an inserted stranger. Resolve the original backend's
-failure, or accept cold reset's loss of queued RAM. Retention can make required
-polling slow and fill the cache; healthy lines may still progress, but allocation
-fails if a bounded pass frees no slot.
+Reinserting a card neither starts it again nor identifies it. Warm boot and
+`Enter retries` do not either, so another card in the socket could receive the
+waiting blocks. Failed blocks make each retry slow and occupy cache lines until
+they are written.
 
 ### Current retained-data observation
 
-This copy of the starter card ends 32 card blocks into WORK. Its WORK
-directory is whole and readable, while its first data block is outside the
-backend:
+This card puts SYSTEM first, copied from the starter, and ends 32 card blocks
+into STORE. STORE's directory is whole and readable, while its first data block
+is missing:
 
 ```sh
-cp dist/starter.img nodata.img
-truncate -s 3162112 nodata.img
+node tools/tecvol.mjs create nodata.img --drives 3 \
+  --volume G8M:SYSTEM:C --volume G2M:WORK:A --volume G2M:STORE:B
+dd if=dist/starter.img of=nodata.img bs=512 skip=10240 seek=2048 \
+  count=16384 conv=notrunc
+truncate -s 11550720 nodata.img
 ```
 
-The capture sends `COPY STARTUP.CMD B:X.CMD`, acknowledges its error with one
-explicit `x`, then sends `DIR B:`. No further key is supplied.
+The capture copies a file to B and then lists B. No further key is supplied:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card nodata.img '@start COPY STARTUP.CMD B:X.CMD' '@key x' '@start DIR B:'. Complete captured console transcript. The cache's state after each step was read from the same host model. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card nodata.img 'COPY C:STARTUP.CMD B:X.CMD' '@start DIR B:' '@run 300'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>COPY STARTUP.CMD B:X.CMD
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>COPY C:STARTUP.CMD B:X.CMD
+B:X.CMD
+Delete failed
 
 Write pending
 
-Bdos Err On B: Bad Sector
-A:SYSTEM>DIR B:
-Bdos Err On A: Bad Sector
-```
-
-The `x` acknowledges COPY's disk error. Warm boot retains the
-failed block and successfully rebuilds the disk state, so the normal shell
-can read the next command. That prompt does not certify that the write reached
-the card. `DIR B:` then runs. It encounters another Bad Sector and waits for an
-acknowledgement. The message names A:, the current drive, although the only
-block that cannot be written is B's retained one; an earlier ROM named B:
-here. The capture ends there, not at a successful listing or a repaired card.
-
-The same dirty entry still owns block 6176 and the same 512 data bytes after
-DIR. This model observation demonstrates retained acknowledged data across
-the error and warm boot. It does not complete an unclosed file, demonstrate
-original-backend repair or qualify physical-card durability. Separately,
-the exact `b95b2a9` strict fixture pair checks original-backend recovery,
-rejected metadata, deferred notices and CR-only bootstrap retry. These are
-controlled guest tests, not additional console transcripts.
-
-### Historical failed-close capture
-
-The following recipe and transcript remain their original firmware's evidence,
-including its discarded-data output and its DIR row, which that firmware
-printed with the type in a column of its own. The current observation above
-retains the data instead. Its successful disk reset is distinct from bootstrap
-recovery: that console is entered only when the reset or saved-drive
-selection itself fails.
-
-The following host fixture demonstrates a failed close that leaves a file
-name but no saved records. It uses the prepared starter image and matching
-ROM from [Chapter 6](06-cards-on-the-pc.md#the-host-tools) and
-[Chapter 27](27-build-the-rom-and-media.md). The recipe requires `cp` and
-`truncate` and alters a separate image rather than the working card.
-
-The copy ends 32 card blocks into WORK. Its complete directory remains
-present but the file's data area lies beyond the shortened image:
-
-<!-- Not a physical-card experiment. -->
-```sh
-cp dist/starter.img nodata.img
-truncate -s 2113536 nodata.img
-```
-
-<!-- Tecos 57a8c38, historical: node tools/capture.mjs --card nodata.img '@start SAVE 1 B:X.COM' '@key x' 'DIR B:'. Complete captured console transcript. -->
-```text
-TEC-OS 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-C: PROJECTS
-
-A>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>SAVE 1 B:X.COM
+A:WORK>DIR B:
 
 Bdos Err On B: Bad Sector
-Write lost
-A:SYSTEM>DIR B:
-
-X       .COM       0
-1 file, 0 bytes
-8372224 free on B:WORK
-A:SYSTEM>
 ```
 
-In this historical capture `SAVE 1`, the removed ROM command writing one
-256-byte page of memory, creates X.COM's empty directory entry before
-buffering two records.
-Close then fails to flush their data block and reports `Bad Sector`. After
-the recovery key, `x` here, warm boot retries the block then drops it with
-`Write lost`. The failed close never publishes the new record count or
-allocation map. The fixture's on-card file consequently still has no
-records.
+The card refused COPY's data. COPY could not finish and could not remove its
+incomplete file either, so it printed `Delete failed`. `Write pending` then
+reports that the block is still queued. DIR has to log in B, which first writes
+everything that is waiting. The card refuses the same block again and DIR stops
+at the error. Without the COPY, `DIR B:` on this card lists an empty volume.
 
-DIR lists the name because creation of the empty entry succeeded. The
-listing establishes that earlier operation's result, not persistence of the
-two buffered records.
+The error names the drive being logged in and not the owner of the waiting
+block. While the card keeps refusing it, a command that reads another drive
+fails in the same way, including the one that loads the shell from C. Put the
+right card back or reset the machine. A reset discards the waiting data.
 
 ## Time with maskable interrupts off
-
-The numeric costs below remain their historical measurements. They do not
-reprice the containing housekeeping calls. The separate final TED-save ceiling
-of 1,682.95425 ms belongs only to its pinned 60-line/PICO80 fixture, not these
-READ/SAVE workloads or every source/display.
 
 The same banking that enables caching creates an interrupt constraint.
 During EXPAND 1 access, `8000h–BFFFh` contains cache memory in place of the
@@ -570,7 +390,7 @@ state copy.
 
 As described in Chapter 16, a program or service must enable maskable
 interrupts. The executable ROM `EI` sites restore saved state: `CEI`,
-`RXBITS`, `TXBYTE`, `MVEND` and PICO9918 `VPAIR`. Boot also installs `EI` followed by `RETI` at
+`RXBITS`, `TXBYTE`, `MVEND` and `VPAIR`, which writes the VDP's registers. Boot also installs `EI` followed by `RETI` at
 `0038h` when no resident jump is retained. That stub can run on an interrupt
 or a program's `RST 38h`. `DI` cannot block NMI.
 The NMI conditions from Chapter 15 still apply.
@@ -578,17 +398,12 @@ The NMI conditions from Chapter 15 still apply.
 Programs that enable interrupts must schedule disk operations around
 required response times. A read miss masks interrupts for roughly 235,000
 T-states, or 59 milliseconds. A directory write or console read can keep
-them masked while every dirty line transfers. The logged-B 8-page close
-above costs 1,129,449 T-states. At 217,338 T-states per `CWRITE`, thirty
+them masked while every dirty line transfers. At 217,338 T-states per `CWRITE`, thirty
 lines imply about 6.5 million T-states, or 1.6 seconds, for data transfer
 alone. This is a model-based estimate, not a measured all-dirty flush or
 a physical-card upper bound.
 
-Avoiding explicit disk calls is insufficient for short interrupt response.
-An admitted light BDOS call, hardware query or returning BIOS call can perform
-SD work first; OUTCHAR and READDIR add selected private opportunities. The
-worker brackets its attempted write with CDI/CEI, so those calls can incur the
-same interrupt-off storage interval.
-Plan pending storage work before latency-sensitive intervals and account for
-ordinary opportunities as well as required drains and cache misses. Long
-raw-reader calls gain no new deadline or universal short-call guarantee.
+Avoiding disk calls is not enough for a short interrupt response. Any BDOS, ROM
+service or returning BIOS call may first write one waiting block with interrupts
+masked. Printing does too. Finish and close files, or call function 48, before a
+section of code that depends on timing.

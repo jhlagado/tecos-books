@@ -102,7 +102,7 @@ Values 0 to 3 identify the entry found. `FFh` means there is none.
 
 Each admitted outer BDOS call first has an ordinary housekeeping opportunity.
 Descriptions below of no update or unsupported work concern the requested
-function; the call can still first write previously acknowledged data. That
+function. The call can still first write previously acknowledged data. That
 maintenance does not replace the function's documented result.
 
 ## The errors
@@ -274,7 +274,7 @@ An FCB with the read-only attribute set gives
 the `File R/O` error. On any drive, a successful data
 return can mean acceptance into cache. Off the logged drive there remains one
 pending boundary, but ordinary outer calls also attempt an eligible line first.
-Functions 21, 34 and 40 no longer promise cross-call batching; their received
+Functions 21, 34 and 40 no longer promise cross-call batching. Their received
 updates still preserve neighbouring records. Required directory/input/flush
 paths keep their obligations.
 [Chapter 19](19-cache-and-persistence.md) explains the queue.
@@ -417,10 +417,10 @@ a CR or LF before the 0. The program then continues with the line unchanged.
 **48 Flush buffers.** Writes every changed line of the block cache to the card.
 `E` = `FFh`, CP/M 3's
 purge, gives the same flush. Returns 0 in `A` or `FFh` if any write failed.
-A failed acknowledged line is retained; the pending block off the logged
+A failed acknowledged line is retained. The pending block off the logged
 drive is among the lines attempted. Earlier
 or partial card writes are not undone. This explicit call reports failure
-through its own return value; queue notices preserve that functional result.
+through its own return value. Queue notices preserve that functional result.
 
 **99 Truncate file.** Performs no truncation. Returns `FFh` in `A`. Tecos has no truncate.
 

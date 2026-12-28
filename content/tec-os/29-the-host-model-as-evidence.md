@@ -359,7 +359,7 @@ only. Appendix I explains that recovery state and its notices.
 Reset clears
 ROM cache and rebuilds free space. Before import, finish the guest's normal Save and close workflow and resolve
 pending writes. After `Write pending`, Ctrl-C and the prompt alone do not
-prove completion; await `Cache clear` before the reset. Import does not
+prove completion. Await `Cache clear` before the reset. Import does not
 perform that guest flush itself. Queue clearance does not repair rejected
 metadata, and browser storage remains a separate boundary.
 
@@ -373,20 +373,15 @@ cannot transfer that result to a new artifact or physical board.
 
 The runtime sends overlay writes to underlying RAM and permits latch readback.
 The board documentation instead selects ROM under the overlay and describes the
-latch as write-only. The legacy bank-field decode uses latch bits 3–6. The
-retired diagnostics ROM's test asserted its nine window banks plus the base
-mapping, which must not be attributed to the documented board.
-The `ram96` mapping is a separate
-configuration, not a repair to every legacy-model result. That ROM's T08,
-T10 and T12 probed these differences. Tecos avoids overlay writes and latch
-reads so checked ordinary paths can satisfy those restrictions on a more
-permissive model.
+latch as write-only. The
+ordinary decode uses latch bits 3–6. The `ram96` mapping is a separate
+configuration that follows the board documentation. Tecos avoids overlay writes
+and latch reads, so the paths it uses hold on both.
 
 Physical observations require the separate route in
 [Chapter 28](28-diagnose-the-machine.md). MON-3 loads the board diagnostic
 and each log line records that board's response. Its model-test source checks
-diagnostic logic rather than board behaviour. The retired ROM comparison tool,
-`tools/diag-check.mjs`, is absent at that source. A board log supports
+diagnostic logic rather than board behaviour. A board log supports
 its particular observation, leaving other timings, devices and application
 workflows to be checked separately.
 

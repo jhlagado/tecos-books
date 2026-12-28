@@ -17,7 +17,7 @@ support image decoders and diagnosis of rejected cards.
 [Card blocks and volumes](18-card-blocks-and-volumes.md) follows mounting.
 
 `format/format.json` defines the fields and geometries. The build generates
-`src/gen/format.asm` and `src/gen/geom.asm` from it; these are build outputs,
+`src/gen/format.asm` and `src/gen/geom.asm` from it. These are build outputs,
 not tracked source files. The host container module and `tecvol` read the
 same definition through `tools/lib/format.mjs`. All multibyte numbers are
 little-endian. Each block is 512 bytes and its number counts from the

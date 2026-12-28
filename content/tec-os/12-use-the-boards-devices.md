@@ -69,7 +69,7 @@ dispatcher, which selects by service number. It is not a table of fixed
 addresses for individual routines. Those routines may move between builds
 while the entry, numbers and argument contracts remain stable. A resident
 service may replace the jump's destination word to see calls first and pass
-the rest on; boot and the release of a service's pages restore it. Only
+the rest on. Boot and the release of a service's pages restore it. Only
 `C003h` is a fixed address in the ROM, beside the reset jump at `C000h`.
 
 The ROM and applications use constants from `src/abi.inc`, published as
@@ -763,7 +763,7 @@ GLYPH, service 17 added in ABI 5.2, writes one character's eight rows, top
 row first, into eight bytes at HL. Five pixels occupy bits 7–3 in each row,
 and bit 7 of the character gives inverse rows. TEC Compact has 96 characters
 beginning at `20h`. Both display drivers draw through it. The ROM keeps the
-font packed, so there is no table address to take; FONT, service 15, is
+font packed, so there is no table address to take. FONT, service 15, is
 retired and returns status 1.
 
 ## Text at a screen position
