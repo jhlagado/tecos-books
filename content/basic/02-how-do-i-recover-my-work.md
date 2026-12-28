@@ -59,7 +59,7 @@ Press `F5`, type `4` and press `Enter`. Instead of an answer, BASIC prints `?DIV
 
 Press `Ctrl+Right`, then press `Backspace` twice to remove `/0`. Press `F5`, supply `4` and confirm `7` prints again. Return to the listing.
 
-Mistakes in the structure of a line are caught even earlier. If a line cannot be tokenised, for instance when a line number is missing, pressing `F5` reports `Unfinished line` on the top row and stays in the editor so you can repair it before the program runs.
+Mistakes in the structure of a line are caught even earlier. If a line cannot be tokenised, for instance when a line number is missing, pressing `F5` reports `Unfinished line` on the top row and stays in the editor. Press `Space` to clear the message, then repair the line before you run the program again.
 
 ## A program that keeps running
 
@@ -117,4 +117,4 @@ BASIC should report `?ILLEGAL QUANTITY ERROR IN 30` above `[Edit]`. Press a key 
 
 To inspect `TRI.BAS` on `A:WORK` and `TEST.BAS` on `B:STORE` side by side without typing commands, continue to [Working in Commander](../commander/index.md). For a quick summary of the keys, prompts and messages from these two chapters, see [Keys, prompts and errors](03-reference.md).
 
-_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, the four-line LCD and matrix keyboard, 28 December 2026._

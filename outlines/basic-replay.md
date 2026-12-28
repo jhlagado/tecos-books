@@ -4,7 +4,7 @@ P11 (`p11-books`), P3 F4 (KD-545, KD-546, KD-564), P7 (`p7-baza`).
 
 `content/basic/` is a bounded first increment covering Part I of `outlines/basic.md` (`index.md`, `01-what-survives-a-run.md`, `02-how-do-i-recover-my-work.md` and `03-reference.md`). It was drafted from the source and tests at Tecos `cfadebec`, starter 128 (`BASIC.COM` 24,771 bytes, `BASC.COM` 24,704 bytes, `BASC.RTL` 15,744 bytes in `apps/basec/build.json`), under LB-4, LB-8, LB-9 and LB-21.
 
-I replayed the two lessons on Tecos 70c518a4, starter 128, 20 × 4 LCD and matrix keyboard on 27 December 2026. F5 left the card unchanged. I saw 5, 6 and 8, then 6 after discard. DIR showed 128 bytes without pausing. Save As to B worked. The division and square root errors both returned to line 30. The loop printed 5.744563 for 0, broke on line 20 and stopped normally after cutting line 40. After cold boot the two versions returned 6 and 7. The final discard restored 7. No machine violations occurred. Screens are described in prose rather than shown as transcripts. Replay every lesson in order on the release candidate, on the 20 × 4 LCD with the matrix keyboard, before closing F4 or adding recorded screen figures.
+I replayed the two lessons on Tecos 70c518a4, starter 128, 20 × 4 LCD and matrix keyboard on 27 December 2026. F5 left the card unchanged. I saw 5, 6 and 8, then 6 after discard. DIR showed 128 bytes without pausing. Save As to B worked. The division and square root errors both returned to line 30. The loop printed 5.744563 for 0, broke on line 20 and stopped normally after cutting line 40. After cold boot the two versions returned 6 and 7. The final discard restored 7. No machine violations occurred. Screens are described in prose rather than shown as transcripts. I replayed both lessons, both exercises and a cold restart on starter 134 (Tecos 42b5396d) on 28 December 2026. TRI.BAS and TEST.BAS held the expected bytes. A held Enter did not answer Replace? and a held Ctrl+C did not close [Edit]. The script and results are in studies/p11-books/evidence/basic-134.
 
 ## Lessons to replay
 
@@ -51,7 +51,7 @@ These behaviours have automated checks at Tecos `cfadebec` (inspected in source,
 
 ## Remaining lessons from `outlines/basic.md`
 
-These chapters were left out of this bounded first increment and remain to be drafted and replayed:
+These chapters were left out of this bounded first increment and stay outside Tecos 0.1. No published page promises them:
 
 - **Part II, Chapter 3: Where does TIMES get its answer?** Copy `TIMES.BAS` from `BASIC` to `WORK`, trace lines 70 to 110 (`0`, `2.5`, `3`) and lines 130 to 180 (`36`, `234`, `19.5`), make a six-row version (`63`, `10.5`) and practise block copy/paste (`Shift+arrows`, `Ctrl+C`, `Ctrl+V`) and restoring ascending line numbers.
 - **Part II, Chapter 4: What belongs in a data file?** Run the `SCORE.DAT` example (`OPEN` `"W"`/`"R"`, `PRINT#`, `INPUT#`, `CLOSE`), separate writer and reader across a restart, inspect replacement cost and channel errors, and inspect `CAVERNS.BAS` beside `CAVERND.BAS` plus `CAVERND1.TXT` to `CAVERND3.TXT`.

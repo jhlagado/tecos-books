@@ -15,8 +15,8 @@ Try `vol asm`. You can see how many files ASM holds and how much room it has wit
 
 Creating a volume takes a contiguous stretch of space outside the existing volumes. Bare `vol` lists the volumes and their sizes. To check space for another volume, you also need the layout and the size of the backing card or image.
 
-The starter image is 31 MiB in revisions 131, 132 and 133. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image at that exact length, try `vol /n notes`. You’ll see `Card is too small` before any confirmation question. Run `vol` again and check that NOTES is absent.
+The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image at that exact length, try `vol /n notes`. You’ll see `Card is too small` before any confirmation question. Run `vol` again and check that NOTES is absent.
 
 In [the next lesson](02-two-project-volumes.md) you’ll make a larger practice card for Workbench.
 
-_Checked against starter 131 on the emulated TEC-1G, 27 December 2026._
+_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._

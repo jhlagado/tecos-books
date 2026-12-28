@@ -5,6 +5,7 @@ P11, P3 F4. Draft checked against Tecos `cfadebec` source and assertions in
 transcripts are included. If adding a capture, record the actual candidate,
 image, display and input recipe under LB-4 and LG6.
 
+- **Starter 134.** I replayed all three lessons on Tecos 42b5396d, 28 December 2026, with the 41 MiB copy made by the program printed in lesson 2. SCRATCH reused block 63,488, BIGWORK stayed at 67,584, the starter volumes kept their files and `tecvol verify` passed. Workbench rewrites STARTUP.CMD when it starts a new card, so an exported card cannot match the published image hash. The program now checks the image length, header and volume count instead of the hash. Evidence is in studies/p11-books/evidence/vol-134.
 - **Fixture.** Verify the local starter 128 with
   `node tools/tecvol.mjs verify dist/starter.img` from Tecos. The inspected
   image has 63,488 blocks of 512 bytes and 12 volumes, with contiguous

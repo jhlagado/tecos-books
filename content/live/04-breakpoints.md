@@ -20,7 +20,7 @@ Press `Ctrl+F5` and confirm `Enter restarts RAM` with Enter. You’re
 back at `0100h`. Press `N` for Names. Select `AGAIN` at `0105h` and
 press Space. The dot beside the address marks the breakpoint.
 
-<!-- live:breakpoint | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | bp-set-0105 -->
+<!-- live:breakpoint | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/editor-134/replay.mjs | bp-set-0105 -->
 ```text
 •0105>AGAIN        .
  0119 DONE         .
@@ -39,7 +39,7 @@ Press Enter to select `LEFT` and Enter again to follow it into Memory.
 On the row starting at `0118h`, the third byte is `03`. That’s the
 count at `011Ah`.
 
-<!-- live:memory | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | left-memory-03 -->
+<!-- live:memory | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/editor-134/replay.mjs | left-memory-03 -->
 ```text
  0118 EC C9>03 48  .
  011C 65 6C 6C 6F  .
@@ -86,5 +86,5 @@ Finish any line of input already in progress first. Press `K` for
 Stack to inspect the return address. For a loop that never calls
 BDOS, set a breakpoint inside the loop before you run it.
 
-_The breakpoint exercise was checked in emulation on starter 133 with
+_The breakpoint exercise was checked in emulation on starter 134 with
 the matrix keyboard, 20 × 4 LCD and 40-column VDP._

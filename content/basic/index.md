@@ -10,17 +10,17 @@ BASIC on Tecos is an editor and interpreter in one program, `BASIC.COM` on `C:SY
 
 This book is for someone who can run commands at the Tecos prompt and switch between volumes, perhaps coming from MON 3. If drives and volumes are new, start with [Using Tecos](../using/index.md).
 
-These opening lessons cover Part I of the book. You enter a short triangle program, run it before saving, change one number to test a prediction, save it to `WORK`, keep a second copy on `STORE`, recover from an error and an endless prompt, and reopen both files after switching the machine off. Further chapters on reading `TIMES.BAS`, data files, memory and the VDP are planned next.
+In these lessons you enter a short triangle program, run it before saving, change one number to test a prediction, save it to `WORK`, keep a second copy on `STORE`, recover from an error and an endless prompt, and reopen both files after switching the machine off.
 
 ## The machine for these lessons
 
-Start with a fresh Tecos starter card (starter 128) at `A:WORK>`. The lessons build on one another, and each expects the files the last one left on `WORK` and `STORE`.
+Start with a fresh Tecos starter card at `A:WORK>`. The lessons build on one another, and each expects the files the last one left on `WORK` and `STORE`.
 
 The steps are written for the TEC-1G's 20 × 4 LCD and matrix keyboard, with the Matrix switch on. The same commands and keys work on the GLCD and the VDP, where wider displays show more lines of your listing and print key hints along the top row.
 
 Commands are shown in lower case. Tecos accepts upper and lower case alike and lists file names in upper case. Press `Enter` at the end of each command.
 
-I’ve checked these lessons on the emulated TEC-1G with starter 128, the four-line LCD and the matrix keyboard.
+I’ve checked these lessons on the emulated TEC-1G with starter 134, the four-line LCD and the matrix keyboard.
 
 ## Keys on the matrix keyboard
 

@@ -32,6 +32,10 @@ replaced the COM and the next run printed 6. A cold boot of a copy
 without B:TRIAL.BAS and C:BASC.RTL also gave 6. No machine violations.
 Repeat on the final candidate.
 
+## Starter 134 replay
+
+I replayed both chapters on starter 134 (Tecos 42b5396d), VDP and matrix input, on 28 December 2026. The results matched the text. A failed build left JUMP.COM byte for byte intact and STORE held no temporary files. After a cold restart of a copy without TRIAL.BAS and BASC.RTL the three commands still gave the last built results. The script and results are in studies/p11-books/evidence/basc-134.
+
 ## Chapter 2 replay
 
 I used starter 128, VDP and matrix input on 27 December 2026. The ROM

@@ -40,7 +40,8 @@ the listing, including names and any saved breakpoints.
 If neither file exists, Enter at `Create project?` creates a program
 containing a single `RET`. If you expected to open an existing
 project, cancel and check the drive and spelling first. With only a
-COM file, LIVE shows the bytes as data.
+COM file, LIVE shows the bytes as data, apart from the instruction
+at the program counter.
 
 Use a distinct project name on each volume. LIVE uses that name for
 working files with extensions such as `X01` and `$$$`. **After an

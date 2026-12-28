@@ -149,3 +149,7 @@ Working outline for Tecos 0.1. Publication remains on hold. Retain the greeting 
 - Current integrated LIVE uses Q to quit, F10 to restart, S to save and Y/N in several questions. The agreed design sets the release direction including F10 exit, Ctrl+F5 restart and deliberate Enter confirmation with Esc cancellation. Capture the shipping choices once implemented. Keep the two sets out of the same lesson.
 - Use the Glimmer generator pattern in debug80-docs/scripts/generate-glimmer-diagrams.mjs and scripts/lib/figure.mjs. Feed cells, cursor, selection, PC, output and key sequence from the same replay. Preserve 20 × 4 spaces and clipping. Put annotations outside the screen, give each figure a text equivalent and check the LCD against hardware. Record GLCD and emulated VDP evidence separately.
 - Recheck the published seven LIVE chapters against apps/live, its tests and the starter manifest. Keep old captures as historical evidence. No new screens, code examples or hardware results are certified by this outline.
+
+## Starter 134 replay, 28 December 2026
+
+I replayed chapters 1 to 6 on starter 134 (Tecos 42b5396d) with the matrix keyboard, the 20 × 4 LCD and the 40-column VDP. The saved pair from chapter 1 fed the later chapters. Every recorded screen matched the starter 133 replay. I also checked breakpoints saved with the project, reload, copy, cut, paste, Backspace on a listing line, the saved bytes and two cold reopens. The scripts and results are in studies/p11-books/evidence under the names ending in -134.

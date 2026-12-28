@@ -85,4 +85,4 @@ Now press `F10` (`Fn+0`). Because there are unsaved changes, the bottom row asks
 
 Open `basic tri` once more and run it with `4`. You should see `6`, because the card kept the saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays saved on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
 
-_Checked on the emulated TEC-1G with starter 128, the four-line LCD and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, the four-line LCD and matrix keyboard, 28 December 2026._

@@ -13,20 +13,17 @@ NOTES needs 2 MiB and BIGWORK needs 8 MiB. We’ll make a separate 41 MiB practi
 
 In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. Export the fresh card before making any changes. Put the exported file in a new folder and name it `starter.img`.
 
-Save the following program as `practice.mjs` in that folder. It checks that the file matches starter 131, 132 or 133 and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
+Save the following program as `practice.mjs` in that folder. It checks for a 31 MiB image with 12 volumes, the layout of the starter card, and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
 
 ```js
 import { readFileSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
 
 const starter = readFileSync('starter.img')
-const expected = [
-  '54d346dc3369a5be337241bab164d553d7c49c277baabaa0be2f334235b52ce9',
-  'c620607400b96ef7e122e3aa31d98656aea5e15cf69d5d6c0dcdb4e87a9385b5',
-  'f2508ccff1f3db5bd81d96f59b332dafba4ac6e16213359b9af87642c7481eef'
-]
-if (!expected.includes(createHash('sha256').update(starter).digest('hex')))
-  throw Error('Use a fresh copy of starter 131, 132 or 133')
+if (starter.length !== 31 * 1024 * 1024 ||
+    starter.toString('latin1', 0, 8) !== 'TECOSVOL' ||
+    starter.readUInt32LE(16) !== starter.length / 512 ||
+    starter.readUInt16LE(14) !== 12)
+  throw Error('Use a fresh copy of the starter card')
 
 const card = Buffer.alloc(41 * 1024 * 1024)
 starter.copy(card)
@@ -80,4 +77,4 @@ type sample.asm
 
 You can check the 8 MiB volume from either working drive. The file you copied to DRAFT should still open under its original filename. Press `Esc` to finish the listing. Leave these mounts in place for [the removal exercise](03-removing-a-scratch-volume.md).
 
-_Checked against starter 131 on the emulated TEC-1G, 27 December 2026._
+_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._

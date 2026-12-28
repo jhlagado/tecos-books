@@ -7,7 +7,7 @@ nav_group: A command of your own
 
 # 1. Which version did I build?
 
-Start with a new starter 128 card in [Workbench](https://workbench.tec-os.org/). Use the VDP console and a writable copy of the card with STORE on B: and SYSTEM on C:. Run `dir b:` and check that neither TRIAL.BAS nor TRIAL.COM appears. If either file already exists, choose another unused name and use it throughout.
+Start with a new starter card in [Workbench](https://workbench.tec-os.org/). Use the VDP console and a writable copy of the card with STORE on B: and SYSTEM on C:. Run `dir b:` and check that neither TRIAL.BAS nor TRIAL.COM appears. If either file already exists, choose another unused name and use it throughout.
 
 ## The first build
 
@@ -40,6 +40,6 @@ b:trial
 
 Enter 4. This time the answer should be 6, the square root of 36. The shell compiler reads TRIAL.BAS and replaces TRIAL.COM. The answer tells you which build ran.
 
-On starter 128, BASIC.COM, BASC.COM and BASC.RTL are on SYSTEM. BASC reads its runtime library from the drive it was loaded from and includes the routines the program needs in TRIAL.COM. Running this command requires neither TRIAL.BAS nor BASC.RTL.
+On the starter card, BASIC.COM, BASC.COM and BASC.RTL are on SYSTEM. BASC reads its runtime library from the drive it was loaded from and includes the routines the program needs in TRIAL.COM. Running this command requires neither TRIAL.BAS nor BASC.RTL.
 
-_Checked on the emulated TEC-1G with starter 128, VDP and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, VDP and matrix keyboard, 28 December 2026._

@@ -28,7 +28,7 @@ Press Up three times. You’ll pass the label `AGAIN:` and the
 instruction that stored the count. At `0100~LD A,03` press Enter,
 press Backspace once, type `2` and press Down.
 
-<!-- live:patch | Tecos 8d95ebe0, starter 133, Books 821ae01 | node studies/p11-books/evidence/changes-133/replay.mjs | patch-ld-a-02 -->
+<!-- live:patch | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/changes-134/replay.mjs | patch-ld-a-02 -->
 ```text
  0100 LD A,02
  0102~LD (LEFT),A
@@ -65,4 +65,4 @@ Press `Ctrl+S` to save the program and its names together. Press
 You’ll see two greetings. Keep `GREET.COM` and `GREET.TBG` for
 [Giving the count a name](06-constants.md).
 
-_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+_Checked in emulation on starter 134 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

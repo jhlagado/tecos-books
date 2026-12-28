@@ -53,4 +53,4 @@ Reopen the file with `basic b:recip.bas`. Press `Down` and `Ctrl+X` to cut line 
 
 Press `F9` to rebuild, then return to Tecos and run `b:recip` with each input again. Check that 2 still gives one half and that 0 reaches the message on line 40. The test on line 20 happens before the division, so the zero case skips it.
 
-_Checked on the emulated TEC-1G with starter 128, VDP and matrix keyboard, 27 December 2026._
+_Checked on the emulated TEC-1G with starter 134, VDP and matrix keyboard, 28 December 2026._

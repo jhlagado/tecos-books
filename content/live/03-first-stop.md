@@ -16,7 +16,7 @@ After a cold start, type `dir` at `A:WORK>`. Look for `GREET.COM`
 (128 bytes) and `GREET.TBG` (768 bytes). Type `live greet` and press
 Enter. Wait for the Debugger’s opening hint to clear.
 
-<!-- live:entry | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | reopen-settled -->
+<!-- live:entry | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | reopen-settled -->
 ```text
 →0100>LD A,03      .
  0102 LD (LEFT),A  .
@@ -30,7 +30,7 @@ The program counter, `PC`, holds the address of the next instruction. An arrow i
 
 Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for Registers. Find the pair `AF`. Its first two digits are `A`, now `03`. The last two digits are `F`, the flags. The letters down the right edge show zero, carry, sign and parity or overflow. A dot means the flag is clear.
 
-<!-- live:registers | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | step-0102-regs -->
+<!-- live:registers | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | step-0102-regs -->
 ```text
  PC>0102  SP 6DFB  .
  AF 0300  BC 0000  .
@@ -40,7 +40,7 @@ Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for 
 
 Press `C` for Code and `F8` once more. The store at `0102h` has copied `03` into `LEFT`. The next instruction at `0105h` will read it back.
 
-<!-- live:store | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | step-0105-store -->
+<!-- live:store | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | step-0105-store -->
 ```text
  0100 LD A,03      .
  0102 LD (LEFT),A  .
@@ -64,7 +64,7 @@ Follow the first pass with `F8`. Each row below describes one keypress, starting
 
 Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that the last two digits of `BC` are `09`. Move the selection from `PC` down two rows to `DE` and press `M` to see the bytes at that address in Memory. The first byte is `48h`, the character `H`. Press `T` for Text to read the greeting, then `C` and `P` to return to the call.
 
-<!-- live:text | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | at-0110-text -->
+<!-- live:text | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | at-0110-text -->
 ```text
 0118 . . .>H e l l o
 0120 ,   M a r k ! .
@@ -84,7 +84,7 @@ Press Enter on that instruction to follow its operand into Memory.
 The first row starts at `0118h`. Count across from `EC` to `C9` and
 then to the selected byte at `011Ah`.
 
-<!-- live:leftcheck | Tecos 8d95ebe0, starter 133, Books a5df8a9 | node studies/p11-books/evidence/greet-133/replay.mjs | at-0113-left-mem -->
+<!-- live:leftcheck | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | at-0113-left-mem -->
 ```text
  0118 EC C9>03 48  Z
  011C 65 6C 6C 6F  .
@@ -102,4 +102,4 @@ the target is outside the program, so `F8` steps over this call too.
 Press `C`, `P` and `F5`. Two more greetings appear before the LCD
 shows `Program ended`. Press `F10` and confirm with Enter to quit.
 
-_Checked after a cold reopen in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+_Checked after a cold reopen in emulation on starter 134 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

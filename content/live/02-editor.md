@@ -17,7 +17,7 @@ Press `Ctrl+F`, type `LEFT` and press Enter. Wait for each letter to
 appear in Find before typing the next. The `~` marks the selected
 line, `LEFT:`. Press Down once to select the byte it names.
 
-<!-- live:address | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | find-left-data -->
+<!-- live:address | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/editor-134/replay.mjs | find-left-data -->
 ```text
  0119 DONE:
  0119 RET
@@ -53,7 +53,7 @@ leaving off the last letter and see what happens when you save.
 2. Press Backspace once, then Up. At `End run? Enter/Esc` press Enter. This ends the current run and accepts `JR Z,DON`.
 3. Press `Ctrl+S`. LIVE can’t save the program because there’s no definition of `DON`. **Press N to keep your edits.** At `Enter drops edits`, Enter would discard them.
 
-<!-- live:undefined | Tecos 8d95ebe0, starter 133, Books 82b9ee8 | node studies/p11-books/evidence/editor-133/replay.mjs | keep-edits-n -->
+<!-- live:undefined | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/editor-134/replay.mjs | keep-edits-n -->
 ```text
  0109~JR Z,DON
  010B LD DE,MSG
@@ -80,4 +80,4 @@ for `Project saved`. Press `P` to find the program counter at `0100h`,
 then `F10` and Enter to quit. Keep both `GREET.COM` and `GREET.TBG`
 for [Your first stop](03-first-stop.md).
 
-_Checked in emulation on starter 133 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+_Checked in emulation on starter 134 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
