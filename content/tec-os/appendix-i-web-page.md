@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix I. The web page
 
-<!-- Workbench 86ce8fd, Tecos 414d3e41, starter 135. -->
+<!-- Workbench a98f055, Tecos 414d3e41, starter 135. -->
 
 ## Workbench {#the-current-standalone-viewer}
 
@@ -16,6 +16,10 @@ Choose **New starter card** for a fresh copy of the current software.
 To use a card you already have, click its name. You can inspect the
 volumes, upload files and download them with the machine switched off.
 Choose **Run in emulator** to start Tecos.
+
+Choose **Card → Download Tecos ROM** for the emulator's ROM as
+`tecos.bin`. You can do this with no card open. The starter card has
+the assembly source on [TECOS-SRC](27-build-the-rom-and-media.md).
 
 On starter 135, A: and B: point to two empty volumes, WORK and STORE.
 C: points to SYSTEM, which holds the shell and programs such as

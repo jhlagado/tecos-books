@@ -19,6 +19,8 @@ In a text editor on your computer, save a plain text file named `NOTE.TXT` with 
 
 On the **Practice** card page, choose **Export image**. Keep the downloaded `Practice.img` on your computer. The image holds the card's volumes and their files together, including your note on **WORK** and the supplied assembly files on **ASM**. The download gives you a copy you can keep outside the browser's card library.
 
+The TEC-1G also needs the ROM. Choose **Card → Download Tecos ROM** to save `tecos.bin` on your computer. You can do this without opening a card. The ROM is the one Workbench runs, even if you open an older card. A fresh starter card includes the matching assembly source on [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md).
+
 Return to **Cards**, choose **Import image…** and select the downloaded image. Look for a new entry named **Practice 2**. Workbench adds the first unused number to distinguish the import from **Practice**. Open the new entry. On **A: WORK**, tick the box beside `NOTE.TXT`, choose **Download** and open the downloaded note in your text editor. Check that it contains the line you saved. On **ASM**, find `SAMPLE.ASM` to see that the other volume came across too.
 
 ## Two independent copies

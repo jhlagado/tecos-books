@@ -14,6 +14,11 @@ sources and TAS builds them on the TEC-1G itself. The Tecos repository on a PC
 builds the same ROM and also makes the starter card. Unchanged sources give the
 same 16,384 bytes either way.
 
+To get the finished ROM, open [Workbench](https://workbench.tec-os.org/)
+and choose **Card → Download Tecos ROM**. The file `tecos.bin` contains
+the same 16,384 bytes as `TECOS.ROM` built from the unchanged sources on
+the matching starter card. **Export image** saves the SD card separately.
+
 The first section below needs only the machine. The rest of the chapter
 describes the PC build and the checks it makes.
 
