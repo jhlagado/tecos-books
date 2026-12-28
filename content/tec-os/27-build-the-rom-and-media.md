@@ -35,8 +35,8 @@ TYPE README.TXT
 
 `ROM.ASM` lists the parts in order and says what each does. `BOOT.ASM` follows
 Tecos as it starts and `SERVICES.ASM` holds the ROM calls. The guide's first
-change is a small one. The prompt shows `[more]` when a listing fills the
-screen. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[more]` to `[MORE]` on
+change is a small one. Only the serial terminal prints `[more]` when a listing
+pauses. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[more]` to `[MORE]` on
 line 20. Leave the rest of the line alone. Save with `Ctrl+S`, quit with `F10`
 and type:
 
@@ -45,8 +45,30 @@ BUILD
 ```
 
 The build takes about three minutes and leaves `TECOS.ROM` on the volume. It
-ends with `Not the ROM in use`, because this ROM is now your own. Change the
-word back and build again. The build then ends with `Same as this ROM`.
+ends with `Not the ROM in use`, because this ROM is now your own. You can try it in Workbench
+as soon as the prompt returns.
+
+### Try the change in Workbench
+
+Choose **Load ROM…** and **Boot TECOS.ROM from card**. Workbench saves the
+card and starts a copy. The button now reads **ROM: TECOS.ROM**. You can
+also choose a 16 KiB Tecos `.bin` or `.rom` file from your computer.
+
+Type `CON TTY`. Click the serial terminal and type `TYPE C:HELP.TXT`.
+The first pause should say `[MORE]`. Press the space bar to continue.
+
+Reset and Power cycle keep your ROM. Choose **ROM: TECOS.ROM** and
+**Restart this card with the supplied ROM** to try the same command with
+the original ROM. You should see `[more]` again. While your ROM runs, use
+Tecos to edit files on the copy. The Files page allows changes again
+after you restore the supplied ROM or power off.
+
+Choose the original card to go back to your source. Changing cards or
+reloading Workbench restores the supplied ROM. The copy stays in Cards.
+On the original card, put TECOS-SRC on A: again, change the word back
+and build again. The build then ends with `Same as this ROM`.
+
+### The ROM chip
 
 **BUILD makes `TECOS.ROM` but does not install it.** The file is the 16 KiB
 image for a ROM chip mapped at `C000h`. Nothing on the card writes it to the
