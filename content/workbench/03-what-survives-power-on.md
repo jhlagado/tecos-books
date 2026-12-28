@@ -29,4 +29,4 @@ If you have a locally rebuilt `TED.COM`, upload it to **C: SYSTEM** on a disposa
 
 To try a newer release, choose **New starter card** in **Cards**. It adds a separate card, so you can keep the practice card and choose which files to copy across.
 
-_Checked in desktop Chromium with Workbench c562e12 and starter 128. The persistence check used a modified copy of TED. A local rebuild and physical card remain untested._
+_Checked with starter 135 in Chromium at desktop and phone sizes, 28 December 2026. The installed tools check used a modified copy of TED._

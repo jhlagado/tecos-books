@@ -34,4 +34,4 @@ The exported `Practice.img` on your computer still contains the note. You can im
 
 Next, [check what survives a power cycle](03-what-survives-power-on.md).
 
-_Checked in desktop Chromium with Workbench c562e12 and starter 128, 27 December 2026._
+_Checked with starter 135 in Chromium at desktop and phone sizes, 28 December 2026._

@@ -1,5 +1,9 @@
 # Workbench replay list
 
+## Starter 135 replay, 28 December 2026
+
+I replayed chapters 1 to 3 in headless Chromium on a local build of Workbench 7a30594 with Tecos 414d3e41, at 1440 × 1000 and at a 390 × 844 phone viewport with touch. The exported Practice image matched the image exported from its import. The protected startup file kept its bytes and read-only flag. A modified TED.COM and the absence of LIVEX.COM survived a power cycle, a reload, export and import. On the desktop I also ran the VOL practice program on a card exported by Workbench, imported the 41 MiB result and created NOTES on it. Phone text came from simulated text field edits. A handset, the unsaved switch and modifier exercises were outside this run. The scripts and results are in studies/p11-books/evidence/workbench-135.
+
 Chapter 1 is drafted against Workbench c562e12 and Tecos cfadebec, public starter 128. I checked the local published build in desktop Chromium on 27 December 2026. The first visit made Starter card. New starter card added Starter card 2 alongside it. I found SAMPLE.ASM in ASM and returned to the running second card. Keys: TEC-1G appeared. CON LCD, DIR C:ZIP.COM, CON VDP and CON GLCD worked in sequence. ZIP.COM occupied 2,176 bytes. The personal-file, unsaved switch, phone and modifier cases and full F4 candidate replay remain open.
 
 | Start | Steps | What to check |

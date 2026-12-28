@@ -45,7 +45,7 @@ vol /n notes
 vol /n bigwork 8
 ```
 
-Read the name and size in each question. Release the key you used to submit the command, then press `Enter` again to confirm. `Esc` cancels. VOL restarts Tecos after each change. The first command creates a 2 MiB volume and the second an 8 MiB one. Check both with `vol notes` and `vol bigwork`. Both start empty and without drive letters. The card now has 14 volumes. On this format, VOL can create up to 15.
+Read the name and size in each question. Release the key you used to submit the command, then press `Enter` again to confirm. `Esc` cancels. VOL restarts Tecos after each change. The prompt returns on the display your card starts with. If you had moved the console with `con lcd`, look for the prompt there and type `con lcd` again. The first command creates a 2 MiB volume and the second an 8 MiB one. Check both with `vol notes` and `vol bigwork`. Both start empty and without drive letters. The card now has 14 volumes. On this format, VOL can create up to 15.
 
 ## A file to reopen
 

@@ -19,8 +19,8 @@ Read the name on the card selector at the top of **Emulator**. It might be **Sta
 
 Find the Tecos prompt on the LCD, GLCD or VDP. Where a display has a folding header, the **console** badge marks the one Tecos is using. Click the display with the prompt. On a wide screen the keyboard indicator should read **Keys: TEC-1G**. On a phone, tap the display to bring up the phone keyboard. The touch keypad beside the displays supplies extra keys, including arrows, function keys, **Ctrl** and **Shift**.
 
-The displays share the same emulated matrix keyboard. Clicking or tapping a display gives the machine the keys. To choose where Tecos prints, type `con lcd` and press `Enter`. Look for the prompt on the four-line LCD. Now type `dir c:zip.com` and press `Enter`. On starter 128, look for `ZIP.COM` in the listing from the **SYSTEM** volume. Type `con vdp` to move the console to the VDP. Try `con glcd` to use the GLCD. Press `Enter` after each command.
+The displays share the same emulated matrix keyboard. Clicking or tapping a display gives the machine the keys. To choose where Tecos prints, type `con lcd` and press `Enter`. Look for the prompt on the four-line LCD. Now type `dir c:zip.com` and press `Enter`. Look for `ZIP.COM` in the listing from the **SYSTEM** volume. Type `con vdp` to move the console to the VDP. Try `con glcd` to use the GLCD. Press `Enter` after each command.
 
 Next, [export a copy of the card and bring it back](02-what-travels-in-an-image.md).
 
-_Checked in desktop Chromium with Workbench c562e12 and starter 128, 27 December 2026. The phone instructions still need a run on a handset._
+_Checked with starter 135 in Chromium at desktop and phone sizes, 28 December 2026. The phone check used emulated touch and text entry._
