@@ -48,14 +48,6 @@ add('edit-build-run', 'From source text to a running program',
     note(140, 'A source edit takes effect after a successful rebuild.')
   ]);
 
-add('drive-volumes', 'Drive letters and volumes on one card',
-  'The starter card has SYSTEM, WORK, ASM, BASIC, MON3 and GAMES, and four drives. A maps SYSTEM, B maps WORK, and C and D start empty. CD D:GAMES assigns the existing GAMES volume to D.', 292, [
-    rect(24, 16, 302, 252), text(175, 43, 'Volumes in one card container', 'head', 'middle'),
-    ...['SYSTEM', 'WORK', 'ASM', 'BASIC', 'MON3', 'GAMES'].map((s, i) => text(58, 74 + i * 33, s)),
-    ...[['A: SYSTEM', 0], ['B: WORK', 1], ['C: empty', -1], ['D: GAMES', 5]].flatMap(([s, v], i) => [box(442, 54 + i * 49, s, [], 254, 36), ...(v < 0 ? [] : [arrow(199, 69 + v * 33, 434, 72 + i * 49)])]),
-    text(442, 34, 'After CD D:GAMES', 'head'), note(287, 'ASM, BASIC and MON3 stay unassigned. The files stay inside their volumes.')
-  ]);
-
 add('bdos-layers', 'A program uses the BDOS and BIOS',
   'A COM program passes a function number in C and calls 0005h. BDOS console and disk routines use RAM BIOS entries. Those entries reach device routines or installed hooks. Numbered hardware services are a separate interface.', 178, [
     row(20, [['COM program', 'C = function', 'CALL 0005h'], ['BDOS in ROM', 'Console / files', 'RAM BIOS entries'], ['BIOS device path', 'Device routines', 'Or installed hooks']]),
@@ -135,8 +127,8 @@ add('command-chain', 'Conditional continuation after warm boot',
   ]);
 
 add('service-commit', 'Tentative service installation and final commit',
-  'The service loader validates file size, dependencies and stack allowances, then applies relocation and moves the resident image tentatively. INIT runs before returned-record validation and final registry/reservation commit. Failure can release pages or retain them without proposed registry records. Arbitrary device or BIOS changes made by INIT are not automatically reversed.', 310, [
-    row(20, [['1 · Validate', 'File / dependencies', 'Stack allowances'], ['2 · Relocate', 'Patch the loaded', 'Image at 0100h'], ['3 · Move resident', 'Tentative boundary', 'PZTOP not committed']]),
+  'The service loader checks the header, chooses whole pages and reads the image straight into them. It checks dependencies and stack allowances, relocates the image where it lies and lowers the word at 0006h. INIT runs before returned-record validation and final registry/reservation commit. Failure can release pages or retain them without proposed registry records. Arbitrary device or BIOS changes made by INIT are not automatically reversed.', 310, [
+    row(20, [['1 · Choose pages', 'Check the header', 'Read image in place'], ['2 · Validate', 'Dependencies', 'Stack allowances'], ['3 · Relocate', 'Tentative boundary', 'PZTOP not committed']]),
     '<path class="arrow" d="M696 108 V132 H12 V207 H18" marker-end="url(#arrow)"/>',
     row(163, [['4 · Run INIT', 'Initialise the service', 'Return records'], ['5 · Check records', 'Validate bounds', 'And registry capacity'], ['6 · Commit', 'Publish registry', 'Commit PZTOP']]),
     note(280, 'Cleanup can release pages or retain them without registry records.'),
@@ -154,7 +146,7 @@ add('evidence-scopes', 'Model evidence and physical-board evidence',
     note(243, 'A model pass does not establish physical-board behaviour.')
   ]);
 
-assert.equal(figures.size, 12);
+assert.equal(figures.size, 11);
 const check = process.argv.includes('--check');
 if (!check) mkdirSync(out, { recursive: true });
 for (const [name, svg] of figures) {

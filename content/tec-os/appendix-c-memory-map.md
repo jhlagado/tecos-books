@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix C. Memory map
 
-_Tecos 0.1, starter 128, ABI 6.14._
+_Tecos 0.1, starter 135, ABI 6.14._
 
 Read the word at `0006h` to find the first byte above the transient
 program area (TPA). Subtract `0100h` to get its size. On the starter
@@ -33,9 +33,9 @@ pages. The startup file tries `VDP.SVC` and `GLCD.SVC` before
 
 | Card | Resident display driver | Word at `0006h` | TPA bytes |
 | --- | --- | --- | ---: |
-| Starter 128 | None | B8D6h | 47,062 |
-| Starter 128 | VDP | B500h | 46,080 |
-| Starter 128 | GLCD | B400h | 45,824 |
+| Starter 135 | None | B8D6h | 47,062 |
+| Starter 135 | VDP | B500h | 46,080 |
+| Starter 135 | GLCD | B400h | 45,824 |
 | With an 8 MiB working volume | None | B756h | 46,678 |
 | With an 8 MiB working volume | VDP | B400h | 45,824 |
 | With an 8 MiB working volume | GLCD | B300h | 45,568 |
@@ -55,11 +55,11 @@ vectors for the mounted drives. The two-volume reference card has
 | C000h–C002h | 3 | Reset jump |
 | C003h–C00Ah | 8 | [ROM table](appendix-b-rom-services.md) |
 | C00Bh–C425h | 1,051 | Data including the packed font at C143h–C2C2h |
-| C426h–FA95h | 13,936 | Code |
-| FA96h–FFFFh | 1,386 | Unused |
+| C426h–FA9Eh | 13,945 | Code |
+| FA9Fh–FFFFh | 1,377 | Unused |
 
-The ROM uses 14,998 of 16,384 bytes. Its SHA-256 is
-`9b78a683093c51e332b48a6219d992cb65c18d408aa93d166c779dcb6e5e843a`.
+The ROM uses 15,007 of 16,384 bytes. Its SHA-256 is
+`abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582`.
 
 ## Page zero
 
@@ -161,7 +161,7 @@ warm clearing range.
 | `BC4Bh–BC6Eh` | 36 | `CMDFCB` | Command file control block |
 | `BC6Fh–BC70h` | 2 | `APIRTPC` | Outer service or BIOS return address |
 | `BC71h–BC91h` | 33 | `RLBL` | Three 11-byte drive labels |
-| `BC92h–BCF2h` | 97 | `HistBuf` | Command history |
+| `BC92h–BCF2h` | 97 | `HISTBUF` | Command history |
 | `BCF3h` | 1 | `BOOTDRV` | Drive for entry to the command processor |
 | `BCF4h–BCFAh` | 7 | `CMDSTRT` | Parser pointers and service load drive |
 | `BCFBh–BD7Ah` | 128 | `LOADBUF` | Scratch record |
@@ -194,8 +194,8 @@ warm clearing range.
 | `BE4Dh` | 1 | `CHPOS` | Reason for shell entry |
 | `BE4Eh` | 1 | `STFLAG` | Startup or typed command |
 | `BE4Fh` | 1 | `HFLAG` | Prompt input flag |
-| `BE50h–BE51h` | 2 | `ShCnt` | Load count and SYSTEM drive |
-| `BE52h–BE55h` | 4 | `ShNext` | Remaining line and current command pointers |
+| `BE50h–BE51h` | 2 | `SHCNT` | Load count and SYSTEM drive |
+| `BE52h–BE55h` | 4 | `SHNEXT` | Remaining line and current command pointers |
 | `BE56h–BE57h` | 2 | `STUBAD` | BDOS entry jump address |
 | `BE58h–BE7Bh` | 36 | `SFCB` | Script file control block |
 | `BE7Ch–BE7Dh` | 2 | `SOFF` | Script offset and open flag |
@@ -208,7 +208,7 @@ warm clearing range.
 | --- | ---: | --- | --- | --- |
 | `BF33h–BF3Dh` | 11 | `SDBYTE` to `SDXB` | SD addressing flag, big-endian argument, little-endian block address, last error and cache-transfer bank selector | Cold boot |
 | `BF3Eh–BF3Fh` | 2 | `CNEXT`, `CWTYPE` | Replacement index and BIOS write type | Cold boot |
-| `BF40h–BF42h` | 3 | `SvcJump` | `TEC_SVC`, the `JP` to the numbered services | Cold boot. Cold and warm boot write it |
+| `BF40h–BF42h` | 3 | `SVCJUMP` | `TEC_SVC`, the `JP` to the numbered services | Cold boot. Cold and warm boot write it |
 | `BF43h–BF49h` | 7 | `KBMASK` to `KBTP` | Matrix scan state and the pending arrow or function-key tail: its length and its address in ROM or KBSTR | Cold boot |
 | `BF4Ah–BF4Dh` | 4 | `VDVEC`, `GLVEC` | CRT and UC1 table pointers, zero when absent | Cold boot |
 | `BF4Eh–BF51h` | 4 | `XMDST` to `MVREST` | MVCOPY source/destination banks and remaining byte count | Cold boot |
@@ -218,7 +218,7 @@ warm clearing range.
 | `BF5Bh–BF5Fh` | 5 | `SVCBSY` to `SVCGEN` | Loader busy flag, registry head, lowest service page and removal generation | Cold boot |
 | `BF60h–BF61h` | 2 | | Reserved | Cold boot |
 | `BF62h–BF63h` | 2 | `CVSLOT` | The armed COM launch, published as `COMVEC` | Cold boot |
-| `BF64h–BF66h` | 3 | `PgLine`, `PgCol`, `HistPos` | Pager row, column and history position | Cold boot |
+| `BF64h–BF66h` | 3 | `PGLINE`, `PGCOL`, `HISTPOS` | Pager row, column and history position | Cold boot |
 | `BF67h–BF84h` | 30 | `HKQ` | First-dirty line queue | Cold boot |
 | `BF85h–BFA2h` | 30 | `HKROUND` | Frozen eligibility round | Cold boot |
 | `BFA3h` | 1 | `HKCNT` | Dirty queue count | Cold boot |
@@ -314,7 +314,7 @@ for (const n of process.argv.slice(1)) {
 }' CMDTXT PRGCODE CHPOS
 ```
 
-The starter 128 map gives these addresses.
+The starter 135 map gives these addresses.
 
 ```text
 CMDTXT BE80h

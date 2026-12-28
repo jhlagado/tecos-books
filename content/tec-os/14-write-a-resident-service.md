@@ -7,7 +7,7 @@ nav_group: "Writing programs"
 
 # 14. Write a resident service
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Counting output across several program runs requires code that remains in
 memory after installation. `COUNT.SVC` reserves memory for that code and
@@ -18,8 +18,8 @@ publishes a routine another program can locate.
 Memory loaded from a COM file at `0100h` becomes available for later programs
 after exit. A resident service instead reserves 256-byte pages that survive
 warm boot. Reset discards it. UNLOAD removes only the newest service and only
-when its flags and removal routine permit it. [Chapter
-5](05-drives-and-user-areas.md#programs-and-resident-services) gives the
+when its flags and removal routine permit it. [Appendix
+J](appendix-j-command-reference.md#resident-services) gives the
 commands for installing, listing and removing services.
 
 A service may operate hardware as a driver or supply callable routines as a
@@ -32,7 +32,7 @@ the word at `0006h` below the BDOS entry jump, following [Chapter
 11](11-memory-for-programs.md)'s memory contract. [Chapter
 12](12-use-the-boards-devices.md)'s numbered ROM routines use no service pages
 and do not appear in SERVICES. A RAM service may publish named registry
-records. ROM calls 13 and 14 find and enumerate those records.
+records. ROM call 13 finds a record by name.
 
 COUNT changes the CONOUT jump in the RAM BIOS table at `BF00h`. The word at
 `0001h` locates WBOOT and each table entry is a three-byte JP. A hook performs
@@ -121,12 +121,12 @@ CHARS:	DW	0		; the count itself
 
 The service begins with a 25-byte header at `0100h`. Source supplies its name,
 flags, extra-memory request and stack declarations. Leave routine offsets,
-sizes and dependency count zero for the file writer. Both pinned TAS and
+sizes and dependency count zero for the file writer. Both TAS and
 makeSvc require INIT and REMOVE labels even when removal is prohibited by the
 flags.
 
-At the inspected revision SVCFMT is 4. The loader requires both the initial
-`D` and that format. Pinned TAS preserves the source's format byte while
+SVCFMT is 4. The loader requires both the initial
+`D` and that format. TAS preserves the source's format byte while
 makeSvc overwrites it with 4. TAS fills the dependency count only with a DEPS
 label, so a source with no dependencies must supply a zero count itself.
 
@@ -191,14 +191,9 @@ data. `.HEX` writes Intel HEX. Other types produce a flat image except `.TBG`,
 the symbol file's type, and types beginning with `$`, which are rejected. Thus `TAS COUNT COUNT.SVC` replaces any existing
 COUNT.SVC on the drive.
 
-Startup installs SHELL.SVC first so SERVICES lists `SHELL 8` beneath newer
-services and UNLOAD reaches it only after removing them
-([Chapter 5](05-drives-and-user-areas.md)).
-
-The example needs serial or PICO console operation with GLCD absent from
-SERVICES. COUNT plus GLCD exceeds the CCP stack allowance described below.
-Select a working replacement console before removing GLCD. [Chapter
-7](07-choose-a-console.md) explains console switching.
+The example needs room on the CCP stack for COUNT's declaration. One display
+driver leaves enough. VDP.SVC and GLCD.SVC together take the whole allowance,
+as described below.
 
 The recipe creates a separate `svc.img` with [Chapter 6](06-cards-on-the-pc.md)'s host tools. Save
 COUNT as `count.asm` alongside the PC sources. It also needs Chapter 12's
@@ -217,67 +212,59 @@ node tools/tecvol.mjs put svc.img B chars.asm --text
 The run builds AREA and CHARS, writes COUNT.SVC, then measures installation,
 use and removal:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: 'TAS AREA' 'TAS CHARS' 'TAS COUNT COUNT.SVC' AREA COUNT.SVC SERVICES AREA CHARS CHARS UNLOAD SERVICES AREA CHARS. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card svc.img B: 'TAS AREA' 'TAS CHARS' 'TAS COUNT COUNT.SVC' AREA COUNT.SVC SERVICES AREA CHARS CHARS UNLOAD SERVICES AREA CHARS. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS AREA
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS AREA
 AREA.COM written
 
-B:WORK>TAS CHARS
+B:STORE>TAS CHARS
 CHARS.COM written
 
-B:WORK>TAS COUNT COUNT.SVC
+B:STORE>TAS COUNT COUNT.SVC
 COUNT.SVC written
 
-B:WORK>AREA
-45056 bytes
+B:STORE>AREA
+47062 bytes
 
-B:WORK>COUNT.SVC
+B:STORE>COUNT.SVC
 
-B:WORK>SERVICES
+B:STORE>SERVICES
 COUNT 1
-SHELL 8
-B:WORK>AREA
-44800 bytes
+B:STORE>AREA
+46592 bytes
 
-B:WORK>CHARS
-count 0052
+B:STORE>CHARS
+count 004C
 
-B:WORK>CHARS
-count 006F
+B:STORE>CHARS
+count 006A
 
-B:WORK>UNLOAD
+B:STORE>UNLOAD
 
-B:WORK>SERVICES
-SHELL 8
-B:WORK>AREA
-45056 bytes
+B:STORE>SERVICES
+B:STORE>AREA
+47062 bytes
 
-B:WORK>CHARS
+B:STORE>CHARS
 no COUNT record
 
-B:WORK>
+B:STORE>
 ```
 
 COUNT has 100 header/image bytes and 11 relocation bytes. The PC writer below
-produces the same 111-byte total. SERVICES reports a single allocated page and
-AREA shows a 256-byte reduction, restored after UNLOAD. The shell had already
-consumed the first-service alignment gap below the BDOS stub. [Chapter
+produces the same 111-byte total. SERVICES reports a single allocated page. AREA
+shows a reduction of 470 bytes, restored after UNLOAD. The page takes 256 and
+the other 214 are the gap between the first service's page and the BDOS stub. [Chapter
 25](25-loading-and-removing-services.md#the-resident-entry-and-its-pages)
 explains that allocation. These sizes describe this card rather than a fixed
 program ceiling.
 
-The CHARS readings increase from `0052` to `006F`, a difference of `1Dh`,
-counting 29 intervening output characters. The hook remains active through
-each program's warm boot.
+The second CHARS reading is higher than the first by the characters printed in
+between. The hook stays active through each program's warm boot.
 
 ### The PC file writer
 
@@ -334,7 +321,7 @@ reporting failure.
 
 Before returning carry set, INIT must reverse every external change, including
 disabling any interrupt source it started. Typed installation then prints the
-file name and a question mark. A fatal default-mode card-read error can
+`Cannot run` and the file name. A fatal default-mode card-read error can
 terminate it earlier.
 
 FAIL tests rejection without any external setup to reverse. Save its complete
@@ -365,9 +352,9 @@ SCF sets carry and RET returns failure. The loader calls REMOVE only after a
 successful INIT. Its BIOS-target scan finds no pointer into FAIL's pages and
 releases them.
 
-The following 40-column PICO run has the Matrix switch enabled. A separate
-starter-card copy holds fail.asm, Chapter 11's area.asm and matching abi.inc
-on B. AREA needs no HWLIB. Startup has installed only the shell:
+The following run has a VDP and the Matrix switch on. A separate starter-card
+copy holds fail.asm, Chapter 11's area.asm and matching abi.inc on B. AREA
+needs no HWLIB. Startup has installed `VDP.SVC`:
 
 ```sh
 cp dist/starter.img svc2.img
@@ -376,51 +363,43 @@ node tools/tecvol.mjs put svc2.img B area.asm --text
 node tools/tecvol.mjs put svc2.img B fail.asm --text
 ```
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --card svc2.img B: 'TAS AREA' 'TAS FAIL FAIL.SVC' AREA SERVICES FAIL.SVC AREA. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --card svc2.img B: 'TAS AREA' 'TAS FAIL FAIL.SVC' AREA SERVICES FAIL.SVC AREA. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS AREA
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS AREA
 AREA.COM written
 
-B:WORK>TAS FAIL FAIL.SVC
+B:STORE>TAS FAIL FAIL.SVC
 FAIL.SVC written
 
-B:WORK>AREA
-45056 bytes
+B:STORE>AREA
+46080 bytes
 
-B:WORK>SERVICES
-SHELL 8
-B:WORK>FAIL.SVC
-FAIL.SVC?
+B:STORE>SERVICES
+VDP 3
+B:STORE>FAIL.SVC
+Cannot run
+FAIL.SVC
+B:STORE>AREA
+46080 bytes
 
-B:WORK>AREA
-45056 bytes
-
-B:WORK>
+B:STORE>
 ```
 
-The question mark reports rejection and the identical 45,056-byte AREA results
-show no retained allocation. Workflow attempt04 on ROM `fa63989b` also checked
-state directly. INIT returned carry set once and REMOVE never ran. After the
-BIOS scan the complete baseline was restored. Services with real hardware or
-hooks must perform their own rollback before that failed return.
+The shell reports the rejection. The identical AREA results show that no pages
+were kept. A service with real hardware or hooks must undo its own changes
+before that failed return.
 
-GLCD uses carry set with `A = 2`, TN_ENODV, for an absent display. Registration
-returns TN_EBAD, status 1, if Matrix is disabled or a GLCD table already
-exists. A startup CRT request instead gives TN_ENODV. Startup suppresses that
-failure only when cleanup releases the pages, leaving a success result for a
-following `&`. Retained-page failures, invalid files and rejected records
-receive no quiet exception. Another absent-device driver may use the same
-convention. [Chapter 8](08-commands-at-startup.md) gives startup policy and
-Chapter 13 explains conditional pieces.
+VDP.SVC and GLCD.SVC return carry set with `A = 2`, TN_ENODV, when their
+display does not answer or the Matrix switch is off. From the startup file that
+status passes quietly if cleanup releases the pages, leaving a success result
+for a following `&`. Another driver for an optional device can use the same
+convention. Retained pages, an invalid file and a rejected record always
+produce a message. [Chapter 8](08-commands-at-startup.md) gives startup policy
+and Chapter 13 explains conditional pieces.
 
 ### REMOVE and a hook on a hook
 
@@ -482,10 +461,9 @@ and pops it before forwarding output. COUNT declares 2, 2 and 2 because CONOUT
 can execute on all three stacks.
 
 The loader sums installed declarations against limits of 8 BDOS bytes, 12 BIOS
-bytes and 6 CCP bytes at the inspected revision. GLCD declares the full CCP
-allowance of 6 so adding COUNT fails. On a GLCD-only board startup installs
-GLCD and COUNT reports `COUNT.SVC?`. The console prerequisite above avoids
-this conflict in the captured workflows.
+bytes and 12 CCP bytes. VDP.SVC and GLCD.SVC each declare 6 on the CCP stack.
+With both installed nothing remains and COUNT is rejected. With either one
+alone there is room.
 
 CHEAT changes COUNT's BDOS declaration to 9, which exceeds 8 even alone.
 These host commands make it from COUNT's source and put it on the card:
@@ -497,29 +475,23 @@ node tools/tecvol.mjs put svc.img B cheat.asm --text
 
 The capture includes the build and rejected load:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: 'TAS CHEAT CHEAT.SVC' CHEAT.SVC SERVICES. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card svc.img B: 'TAS CHEAT CHEAT.SVC' CHEAT.SVC SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS CHEAT CHEAT.SVC
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS CHEAT CHEAT.SVC
 CHEAT.SVC written
 
-B:WORK>CHEAT.SVC
-CHEAT.SVC?
-
-B:WORK>SERVICES
-SHELL 8
-B:WORK>
+B:STORE>CHEAT.SVC
+Cannot run
+CHEAT.SVC
+B:STORE>SERVICES
+B:STORE>
 ```
 
-SHELL declares no stack bytes, so CHEAT's declaration fails the limit on its
+No other service is installed, so CHEAT's declaration fails the limit on its
 own.
 
 Base declarations on calculated stack use. The loader sums declarations
@@ -529,11 +501,9 @@ Code already on the BDOS stack must not reenter the BDOS. MYCO therefore
 cannot print through function 9 inside its output hook. The separate CHARS
 client prints the result outside the hook.
 
-Housekeeping notices can temporarily call a hook on the private worker
-stack. That physical switch does not permit BDOS recursion: callbacks retain
-the logical caller's restriction and must return normally. Header declarations
-still describe additional use on the same three public stacks and keep their
-existing limits.
+Tecos can also call a hook while it writes queued blocks on its private worker
+stack. That does not permit BDOS recursion. The hook must still return
+normally.
 
 ## Publishing a record
 
@@ -556,9 +526,8 @@ the ends of each record and its table address against service pages. Table
 contents and routine targets remain the service's responsibility.
 
 The limits are 255 records per service and 256 in the complete registry. FIND
-visits at most 256 records and LIST uses a byte index from 0 to 255. Rejected
-records cause REMOVE after successful INIT. The typed load fails with a
-question mark but pages may remain. Carry set from REMOVE retains the service
+visits at most 256 records. Rejected records cause REMOVE after successful
+INIT. The typed load fails with a message but pages may remain. Carry set from REMOVE retains the service
 without the proposed records. Successful cleanup still undergoes the
 BIOS-target scan, which can retain nonremovable pages. REMOVE must work before
 publication as well as after it.
@@ -621,118 +590,104 @@ Before lookup CHKHW validates the signature and major version. A COM file may
 be running on another system where `BF40h` is unrelated memory. After COUNT is
 unloaded the captured CHARS run reports `no COUNT record`.
 
-LIST, `TN_LIST` or service 14, returns a record address in HL for index B and
-its generation in A. Carry set means the index is past the end. New services
-precede older records while retaining their own linked order. RECS prints each
-name, version and table address:
+No call lists the whole registry. LIST, service 14, was retired at ABI 6.10. A
+program that wants to know which providers are present asks for each by name.
+FINDS does that for the two display drivers and COUNT:
 
 ```asm
-; RECS: list the registry, newest record first: each record's name, its
-; interface version and the address of its entry table.
+; FINDS: look up three records by name and print each table's address.
 BDOS	EQU	$0005
 %INCLUDE "ABI.INC"
 
 	ORG	$0100
 	CALL	CHKHW		; the numbers below hold only on ABI 6
 	JP	NZ,NOTHW
-NEXT:	LD	A,(INDEX)	; the next record's number
-	LD	B,A		; B = that number
-	LD	C,TN_LIST	; the registry's enumerate
-	CALL	TEC_SVC
-	RET	C		; carry: past the last record
-	LD	A,(INDEX)	; the next one, for the next round
-	INC	A
-	LD	(INDEX),A
-	CALL	SHOW		; one line for this record
-	JR	NEXT		; until the carry above
-
-; Print the record at HL on one line. Changes AF, BC, DE and HL.
-SHOW:	INC	HL		; past the link word
-	INC	HL		; HL = the name
-	LD	B,8		; the eight bytes of the name
-SHOW1:	LD	E,(HL)		; BDOS console output
+	LD	HL,NAMES
+	LD	B,3		; three names
+NEXT:	PUSH	BC		; the count, across the calls
+	PUSH	HL		; the name
+	LD	B,8
+SHOW:	LD	E,(HL)		; print the eight bytes
 	LD	C,2
-	PUSH	BC		; the BDOS changes these
+	PUSH	BC
 	PUSH	HL
 	CALL	BDOS
 	POP	HL
 	POP	BC
-	INC	HL		; the name's next byte
-	DJNZ	SHOW1
-	LD	A,(HL)		; the version, after the name
-	INC	HL		; HL = the table's word
-	LD	DE,VERS
-	CALL	LABHEX		; LABHEX and HEX keep HL
-	LD	E,(HL)		; DE = the table's address
 	INC	HL
-	LD	D,(HL)
-	EX	DE,HL		; HL = it, which HEX keeps
-	LD	A,H		; high byte first
+	DJNZ	SHOW
+	POP	DE		; DE = the name, HL = the next one
+	PUSH	HL
+	LD	B,1		; any version
+	LD	C,TN_FIND
+	CALL	TEC_SVC
+	LD	DE,NONE
+	JR	C,ABSENT	; carry: no such record
+	LD	A,H		; the table's address, high byte first
 	LD	DE,TABL
-	CALL	LABHEX
-	LD	A,L		; the low byte, on the same line
+	CALL	LABHEX		; LABHEX and HEX keep HL
+	LD	A,L
 	CALL	HEX
-	LD	DE,CRLF		; end the line
-	JP	SAY		; its RET is this routine's
+	LD	DE,CRLF
+ABSENT:	CALL	SAY
+	POP	HL
+	POP	BC
+	DJNZ	NEXT
+	RET
 
-INDEX:	DB	0
-VERS:	DB	" version $"
-TABL:	DB	" table $"
+NAMES:	DB	"VDP     GLCD    COUNT   "
+TABL:	DB	"table $"
+NONE:	DB	"absent"	; and on into the line end
 CRLF:	DB	13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
-Save RECS as `recs.asm` and copy it to B with the same `--text` operation:
+Save FINDS as `finds.asm` and copy it to B with the same `--text` operation:
 
 ```sh
-node tools/tecvol.mjs put svc.img B recs.asm --text
+node tools/tecvol.mjs put svc.img B finds.asm --text
 ```
 
-This PICO-model run leaves GLCD uninstalled during startup, preserving stack
-room for COUNT. After TAS builds COUNT.SVC, RECS lists two records at the
-addresses shown:
+This run has a VDP. Startup installed its driver, which leaves room for COUNT:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img --board pico B: 'TAS COUNT COUNT.SVC' 'TAS RECS' COUNT.SVC RECS. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card svc.img --board vdp B: 'TAS COUNT COUNT.SVC' 'TAS FINDS' FINDS COUNT.SVC FINDS SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS COUNT COUNT.SVC
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS COUNT COUNT.SVC
 COUNT.SVC written
 
-B:WORK>TAS RECS
-RECS.COM written
+B:STORE>TAS FINDS
+FINDS.COM written
 
-B:WORK>COUNT.SVC
+B:STORE>FINDS
+VDP     table B519
+GLCD    absent
+COUNT   absent
 
-B:WORK>RECS
-COUNT    version 01 table B05F
-PICO     version 04 table BB32
+B:STORE>COUNT.SVC
 
-B:WORK>
+B:STORE>FINDS
+VDP     table B519
+GLCD    absent
+COUNT   table B45F
+
+B:STORE>SERVICES
+COUNT 1
+VDP 3
+B:STORE>
 ```
 
-RECS lists published records so it omits SHELL.
-
-The permanent PICO record is registered when the ROM console starts at cold
-boot. UNLOAD cannot remove it. Its graphics entries use [Appendix
-B](appendix-b-rom-services.md)'s claim contract from Chapter 12. GLCD is
-omitted too because its service publishes no record.
+The addresses depend on what is installed, so a program must look them up
+each time it runs. The VDP record leads to the graphics routines that
+[Appendix B](appendix-b-rom-services.md) lists, which require Chapter 12's
+claim.
 
 FIND selects the first matching name with a sufficient version. A newer
 qualifying record hides the older one until removal. A newer version below the
 client's minimum does not hide an older qualifying record.
-
-RECS stops correctly with two records but its byte INDEX wraps after 255. At
-the full 256-record capacity it would repeat from zero. A complete enumerator
-must stop after index 255 instead of waiting for a further out-of-range
-result.
 
 ## Depending on another service
 
@@ -748,7 +703,7 @@ following lifetime rules distinguish transient clients from services:
   survives removal. Find the record for each use or validate a cached pointer
   against the registry generation within its wrap limit.
 
-Successful removal increments the byte generation returned by FIND and LIST. A
+Successful removal increments the byte generation returned by FIND. A
 different value proves removal occurred and invalidates a cached pointer. An
 equal generation is reliable only within the wrap limit because the byte
 repeats after 256 removals. Installation does not increment it. A cache that
@@ -804,41 +759,34 @@ and version for its declaration and FIND call so the record is already
 available at entry. Without COUNT the loader rejects it before INIT. The run
 shows that failure followed by valid installation and removal order:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card svc.img B: 'TAS COUNT COUNT.SVC' 'TAS NEEDS NEEDS.SVC' NEEDS.SVC COUNT.SVC NEEDS.SVC SERVICES UNLOAD UNLOAD SERVICES. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card svc.img B: 'TAS COUNT COUNT.SVC' 'TAS NEEDS NEEDS.SVC' NEEDS.SVC COUNT.SVC NEEDS.SVC SERVICES UNLOAD UNLOAD SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS COUNT COUNT.SVC
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS COUNT COUNT.SVC
 COUNT.SVC written
 
-B:WORK>TAS NEEDS NEEDS.SVC
+B:STORE>TAS NEEDS NEEDS.SVC
 NEEDS.SVC written
 
-B:WORK>NEEDS.SVC
-NEEDS.SVC?
+B:STORE>NEEDS.SVC
+Cannot run
+NEEDS.SVC
+B:STORE>COUNT.SVC
 
-B:WORK>COUNT.SVC
+B:STORE>NEEDS.SVC
 
-B:WORK>NEEDS.SVC
-
-B:WORK>SERVICES
+B:STORE>SERVICES
 NEEDS 1
 COUNT 1
-SHELL 8
-B:WORK>UNLOAD
+B:STORE>UNLOAD
 
-B:WORK>UNLOAD
+B:STORE>UNLOAD
 
-B:WORK>SERVICES
-SHELL 8
-B:WORK>
+B:STORE>SERVICES
+B:STORE>
 ```
 
 UNLOAD removes the lowest service, NEEDS, before COUNT. COUNT's pages cannot

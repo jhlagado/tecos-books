@@ -7,10 +7,7 @@ nav_group: "Writing programs"
 
 # 12. Use the board's devices
 
-<!-- Checked against Tecos c8683f8, ROM 7a3727a2, starter card 9d223325, ABI 6.4.
-     Console captures use node tools/capture.mjs on the card this chapter's
-     host commands make. Source-derived excerpts are labelled separately
-     from console captures. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A program may need to show a number on the digits, sound a note or draw
 graphics while its console remains usable. The BDOS covers text and files.
@@ -27,7 +24,7 @@ already in use by Tecos.
 
 Port `01h` combines three uses: bits 0–5 select digits, bit 7 drives the
 speaker and bit 6 transmits serial data. A digit scan or tone that leaves bit
-6 low sends noise to a possible console. PICO9918 graphics share another
+6 low sends noise to a possible console. VDP graphics share another
 device with console output. The digit and tone routines hold the serial line
 idle, and the ROM records a display claim before graphics access.
 
@@ -53,18 +50,19 @@ together with register arguments and results. Tecos places its table at
 | --- | --- | --- |
 | `C003h` | `ABITAB` | the letters `TNA` |
 | `C006h` | `ABIMAJ` | the major version, 6 |
-| `C007h` | `ABIMIN` | the minor version, 4 |
+| `C007h` | `ABIMIN` | the minor version, 14 |
 | `C008h` | | the retired entry: it returns `TN_EBAD` with carry |
 | `BF40h` | `TEC_SVC` | a jump to the numbered services |
 
 The signature `TNA` distinguishes the table from unrelated bytes at the same
-addresses. `ABIMAJ` and `ABIMIN` identify ABI version 6.4. The ROM product
+addresses. `ABIMAJ` and `ABIMIN` identify ABI version 6.14. The ROM product
 version reported by INFO is a separate value.
 
 A caller checks `TNA` and major version 6 before calling `TEC_SVC`. Require an
 exact major match because a new major can renumber services. A minor version
-appends service numbers so code using 6.0 calls also runs on 6.4. A program
-using a later addition must check the minor version too.
+usually adds services. A few old numbers have been retired along the way and
+now return an error, so test the result of each call. A program using a later
+addition must check the minor version too.
 
 `TEC_SVC` is a three-byte jump in RAM that boot points at the ROM's
 dispatcher, which selects by service number. It is not a table of fixed
@@ -99,7 +97,7 @@ documented result registers and preserve any other values still needed after
 the call. The calls preserve IX, IY and the alternate registers. Appendix B
 gives the individual contracts.
 
-A number at or above `TN_COUNT`, 28, returns status 1 while preserving B, DE
+A number at or above `TN_COUNT`, 35, returns status 1 while preserving B, DE
 and HL. The first nine numbers were the hardware's. Four remain:
 
 | Number | `abi.inc` | Does |
@@ -107,7 +105,7 @@ and HL. The first nine numbers were the hardware's. Four remain:
 | 0 | `TN_INFO` | reports the board's devices, the ROM's version and the console's size |
 | 1 | | retired: the digits, now `DigScan` in `DIGTONE.INC` |
 | 2 | `TN_LCD` | writes one row of the 20 × 4 LCD |
-| 3 | `TN_VIDEO` | claims or releases the PICO9918 |
+| 3 | `TN_VIDEO` | claims or releases the VDP |
 | 4 | | retired: the speaker, now `PlayTone` in `DIGTONE.INC` |
 | 5 | | retired: the joystick, which a program reads from port `FEh` |
 | 6 | `TN_KEYS` | reads the matrix keyboard's rows |
@@ -115,30 +113,31 @@ and HL. The first nine numbers were the hardware's. Four remain:
 | 8 | | retired: the clock, now `RtcClock` in `RTC.INC` |
 
 A retired number returns status 1 with carry. The remaining numbers use the
-same entry for other interfaces. Calls 9–11 mount, unmount and describe
-volumes as explained in Chapter 18. Call 12, `TN_DRVR`, registers a display
-driver's table. Calls 13 and 14 find and enumerate registry records described
-in Chapter 14. They return a generation in A on success, so test carry for
-registry calls rather than treating A as hardware status. Call 15, the old
-font call, is retired. Call 16, `TN_SHELL`, installs the shell hook described
-in Chapter 21. Call 17, `TN_GLYPH`, gives a character's rows. Calls 18 to 21
-parse a file name as the CCP does, print through the ROM's pager, print a
-drive's prompt and turn a matrix key into ASCII. Calls 22 to 25, added at ABI
-6.1, send the character LCD a command, wait for it, and write a byte or a
-string. Call 26, one-record file I/O, is retired at 6.4: a program assembles
-in `FILEREC.INC` instead. Call 27, `TN_LSAV`, added at 6.3, saves and
-restores the character LCD for a debugger.
+same entry for other interfaces.
+
+| Numbers | Use | Explained in |
+| --- | --- | --- |
+| 9, 11 | Mount a volume and read its descriptor | [Chapter 18](18-card-blocks-and-volumes.md) |
+| 12 | Register a display driver's table | [Chapter 17](17-console-paths.md) |
+| 13 | Find a registry record | [Chapter 14](14-write-a-resident-service.md) |
+| 17, 21 | A character's rows, a matrix key as ASCII | [Chapter 24](24-numbered-service-dispatch.md) |
+| 18–20 | Parse a file name, page output, print a drive's prompt | [Appendix B](appendix-b-rom-services.md) |
+| 22–25, 27 | Command, write, save and restore the character LCD | [Appendix B](appendix-b-rom-services.md) |
+| 29–34 | Services, prompt row, screen rows, console choice and card blocks | [Appendix B](appendix-b-rom-services.md) |
+
+FIND returns a generation in A on success, so test carry for that call rather
+than treating A as hardware status.
 
 Hardware calls run on the caller's stack. VIDEO's bound is the largest at 12
-bytes below the CALL return address. That fits Chapter 11's inherited 46-byte
+bytes below the CALL return address. That fits Chapter 11's inherited 54-byte
 allowance if the caller's nesting and saves leave enough room. Appendix B
 lists every bound. These figures are documented bounds rather than newly
 measured peaks.
 
 The four hardware services make no BDOS calls. They can therefore run inside a
 BDOS operation, for example from a BIOS-table hook. That rule does not cover
-every numbered service. MOUNT and UNMNT call BDOS function 37 and require a
-caller outside an active BDOS call, and the pager and prompt calls print
+every numbered service. MOUNT calls BDOS function 37 and requires a caller
+outside an active BDOS call, and the pager and prompt calls print
 through the BDOS. Appendix B also records their register-preservation
 exceptions.
 
@@ -229,14 +228,16 @@ these bits:
 | `B` bit | Value | Set when |
 | ---: | ---: | --- |
 | 0 | `01h` | the matrix keyboard is enabled by the board's Matrix switch |
-| 1 | `02h` | a PICO9918 answered at cold boot |
-| 2 | `04h` | `GLCD.SVC` is in |
-| 3 | `08h` | never: reserved, once the clock's cold-boot probe |
-| 4 | `10h` | the PICO9918 is claimed |
-| 7 | `80h` | the ROM's word `GLCD?` is on LCD row 3 |
+| 1 | `02h` | a VDP answered at cold boot |
+| 2 | `04h` | the graphics LCD is the console |
+| 3 | `08h` | the character LCD is the console |
+| 4 | `10h` | the VDP is claimed |
+| 5 | `20h` | `CON LCD` selected the character LCD |
+| 6 | `40h` | the VDP is the console |
+| 7 | `80h` | never |
 
 The version's major byte is D and its minor byte E. Thus `0001h` reports ROM
-version 0.1, separate from ABI 6.4. BOARD prints the report in hexadecimal. It
+version 0.1, separate from ABI 6.14. BOARD prints the report in hexadecimal. It
 also calls `TN_COUNT`, just beyond the valid range, to display a
 rejected-number result:
 
@@ -287,7 +288,7 @@ MSGVER:	DB	13,10,"Version DE = $"
 MSGCOL:	DB	13,10,"Columns  L = $"
 MSGROW:	DB	13,10,"Rows     H = $"
 ; The last line: the status, then its carry.
-MSGBAD:	DB	13,10,"Number 28: status $"
+MSGBAD:	DB	13,10,"Number 35: status $"
 MSGC:	DB	", carry set",13,10,"$"
 MSGNC:	DB	", carry clear",13,10,"$"
 %INCLUDE "HWLIB.ASM"
@@ -295,8 +296,8 @@ MSGNC:	DB	", carry clear",13,10,"$"
 
 These host commands copy ABI.INC, the two include files, HWLIB.ASM and this
 chapter's programs onto a starter-card copy. TAS then reads the includes from
-that card. The card's ASM volume also holds `DIGTONE.INC` and `RTC.INC`, with
-`FILEREC.INC`; `CD A:ASM` puts it on A:
+that card. The card's ASM volume also holds `DIGTONE.INC`, `RTC.INC` and
+`FILEREC.INC`. `CD ASM` puts it on the current drive:
 
 ```sh
 cp dist/starter.img hw.img
@@ -309,76 +310,65 @@ done
 ```
 
 On B, `TAS BOARD` writes BOARD.COM beside BOARD.ASM. Chapter 5's search finds
-TAS.COM on A. In this serial-model run INFO reported no devices and zero
+TAS.COM on C. In this serial-model run INFO reported no devices and zero
 console dimensions:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS BOARD
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS BOARD
 BOARD.COM written
 
-B:WORK>BOARD
+B:STORE>BOARD
 Devices  B = 00
 Version DE = 0001
 Columns  L = 00
 Rows     H = 00
-Number 28: status 01, carry set
+Number 35: status 01, carry set
 
-B:WORK>
+B:STORE>
 ```
 
-The `--board pico` model includes PICO9918, graphics LCD and matrix keyboard.
-Cold boot selected PICO at 40 columns. INFO reported device byte `03h` and
-dimensions `28h` by `18h`, or 40 by 24. Startup's GLCD.SVC installed nothing
-while PICO was selected. This is a host-model capture rather than a browser
-observation:
+The `--board vdp` model has a VDP and the matrix keyboard. The startup file
+loaded `VDP.SVC` and selected it at 40 columns. INFO reported device byte
+`43h` and dimensions `28h` by `18h`, or 40 by 24:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --board pico B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS BOARD
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS BOARD
 BOARD.COM written
 
-B:WORK>BOARD
-Devices  B = 03
+B:STORE>BOARD
+Devices  B = 43
 Version DE = 0001
 Columns  L = 28
 Rows     H = 18
-Number 28: status 01, carry set
+Number 35: status 01, carry set
 
-B:WORK>
+B:STORE>
 ```
 
-With `--board glcd`, GLCD.SVC installed as the console driver. The same report
-gave device bits `05h`, columns `15h` and rows `08h`, or 21 by 8.
+With `--board glcd`, GLCD.SVC installs as the console driver. The same report
+gives device bits `05h`, columns `15h` and rows `08h`, or 21 by 8. On the
+character LCD the bits are `09h` and the size is `14h` by `04h`, or 20 by 4.
 
 Use INFO's returned dimensions for screen layout. Both are zero for serial
 because Tecos cannot read the remote terminal's size. A program may then
 assume 80 by 24 as the ROM's pager does. Read the dimensions again
-after changing consoles. `CON UC1` selects the graphics LCD and changes them
-to 21 by 8.
+after changing consoles.
 
 ## The LCD and the speaker
 
-A status message can use the separate 20 × 4 character LCD while console
-output continues elsewhere. LCD, service 2, copies exactly 20 characters from
+A status message can use the 20 × 4 character LCD while console output goes to
+another display. When the LCD is the console, later output scrolls the message
+away. LCD, service 2, copies exactly 20 characters from
 HL to row B, numbered 0–3. Pad a short message with spaces. B at 4 or above
 returns status 1 before writing. LCDMSG writes row 1 and sounds a beep through
 `PlayTone`, which `DIGTONE.INC` supplies:
@@ -409,48 +399,36 @@ DONE:	DB	"Written and beeped",13,10,"$"
 
 The capture's `--lcd` option includes the character-LCD rows:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS LCDMSG
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS LCDMSG
 LCDMSG.COM written
 
-B:WORK>LCDMSG
+B:STORE>LCDMSG
 Written and beeped
 
-B:WORK>
+B:STORE>
 --- LCD
-Tecos 0.1  TEC-1G
+
 Hello on the LCD
-B: WORK
 ```
 
-The LCD portion shows the message on the second row. Cold-boot text remains on
-the other rows:
+The LCD portion shows the message on the second row. The other rows are blank,
+because the serial terminal is this board's console:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. LCD rows only; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. LCD rows only; trailing empty rows omitted. -->
 ```text
-Tecos 0.1  TEC-1G
+
 Hello on the LCD
-B: WORK
 ```
 
 The LCD text survives program exit. On another ABI major the check instead
 branches to NOTHW, prints `not Tecos with ABI 6` and leaves the LCD
 unchanged.
-
-Tecos tracks its `GLCD?` message on row 3 with a separate mark. GLCD.SVC
-installation clears that message only while the mark is set. Writing row 3
-through LCD clears the mark so a later driver installation preserves your
-replacement text. Chapter 8 explains when the startup message appears.
 
 `PlayTone` writes the speaker bit, port `01h` bit 7. B sets the delay and DE
 counts half cycles. Instruction time is measured in T-states, or CPU clock
@@ -621,24 +599,19 @@ PLAN pairs each buffer offset with an output separator. NOW selects the BCD
 byte at that offset, prints it through HEX and prints the separator. The
 captured build and run produced:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS NOW
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS NOW
 NOW.COM written
 
-B:WORK>NOW
-2026-11-01 12:00:12 07
+B:STORE>NOW
+2026-11-01 12:00:19 07
 
-B:WORK>
+B:STORE>
 ```
 
 This host-model run started at 12:00 on 1 November 2026. Its clock advances
@@ -720,69 +693,71 @@ STICK:	DS	1		; the joystick's byte
 %INCLUDE "HWLIB.ASM"
 ```
 
-In the `--board pico` model the `@key` operation held `x`, located in row 7:
+In the `--board vdp` model the `@key` operation held `x`, located in row 7:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --board pico B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS ROWS
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS ROWS
 ROWS.COM written
 
-B:WORK>ROWS
+B:STORE>ROWS
 00 00 00 00 00 00 00 08  JOY 00
 
-B:WORK>
+B:STORE>
 ```
 
 The joystick and matrix share inputs. The joystick read uses port `FEh` with
 address line 11 low, the same selection as KEYS row 3. The same run with `5`
-held therefore printed:
+held therefore ends differently:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --board pico B: 'TAS ROWS' '@start ROWS' '@key 5'. Console excerpt: ROWS's line only. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
 ```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS ROWS
+ROWS.COM written
+
+B:STORE>ROWS
 00 00 00 01 00 00 00 00  JOY 01
+
+B:STORE>
 ```
 
 Row-3 keys can set joystick bits and joystick lines appear as row-3 keys,
 including through console input. Model bit 0 produces `5`. Appendix B names
 the joystick bits for diagnosis.
 
-## Claiming the PICO9918
+## Claiming the VDP
 
-Graphics require a PICO claim before changing the chip. VIDEO, service 3,
-takes B = 1 to claim and B = 0 to release. Other values return status 1
-without changing the flag. Both valid modes return status 2 if no PICO
+Graphics require a claim before changing the chip. VIDEO, service 3, takes
+B = 1 to claim the VDP and B = 0 to release it. Other values return status 1
+without changing the flag. Both valid modes return status 2 if no VDP
 answered at cold boot.
 
-A claim suppresses console output, cursor drawing and page flips on PICO. The
-program may then select a graphics mode and access video memory, VRAM, through
-data port `BEh` and control port `BFh`. Print PICO console messages before
-claiming or after releasing. The separate character LCD remains available
-throughout.
+A claim suppresses console output and cursor drawing on the VDP. The program
+may then select a graphics mode and access video memory, VRAM, through data
+port `BEh` and control port `BFh`. Print console messages before claiming or
+after releasing. The character LCD remains available throughout.
 
-Release restores the mode, font and displayed page if the ROM PICO console
-started at cold boot. It also clears the screen and homes the cursor when PICO
-is selected. With the Matrix switch disabled that console never started so
-release leaves the programmed display alone. Warm boot still writes 80h to
-register 1 first, blanking the display.
+Release lets `VDP.SVC` restore its mode, font and displayed page. If the VDP is
+the console, the screen is cleared and the cursor goes home. With no driver
+installed, release leaves the display as the program set it. Warm boot then
+blanks it.
 
-The claim is a flag with no owner identity. Warm boot clears it through the
-same path so it ends with the program. Releasing an unclaimed display has no
-effect and returns status 0.
+The claim is a flag with no owner identity. Warm boot clears it, so it ends
+with the program. Releasing an unclaimed display has no effect and returns
+status 0.
 
-Starting the ROM PICO console also publishes the named PICO registry record.
-Programs can obtain its graphics entry table through that record instead of
-internal ROM addresses. Appendix B lists the table. Its register, fill, write
-and read entries require a claim. Record version 4 retains version 3's width
-entry, which requires the display to be unclaimed.
+`VDP.SVC` publishes a registry record named `VDP`. Programs find its graphics
+routines through that record. Appendix B lists the table. Its register, fill,
+write and read entries require a claim. The width entry requires the display
+to be unclaimed.
 
 GLYPH, service 17 added in ABI 5.2, writes one character's eight rows, top
 row first, into eight bytes at HL. Five pixels occupy bits 7–3 in each row,
@@ -821,37 +796,37 @@ TEXT:	DB	ESC,"[11;31H"	; row 11, column 31, counted from 1
 	DB	ESC,"[14;1H$"	; below both, for the prompt
 ```
 
-The text decoder used for this PICO capture omits attributes so both copies
+The text decoder used for this VDP capture omits attributes so both copies
 appear alike:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card hw.img --board pico --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card hw.img --board vdp --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
 ```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS PLACE
+PLACE.COM written
 
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+B:STORE>PLACE
 
-A:SYSTEM>SHELL.SVC
 
-A:SYSTEM>GLCD.SVC
+                              Tecos
+                              Tecos
 
-A:SYSTEM>B:
-B:WORK>TAS PLACE              Tecos
-PLACE.COM written             Tecos
 
-B:WORK>PLACE
-B:WORK>
+B:STORE>
 ```
 
-At 40 columns the copies replace the ends of rows 11 and 12, which held the
-TAS command and its report. PLACE ran on row 14 and left the cursor at its
-start, so the next prompt follows on row 15.
+The copies land at the ends of rows 11 and 12, over whatever those rows held.
+PLACE leaves the cursor at the start of row 14, so the next prompt follows
+below it.
 
 ## DEMO
 
 DEMO combines the individual calls with direct drawing. It reports INFO, beeps
 through `PlayTone` with B = 120 and DE = 400 and writes four LCD rows. With INFO bit
-1 set it claims PICO and uses Graphics I through the ports for colour bars and
+1 set it claims the VDP and uses Graphics I through the ports for colour bars and
 a bouncing ball.
 
 Its main loop scans a hexadecimal counter onto the digits, scans the LED rows,
@@ -861,27 +836,22 @@ releases any active claim.
 
 The starter card, also used by the web page, contains `DEMO.ASM` on its ASM
 volume as source rather than DEMO.COM, with `DIGTONE.INC` and `RTC.INC`.
-`CD A:ASM` puts that volume on A, `TAS DEMO` builds the executable there and
+`CD ASM` puts that volume on A, `TAS DEMO` builds the executable there and
 `DEMO` runs it. `TED DEMO.ASM` opens the source. This capture builds and runs it there:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'CD A:ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CD A:ASM
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>CD ASM
 A:ASM>TAS DEMO
 DEMO.COM written
 
 A:ASM>DEMO
 
 Tecos hardware services demo
-PICO9918: yes   GLCD: no   clock: yes
+VDP: yes   GLCD: no   clock: yes
 Watch the LCD, the digits, the LEDs and the screen.
 Press any key to stop.
 
@@ -890,19 +860,6 @@ Demo stopped.
 A:ASM>
 ```
 
-`GLCD: no` is INFO bit 2's result. It does not establish physical absence.
-Startup installed no GLCD service because PICO was selected. The transcript
-records console bytes, including lines printed before the claim. After release
-the same run's text-screen dump contained:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'CD A:ASM' 'TAS DEMO' '@start DEMO' '@key x'. Full screen; trailing empty rows omitted. -->
-```text
-
-Demo stopped.
-
-A:ASM>
-```
-
-DEMO itself scans the 8 × 8 LEDs because no hardware service does so. Each
-loop writes a pass over eight rows using the wiring in Appendix G. Those
-independent ports require no shared-port state like the digits or VIDEO.
+`GLCD: no` is INFO bit 2's result. It means the graphics LCD is not the
+console, whether or not one is fitted. The transcript records console bytes,
+including lines printed before the claim.

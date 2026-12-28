@@ -27,10 +27,13 @@ and [Assembling with TAS](tas/index.md). [BASIC on the TEC-1G](basic/index.md) s
 [building a command with BASC](basc/index.md).
 
 In [Using LIVE](live/index.md), follow chapters 1 and 3 to write a
-greeting and step through it on starter 133.
+greeting and step through it on starter 135.
 
-These manuals are first drafts. Some figures, parts of the technical
-book and the other LIVE lessons describe earlier editions.
+[Tecos on the TEC-1G](tec-os/index.md) is the technical book and reference. It
+also shows how to [build the ROM on the machine](tec-os/27-build-the-rom-and-media.md#build-the-rom-on-the-tec-1g).
+
+These manuals are first drafts. Some figures and the other LIVE lessons
+describe earlier editions.
 
 <BookShelf />
 

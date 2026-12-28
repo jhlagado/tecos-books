@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix B. The ROM table and hardware services
 
-_Tecos 0.1, starter 128, ABI 6.14._
+_Tecos 0.1, starter 135, ABI 6.14._
 
 For ordinary file and console operations use the [BDOS functions](appendix-a-bdos-functions.md).
 For a BIOS operation call its jump in RAM. For a Tecos service check the ROM
@@ -165,7 +165,8 @@ The following selectors and all numbers from 35 to 255 return
 
 | Retired in | Selectors | What to use now |
 | --- | --- | --- |
-| 6.2 | 1 digits, 4 tone, 5 joystick, 7 cursor, 8 clock, 15 FONT | `DIGTONE.INC`, direct joystick input, console cursor positioning, `RTC.INC` and GLYPH |
+| 5.2 | 15 FONT | GLYPH |
+| 6.2 | 1 digits, 4 tone, 5 joystick, 7 cursor, 8 clock | `DIGTONE.INC`, direct joystick input, console cursor positioning and `RTC.INC` |
 | 6.4 | 26 file record | `FILEREC.INC` |
 | 6.10 | 10 UNMNT, 14 LIST, 16 SHELL, 28 SCRPT | Replace a volume with MOUNT and look up a record with FIND. The shell manages its own prompt and scripts. |
 

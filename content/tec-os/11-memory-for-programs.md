@@ -7,7 +7,7 @@ nav_group: "Writing programs"
 
 # 11. Memory for programs
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Before reserving a larger buffer or stack, a program needs its available
 memory limit. The program always begins at `0100h` but the upper boundary
@@ -52,7 +52,7 @@ ceiling.
 ## The inherited stack and a private stack
 
 The inherited stack is a small reservation in resident workspace above the
-TPA. The CCP places `0000h` on it before program entry, leaving 46 bytes below
+TPA. The CCP places `0000h` on it before program entry, leaving 54 bytes below
 that word. Balanced calls and saves preserve the final `RET` exit described in
 Chapter 9.
 
@@ -73,9 +73,8 @@ private stack before making those calls.
 ## Memory readings
 
 TOP and AREA demonstrate the boundary without assuming an address from a
-particular card. Their retained runs use the host model. The programs are
-assembled on the PC with TAS and added to a starter-card copy as described in
-Chapter 27.
+particular card. The runs use the host model. The programs are assembled by TAS
+on a copy of the starter card.
 
 TOP prints the boundary word at `0006h` in hexadecimal:
 
@@ -113,64 +112,60 @@ CRLF:   DB      "h",13,10,"$"
 TOP prints the high byte first and appends `h`. `HEX` passes each nibble to
 `DIGIT`, which converts it to `0` through `F`. `DIGIT` ends with `JP BDOS`.
 After `CALL DIGIT` that output returns to HEX for the low digit. The low-digit
-fall-through instead returns to HEX's caller. These repository-root commands
-assemble the program and prepare its separate starter-card copy:
+fall-through instead returns to HEX's caller. Save the listings of TOP and AREA
+as `top.asm` and `area.asm`. These commands put both sources on a separate
+starter-card copy:
 
 ```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' top.asm top.com
 cp dist/starter.img mem.img
-node tools/tecvol.mjs put mem.img B top.com
+node tools/tecvol.mjs put mem.img B top.asm --text
+node tools/tecvol.mjs put mem.img B area.asm --text
 ```
 
-On the serial-only host model TOP produced:
+On the serial-only host model no driver loads and TOP prints the starter
+card's bare limit:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card mem.img B:TOP. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS TOP
+TOP.COM written
 
-A:SYSTEM>SHELL.SVC
+B:STORE>TOP
+B8D6h
 
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:TOP
-B100h
-
-A:SYSTEM>
+B:STORE>
 ```
 
-The value `B100h` is the base of the shell's eight installed pages. In the
-dual-display configuration the PICO console code occupies ROM and startup's
-`GLCD.SVC` installs nothing. A later `CON UC1` loads GLCD below the shell and
-lowers the boundary. In this run the first TOP result and `CON UC1` echo went
-to PICO9918. The reply and second result went to the graphics LCD. The capture
-is from the host model, not a browser or physical board:
+`B8D6h` is the BDOS entry jump. The shell is not in memory while a program
+runs, so it takes nothing. A board with both displays starts with `VDP.SVC`
+loaded. Adding `GLCD.SVC` lowers the limit again. This listing follows the
+output from one display to the other:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --card mem.img B:TOP 'CON UC1' B:TOP. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>B:
+B:STORE>TAS TOP
+TOP.COM written
 
-A:SYSTEM>SHELL.SVC
+B:STORE>TOP
+B500h
 
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:TOP
+B:STORE>CON GLCD
+CON: GLCD
+B:STORE>TOP
 B100h
 
-A:SYSTEM>CON UC1
-CON: UC1:
-A:SYSTEM>B:TOP
-AD00h
-
-A:SYSTEM>
+B:STORE>SERVICES
+GLCD 4
+VDP 3
+B:STORE>
 ```
 
 With no services installed the starter card has the following layout. These
@@ -180,44 +175,38 @@ limits:
 | Addresses | What is there |
 | --- | --- |
 | `0000h–00FFh` | Page zero, with the CP/M jumps and buffers |
-| `0100h–B92Fh` | Your program, up to 47,152 bytes on the starter card |
-| `B930h–BFFFh` | Tecos's working memory |
+| `0100h–B8D5h` | Your program, up to 47,062 bytes on the starter card |
+| `B8D6h–BFFFh` | Tecos's working memory |
 | `C000h–FFFFh` | The ROM, which holds Tecos itself |
 
-The card and services give the boundaries below, measured with TOP on the
-GLCD board. The starter card's rows use startup files that load the named
-services, or none. The last two rows use a card of four G8M volumes created
-with `tecvol create`. Its A holds `TOP.COM`, `GLCD.SVC` and `SHELL.SVC` with
-no startup file:
+The card and services give these boundaries. An 8 MiB volume meant for A or B
+costs space even while it has no drive.
 
 | Card | Services | Word at `0006h` | TPA in bytes | Largest `.COM` that loads |
 | --- | --- | --- | ---: | ---: |
-| starter card | none | `B930h` | 47,152 | 47,104 |
-| starter card | `GLCD.SVC` | `B500h` | 46,080 | 46,080 |
-| starter card | `SHELL.SVC` | `B100h` | 45,056 | 45,056 |
-| starter card | `SHELL.SVC`, `GLCD.SVC` | `AD00h` | 44,032 | 44,032 |
-| four G8M volumes | none | `B630h` | 46,384 | 46,336 |
-| four G8M volumes | `GLCD.SVC`, `SHELL.SVC` | `AA00h` | 43,264 | 43,264 |
+| starter card | none | `B8D6h` | 47,062 | 46,848 |
+| starter card | `VDP.SVC` | `B500h` | 46,080 | 46,080 |
+| starter card | `GLCD.SVC` | `B400h` | 45,824 | 45,824 |
+| starter card | both | `B100h` | 45,056 | 45,056 |
+| 8 MiB work volume | none | `B756h` | 46,678 | 46,592 |
+| 8 MiB work volume | `VDP.SVC` | `B400h` | 45,824 | 45,824 |
+| 8 MiB work volume | `GLCD.SVC` | `B300h` | 45,568 | 45,568 |
 
-On the serial board, with no GLCD, `GLCD.SVC` installs nothing and leaves the
-boundary where it was.
+On the serial board neither driver installs, so the boundary stays where it
+was.
 
 An allocation vector reserves a bit per allocation block so the BDOS can find
 free storage without rereading the directory. A set bit marks a block already
-in use. G1M and G2M need 64 bytes and G8M needs 256. These vectors occupy RAM below
+in use. G2M needs 64 bytes and G8M needs 256. These vectors occupy RAM below
 the workspace and above the BDOS stub. Their reservation reduces TPA space.
 Chapter 18 explains how the card's drive count sets the reservation.
 
 Services allocate whole 256-byte pages below the preceding boundary's page.
 Each installs a BDOS jump at its base and the jump at `0005h` points there. On
-the bare starter card GLCD.SVC occupies `B500h–B8FFh`. Its 1,024 bytes also
-exclude the alignment gap at `B900h–B92Fh`, reducing the TPA by 1,072 bytes.
-Later services allocate below the first. Startup's eight-page `SHELL.SVC`
-leaves `B100h`, or 45,056 bytes. Adding GLCD leaves 44,032. MON3.SVC uses 12
-pages. Alone it lowers `B930h` to `AD00h`, leaving 44,032 bytes, or 43,008
-after GLCD. After the shell it leaves `A500h` and 41,984 bytes. Adding GLCD
-lowers it to `A100h` with 40,960 bytes, in any order of installing the
-three. These are TOP's results on Tecos c8683f8.
+the bare starter card VDP.SVC occupies `B500h–B7FFh`. Its 768 bytes also
+exclude the alignment gap at `B800h–B8D5h`, reducing the TPA by 982 bytes.
+Later services take whole pages below the first. MON3.SVC uses 12 pages, 3,072
+bytes.
 
 AREA subtracts the program start, `0100h`, from the boundary to print the
 available byte count:
@@ -271,30 +260,19 @@ ten to HL until carry stops. It then uses SBC to reverse the last subtraction
 and leave the remainder. Saving HL across function 2 preserves that remainder
 for the next digit.
 
-```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' area.asm area.com
-node tools/tecvol.mjs put mem.img B area.com
-```
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card mem.img B:AREA. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS AREA
+AREA.COM written
 
-A:SYSTEM>SHELL.SVC
+B:STORE>AREA
+47062 bytes
 
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:AREA
-45056 bytes
-
-A:SYSTEM>
+B:STORE>
 ```
 
 ## Loaded file size and working space
@@ -303,10 +281,10 @@ The COM loader has a stricter limit than runtime storage. It reads from
 `0100h` in 128-byte records and stops at the start of the 256-byte page
 containing the TPA boundary. Its end-of-file probe uses the CCP's `LOADBUF`
 instead of loading another record across that ceiling. An oversized file fails
-with the same name and question mark as a missing program.
+with `Cannot run` and its name.
 
-On the bare starter card the last loaded record ends at `B8FFh`. The largest
-COM is therefore 47,104 bytes, 48 below the 47,152-byte TPA. A page-aligned
+On the bare starter card the last loaded record ends at `B7FFh`. The largest
+COM is therefore 46,848 bytes, 214 below the 47,062-byte TPA. A page-aligned
 service boundary has no such gap. This loading limit includes record padding.
 Storage allocated after entry may extend to the byte below the word at
 `0006h`.
@@ -344,12 +322,14 @@ overwrites it. Copy the text before file input if it is still needed. Chapter
 
 The load-drive byte at `0050h` records a different value from the current
 drive at `0004h`. It follows CP/M 3's convention: 0 for a plain command found
-on the current drive or 1 for fallback to A. An explicit drive prefix records
-that drive number. Thus `B:SHOW` from `A:SYSTEM>` writes 2 even though A
+on the current drive, 1 for A, 2 for B and 3 for C. A program found on SYSTEM
+after a miss on the current drive therefore gets 3 on a starter card. An
+explicit drive prefix records that drive number. Thus `B:SHOW` from `A:WORK>`
+writes 2 even though A
 remains current.
 
-TED uses that byte when prefixing chained tool names. Loaded from A while B is
-current, it supplies `A:TAS` and `A:TED`. The source stays on B. Chapter 13
+TED uses that byte when prefixing chained tool names. Loaded from C while B is
+current, it supplies `C:TAS` and `C:TED`. The source stays on B. Chapter 13
 explains how those commands are supplied.
 
 ## Restart vectors and interrupts
@@ -396,8 +376,8 @@ Cold boot clears EXPAND 1 and prepares the following cache storage:
 | `BC00h–BC9Dh` | the cache's table: the card block each line holds and whether it has changes |
 | `BD00h–BFFFh` | free |
 
-The prompt's 96-byte command-history ring occupies resident workspace rather
-than this bank.
+The prompt's command history occupies resident workspace rather than this
+bank.
 
 Unused bank storage is not additional TPA. Tecos supplies no program
 bank-allocation interface for the free range.
@@ -412,9 +392,8 @@ A limited recovery path exists for `JP 0000h` with EXPAND 1 selected. Its
 page-zero jump enters `BF03h` in the other bank. If untouched, those unused
 bytes are zero and execute through to ROM at `C000h`. The reset entry tests
 the high byte at `0002h` and selects warm boot instead of cold boot. Warm boot
-restores EXPAND 0 and attempts queued data. Failed acknowledged lines remain
-available; continuation is dropped and a separate reporter describes pending
-state. Chapter 10 explains the file-state limits.
+restores EXPAND 0 and writes the queued blocks. Any that fail stay
+in memory and the command chain is dropped. Chapter 10 explains the file-state limits.
 
 Recovery depends on the page-zero jump and bank bytes remaining intact. It
 cannot repair overwritten cache data. Reset and BIOS function 0 take the cold
@@ -512,36 +491,28 @@ with Return. HEX also saves A while printing the high nibble before converting
 the low one. KEY ends with a jump to `0000h` because its private stack has no
 CCP return word.
 
-These PC commands assemble KEY and put it on B in a separate starter-card
-copy:
+Save the listing as `key.asm` and put it on B in a separate starter-card copy:
 
 ```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' key.asm key.com
 cp dist/starter.img con.img
-node tools/tecvol.mjs put con.img B key.com
+node tools/tecvol.mjs put con.img B key.asm --text
 ```
 
-The serial capture supplies `a`, `Z`, `^C`, Esc and Return:
+The serial capture builds KEY, then supplies `a`, `Z`, `^C`, Esc and Return:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card con.img '@start B:KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS KEY
+KEY.COM written
 
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:KEY
+B:STORE>KEY
 61 5A 03 1B 0D
 
-A:SYSTEM>
+B:STORE>
 ```
 
 CONIN returns `^C` as `03` and KEY continues. Function-10 BDOS input would

@@ -12,7 +12,7 @@ In this exercise you’ll take an assembly source file from ASM, copy
 it to STORE and give the copy a new name. At the end you’ll delete
 just the copy and check that the original is still there.
 
-Use a fresh starter 133 card. At `A:WORK>` type `cd`. A: holds WORK,
+Use a fresh starter 135 card. At `A:WORK>` type `cd`. A: holds WORK,
 B: holds STORE and C: holds SYSTEM. If you use an existing card, check
 that `TRIAL.ASM` and `TEST.ASM` are both absent from STORE before
 continuing. If either name is in use, switch to a fresh practice card.
@@ -23,7 +23,7 @@ Try `type c:startup.cmd`. Here and below the first line is the command
 you type. The final line is the prompt for your next command. These
 examples use the serial terminal.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | short -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | short -->
 ```text
 type c:startup.cmd
 VDP.SVC
@@ -42,7 +42,7 @@ commands. Workbench may have changed the display lines on your card.
 Type `cd asm`. The prompt changes to `A:ASM>`. Now look up the example
 program with `dir a:sample.asm`.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | list -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | list -->
 ```text
 dir a:sample.asm
 SAMPLE.ASM      4480
@@ -80,7 +80,7 @@ choose from several matches.
 Type `copy a:sample.asm b:trial.asm`. Check the drive and name on the
 second line. The number underneath is the size of the copy in bytes.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | copy -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | copy -->
 ```text
 copy a:sample.asm b:trial.asm
 B:TRIAL.ASM
@@ -88,29 +88,35 @@ B:TRIAL.ASM
 A:ASM>
 ```
 
-Repeat the same command. This time the destination exists. Release
-Enter and press Esc when the question appears.
+Repeat the same command. This time the destination exists. Press Esc
+when the question appears.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | cancelCopy -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | cancelCopy -->
 ```text
 copy a:sample.asm b:trial.asm
 B:TRIAL.ASM
-Enter replace
-N skip  A all
+Y then Enter replace
+N skip
 Esc cancel
+>
 Cancelled
 A:ASM>
 ```
 
-Enter replaces one file. In a batch, `N` skips the current file and
-`A` accepts this replacement and all later ones. Esc stops the batch.
-Any earlier copies remain. Use a drive alone as the destination of a
+To replace the file on a serial terminal, press Y at the first `>`.
+Tecos prints `Enter confirms` and a second `>`. Press Enter there.
+Wait for each `>` before you type, because anything sent earlier is
+discarded. On the matrix keyboard the question is `Enter replace` and
+a single Enter answers it.
+
+In a batch, `N` skips the current file and `A` accepts this replacement
+and all later ones. Esc stops the batch. Any earlier copies remain. Use a drive alone as the destination of a
 pattern, as in `copy *.asm b:`, to keep the names.
 
 Now rename just the copy. Both names need `B:` because you’re still
 on A. Type `move b:trial.asm b:test.asm`.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | rename -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | rename -->
 ```text
 move b:trial.asm b:test.asm
 B:TEST.ASM
@@ -124,27 +130,32 @@ last step fails, check both drives for a copy.
 
 Type `del b:test.asm` and press Esc at the question.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | cancelDel -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | cancelDel -->
 ```text
 del b:test.asm
 B:TEST.ASM
-Enter delete
+Y then Enter delete
 Esc cancel
+>
 0 deleted
 Cancelled
 A:ASM>
 ```
 
 Check with `dir b:test.asm`. The file is still there. Repeat
-`del b:test.asm`. Check that the question names `B:TEST.ASM`, then
-press Enter again.
+`del b:test.asm`. Check that the question names `B:TEST.ASM`. Press Y
+at the first `>` and Enter at the second. On the matrix keyboard press
+Enter alone.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | del -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | del -->
 ```text
 del b:test.asm
 B:TEST.ASM
-Enter delete
+Y then Enter delete
 Esc cancel
+>Y
+Enter confirms
+>
 1 deleted
 A:ASM>
 ```

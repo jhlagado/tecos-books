@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix E. The container format
 
-<!-- Checked against Tecos cfadebec and starter 128. Starter image SHA-256 261bb2aeeb0a30e4e470dc0c794be700465ba2956148e1111eae37c1f0697863. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Starter image SHA-256 f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534. -->
 
 The ROM must locate a volume before it can read that volume's CP/M disk.
 A Tecos card starts with a container at block 0. Its header identifies
@@ -25,7 +25,7 @@ container's start. `tecvol install` puts that start at the card's block 0.
 
 ## The header
 
-The first 128 bytes of starter 128 contain the header fields and the
+The first 128 bytes of starter 135 contain the header fields and the
 descriptors for the three drives mounted at cold boot.
 
 ```sh

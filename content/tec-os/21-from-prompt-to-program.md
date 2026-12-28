@@ -7,240 +7,168 @@ nav_group: "Inside Tecos"
 
 # 21. From prompt to program
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Running a command requires more than finding its file. Tecos must retain
-the selected drive, prepare the arguments and provide a return to
-the prompt. The console command processor, or CCP, obtains a line through the BDOS.
-It parses a name then runs a built-in or loads a file. Program execution begins at `0100h` after page zero is ready.
+Running a command requires more than finding its file. Tecos must retain the
+selected drive, prepare the arguments and provide a return to the prompt. Two
+programs share the work. `SHELL.COM` reads command lines and runs built-in
+commands. The console command processor in ROM, or CCP, loads the shell and every
+other program. Program execution begins at `0100h` after page zero is ready.
 [Appendix J](appendix-j-command-reference.md) gives the exact grammar.
 
-## The minimal CCP and the shell
+## The shell and the ROM
 
-Command input and program execution are split between the shell and ROM.
-The ROM CCP handles CD, DIR, TYPE, ERA, REN, CON, UNLOAD and CLS through
-`KEYTAB`. It can also run `.COM` and `.SVC` files, change drive and read a
-line of `STARTUP.CMD`. The
-cited revision's table also holds SAVE and USER, CP/M 2.2's commands that
-wrote memory pages to a file and selected a user area. Both have since left
-the ROM, and each name is now looked up as a program like any other. The
-starter startup file installs resident `SHELL.SVC` for additional commands.
-Its table includes COPY, DEL, SERVICES, CD, DIR, ECHO and PAUSE.
-DEL changes its command word to `ERA` before passing the piece to the ROM.
+The shell is an ordinary transient program. It occupies the program area while
+you type a command, and the program you start replaces it. No part of it stays
+resident. Whenever a program ends, the ROM loads `SHELL.COM` again from the SYSTEM
+volume. A small handoff area in the workspace, `BE4Ch–BEFFh`, tells the new copy
+what happened and what to do next. [Chapter 22](22-chains-across-warm-boot.md)
+follows that exchange.
 
-The shell extends the prompt through ROM service 16, `TN_SHELL`. Its table
-supplies one entry, `LINE`. Before ABI 5.6 it held four: `LINE`, `PAGE`, `HREC`
-and `HSTORE`. The ROM now keeps the pager and the history itself.
-`MAINLOOP` checks the hook at every prompt. With a shell installed, `SHLINE`
-calls `LINE` to print the prompt and supply a zero-ended command piece
-plus its origin. `FFh` marks startup input. The ROM executes that piece
-through the ordinary command path.
+The shell handles these words itself: CD, CLS, CON, COPY, DEL, DIR, ECHO, EXIT,
+MOVE, PAUSE, SERVICES, TYPE, UNLOAD and WELCOME. It also runs `.CMD` scripts. A
+line such as `B:` selects a drive. Anything else goes to the ROM as a program
+name.
 
-Without a shell, the ROM prints its prompt. It takes function 47 input
-first, then startup input and finally function 10 keyboard input.
-Paging is the ROM's own,
-with or without a shell: TYPE sends every byte and DIR sends row breaks
-through its pager, which the shell reaches as service 19, `TN_PAGE`. Chapter 22 explains command pieces, Chapter 23
-history and Chapter 26 startup input.
+The ROM keeps a smaller prompt for recovery. It accepts a drive or a program
+name, with `!` between them, and has no built-in commands. It appears when a
+keypad key is held through reset, when EXIT ends the shell or when the shell
+cannot be loaded.
 
 ## Entry from boot
 
-The drive must survive the program's exit. Page-zero byte `0004h` holds it
-in bits 0–3. Bits 4–7 are CP/M's user number, which the CCP keeps zero: it
-works in user area 0 only, where the cited revision carried a user number
-there. Cold boot writes zero for A. Warm boot preserves the byte and passes
-it to `CCPENT`
-in `C`.
+The drive must survive the program's exit. Page-zero byte `0004h` holds it in
+bits 0–3. Bits 4–7 are CP/M's user number, which the CCP keeps zero. Cold boot
+writes zero for A. Warm boot preserves the byte and passes it to `CCPENT` in `C`.
 
-`CCPENT` establishes its stack then validates the saved drive. A drive
-past D or with no mounted volume falls back to A. Repeating an invalid
-selection would otherwise cause `Select` and another warm boot. `BOOTDRV`
-holds the chosen drive during disk reset.
+`CCPENT` establishes its stack then validates the saved drive. A drive past C or
+with no mounted volume falls back to A. Repeating an invalid selection would
+otherwise cause `Select` and another warm boot. `BOOTDRV` holds the chosen drive
+during disk reset.
 
-The CCP restores disk state before requesting another command.
-Function 13 runs with `WRFLAG` set to retain unchanged allocation vectors.
-Warm boot has cleared the user number with the BDOS's state and the CCP
-leaves it at 0, so every prompt is in area 0. `STBOOT` handles the
-first record of `A:STARTUP.CMD` once after cold boot. Function 14 then
-attempts to reselect a saved drive other than A. Only after reset and
-selection succeed does `STARTED` print a newline. A returned failure stays
-in the bootstrap retry console rather than entering the normal prompt.
-[Chapter 20](20-a-file-through-the-bdos.md) explains vector reuse and
-[Chapter 26](26-startup-inside-the-ccp.md) explains startup.
+The CCP restores disk state before anything else runs. Function 13 runs with
+`WRFLAG` set to retain unchanged allocation vectors. Function 14 then reselects a
+saved drive other than A. If either fails, the CCP waits at `Disk reset failed`
+and `Enter retries` instead of loading a program. [Chapter
+20](20-a-file-through-the-bdos.md) explains vector reuse.
 
-A program can create the unavailable-drive case with ROM `UNMNT`.
-`CD` replaces a volume and never leaves its drive empty. If `0004h` names
-an emptied drive on warm boot, the CCP selects A instead.
+A service may ask to be removed when its program ends. `CCPRDY` checks that
+request on the newest service, then joins `STARTED`.
 
-## The prompt and its input
+## Loading the shell
 
-Before each prompt, `MAINLOOP` resets its stack and stores the drive
-from function 25 at `0004h`, with a zero user nibble.
-With the shell hook, `LINE` prints the prompt. The bare ROM instead prints
-the drive, its volume label and `>`, giving `A:SYSTEM>`.
-Ordinary program
-exit retains the drive. An unmounted current drive falls back to A
-and cold reset begins at A.
+`MAINLOOP` resets the stack, starts a new page for the pager and stores the
+current drive at `0004h`. Bit 0 of `STPOS` says whether the shell is selected.
+Cold boot sets it, and EXIT clears it.
 
-Shell input is already a command piece when the ROM receives it.
-`LINE` can supply a remaining piece, startup input, a script line or typed
-input at `CMDTXT`, with origin in `A`. `SHLINE` sets `HFLAG` during the
-call so the shell's function 10 input can use history. It also zeroes the
-buffer's last byte to bound the result. [Chapter 22](22-chains-across-warm-boot.md)
-explains source priority and [Chapter 23](23-the-history-ring.md) explains
-history storage and recall.
+With the shell selected, `shLoad` loads `SHELL.COM` from SYSTEM and enters it with
+an empty tail. `SHCNT` counts loads in a row that neither take a line nor run a
+command. After three the ROM stops, so a damaged shell cannot restart for ever.
+It then prints `Cannot run SHELL.COM` and tries `CMDR.COM`, Commander, from the
+same volume. If that also fails it prints `Repair SYSTEM from B` and the drive's
+name, and leaves its own prompt.
 
-With no shell, input has three sources in priority order. A function 47
-line flagged in `CHPOS` is echoed and taken whole. Otherwise `STLINE`
-supplies the one startup line or function 10 reads the keyboard with
-`HFLAG` set, so the history works at a bare prompt too.
-
-`STFLAG` is `FFh` for startup and zero for typed input. With the shell
-it holds the origin returned by `LINE`. Typed input uses `CMDBUF`, the
-maximum-length byte, followed by `CMDLEN` and 128 bytes at `CMDTXT`. Warm
-boot sets the maximum to 127.
-
-An empty or space-only piece returns to the prompt through `MLSKIP`.
-`MLTAKE` uppercases the zero-ended text and clears `PRGCODE`.
-Chain separators have already been removed by
-the shell. Without a shell, `!` and `&` remain ordinary characters.
-[Chapter 13](13-results-and-command-chains.md) explains the resulting
-success and chain rules.
+The recovery prompt prints the drive, its volume label and `>`, giving
+`A:WORK>`. It reads a line with function 10 and offers the command history. Text
+is folded to upper case and cut at each `!`.
 
 ## The parsed command
 
-A drive selection is handled before keyword dispatch. `MLTAKE` recognises a
-letter A to P followed by a colon and only spaces after it. It selects that
-drive with function 14 and updates `0004h` through `SAVEDRV`. A missing volume
-raises `Select` before that update so the error's warm boot restores the
-previous drive.
+A drive selection is handled before any file lookup. The shell recognises a
+letter A to P followed by a colon and only spaces after it. It selects the drive
+with function 14, stores it at `0004h` and exits, so warm boot logs the drive in.
+Naming a drive with no volume gives `No such drive`.
 
-A non-drive command enters `NOTDRIVE`. It starts an output line and saves
-the word's beginning in `CMDSTRT` through `CMDSKIP`. `CMDPARSE` fills
-`CMDFCB` and leaves its delimiter in `ARGSTRT` for the handler. Invalid
-syntax reaches `BADCMD` before any dispatch.
+The shell looks for the piece's first word in its own table. When it has no match
+it leaves the piece's address in `SHRUN`, sets the run bit in `CHPOS` and warm
+boots. `STARTED` finds that bit and calls `runPiece`.
 
-Parsing starts from a complete FCB reset. `PARSEFCB` writes a zero drive,
-eleven name/type spaces and zeros through the remaining 36-byte structure.
-A command after TYPE can therefore load from record zero. `FCBBASE` retains
-the base while `DE` advances. Returned `HL` points to the reference's
-delimiter.
+`runPiece` starts an output line and saves the word's beginning in `CMDSTRT`.
+`CMDPARSE` fills `CMDFCB` and leaves its delimiter in `ARGSTRT`. Parsing starts
+from a complete reset: a zero drive, eleven name and type spaces and zeros
+through the remaining 36 bytes.
 
-An initial letter and colon set the drive byte to 1 through 16 for A to P.
-The parser fills up to eight name bytes and three type bytes after a dot.
-`FCBEND` recognises zero, space, equals and dot. `PARSTAR` fills the remaining
-field positions with question marks and skips text to the delimiter.
-`VALIDCHR` checks the thirteen reserved characters in `BADCHARS`.
-`PARLONG` skips an overlong field and returns carry.
-Appendix J gives
-the complete exclusion list, padding rules and accepted command forms.
+An initial letter and colon set the drive byte to 1 through 16 for A to P. The
+parser fills up to eight name bytes and three type bytes after a dot. Zero, space,
+equals and dot end a field. A star fills the remaining positions with question
+marks. `VALIDCHR` checks the reserved characters. An overlong field is refused.
+Appendix J gives the complete exclusion list and accepted command forms.
 
-`UNAMBIG` checks the stored FCB through `FCBBASE`. It rejects a blank name or
-any question mark in the eleven name/type positions. TYPE, REN and program
-dispatch use that check. The shell's COPY has
-its own check, `UNAMBIG`, and reaches the ROM's parser through service 18,
-`TN_PARSE`.
+`UNAMBIG` rejects a blank name or any question mark in the eleven positions. The
+type then chooses a loader:
 
-Built-in recognition uses the original word at `CMDSTRT`. `KEYTAB` tests
-CD, DIR, TYPE, ERA, REN, CON, UNLOAD and CLS. The shell handles COPY,
-DEL and SERVICES earlier and passes DEL onward as `ERA`.
-`ISCMD` accepts a
-keyword only before space or zero. A drive prefix or type therefore selects
-a program name: `A:DIR` searches for `DIR.COM` and then `DIR.SVC`, and
-`DIR.COM` for `DIR.COM` alone, failing if they are absent. The shell also
-tries `DIR.CMD` for `A:DIR`.
+| Type | Action |
+| --- | --- |
+| None | Try `.COM`, then `.SVC`, then `.MN3`. The shell then tries `.CMD` |
+| `COM` | Load at `0100h` and run |
+| `SVC` | Install the service, or enter one already resident |
+| `MN3` | Load a MON-3 program at `4000h` under the resident MON3 service |
+| Any other | Refuse |
 
-A keyword match jumps to its handler. Otherwise the FCB must be
-unambiguous. Type SVC enters `SVCRUN` for service dispatch. A blank type
-tries COM and then SVC, and a COM file that is found but cannot load stops
-that search. An exact COM uses the application loader. Other explicit types
-reach `BADCMD` before any COM load, so `TAS.TXT` produces `TAS.TXT?`.
-The shell handles explicit CMD before ROM dispatch.
-During startup, INIT result `TN_ENODV` is a quiet success. Other install
-failures reach `BADCMD`. A service execution
-record can also request entry after installation or entry into an existing
-service without reading its file.
-[Chapter 25](25-loading-and-removing-services.md) explains installation.
+The shell opens an explicit `.CMD` name before asking the ROM. A file that is
+found but cannot load stops the search, so a damaged `.COM` never falls through to
+another type. A name with a drive or a type is always a file, so `C:DIR` looks for
+a program called DIR.
 
-`BADCMD` prints the word at `CMDSTRT` up to space or zero, then `?` and a new
-line. Built-ins can move `CMDSTRT` to an argument. CON moves it again for a
-separated width so its error may name that width. `ERRGO` sets `FF00h` before
-printing the error message. Successful handlers retain the zero set at piece
-entry. They finish at `MAINLOOP` or at `STARTED`, which adds a new line first.
+A refusal is recorded in `CHPOS` with the reason: no file of that name, a file
+that cannot run, or a missing MON3 service. The ROM also sets the return code to
+`FF00h`. The next copy of the shell reports it. A missing name gives `NAME?` and an
+unusable file gives `Cannot run` with its name. At the recovery prompt the ROM
+prints `NAME?` itself.
 
 ## Program lookup and capacity
 
-A plain program name can reach tools on drive A. The CCP first runs
-`LOADCOM` on the named or current drive. The file needs no system
-attribute.
+A plain program name can reach tools on SYSTEM. The CCP first opens the file on
+the named or current drive. Only when that file is absent, no drive was named and
+the current drive is not SYSTEM does it try SYSTEM. `openCmd` changes the FCB's
+drive byte for that second attempt. The file needs no system attribute.
 
-A found but unloadable file stops this search. `LOADCOM` returns carry
-with Z for absence and carry with NZ for load failure. Drive A is tried
-only after absence, only without an explicit drive and only when the
-current drive is not A. The CCP sets the FCB drive byte to 1 before calling
-`LOADCOM` again. The cited revision
-made each attempt through `LOADA`, which also looked in user area 0 from
-another area. That search left with USER.
+An explicit drive suppresses the second attempt. In this starter-card capture,
+plain TAS finds SYSTEM's tool and prints its usage line. `B:TAS` searches B alone:
 
-An explicit drive suppresses that drive-A fallback. In this starter-card
-capture, plain TAS finds A's tool and prints its usage line. `B:TAS`
-searches B alone:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>TAS
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS
 usage: TAS INPUT.ASM [OUTPUT.TYP]
 
-B:WORK>B:TAS
-B:TAS?
+B:STORE>B:TAS
+B:TAS not found
 
-B:WORK>
+B:STORE>
 ```
 
-Service lookup follows the same rule. `SVCGO` calls `FINDCOM`, searching
-the named or current drive and then A for a name without a drive.
+Service lookup follows the same rule.
 
-After open, loading proceeds through ordinary record reads. `LOADCOM`
-starts at `0100h`. Before every function 20 call, `READSRC` sets DMA with
-function 26. Success advances the destination 128 bytes. EOF or the page
-in `0007h` ends the loop. That byte is the high byte of the entry word
-at `0006h`.
+After open, loading proceeds through ordinary record reads. `LOADCOM` starts at
+`0100h`. Before every function 20 call, `READSRC` sets DMA with function 26.
+Success advances the destination 128 bytes. EOF or the page in `0007h` ends the
+loop. That byte is the high byte of the entry word at `0006h`.
 
-An exact fit must be distinguished from an oversized file without
-writing into resident memory. At the ceiling, `LOADLIM` reads a further
-record into workspace `LOADBUF`. EOF confirms a fit. Another record or
-error returns carry with NZ. EOF is also required below the ceiling.
-`LOADOK` stores the rounded end in `LOADTOP` for service loading then
-closes, clearing carry without testing close's result.
+An exact fit must be distinguished from an oversized file without writing into
+resident memory. At the ceiling, `LOADLIM` reads a further record into workspace
+`LOADBUF`. EOF confirms a fit. Another record or an error refuses the file.
+`LOADOK` stores the rounded end in `LOADTOP` then closes.
 
-An oversized file is therefore a found-file failure, preventing fallback
-to another drive. In default BDOS error mode, a failed card read instead
-prints `Bad Sector` and warm-boots before the loader can return.
+In default BDOS error mode, a failed card read instead prints `Bad Sector` and
+warm-boots before the loader can return.
 
-Resident services reduce this load ceiling. Without installed services,
-the starter entry at `B930h` gives ceiling `B900h`: 47,104 bytes from
-`0100h`, 48 below the TPA byte limit. Startup installs the shell at
-`B100h`, reducing prompt-time capacity to 45,056 bytes. Each installed
-service moves the entry word and load ceiling to its first page.
+Resident services reduce this load ceiling. Without installed services, the
+starter's entry at `B8D6h` gives ceiling `B800h`: 46,848 bytes from `0100h`, 214
+below the TPA byte limit. The shell takes nothing from it. Each installed service
+moves the entry word and load ceiling to its first page.
 
-The capacity fixture places FITS, BIG and ARGS on B. FITS and BIG contain
-RET followed by zeros. ARGS has the complete listing below and is assembled
-on the PC by TAS, as Chapter 27's HELLO is. FITS has 45,056 bytes and BIG
-has 45,057:
+The capacity fixture places FITS, BIG and ARGS on B. FITS and BIG contain RET
+followed by zeros. ARGS has the complete listing below and is assembled on the PC
+by TAS, as Chapter 27's HELLO is. FITS has 46,848 bytes and BIG has 46,849:
 
 ```sh
 node -e 'const b = n => { const x = Buffer.alloc(n); x[0] = 0xC9; return x; };
-require("fs").writeFileSync("build/fits.com", b(45056));
-require("fs").writeFileSync("build/big.com", b(45057));'
+require("fs").writeFileSync("build/fits.com", b(46848));
+require("fs").writeFileSync("build/big.com", b(46849));'
 node --input-type=module -e '
 import { writeFileSync } from "node:fs";
 import { assembleProgram } from "./tools/lib/assemble.mjs";
@@ -253,47 +181,38 @@ node tools/tecvol.mjs put build/ccp.img B build/fits.com
 node tools/tecvol.mjs put build/ccp.img B build/big.com
 ```
 
-TAS writes the 76-byte ARGS.COM. FITS returned to the prompt and BIG was
-rejected:
+FITS returned to the prompt and BIG was refused:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>FITS
 
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>FITS
-
-B:WORK>BIG
-BIG?
-
-B:WORK>
+B:STORE>BIG
+Cannot run
+BIG
+B:STORE>
 ```
 
 ## Page zero before entry
 
-The loaded program receives both parsed names and the original argument
-tail. `PREPPAGE` fills argument FCBs at `005Ch` and `006Ch`, ignoring
-parse errors. It copies the tail to `0081h`, places its length
-at `0080h` and appends zero. Function 26 resets DMA to `0080h`. The initial
-space belongs to the tail. Spaces before a shell separator have already
-been removed and letters are already uppercase.
+The loaded program receives both parsed names and the original argument tail.
+`PREPPAGE` fills argument FCBs at `005Ch` and `006Ch`, ignoring parse errors. It
+copies the tail to `0081h`, places its length at `0080h` and appends zero. Function
+26 resets DMA to `0080h`. The initial space belongs to the tail. Spaces before a
+separator have already been removed and letters are already upper case.
 
-These default buffers overlap. The FCBs begin sixteen bytes apart, so
-parsing the second overwrites the first's last twenty bytes. Tail storage
-at `0080h` also occupies the second FCB's final sixteen bytes. Drive and
-eleven name/type bytes remain intact in both.
-[Chapter 10](10-read-and-write-a-file.md) explains the complete FCB and
-DMA contracts.
+These default buffers overlap. The FCBs begin sixteen bytes apart, so parsing the
+second overwrites the first's last twenty bytes. Tail storage at `0080h` also
+occupies the second FCB's final sixteen bytes. Drive and eleven name and type
+bytes remain intact in both. [Chapter 10](10-read-and-write-a-file.md) explains the
+complete FCB and DMA contracts.
 
-ARGS prints those drive and name fields, then the tail between brackets.
-This complete listing is the `build/args.asm` used in the capacity-card
-recipe above:
+ARGS prints those drive and name fields, then the tail between brackets. This
+complete listing is the `build/args.asm` used in the capacity-card recipe above:
 
 ```asm
 ; ARGS: prints the two FCBs and the command tail that the CCP leaves in
@@ -346,266 +265,135 @@ PUT:    PUSH    HL
         RET
 ```
 
-The output routine preserves the registers needed to traverse those
-buffers. `PUT` saves BC and HL around function 2. `SHOWFCB` prints eleven
-name/type bytes and `TAIL` follows the length at `0080h`. The capture
-therefore exposes padded FCB names alongside spaces retained in the tail:
+The output routine preserves the registers needed to traverse those buffers.
+`PUT` saves BC and HL around function 2. `SHOWFCB` prints eleven name and type
+bytes and `TAIL` follows the length at `0080h`:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>args one.txt a:*.c
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>args one.txt a:*.c
 0 ONE     TXT
 1 ????????C
 [ ONE.TXT A:*.C]
-B:WORK>ARGS X Y ! ARGS
+B:STORE>ARGS X Y ! ARGS
 0 X
 0 Y
 [ X Y]
-B:WORK>ARGS
+B:STORE>ARGS
 0
 0
 []
-B:WORK>
+B:STORE>
 ```
 
-Drive zero in the first FCB selects the current drive. The second uses
-1 for A. `*.C` expands its name field to eight question marks. The shell
-removes the space before `!` from the `ARGS X Y` piece. With no arguments,
-both names are blank and the tail has zero length.
+Drive zero in the first FCB selects the current drive. The second uses 1 for A.
+`*.C` expands its name field to eight question marks. The shell removes the space
+before `!` from the `ARGS X Y` piece. With no arguments, both names are blank and
+the tail has zero length.
 
 ## The jump and return
 
-Before entry, the CCP also records the load drive at `0050h` from
-`CMDFCB`. Zero means a plain name found on the current drive. Explicit
-`B:ARGS` preserves FCB drive 2. A plain name found by fallback on A has
-1 because fallback changed the FCB drive byte.
+Before entry, the CCP records the load drive at `0050h` from `CMDFCB`. Zero means a
+plain name found on the current drive. Explicit `B:ARGS` gives 2. A plain name
+found on the starter's SYSTEM gives 3 because the second attempt set the drive
+byte.
 
-The initial stack supplies the return route. `CMDRUN` sets SP to
-`CSTKTOP`, pushes `0000h` and jumps to `0100h`. The configured 48-byte
-CCP stack leaves forty-six bytes below that return word, with a guard before
-command scratch. CP/M 2.2's eight levels provide sixteen bytes.
-[Chapter 15](15-state-and-memory.md) distinguishes these configured sizes
-from measured use and proven bounds.
+The initial stack supplies the return route. `CMDRUN` sets SP to `CSTKTOP`, pushes
+`0000h` and jumps to `0100h`. The 56-byte CCP stack leaves 54 bytes below that
+return word, with a guard below. CP/M 2.2's eight levels provide sixteen bytes.
+[Chapter 15](15-state-and-memory.md) gives measured use.
 
-The final jump uses HL so the same path can enter an installed service
-at its own address. `CMDRUN` first loads HL with `0100h`. Programs therefore
-start here with HL = `0100h`, DE = `0000h` and A = `FFh` for startup input
-or zero otherwise. These are implementation values. CP/M 2.2 guarantees
-no entry register.
+Programs start with HL = `0100h` and A = `FFh` for a startup line or zero
+otherwise. These are implementation values. CP/M 2.2 guarantees no entry register.
+A resident service may ask to see each program before it starts, through the launch
+vector described in [Appendix B](appendix-b-rom-services.md).
 
-A top-level RET uses the pushed address to reach warm boot at `0000h`.
-A jump there or function 0 has the same destination. Warm boot flushes the cache before re-entering
-the CCP. Failed acknowledged data stays queued while CHPOS cancels the
-shell's remaining pieces; separate notices do not restore that continuation.
-Entry through `STARTED` adds a newline. Output already ending in a newline
-therefore leaves a blank line before the prompt.
+A top-level RET uses the pushed address to reach warm boot at `0000h`. A jump there
+or function 0 has the same destination. Warm boot writes the cache, then the CCP
+loads the shell again. If a write fails the rest of the command line is dropped.
 
-## The built-in handlers
+## Built-in commands
 
-Built-ins operate through the FCB and DMA interfaces already used by
-programs. ROM CD also supplies volume selection at a bare prompt, allowing
-recovery when A holds a volume without the shell startup. It enters
-`RCMDCD` in `src/cpm/ccpdir.asm`. Queries and named selection preserve the
-current drive. Failed selection keeps the old volume and reports
-`CD FAILED` or a more specific name/conflict error.
+Built-ins use the same BDOS calls as any program. They live in `SHELL.COM`'s source
+files, under `programs` in the Tecos repository:
 
-The table locates the file and console handlers plus three shell handlers. Ordinary
-shell DIR lists files by row with byte counts. `DIR /W` delegates to the
-ROM listing described below. Appendix J gives syntax and
-[Appendix D](appendix-d-error-messages.md) gives message recovery:
-
-| Command | Routine |
+| Commands | File |
 | --- | --- |
-| DIR | `CMDDIR` |
-| TYPE | `CMDTYPE` |
-| ERA | `CMDERA` |
-| REN | `CMDREN` |
-| CON | `CMDCON` |
-| UNLOAD | `CMDUNL` |
-| COPY, the shell's | `CMDCOPY` |
-| DEL, the shell's | `CMDDEL` |
-| SERVICES, the shell's | `CMDSVC` |
+| ECHO, EXIT, PAUSE, WELCOME, line reading and splitting | `shellrun.asm` |
+| Scripts | `shellscr.asm` |
+| CD | `shellvol.asm` |
+| CON, UNLOAD | `shellcon.asm` |
+| SERVICES, TYPE and file-name parsing | `shellcmd.asm` |
+| COPY, MOVE, DEL | `shellops.asm` |
+| DIR | `shelldir.asm`, with its table in `shelltab.asm` and `/W` in `shelldw.asm` |
 
-### Directory listing and text output
+DIR reads the directory twice. The first pass builds a table of names and sizes in
+the program area. A file with several extents then appears once with its full size.
+DEL, COPY and MOVE take their list from the same table before changing anything, so
+no directory search is open while files change. CP/M requires that.
 
-The ROM DIR handler turns a blank name into eleven question marks and
-sets DMA to `LOADBUF`.
-Functions 17 and 18 return matching directory entries. DIR skips a system
-file by testing bit 7 of the second type byte. Its parsed FCB has extent
-zero so the search returns each file once.
+COPY and MOVE write to a temporary name and rename the finished file. An existing
+target is renamed first and removed last, so a failure leaves one complete file.
+DEL and a replacement ask before they start. [Appendix
+J](appendix-j-command-reference.md) gives the questions and their keys.
 
-`DIRNCOL` is the console width `VWID` divided by 13, with a minimum of one.
-A zero width uses 80 for serial output. DIR prints each name and type,
-padding to twelve characters except at a row's end, with a separating
-space before the next entry. The layout differs from Digital Research's
-DIR. The footer calls function 46 for the listed drive and divides its
-three-byte free-record count by eight to print KiB. The default drive stays
-unchanged. With no file listed it prints `0 files` and the free space.
+TYPE and DIR print through the ROM's pager, service 19. On serial it stops at
+`[more]` after 23 rows. On a display it uses every row and marks the wait in the
+bottom-right cell. `^C` there stops the listing and drops the rest of the line. Esc
+or Q stops only the listing. Any other key continues.
 
-Paging belongs to the ROM, in `src/cpm/ccpterm.asm`. TYPE sends its bytes
-and DIR its row breaks to `pgPut`, and both stop on carry, with or without a
-shell. `pgPut` takes the dimensions
-from `VWID` and `VHGT` or uses serial's 24 rows and 80 columns, reserving a
-row for `[more]`. Each prompt starts a new page.
+CON writes the console field of IOBYTE and reports the display the BIOS then
+selected. `CON VDP` and `CON GLCD` load the driver from SYSTEM if it is absent. A
+width after VDP goes to the driver's own width routine, found through its registry
+record. This capture shows accepted and refused forms:
 
-`pgPut` resets the column at carriage return, retreats at backspace and
-advances tabs to multiples of eight. LF or a printable character beyond
-the final column counts a newline. At a
-pause, function 6 reads without echo. `UnMore` erases `[more]` with CR,
-six spaces and CR. The key mask maps `#` to `^C` and `;` to Esc. `^C`
-and `#` drop the remaining line by setting `CHPOS` bit 1. Esc, `Q`, `q` and `;` stop only the
-listing. Other keys continue. Chapter 22
-explains why stopping output and cancelling a chain differ.
-
-TYPE opens its file and reads 128-byte records into `LOADBUF`. It prints
-through the pager until `1Ah`, the first Ctrl-Z, or the file's end. It then
-closes the file. No name or a missing file produces `NO FILE`.
-
-### Erase and rename
-
-ERA tests all eleven stored name/type bytes for question marks before
-printing `ALL (Y/N)?`. Function 1 reads the first echoed answer byte.
-Return alone cancels deletion. Otherwise ERA drains the answer to Return
-and deletes only for an initial Y or y. Other patterns delete without that
-question. Function 19 performs the deletion and no match gives `NO FILE`.
-
-REN parses NEW into `RENFCB` and OLD into `CMDFCB`. The names share a drive
-from either reference and different explicit drives are rejected. Function
-17 checks the new name first. A match gives `FILE EXISTS` before mutation.
-Otherwise REN copies twelve bytes from `RENFCB` to `CMDFCB+16`, placing
-the new name at offset 17 for function 23. An absent old name gives
-`NO FILE`.
-
-### Selection and consoles
-
-CON uses its device-name table to set the IOBYTE console
-field through `CONFLD`. PICO aliases CRT and GLCD aliases UC1. Selecting
-UC1 calls `GLCLD` to load `GLCD.SVC` from A if required. A failed load puts
-the field back to the active mode.
-
-CON's report prints `CON:` and the mode read from `CONMOD` after the BIOS has
-acted on the field. A missing display or keyboard can force TTY while a failed
-GLCD load restores the previous mode. Output uses the selected console and BAT
-discards it. [Chapter 17](17-console-paths.md) explains the BIOS transition.
-
-A width after CRT or PICO is parsed as two decimal digits. CON finds the PICO
-version-3 record with `TN_FIND` and calls its `PICOWID` entry for 80, 40 or 32
-columns. A joined name and width, a width after another device, an unsupported
-width or a missing PICO interface is an error. In startup the missing-interface
-path passes quietly. A separated width becomes the error word while a joined
-form names the whole token. This PICO capture
-shows both:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico 'CON PICO 40' 'CON CRT80' 'CON PICO 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>CON VDP 40
+CON: VDP
+A:WORK>CON VDP80
+CON display [width]
 
-A:SYSTEM>SHELL.SVC
+A:WORK>CON VDP 50
+CON display [width]
 
-A:SYSTEM>GLCD.SVC
+A:WORK>CON TTY 80
+CON display [width]
 
-A:SYSTEM>CON PICO 40
-CON: CRT:
-A:SYSTEM>CON CRT80
-CRT80?
-
-A:SYSTEM>CON PICO 50
-50?
-
-A:SYSTEM>CON TTY 80
-80?
-
-A:SYSTEM>CON CRT: 32
-CON: CRT:
-A:SYSTEM>
+A:WORK>CON CRT: 32
+CON: VDP
+A:WORK>
 ```
 
-`PICOWID` also rejects a change while the display is claimed. An accepted
-width change clears the screen at the next console call. Its state in
-`PIBLK` survives warm boot. Reset initialises the PICO console to 40 columns
-when the display probe succeeds and the Matrix switch is enabled. Otherwise
-serial remains selected. Bare `CON CRT` and `CON PICO` retain the chosen
-width and any active claim.
-
-### Copies and resident services
-
-COPY is the shell's. It parses the source into the default FCB at `005Ch`
-and the destination into its own `CFCB`, substituting the current drive for
-zero. A destination with a blank name takes the source's eleven name/type
-bytes. After checking both for ambiguity, COPY compares all twelve bytes for
-a self-copy and rejects extra operands before opening either file.
-
-The copy uses DMA at `0080h`. COPY, DIR and SERVICES are not resident:
-the shell reads them from the back of its own file into the TPA at `2300h`
-when one of them runs. COPY opens the
-source, erases and makes the destination and transfers records through
-functions 20 and 21. `CCOUNT` accumulates the transferred record total for `PUTHEX` to print
-in hexadecimal. A write error closes the partial destination before
-`WRITE ERROR`. Retention of the written records depends on that close
-succeeding. The error path ignores its result.
-
-Service inspection and removal use the same owner order. SERVICES walks
-upwards from the lowest owner's page, passed by the ROM in `B` to `LINE`.
-It prints each name and decimal page count. An owner's size ends at the
-next owner's page or the stub for the final owner.
-ROM UNLOAD calls `SVCUNL` on the lowest owner, the newest service. Removal
-disallowed by flags or carry from REMOVE stops the operation. It cannot skip
-to an older service.
-Chapter 25 explains the registry checks.
+UNLOAD removes the newest service through the ROM. A service that refuses gives
+`Cannot unload`. SERVICES walks upwards from the lowest resident page and prints
+each name and page count. [Chapter 25](25-loading-and-removing-services.md) explains
+the registry checks.
 
 ## Code and working storage
 
-The CCP uses the same CP/M interface as programs: function 10 for line
-input, 15 for file open and 9 for strings through `0005h`. Its code remains
-in ROM while loaded programs occupy the transient program area, or TPA.
-The implementation is assembled from six files:
+The CCP uses the same CP/M interface as programs. Its code stays in ROM:
 
 | File | Work |
 | --- | --- |
-|  | Boot entry, prompt, command dispatch and program loading |
-|  | DIR, TYPE and their output through the shell's pager |
-|  | ERA, REN, a name check and the shared BDOS call helper |
-|  | Other built-ins, file-name parsing, page-zero preparation and startup |
-|  | Basic directory selection, queries and listing for bare-prompt recovery |
-|  | The pager for TYPE and DIR, and the prompt's history |
+| `ccp.asm` | Boot entry, shell loading, recovery prompt and file lookup |
+| `ccpload.asm` | Reading a program into the TPA with its size check |
+| `ccpdir.asm` | The volume labels shown in the prompt |
+| `ccpcmd.asm` | File-name parsing and page-zero preparation |
+| `ccpterm.asm` | The pager |
 
-ROM data holds the messages and eight-record `KEYTAB`. Each record
-contains a zero-ended keyword followed by a handler address. A final zero
-ends the table. In the historical `57a8c38` ROM
-account the CCP occupies 2,491 bytes from `CCPBAS` at `DBB8h` through
-`E572h`, immediately before the BDOS. These sizes and addresses do not
-reprice or locate the later bootstrap implementation.
+On starter 135's ROM these occupy `DA56h–E007h`, 1,458 bytes, immediately below the
+BDOS.
 
-The corresponding RAM state spans `CCPRAM` at `BC49h` through `BE6Ch`.
-`CMDFCB` and `RENFCB` contain parsed references, followed by the command
-buffer, the drives' labels for the prompt, the pager's place and the
-prompt's history. `CCPCLR` at `BDA5h` marks the warm-cleared portion.
-`CPMINIT` clears from there through BDOS state,
-preserving the command buffer and history below it. This is
-the retained-line boundary in [Chapter 22](22-chains-across-warm-boot.md).
-[Appendix C](appendix-c-memory-map.md) gives the locations for lookup.
-
-A shared helper reduces repeated BDOS call setup. After `CALL DOSSEQ`,
-an inline byte encodes twice the function number plus an FCB selection bit.
-Clear bit 0 selects `CMDFCB` and set bit 0 selects `RENFCB`. `DOSSEQ` advances
-the stacked return address past this byte, decodes `C` and `DE` then jumps
-to the BDOS. Return resumes after the byte.
-Thirteen CCP calls use this encoding, including DIR searches 17/18, TYPE
-reads 20 and ERA deletion 19.
-
-Other direct state connects the CCP to surrounding services. It reads
-console mode and geometry, the loader result and the program ceiling at
-`0007h`. `SHOWN` is the shell table or zero. `HFLAG` marks history input,
-`WRFLAG` the flagged disk reset and `STFLAG` line origin. `CHPOS` records
-function 47 and dropped-line state. `PRGCODE` stores the previous result.
+Their RAM state spans `BC4Bh–BDBDh`. `CMDFCB` comes first, then the drives' labels
+for the prompt and the command history. `CPMINIT` clears from `CCPCLR` at `BCF3h`
+through the BDOS state. The command line, the open script and the shell's position
+lie above that span and survive. [Appendix C](appendix-c-memory-map.md) gives the
+locations for lookup.

@@ -7,7 +7,7 @@ nav_group: "Writing programs"
 
 # 10. Read and write a file
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 SHOW will print the text file named on its command line. To read it the
 program needs a file name, a position within the file and memory for the
@@ -17,15 +17,15 @@ two pieces of storage.
 
 ## The name from your command line
 
-In `SHOW HELLO.ASM`, SHOW is the program and HELLO.ASM is its argument. The
+In `SHOW HELLO.TXT`, SHOW is the program and HELLO.TXT is its argument. The
 CCP prepares that argument before starting SHOW at `0100h`. Its argument
 storage is in *page zero*, the first 256 bytes at `0000h–00FFh`. This is below
 the program and includes the BDOS jump at `0005h` used in Chapter 9.
 
 The text after the program name is the *command tail*. Its length is at
 `0080h` and its characters begin at `0081h`, including the leading space. The
-CCP capitalises letters before program entry. Thus `SHOW b:hello.asm x`
-supplies length 14 and text ` B:HELLO.ASM X`, followed by a zero.
+CCP capitalises letters before program entry. Thus `SHOW b:hello.txt x`
+supplies length 14 and text ` B:HELLO.TXT X`, followed by a zero.
 
 The BDOS needs a drive, name and type in separate fields. For the first
 argument the CCP has already separated them into a *file control block*, or
@@ -39,7 +39,7 @@ drive byte is 2 for B. Its eleven name and type bytes have this layout in
 memory:
 
 ```text
-HELLO   ASM
+HELLO   TXT
 ```
 
 No full stop separates those fields. The file belongs to the current user
@@ -195,61 +195,40 @@ that return-code convention.
 
 ### The card and output
 
-The PC assembly recipes here and in Chapter 11 require a prepared TAS host
-and matching distribution files. [Chapter 27's tool
-preparation](27-build-the-rom-and-media.md#prepared-tools-and-selected-assembler)
-describes the host setup and [its media
-preparation](27-build-the-rom-and-media.md#matching-the-rom-and-media) supplies
-`dist/`. The [HELLO
-setup](27-build-the-rom-and-media.md#hello-through-ted-and-tas) creates
-`work.img` and provides `hello.asm` for this recipe.
-
-TAS produces a 72-byte SHOW program. The commands below assemble it from the
-repository root and add SHOW and HELLO.ASM to that card copy. Here `hello.asm`
-is the HELLO source, not the banner exercise:
+You can type SHOW into TED on B: and build it there. To follow the recorded
+run, save the listing as `show.asm` in the Tecos repository and put it on a
+copy of the starter card:
 
 ```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' show.asm show.com
-node tools/tecvol.mjs put work.img B show.com
-node tools/tecvol.mjs put work.img B hello.asm --text
+cp dist/starter.img show.img
+printf 'First line.\nSecond line.\n' > hello.txt
+node tools/tecvol.mjs put show.img B show.asm --text
+node tools/tecvol.mjs put show.img B hello.txt --text
 ```
 
-The capture runs SHOW once with that source file and once with a missing name:
+TAS on the card produces a 72-byte program. The run builds SHOW, prints the
+text file and then asks for a missing name:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img B: 'SHOW HELLO.ASM' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS SHOW
+SHOW.COM written
 
-A:SYSTEM>SHELL.SVC
+B:STORE>SHOW HELLO.TXT
+First line.
+Second line.
 
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>SHOW HELLO.ASM
-; HELLO: print a line and return to the CCP.
-BDOS    EQU     $0005
-
-        ORG     $0100
-        LD      DE,MESSAGE      ; the string, ended by $
-        LD      C,9             ; BDOS function 9: print a string
-        CALL    BDOS
-        RET                     ; back to Tecos
-MESSAGE:DB      "Hello from the TEC-1G",13,10,"$"
-
-B:WORK>SHOW NOSUCH.TXT
+B:STORE>SHOW NOSUCH.TXT
 No such file
 
-B:WORK>
+B:STORE>
 ```
 
-The first run prints the HELLO source and the second prints SHOW's error text.
+The first run prints the file and the second prints SHOW's error text.
 After either program exit the command processor emits the blank line before
 its next prompt.
 
@@ -304,11 +283,11 @@ directory performs this ordering. An unmodified FCB may close without a
 directory write. Function 48 supplies an explicit flush after closing. Chapter
 19 explains the cache ordering and failures.
 
-Other drives still share one pending block, while the logged drive may
-hold several dirty lines. Ordinary outer calls also attempt eligible work
-before their own operation. The next same-block write can commit a prior update;
-there is no cross-call batching guarantee. Required input tries to drain pending
-data subject to refusal, so Write pending can remain at a prompt.
+Tecos holds changed blocks for the current drive and writes them during later
+system calls and while it waits at the prompt. Another drive's block waits
+only until the next transfer needs its place. A program can't rely on either
+delay. After `Write pending`, some data is still in memory even though the
+prompt has returned.
 
 A write result of 1 or 2 can follow earlier successful records. Close that
 partial file and check the close result before reporting progress. A failed
@@ -330,10 +309,9 @@ Function 30 sets file attributes through bits in the FCB's name/type fields. A
 program can use it to set the system attribute described with DIR. Check its
 result as with other file calls. Appendix A defines the attribute bits.
 
-An ordinary exit attempts queued writes before another program loads.
-Failed acknowledged lines stay queued, but continuation is cancelled. Notices
-separately distinguish Write pending, a reported queue's successful Cache clear
-and an otherwise unreported error with no dirty retry. Explicit function 48
-retains its own failure result. Rejected metadata is dropped and never replayed;
-clearing data cannot finish its unclosed FCB or rejected directory update.
-Cold reset discards pending data.
+An ordinary exit writes the queued blocks before another program loads. If a
+write fails, the block stays queued for another attempt, Tecos prints
+`Write pending` and the rest of the command chain is dropped. `Cache clear`
+follows once the queue has reached the card. Neither notice says that a file
+was closed. A directory update that failed is not retried, so check the
+result of close and of function 48. Cold reset discards queued data.

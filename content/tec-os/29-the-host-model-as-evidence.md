@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 29. The host model as evidence
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A result needs an observation that can establish its claim. Console
 bytes can demonstrate printed output but cannot by themselves establish
@@ -38,7 +38,7 @@ implicit in a transcript:
 | --- | --- |
 | `sdImage` | A mutable array of card bytes or no card |
 | `highCapacity` | Block addressing when true, standard-card byte addressing when false |
-| `tms`, `matrix` | A PICO9918 and an enabled matrix keyboard |
+| `tms`, `matrix` | A VDP and an enabled matrix keyboard |
 | `glcd` | False makes graphics-LCD reads return FFh, as an absent controller whose busy flag never clears |
 | `rtc`, `clock` | Presence of the DS1302 and an optional starting time |
 | `ramFill` | The initial RAM byte |
@@ -47,7 +47,7 @@ implicit in a transcript:
 | `onSdWrite` | A callback for card writes |
 
 The runtime implements CPU, latch decoding, overlay, expansion banks,
-keypad, serial timing, LCDs and PICO. Machine selects RAM at `0000h–BFFFh`,
+keypad, serial timing, LCDs and VDP. Machine selects RAM at `0000h–BFFFh`,
 ROM at `C000h–FFFFh` and entry zero, then loads the 16 KiB ROM. Optional
 `ram96` uses a separate MAIN/EXPAND mapping. A result must identify its
 mapping to make that assumption reproducible.
@@ -71,8 +71,8 @@ Tecos's SD range tests assert separate limits.
 In byte-addressed mode the ROM rejects volumes beyond its last addressable
 block, `7FFFFFh`. Access beyond the model image returns the card's parameter
 error in R1 and the ROM reports SD error 5 without transferring data.
-High-capacity mode uses block numbers directly. These are source assertions,
-not newly passing tests or measurements of a real card's capacity.
+High-capacity mode uses block numbers directly. These tests do not measure a
+real card's capacity.
 [Chapter 18](18-card-blocks-and-volumes.md) follows the ROM checks.
 
 Clock-dependent tests need a separate time assumption. Machine attaches
@@ -96,59 +96,47 @@ adds its cycles. Those samples form `output`. Emulated serial-line
 decoding forms `serial`. Hooks before BCONOUT and drawing that bypasses
 it are outside the console-byte record.
 
-The distinction is visible when output switches to GLCD. These captures
-use matrix input and graphics LCD without PICO9918. Console bytes include
-boot and later CON output after GLCD selection:
+The distinction is visible on a board with a GLCD and no VDP. The matrix
+keyboard is on, so the ROM starts on the character LCD. `GLCD.SVC` in the startup
+file then moves the console to the graphics display. Console bytes include
+output for both. The greeting clears the screen, so this transcript starts
+there:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON
-CON: UC1:
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+45824 bytes free  CD
+A:WORK>CON
+CON: GLCD
+A:WORK>
 ```
 
-Serial bytes stop at the console switch, before the later command:
+The serial port receives none of it, because neither display is the serial
+console:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
 ```
 
-The decoded GLCD screen instead contains only the later command. Driver
-startup cleared the earlier display contents:
+The decoded GLCD screen shows what the reader of the display sees:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
-
-A:SYSTEM>CON
-CON: UC1:
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+45824 bytes free  CD
+A:WORK>CON
+CON: GLCD
+A:WORK>
 ```
 
-A decoded PICO screen is a character observation. `screen` reads the
-name table using display-register layout unless width or base is supplied.
+A decoded VDP screen is a character observation. `screen` reads the
+name table using the display registers' layout for 80, 40 or 32 columns.
 Masking bit 7 presents reversed cells as plain characters. `cell` returns
 the raw name-table byte. Neither establishes glyph pixels or reverse-video
-appearance by itself.
-
-Capture supplies PICO console width from PIWID, allowing 40- and
-32-column decoding instead of the 80-column fallback.
-Changing this decoder parameter alone
-cannot demonstrate execution with another width or font.
+appearance by itself. `lcdScreen` reads the character LCD's four rows and
+`lcdCursor` the position and form of its cursor.
 
 GLCD text decoding has a different dependency. `glcdScreen` compares
 six-by-eight pixel cells with supplied `Machine.font`, accepting inverted
@@ -167,14 +155,12 @@ Such a report establishes an attempted
 write, not a changed ROM byte.
 
 Ordinary tests assert no violations and the
-diagnostic test makes the same assertion. The historical `57a8c38` source inventory contained these checks in
-33 top-level files outside diagnostics. This inventory counts source locations rather than successful
-runs or coverage of unexecuted paths.
+diagnostic test makes the same assertion. It covers only the paths a test
+actually runs.
 
 A second watch covers EXPAND 1 after cold boot's clear. Writes to
 `8000h–BCFFh` are permitted for the cache's recognised writers. Writes to
-the free pages `BD00h–BFFFh` are reported. On an older ROM whose history
-ring, `HRING`, is at `BD00h`, the watch starts at `BE00h` instead. The model locates
+the free pages `BD00h–BFFFh` are reported. The model locates
 the clear's end from MEMINIT's first LDIR. Symbols identify permitted
 writers: SD block loops, cold-boot cache initialisation and MVCOPY called
 from the cache.
@@ -201,9 +187,9 @@ A matched output pattern is a stopping condition. Other required state
 changes still need their own observation.
 
 Prompt recognition combines state with text. `waitingForInput` locates
-named polling ranges and `ready` also checks startup completion and CCP
-line input. Capture uses that state plus a prompt suffix, treating
-`[more]` and retry prompts separately. Prompt-like program output can confuse a
+named polling ranges and `ready` also checks startup completion and line input
+by the CCP or `SHELL.COM`. Capture uses that state plus a prompt suffix,
+treating full screens and retry prompts separately. Prompt-like program output can confuse a
 suffix-only wait. Persisted results or specific state must distinguish
 completion from similar-looking output.
 
@@ -230,8 +216,7 @@ registers, CPU registers or pending input.
 ## A complete pagination fixture
 
 A complete pagination fixture connects these observations to an operation.
-Its ten-line file is longer than starter STARTUP.CMD and uses a separate
-image. Chapter 4's prepared SAMPLE route needs no such fixture. This
+Its ten-line file fills more than one GLCD screen. This
 preparation requires Chapter 6 host setup and prepared media:
 
 ```sh
@@ -240,10 +225,10 @@ cp dist/starter.img long.img
 node tools/tecvol.mjs put long.img A lines.txt --text
 ```
 
-GLCD has eight rows of 21 characters. Reserving the last for `[more]`
-gives seven output rows before the first pause:
+GLCD has eight rows of 21 characters. A listing uses all eight and then
+waits with a block in the last cell:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
 ```text
 The graphics LCD has
 8 rows of 21 characte
@@ -252,32 +237,31 @@ A line wider than tha
 t goes on in the next
  row.
 Three
-[more]
+Four
 ```
 
-Each initial file line wraps across three rows. Counting starts at the
-listing's first row, so the command has scrolled away before the pause.
-The next capture sends x to erase `[more]` and continue:
+Each of the first two file lines wraps across three rows. Counting starts at
+the listing's first row, so the command has scrolled away before the pause.
+The next capture sends x to continue:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
 ```text
-Four
 Five
 Six
 Seven
 Eight
 Nine
 Ten
-[more]
+
+A:WORK>
 ```
 
 At the pause, Ctrl-C, Esc or case-insensitive Q stops output. Ctrl-C
 also cancels later command pieces. Esc and Q preserve them, following
-Chapter 13. Pager cleanup erases `[more]` before returning. Here q stops
-at the first pause, leaving remaining file text unprinted and a prompt
-below the erased row:
+Chapter 13. Here q stops at the first pause, leaving the remaining file text
+unprinted:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
 ```text
 8 rows of 21 characte
 rs.
@@ -285,28 +269,22 @@ A line wider than tha
 t goes on in the next
  row.
 Three
-
-A:SYSTEM>
+Four
+A:WORK>
 ```
 
-The CCP's pager in ROM source defines the dimensions and stop paths.
-These
-screens establish the model result rather than a physical GLCD display.
+The ROM's pager defines the dimensions and stop paths. A serial console shows
+`[more]` at each pause instead of the block.
 
 ## Fixtures, assertions and pinned inputs
 
-Test source describes checks that still require an actual run. The
-package command selects top-level `test/*.test.mjs` with Node test
-concurrency one. The historical `57a8c38` Git-tree inventory contains 67 files
-from arith.test.mjs through write.test.mjs. This counts files, not cases,
-executed files or passing assertions.
+The package command runs every top-level `test/*.test.mjs` file with Node, three
+at a time. A test file describes checks that still require an actual run.
 
 `romFor` reads `build/tecos/tecos.rom` and its D8 map. `boot` prepares the
 card for the requested display and waits for the first prompt with the fixed
-test clock. `withDisplay` preserves an existing STARTUP.CMD. With matrix
-input and no PICO it can add GLCD.SVC and startup. With PICO and matrix
-input, a width other than the raw cold 40 can add a CON PICO line when
-startup is absent. The helper's default width argument remains 80.
+test clock. `withDisplay` adds the display driver and a STARTUP.CMD line for it
+and keeps a STARTUP.CMD that already names one.
 
 Program fixtures also depend on their assembly inputs. `program` runs
 TAS through `assembleProgram` for `test/programs/NAME.asm`, where `NAME` is
@@ -327,21 +305,16 @@ references above DSM and writes/erase enforce attributes unless forced.
 Privileged
 setup therefore cannot establish a protected operation through the ROM.
 
-TED.COM and TAS.COM are external inputs. `test/inputs.json` records their
-repository, full commit, path, byte count and SHA-256. Selection uses an
-explicit environment override, then `.inputs/`, then the legacy sibling
-path. A selected entry remains authoritative even if broken or stale.
-`npm run inputs` prepares missing pinned files
-as described in Chapter 27. A missing test input is skipped unless STRICT=1
-makes it fail. A hash mismatch is a failure, not a reason to try another
-candidate.
+The TAS that assembles the ROM is the only external input. `test/inputs.json`
+records its repository, full commit, path, byte count and SHA-256. Selection
+uses an explicit environment override, then `.inputs/`, then a sibling path. A
+selected file remains authoritative even if broken or stale. `npm run inputs`
+prepares the missing file as described in Chapter 27. A hash mismatch is a
+failure and not a reason to try another candidate.
 
 Browser execution requires another run surface. Repository tests do not
-drive a browser. Those tests moved to Tecos Viewer. Playwright remains
-pinned at 1.62.1 for Chromium against the local `npm start` page. README
-setup uses `npx playwright install chromium`. Dependency tests inspect
-declared and locked versions plus that instruction. Those declarations identify
-neither the installed browser nor its execution outcome.
+drive a browser. The public [Workbench](https://workbench.tec-os.org/) has its
+own browser tests in its own repository.
 
 ## The browser as another caller
 
@@ -349,14 +322,12 @@ The browser is another caller of the shared implementation. After ROM
 and media preparation, `npm run web` builds `web/dist` using esbuild.
 It bundles Machine and container/file libraries into app.js and aliases
 fs to a stub. After clearing old output, it copies the page, style, ROM,
-symbols, recipe and distribution files. The declared recovery-baseline starter recipe contains
-thirteen files, including SHELL.SVC and DEMO.ASM; this is the historical
-recipe account, not a fresh inventory of later media. `TAS DEMO`
-builds DEMO.COM from programs/DEMO.ASM on the card.
+symbols, recipe and distribution files. The page builds its card from the same
+recipe as `starter.img`.
 
 Each animation frame targets 4 MHz for the elapsed wall time, capped at 100 ms.
 Every 1,024 instructions it checks a 30 ms execution budget and can stop the
-frame early. Rendering reads the runtime's display state and shows the PICO
+frame early. Rendering reads the runtime's display state and shows the VDP
 screen, digits, LEDs, LCD, GLCD, latch, window bank and Caps state. A
 once-per-second display reports achieved MHz, not an unconditional 4 MHz
 execution rate. The page supplies no fixed clock so
@@ -375,13 +346,10 @@ retains dirty state and displays an unsaved notice. Even a successfully
 stored image excludes bytes still held in the ROM cache.
 
 Power-on prepares a staged copy of STARTUP.CMD for the selected display and
-width, publishing the change only after successful preparation. GLCD uses
-GLCD.SVC. Every selected PICO width gets an explicit CON PICO line,
-including 80. The page's fallback preference remains 80 columns, distinct
-from the ROM's raw cold width of 40. Other display pieces are removed under
-the rewrite rules in [Appendix I](appendix-i-web-page.md).
-This source account does not
-establish a browser run.
+width, publishing the change only after successful preparation. A VDP gets a
+`CON VDP` line with its width and a GLCD gets `CON GLCD`. The LCD needs no line.
+[Appendix I](appendix-i-web-page.md) gives the rules. This describes the
+source and does not establish a browser run.
 
 Import stages every selected file on a card copy. It waits for an older
 save, attempts persistence then copies staged bytes into the running

@@ -7,14 +7,16 @@ nav_group: "Inside Tecos"
 
 # 25. Loading and removing services
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A resident service must remain callable after another program loads.
-The loader therefore takes its code out of the transient program area
-and lowers the program ceiling. The file first loads at `0100h`, like a
-COM program. Its header and image then move to whole reserved pages, INIT
-runs and validated records become public. Removal must restore the old
-owner and registry state before those pages become program memory again.
+The loader therefore keeps its code out of the transient program area
+and lowers the program ceiling. It reads the file's header first, chooses
+whole reserved pages and reads the image straight into them. INIT then runs
+and validated records become public. Nothing passes through the program area,
+so a program can load a service while its own code stays in memory. Removal must
+restore the old owner and registry state before those pages become program
+memory again.
 [Chapter 14](14-write-a-resident-service.md) explains service authoring and
 [Appendix H](appendix-h-service-file-format.md) gives the file format.
 
@@ -40,22 +42,22 @@ Programs must read the full word rather than assume a page boundary.
 
 The first service is allocated below the stub's page. This also removes
 the gap between that page boundary and the stub from the TPA. On
-the starter card, vectors begin at `B933h` and the stub at `B930h`. A first
-one-page service such as Chapter 14's COUNT costs 304 bytes: 256 for the page
-and 48 for the alignment gap. Later services cost whole pages without another
+the starter card, vectors begin at `B8D9h` and the stub at `B8D6h`. A first
+one-page service such as Chapter 14's COUNT costs 470 bytes: 256 for the page
+and 214 for the alignment gap. Later services cost whole pages without another
 alignment gap. With `GLCD.SVC` as the first service and a possible second
 one, the layout is:
 
 | Addresses | What is there |
 | --- | --- |
-| `B933h` up | The allocation vectors, then the resident workspace |
-| `B930h–B932h` | The stub, `JP BENTRY`, the top with no service in |
-| `B900h–B92Fh` | 48 bytes no service can use |
-| `B500h–B8FFh` | `GLCD.SVC`, four pages. `B500h` holds `JP BENTRY` |
-| `B400h–B4FFh` | A second service of one page. `B400h` would hold `JP BENTRY` |
+| `B8D9h` up | The allocation vectors, then the resident workspace |
+| `B8D6h–B8D8h` | The stub, `JP BENTRY`, the top with no service in |
+| `B800h–B8D5h` | 214 bytes no service can use |
+| `B400h–B7FFh` | `GLCD.SVC`, four pages. `B400h` holds `JP BENTRY` |
+| `B300h–B3FFh` | A second service of one page. `B300h` would hold `JP BENTRY` |
 | `0100h` up | The TPA, its top at the word in `0006h` |
 
-Moving the file also changes the header's role. Its 25 bytes first
+Installation also changes the header's role. Its 25 bytes first
 describe the file and later retain removal state. Completed metadata is
 replaced with the previous list heads and direct BDOS entry:
 
@@ -113,121 +115,125 @@ The two writers fill different header fields, as Appendix H specifies.
 
 ## Installation before commit
 
-Installation begins through the ordinary program reader. Type SVC reaches
-`SVCRUN` and, when no installed service is to be entered, `SVCGO`. That
-calls `FINDCOM`, which reads the file with `LOADCOM` into `DF`, `0100h`,
-from the named or current drive and then from A for a name without a
-drive, then `SVCLOAD`.
-`LOADTOP` records the exclusive end of loaded records rather than the
-file's independent byte length. [Chapter 21](21-from-prompt-to-program.md#program-lookup-and-capacity)
-explains the reader and capacity check.
+Typing `COUNT.SVC` reaches `SVCRUN`, which looks for an installed service to
+enter. When there is none, `SVCGO` installs the file. `svcFind` opens it on the
+named or current drive and then on the SYSTEM volume for a name without a drive. It
+reads the first 128-byte record into `LOADBUF`, a record buffer in the
+resident workspace. The header is always in that record.
+
+The loader reads the rest of the file in order, one record at a time. Whole
+image records go directly to the reserved pages. The last image bytes, the
+dependencies and the relocation list pass through `LOADBUF`. No part of the
+file is read twice. The pages below `PZTOP` are still program memory while this
+goes on. A refused file can therefore change free memory but no installed
+service. [Chapter 21](21-from-prompt-to-program.md#program-lookup-and-capacity)
+explains the search order.
 
 Failures carry two kinds of information. Carry marks failure, `SVCRC`
 classifies the loader outcome and `SVCRA` stores INIT status when INIT
-caused it. Normally the CCP prints the command with `?`. Quiet startup
+caused it. Normally the CCP prints `Cannot run` and the command. Quiet startup
 requires both the absent-device INIT status and the matching loader
 outcome. [Chapter 26](26-startup-inside-the-ccp.md)
 explains that exception.
 
 The seven stages below separate tentative work from a committed
-reservation. Before moving resident bytes, the loader's own changes are limited to the
-loaded file and scratch. The move lowers `0006h` temporarily while
-`PZTOP` retains the old ceiling. Writing `PZTOP` is the final reservation
-commit.
+reservation. INIT runs with `0006h` lowered while `PZTOP` retains the old
+ceiling. Writing `PZTOP` is the final reservation commit.
 
 ### 1. File and page validation
 
-`SVCLOAD` clears `SVCRC` and rejects a nested load while `SVCBSY` is set.
-It checks the leading D and `SVCFMT`, currently 4. `SVCEXT` checks the
-header-plus-image size against `LOADTOP`. `SVCIN` requires both INIT and
-REMOVE offsets to lie from byte 25 through the last image byte.
+`SVCGO` first rejects a load from inside INIT or REMOVE, while `SVCBSY` is set.
+`svcCore` checks the leading D and `SVCFMT`, currently 4. `SVCIN` requires both
+INIT and REMOVE offsets to lie from byte 25 through the last image byte.
 
 The loader adds the requested extra memory to the header/image size,
 subtracts one and takes the high byte as the page count minus one. It
 subtracts that count from the page below `PZTOP`. Overflow, borrow or a
-base below `SVCFLOOR`, `7A00h`, rejects the load. The resulting page is stored in
-`SLDL` as the relocation delta. With no other service, COUNT's 100 bytes below `B930h`
-select page `B8h`.
+base below `SVCFLOOR`, `7A00h`, rejects the load. So does a base below
+`SlLimit`, the end of the memory a calling program has protected. The resulting
+page is stored in `SLDL` as the relocation delta. With no other service, COUNT's
+100 bytes below `B8D6h` select page `B7h`.
+
+The image is then read into those pages. A file that ends too soon is
+rejected. If the image starts with an execution record, its entry offset must
+also lie inside the image.
 
 ### 2. Dependencies
 
 Dependencies are checked before the new service can publish anything.
-Header byte 2 counts nine-byte entries after the image. `SVCEXT` bounds
-each against loaded records. `REGFIND` receives the eight-byte name and
-minimum version in C. `EX (SP),HL` keeps the next entry address across
-lookup. Missing or insufficient versions reject installation.
+Header byte 2 counts nine-byte entries after the image. `svcByte` takes each
+byte from `LOADBUF` and reads the next record when the buffer is used up. The
+entry is gathered in `MNBUF`, since it can span two records. `REGFIND` receives
+the eight-byte name and minimum version in C. Missing or insufficient versions
+reject installation.
 
 ### 3. Stack allowances
 
 The next check protects the remaining declared stack allowances. The
-loader first bounds the relocation-list extent then subtracts the three
-service figures. With no owner it starts from `SVCLIM`. Otherwise it
+loader subtracts the three service figures from what is left. With no owner it starts from `SVCLIM`. Otherwise it
 uses remaining allowances at newest header offset 12. Borrow rejects the
 load. Successful subtraction replaces the new header's declared figures
 with the remaining amounts.
 
 The order is BDOS, BIOS and CCP. For COUNT loaded first, the limits 8, 12
-and 6 less its declarations of 2 each leave `06h`, `0Ah` and `04h` at
-`B80Ch`. The loader stores those remaining values in the resident
+and 12 less its declarations of 2 each leave `06h`, `0Ah` and `0Ah` at
+`B70Ch`. The loader stores those remaining values in the resident
 header instead of maintaining another total.
 
-### 4. Fixups in the loaded file
+### 4. Fixups in the final pages
 
-Relocation runs in the file buffer at `0100h`. BC counts list bytes and HL
-begins at `DF+DHLEN-1`, `0118h`. Each gap advances HL. The loader requires the
-resulting offset to remain below the header/image size, including when the gap
-is 255. A 255 skips the patch while other bytes add `SLDL` to the byte addressed
-by HL. A rejected list can leave the loaded file partly relocated.
+Relocation runs on the image where it will stay. BC counts list bytes and HL
+begins at the last header byte, one before the image. Each gap advances HL. The
+loader requires the resulting offset to remain below the header/image size,
+including when the gap is 255. A 255 skips the patch while other bytes add
+`SLDL` to the byte addressed by HL. A rejected list can leave the free pages
+partly relocated, which does no harm.
 
-In `GLCD.SVC` the driver table begins with `00FDh`, `011Ch` and `0121h`.
-Installation at `B500h` changes them to `B5FDh`, `B61Ch` and `B621h` at
-`B519h`. Its 777 header/image bytes occupy four pages. With the 48-byte
-alignment gap, the TPA falls from 47,152 to 46,080 bytes. SERVICES, the shell's command, counts whole reserved pages, including unused
-bytes in the final page.
+In `GLCD.SVC` the driver table begins with `0131h`, `0156h` and `015Bh`.
+Installation at `B400h` changes them to `B531h`, `B556h` and `B55Bh` at
+`B419h`. Its 918 header/image bytes occupy four pages. With the 214-byte
+alignment gap, the TPA falls from 47,062 to 45,824 bytes. `SERVICES` counts
+whole reserved pages, including unused bytes in the final page.
 
-The PICO-plus-GLCD startup case has another outcome. With CRT already
-selected, DRVR rejected the GLCD INIT's table with `TNENODV`. The failed load
-returned `SVCRC` 1, freed its pages and passed quietly. The TPA stayed as the
-shell had left it, and SERVICES, the shell's, listed only the shell:
+The starter card's startup file names both display drivers. On a board with a
+VDP and a GLCD, `VDP.SVC` installs first and takes the console. DRVR then rejects
+the table from GLCD's INIT with `TN_ENODV`. The failed load returns `SVCRC` 1,
+frees its pages and passes quietly. SERVICES lists only the VDP driver:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico SERVICES. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board both SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>SERVICES
-SHELL 8
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>SERVICES
+VDP 3
+A:WORK>
 ```
 
-A successful typed GLCD installation while PICO is active is a different
-path: the active PICO console remains selected.
+A GLCD installation typed at the prompt while the VDP is active takes a
+different path. It succeeds and the VDP stays the console. `CON GLCD` then
+selects the GLCD.
 
-### 5. Restart claims and the resident move
+### 5. Restart claims and the resident header
 
 Bit 7 of the flags claims RST 7, the only restart a service may claim.
-Before moving the image, `SVCMOV` rejects a claim of RST 1 to 6, bits 1 to
+`SVCMOV` closes the file and then rejects a claim of RST 1 to 6, bits 1 to
 6, and reads the first byte of `0038h` for an RST 7 claim. An existing JP
 there rejects the load with carry and `SVCRC` zero.
 
-The resident move preserves enough state to reverse later publication.
-After saving size, the loader copies old `REGHEAD` and `SVCHEAD` into
-header offsets 6–8 and writes `JP BENTRY` at zero. `LDIR` moves the
-header and image to the selected page. Its final zero B supplies the low
-byte of new `0006h`. `PZTOP` still marks the old committed boundary.
-`SVCBND` derives the new base and exclusive
-upper page through the saved owner.
+The loader now makes the pages look like a resident service. `LDIR` copies
+the old `REGHEAD` and `SVCHEAD` into header offsets 6–8, so that a later
+removal can restore them. It writes `JP BENTRY` at zero and points `0006h` at
+the page. `PZTOP` still marks the old committed boundary. `SVCBND` derives the
+new base and exclusive upper page through the saved owner.
 
 ### 6. INIT and early exits
 
 `SVCCALL` sets `SVCBSY` to `80h`, reads the callback's relative offset
 and adds the resident page to its high byte. It jumps to INIT, which
-returns to the instruction after `CALL SVCCALL` on the CCP stack.
+returns to the instruction after `CALL SVCCALL` on the CCP stack. BC points at
+the eight-byte name the file was read by, for a service with an execution
+record.
 
 Warm boot inside INIT restores the earlier ceiling and releases the
 tentative pages. It rewrites `0006h` from unchanged
@@ -264,9 +270,8 @@ The registry can hold at most 256 records. An empty registry permits one
 service to add 255. With N existing records, a new service can add at most
 256 minus N, still subject to the 255-record per-service limit. The
 counter and link checks reject an excessive or cyclic proposed chain.
-The PICO case loads 128 and then
-127 service records, leaving the permanent PICO record at position 255.
-A second group of 128 instead exceeds the total.
+Two services with 128 records each fill the registry and any further record
+exceeds the total.
 
 Publication has separate registry and memory steps. `SVCLK` installs
 the first record at `REGHEAD` and links the previous head after the last
@@ -275,19 +280,24 @@ proposed record via `SLN`. Zero records leave the registry unchanged.
 `SVCSHUT` clears busy. Final flags report success for `SVCRC` zero and
 failure for 1 or 2.
 
+After a successful load, `SVCGO` checks whether the new page holds the VDP's or
+the GLCD's driver table. If it does, that display becomes the console unless
+the other driver's display already is. This ends an earlier choice of `CON LCD`.
+
 ![Service installation is tentative through INIT and record validation. Successful publication commits the registry and resident memory reservation.](/images/tec-os/service-commit.svg)
 
 ## Rollback and retained pages
 
-Failure does not always release the tentative pages. Before the move,
+Failure does not always release the tentative pages. Before INIT,
 rejection returns carry with `SVCRC` zero. Success also uses zero, so the
-code alone is insufficient. After the move, cleanup determines the outcome:
+code alone is insufficient. After INIT, cleanup determines the outcome:
 
 | SVCRC on failure | Outcome | Loader state |
 | ---: | --- | --- |
-| 0 | Rejected before the resident move | Previous resident state preserved, loaded file may be changed |
+| 0 | Rejected before INIT | Previous resident state preserved, free memory may be changed |
 | 1 | INIT failed or records were rejected and cleanup completed | Old ceiling restored and restart vectors swept |
 | 2 | A RAM BIOS hook remains or REMOVE rejected cleanup | Pages committed without publishing the proposed records |
+| 4 | No such file | Nothing was changed |
 
 INIT failure and record rejection require different cleanup. INIT carry
 goes straight to `SVCSCAN` because failed INIT must undo its own effects.
@@ -305,9 +315,8 @@ nonremovable.
 Retained pages have two distinct causes and flag states. REMOVE failure
 keeps the flags. A detected BIOS hook clears them. Neither publishes the
 proposed record chain. The target scan covers RAM BIOS entries only,
-excluding a DRVR table and arbitrary stored pointers. Tests retain BIOS
-hook pages across warm boot, reject REMOVE and demonstrate an unscanned
-GLVEC pointing into released pages.
+excluding a DRVR table and arbitrary stored pointers. `PZSWP` separately drops
+a console hook that points into released pages.
 
 SERVICES reports reserved owners rather than public interfaces. It
 walks `SVCHEAD` while FIND walks `REGHEAD`. A failed retained service can
@@ -319,34 +328,28 @@ Header offset 8 links the next older owner.
 FIND, numbered service 13, takes an eight-byte name at DE and the least
 version in B. `SVFND` moves the version to C and clears B for a 256-record
 limit. `REGFIND` compares name bytes at offset 2 and the version at offset
-10, then returns the table pointer at offset 11. LIST, number 14, takes
-an index in B and returns that record's address. Both successful calls
-return the generation in A.
+10, then returns the table pointer at offset 11 and the generation in A. There
+is no service that lists the records. Number 14, which did, is retired.
 
 New records are linked before old ones, so FIND selects the newest
 matching name with a sufficient version. Removing that owner exposes the
-older match again. The ROM PICO record, `PIREC`, is registered by
-`PISTART` as the permanent tail and cannot be removed through UNLOAD.
-The duplicate-name test
+older match again. The ROM registers nothing itself, so the registry is empty
+until a service supplies a record. The duplicate-name test
 checks restoration of the older interface.
 
-FIND's walk is bounded at 256 records. LIST's byte index also bounds its
-traversal, even after a program corrupts links into a cycle. `REGFIND` saves
-three register pairs. An internal call adds its two-byte return word to those
-six bytes. The application binary interface (ABI) gives FIND and LIST an
-eight-byte bound below the public caller's return address, including dispatcher
-use.
+FIND's walk is bounded at 256 records, even after a program corrupts links
+into a cycle. `REGFIND` saves three register pairs. An internal call adds its
+two-byte return word to those six bytes. The application binary interface (ABI)
+gives FIND an eight-byte bound below the public caller's return address,
+including dispatcher use.
 
 The count before installation is bounded too. `SVCNT` decrements B for
 links beyond the first and rejects when that limit reaches zero. A corrupted
 cycle cannot keep this current loop running indefinitely.
-The client-cycle test exercises FIND and LIST, not a load.
+The client-cycle test exercises FIND, not a load.
 
-There is no numbered operation to remove a record. Numbers from 28,
-`TN_COUNT`, are beyond the last, 27, and return carry from dispatch. Proposed records become visible only after `SVCLK`
+There is no numbered operation to remove a single record. Proposed records become visible only after `SVCLK`
 so INIT cannot find its own newly proposed record through FIND.
-Tests cover
-both boundaries.
 
 ## Entering an installed service
 
@@ -384,7 +387,7 @@ the callback and `SVCSHUT` clears busy while preserving carry. A refusal
 must leave the service's own state intact. Warm boot or accepted function
 47 inside REMOVE also keeps the committed owner and clears busy.
 The function-47 test
-still lists that service afterwards.
+still finds that service afterwards.
 
 Successful removal releases claimed restart slots with `SVCFRE`. A
 three-byte `LDIR` restores both heads from header offset 6, removing all
@@ -392,7 +395,15 @@ owner records. The adjacent `SVCGEN` byte increments through exchange
 and `INC (HL)`. `SLTOP` restores the next owner page or exact stub address
 in `PZTOP` and `0006h`. `PZSWP` then resets vectors into released pages
 and returns carry clear.
-UNLOAD attempts only this owner, even when it is nonremovable.
+UNLOAD attempts only this owner, even when it is nonremovable. A refusal prints
+`Cannot unload`.
+
+A program can do both jobs through `RES`, numbered service 29. `B` selects a
+load, a removal or a query of the current top. A load takes a file control
+block and the end of the memory the program wants to protect. A removal
+takes the top that the program expects and is refused if another service has
+been installed since. RES requires interrupts to be disabled and refuses calls
+from INIT, REMOVE and the background worker.
 
 Record addresses remain valid only while the provider's pages remain
 reserved. Published removal occurs at the CCP, so a running program can
@@ -404,8 +415,7 @@ Chapter 14 explains the client contract.
 
 Ordinary warm boot preserves `REGHEAD`, `SVCHEAD` and `PZTOP` outside
 `CPMINIT`'s clear. Cold boot clears resident workspace and removes loaded
-owners. It can register the ROM PICO record again. The
-serial-board reset test ends with both heads empty.
+owners. The reset test ends with both heads empty.
 
 ## Checks and service responsibilities
 
@@ -441,17 +451,13 @@ inside INIT can leave such a source active. With a default EI/RETI slot,
 interrupts can then repeat without service.
 
 Stack checks depend on accurate declarations too. The additional limits
-are 8 BDOS bytes, 12 BIOS bytes and 6 CCP bytes above no-service use.
+are 8 BDOS bytes, 12 BIOS bytes and 12 CCP bytes above no-service use.
 [Chapter 15](15-state-and-memory.md) separates
 base measurements, limits and the reserved quarter-stack margin. The
 loader adds declarations rather than measuring callbacks.
 
-GLCD declares 2, 0 and 6 bytes, taking the whole CCP
-allowance. COUNT's additional 2 then cannot
-fit. `SHELL.SVC` declares none, since its `LINE` moves at once to the
-shell's own stack and the ROM keeps the pager and history.
-With PICO active the startup GLCD installation
-fails quietly, leaving the whole allowance for COUNT. The ROM PICO console is part of the base,
-not another loaded service.
+GLCD declares 2, 0 and 6 bytes and so does VDP. Together they take the whole
+CCP allowance and COUNT's additional 2 then cannot fit. With one display
+driver installed, 6 CCP bytes remain and COUNT loads.
 The stack-watch test declares 2 while using 6 and still
 loads: the arithmetic check cannot detect the understated use.

@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 28. Diagnose the machine
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A machine stopped before its command prompt needs a recovery path that
 works without files or loaded drivers. Tecos supplies an error code and
@@ -19,8 +19,7 @@ board observations remain separate kinds of evidence.
 ## The diagnostic prompt
 
 Card failure enters `DIAG`. It prints `No volume mounted, error ` and
-a two-digit hexadecimal code while the character LCD shows `CARD?` on
-its last row. Initialisation reports `01h`–`04h` or `0Bh`.
+a two-digit hexadecimal code. Initialisation reports `01h`–`04h` or `0Bh`.
 Container validation reports `20h`–`2Ah`.
 
 The retry prompt accepts a key at a time. It echoes original case and
@@ -28,27 +27,24 @@ ends the line. `R` or `r` restarts card operations. Other keys produce
 another prompt. Masking for comparison therefore does not alter a digit's
 echo.
 
-The reply must use a console already available before mounting. Cold
-boot selects PICO9918 when its display responds and the Matrix switch
-enables the keyboard. Otherwise it uses serial. GLCD cannot supply this
-prompt because its driver has not yet loaded from the card.
-Without active PICO or an attached terminal, only LCD `CARD?` is visible.
+The reply must use a console that is available before mounting. The VDP and
+GLCD drivers are files on the card and cannot be loaded yet. With the Matrix
+switch on, the prompt therefore appears on the 20 × 4 character LCD whatever
+other display is fitted. With it off, the prompt uses the serial port.
 
-The following empty-socket model capture uses PICO9918 and its matrix
-keyboard. H repeats the prompt and no serial output is produced:
+The following empty-socket model capture uses the matrix keyboard and the LCD.
+H repeats the prompt. The banner has scrolled off the four rows:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card none --board pico --screen H. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card none --board lcd --screen H. Full screen; trailing empty rows omitted. -->
 ```text
-
-Tecos 0.1 for TEC-1G
-No volume mounted, error 01
+No volume mounted, e
+rror 01
 R retry> H
 R retry>
 ```
 
 Retry reruns the card path without resetting the board. `R` enters
-`COLDRT`, resets the BDOS stack and initialises the 20 × 4 LCD to clear
-`CARD?`. It then calls `SDINIT` and `MOUNT`.
+`COLDRT` and resets the BDOS stack. It then calls `SDINIT` and `MOUNT`.
 The waiting prompt permits card insertion or correction. Mount rereads
 the container table rather than using earlier cached metadata.
 [Appendix D](appendix-d-error-messages.md) gives causes and remedies.
@@ -77,7 +73,7 @@ run first because the recorded Tecos SD results so far come from a host
 model whose card answers immediately without stalls. Physical checks
 measure the waits a real card consumes.
 
-The diagnostic includes the actual Tecos SD driver and PICO9918 probe.
+The diagnostic includes the actual Tecos SD driver and VDP probe.
 Checks that need
 wait counts repeat the driver's sequence using its primitives and bounds
 rather than substituting a different wait policy.
@@ -164,7 +160,7 @@ The checks run in a fixed order:
 | RAM | Free RAM and both EXPAND settings of the `8000h–BFFFh` window, which must hold different data |
 | PROT | That PROTECT stops a write in `4000h–7FFFh` and its removal lets the write land |
 | CLK | The CPU clock against one DS1302 second, with a `WARN` outside 2% of 4 MHz |
-| VDP | The PICO9918, found by Tecos's probe, and its frame rate |
+| VDP | A TMS9918-compatible display, found by Tecos's probe, and its frame rate |
 | LCD | The 20 × 4 LCD, by reading back two addresses |
 | GLCD | The graphics LCD's busy flag |
 | RTC | The DS1302's registers, read and not set |
@@ -232,19 +228,18 @@ the pattern. The backup must be kept until the run finishes.
 
 ## Diagnostic evidence and limits
 
-The model-test source checks the diagnostic's control flow and address
-arithmetic; these citations are not new execution receipts.
+The model test checks the diagnostic's control flow and address arithmetic.
 `test/diag.test.mjs` executes it in Debug80 with a stub monitor. Every
 case reaching SD8 checks that write addresses exclude blocks 0–7, the
 container and final card block. It also compares blocks 0–7 and every
 volume block afterwards. Fixtures include starter, byte-addressed, fake
 and wrapping cards, writes redirected to block 3 and failed restores.
-These source assertions concern modelled responses
-and card state. They establish no physical-board result.
+These checks concern modelled responses and card state. They say nothing
+about a particular board.
 
 MON-3 in the socket also leaves Tecos power-on behaviour untested.
 Reset overlay, cold boot, mount and console need a separate run with the
-Tecos ROM fitted. The diagnostic does not check the PICO picture,
+Tecos ROM fitted. The diagnostic does not check the VDP's picture,
 8 × 8 LEDs, speaker or status LEDs. SDREAD also leaves CRC bytes unchecked.
 
 A reproducible board report includes the full serial log from

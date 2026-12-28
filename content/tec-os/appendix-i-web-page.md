@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix I. The web page
 
-<!-- Workbench 86ce8fd, Tecos fe2bdd7b, starter 133. -->
+<!-- Workbench 86ce8fd, Tecos 414d3e41, starter 135. -->
 
 ## Workbench {#the-current-standalone-viewer}
 
@@ -17,7 +17,7 @@ To use a card you already have, click its name. You can inspect the
 volumes, upload files and download them with the machine switched off.
 Choose **Run in emulator** to start Tecos.
 
-On starter 133, A: and B: point to two empty volumes, WORK and STORE.
+On starter 135, A: and B: point to two empty volumes, WORK and STORE.
 C: points to SYSTEM, which holds the shell and programs such as
 `BASIC.COM`. Type `cd` to list the volumes. Look on BASIC for
 `TIMES.BAS` and `BOUNCE.BAS` and on ASM for `HELLO3.ASM`.
@@ -74,7 +74,7 @@ pending in RAM. Neither appears in an exported image.
 2. If Tecos reports **Write pending**, correct the cause and wait for
    **Cache clear**. Reopen the file and check the last change. Clearing
    the cache alone cannot tell you whether the program finished closing
-   the file. If you see **Write lost**, check what survived and save
+   the file. If you see **Write error**, check what survived and save
    again from any copy you still have.
 3. Wait for **Saved** in Workbench. Choose **Export image** to keep a
    copy outside the browser. The download takes the card name with an

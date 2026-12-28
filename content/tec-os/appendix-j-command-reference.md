@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix J. Command reference
 
-<!-- Command reference checked against Tecos 8d95ebe0 and starter 133. -->
+<!-- Command reference checked against Tecos 414d3e41 and starter 135. -->
 
 At `A:WORK>`, type `CD` to see the volumes on the card or `HELP`
 to look up a command. To find a file on another drive, include the
@@ -16,7 +16,7 @@ SYSTEM and leaves you on WORK.
 
 ## The shell and the ROM prompt
 
-On starter 133 the ROM loads `C:SHELL.COM`. The shell runs as a
+On starter 135 the ROM loads `C:SHELL.COM`. The shell runs as a
 transient program and takes no resident service pages. At cold startup
 it reads `C:STARTUP.CMD` without echoing the commands. The stock file
 tries `VDP.SVC`, then `GLCD.SVC`, then runs `WELCOME`. Workbench can
@@ -38,11 +38,11 @@ If the ROM reports `Cannot run SHELL.COM`, it tries to start Commander
 from SYSTEM. Use Commander to copy a known good `SHELL.COM` to SYSTEM.
 If Commander also fails, the ROM displays a repair command.
 
-On starter 133, first make sure B: holds a working `SHELL.COM`.
+On starter 135, first make sure B: holds a working `SHELL.COM`.
 At the ROM prompt type `B:SHELL.COM COPY B:SHELL.COM C:`. The first
 name runs the good shell for one command. The second names the file
 to copy. C: is the destination. If asked to replace an existing file,
-check the destination before pressing Enter. Reset after the copy
+check the destination before [confirming](#copy). Reset after the copy
 succeeds. On an older card check which drive holds SYSTEM before
 copying anything.
 
@@ -161,15 +161,19 @@ reports the destination and decimal byte count including record padding.
 the matching names before they start. `DIR` omits files with the system
 attribute, so its listing can be shorter than the set the command acts on.
 
-When a writable destination exists, release any held key before
-answering the question.
+When a writable destination exists, the shell asks before replacing it.
+Release any held key and answer the question.
 
-| Key | Action |
-| --- | --- |
-| Enter | Replace this file |
-| N | Skip this file |
-| A | Replace this file and all later matches in this command |
-| Esc | Stop here and keep the changes already made |
+| Answer | Matrix keyboard | Serial terminal |
+| --- | --- | --- |
+| Replace this file | Enter | Y at the first `>`, then Enter at the second |
+| Skip this file | N | N |
+| Replace this file and all later matches | A | A, offered only when a pattern matches several files |
+| Stop and keep the changes already made | Esc | Esc |
+
+On a serial terminal, wait for each `>` before typing. The shell discards
+anything that arrives earlier and shows the question again. Any other key
+at the second `>` also returns to the question.
 
 A replacement copy needs room for both versions at once. If the
 directory or volume fills during the copy, the shell discards the
@@ -191,12 +195,11 @@ or deleted. The same restrictions apply to the running script.
 ### DEL
 
 `DEL pattern` asks once before deleting any matches, even for a
-single file. On a serial terminal, release Enter immediately after
-sending the command. A delayed repeat can confirm the deletion.
-Wait for both choices before answering. For example, `DEL B:TRIAL.ASM` names one disposable copy.
-Check the drive and the name or count. Press a fresh Enter to delete
-or Esc to cancel. If the count surprises you, cancel and use a more
-specific name. A failure stops the batch. The shell reports how many
+single file. Check the drive and the name or count. On the matrix
+keyboard, press a fresh Enter to delete or Esc to cancel. On a serial
+terminal, press Y at the first `>` and Enter at the second. Esc cancels
+at either one. For example, `DEL B:TRIAL.ASM` names one disposable copy.
+If the count surprises you, cancel and use a more specific name. A failure stops the batch. The shell reports how many
 files it deleted and how many remain.
 
 With no matches there is no question. At the prompt this counts as

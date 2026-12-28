@@ -104,14 +104,14 @@ container bound.
 
 ## Shell recovery
 
-The ROM normally starts `SHELL.COM` from SYSTEM. On starter 128, SYSTEM
+The ROM normally starts `SHELL.COM` from SYSTEM. On starter 135, SYSTEM
 is fixed on C, with WORK on A and STORE on B. On a card without the
 8 MiB geometry on C, the ROM uses A for system files.
 
 | Message | Cause and action |
 | --- | --- |
 | `Cannot run SHELL.COM` | The ROM could not load the selected shell or the shell repeatedly returned without taking a line or reaching its prompt. The ROM drops the interrupted line and script and tries `CMDR.COM` from SYSTEM. |
-| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on starter 128. Use `a:` as the destination when A is the system drive. Restart after restoring the system files you need. |
+| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on starter 135. Use `a:` as the destination when A is the system drive. Restart after restoring the system files you need. |
 
 Holding a keypad key through cold start skips the automatic shell and
 startup script. Once the shell starts normally it reads SYSTEM's
@@ -302,7 +302,8 @@ These lines report progress or request input.
 | `d: LABEL` | A mounted drive and volume at cold boot, with ` (read-only)` for a protected volume. | |
 | `n files, n bytes` and `n free on d:LABEL` | The count and bytes of the files listed by the shell's DIR, and the drive's free bytes with its volume. The singular is `1 file`. On the character LCD, look for `n files, n B` and `n free`. | [Appendix J](appendix-j-command-reference.md#dir-and-type) |
 | `[more]` | A listing paused at a screenful on serial, or a bare `pause` command. At a listing pause, Esc, Q and q stop the listing, and Ctrl-C also drops the rest of the command line. An ordinary key continues. | |
-| `Enter delete` or `Enter replace` | The shell is waiting for confirmation. Check the displayed names before pressing Enter. Esc cancels. At a replacement prompt, N skips the current file and A accepts further replacements in that batch. | |
+| `Enter delete` or `Enter replace` | The shell is waiting for confirmation on the matrix keyboard. Check the displayed names before pressing Enter. Esc cancels. At a replacement prompt, N skips the current file and A accepts further replacements in that batch. | [Appendix J](appendix-j-command-reference.md#copy) |
+| `Y then Enter delete` or `Y then Enter replace` | The same question on a serial terminal. Wait for `>` and press Y. `Enter confirms` and a second `>` follow. Press Enter there to proceed. | [Appendix J](appendix-j-command-reference.md#del) |
 | `CON: display` | The effective console reported by the shell, such as `CON: LCD` or `CON: VDP`. | [Chapter 7](07-choose-a-console.md) |
 | `NAME n` | SERVICES lists names and resident pages, newest first. Type `services` at the shell prompt. | [Chapter 5](05-drives-and-user-areas.md) |
 | `d:LABEL` from CD | The drive and the volume now on it, also when it was already there. `cd LABEL` for the current drive prints nothing, since the prompt shows the volume. |  |

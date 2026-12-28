@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix G. The TEC-1G as Tecos uses it
 
-<!-- Tecos 88c6dab3, starter 131, Debug80 0.3.3 and TEC-1G documentation f67f3ca5. Source check, 27 December 2026. -->
+<!-- Tecos 414d3e41, starter 135, Debug80 0.3.3 and TEC-1G documentation f67f3ca5. Source check, 28 December 2026. -->
 
 Board preparation and port use need separate checks. The configuration
 below identifies the RAM, clock and input settings Tecos requires.
@@ -50,7 +50,7 @@ not a hardware serial buffer.
 
 Cold boot probes the PICO9918 by writing and reading two patterns at
 video memory address `3FFFh`. The ROM records a successful response.
-With Matrix enabled, the ROM starts on the 20 × 4 LCD. On starter 131,
+With Matrix enabled, the ROM starts on the 20 × 4 LCD. On starter 135,
 `STARTUP.CMD` tries `VDP.SVC` first. A detected VDP takes the console
 at 40 columns. Otherwise `GLCD.SVC` tries the graphics LCD. If neither
 display is available, the console stays on the character LCD.

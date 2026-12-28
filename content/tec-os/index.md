@@ -7,7 +7,7 @@ nav_exclude: true
 
 # Tecos on the TEC-1G
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Tecos is a CP/M-compatible disk operating system for the TEC-1G. It provides
 a working environment for developing and running software on the machine
@@ -35,22 +35,22 @@ existing software can run alongside programs written specifically for the
 TEC-1G. Compatibility depends on the memory available and the operating-system
 calls, terminal features and hardware a program uses.
 
-Starter 133 has twelve volumes. A: starts on WORK, B: on STORE and
+Starter 135 has twelve volumes. A: starts on WORK, B: on STORE and
 C: on SYSTEM. Start with [Work with files](04-work-with-files.md)
 and [Commands at startup](08-commands-at-startup.md) for exercises
 on this card. [Appendix J](appendix-j-command-reference.md) lists
 the current commands.
 
-Earlier examples in this book use SYSTEM on A: and WORK on B:.
-Check the drive assignments before following a file operation.
-Measurements and captures apply to the revisions and equipment
-named in each chapter. [Chapter 19](19-cache-and-persistence.md#current-retained-data-observation)
-describes the retained data test on an earlier build.
+The captures come from starter 135 in the emulator unless a chapter says
+otherwise. The ROM's sources are on the card in TECOS-SRC and
+[Chapter 27](27-build-the-rom-and-media.md) shows how to change and build them
+there.
 
 ## Starting with a prepared machine
 
-The earlier display examples use a 40-column PICO9918 display and the matrix keyboard
-with the Matrix switch enabled. The board needs a 32,768-byte RAM chip in U9,
+You need the matrix keyboard with the Matrix switch on. Tecos uses the board's
+20 × 4 character LCD as its screen and switches to a VDP or graphics LCD when
+one is fitted. The board needs a 32,768-byte RAM chip in U9,
 the 4 MHz FAST setting, the Tecos ROM and a prepared starter card. The keypad
 non-maskable interrupt (NMI) jumper is off. [Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
 
@@ -102,11 +102,11 @@ card-saving rules are in [Appendix I](appendix-i-web-page.md).
 | [20. A file through the BDOS](20-a-file-through-the-bdos.md) | Directory entries, allocation and file operations |
 | [21. From prompt to program](21-from-prompt-to-program.md) | Parsing, lookup and program launch |
 | [22. Chains across a warm boot](22-chains-across-warm-boot.md) | Retained command text and conditional continuation |
-| [23. The history ring](23-the-history-ring.md) | Bounded storage and recall of command lines |
-| [24. Numbered-service dispatch](24-numbered-service-dispatch.md) | Register handling and device routines |
-| [25. Loading and removing services](25-loading-and-removing-services.md) | Relocation, publication and rollback |
-| [26. Startup inside the CCP](26-startup-inside-the-ccp.md) | Reading lines and handling absent displays |
-| [27. Build the ROM and media](27-build-the-rom-and-media.md) | Source, generated data and qualified artifacts |
+| [23. Command history](23-the-history-ring.md) | Bounded storage and recall of command lines |
+| [24. Numbered-service dispatch](24-numbered-service-dispatch.md) | Register handling and the code behind each service |
+| [25. Loading and removing services](25-loading-and-removing-services.md) | Reading, relocation, publication and rollback |
+| [26. Startup and displays](26-startup-inside-the-ccp.md) | Reading lines and handling absent displays |
+| [27. Build the ROM and media](27-build-the-rom-and-media.md) | Build the ROM on the card or on a PC |
 | [28. Diagnose the machine](28-diagnose-the-machine.md) | Card errors and the board diagnostics loaded by MON-3 |
 | [29. The host model as evidence](29-the-host-model-as-evidence.md) | Host machine, captures, tests and their limits |
 
@@ -115,7 +115,7 @@ card-saving rules are in [Appendix I](appendix-i-web-page.md).
 | Appendix | Lookup |
 | --- | --- |
 | [A. BDOS functions](appendix-a-bdos-functions.md) | Registers, effects and errors by function number |
-| [B. ROM interfaces](appendix-b-rom-services.md) | Numbered services, the PICO record and font |
+| [B. ROM interfaces](appendix-b-rom-services.md) | BIOS jumps, numbered services and driver records |
 | [C. Memory map](appendix-c-memory-map.md) | Addresses and the state cleared at each boot |
 | [D. Messages and recovery](appendix-d-error-messages.md) | Causes, partial results and next actions |
 | [E. Container format](appendix-e-container-format.md) | Header, descriptors, checks and geometries |
@@ -132,12 +132,10 @@ a software implementation of the machine. They are not physical-board runs.
 The diagnostics chapter distinguishes software-test results from evidence
 collected on a particular board.
 
-Each chapter names the source revision used to check its claims. Historical
-captures also name the revision and inputs that produced them. Each source citation identifies a file and position at that revision.
-Later edits may move the cited passage.
+Each chapter names the source revision used to check its claims.
 
 A transcript shows the prompt, the command typed after it and the output.
-It may start at an already-running prompt. Any other omitted output is
+The startup greeting clears the screen, so most transcripts begin with it. Any other omitted output is
 identified beside the example. A caret denotes a control key: `^C` means
 Ctrl and C together. [The host model as evidence](29-the-host-model-as-evidence.md)
 describes the PC setup and tools for reproducing the runs.

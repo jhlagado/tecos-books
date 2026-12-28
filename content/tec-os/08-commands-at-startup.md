@@ -14,7 +14,7 @@ original file.
 
 ## A short file of commands
 
-On starter 133 the ROM starts `C:SHELL.COM`. The shell reads
+On starter 135 the ROM starts `C:SHELL.COM`. The shell reads
 `STARTUP.CMD` in user area 0 on SYSTEM, even when A: holds a volume
 other than WORK. At `A:WORK>` type `type c:startup.cmd` to read the file
 without running it. On an unmodified card you’ll see the three lines
@@ -78,7 +78,7 @@ node tools/capture.mjs --board serial --card startup-practice/practice.img tas
 
 Look for this part of the startup output.
 
-<!-- Tecos 8d95ebe0, starter 133, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-133/replay.mjs | failure from First marker -->
+<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | failure from First marker -->
 ```text
 First marker
 

@@ -7,314 +7,96 @@ nav_group: "Using the machine"
 
 # 1. First session
 
-> The screens in this chapter show an earlier card with SYSTEM on A:.
-> On starter 133, start with [Using Tecos](../using/index.md).
-> [A program of your own](../using/02-a-program-of-your-own.md) shows
-> how to find the BASIC examples and run a copy of TIMES.
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
-
-The starter card contains programs you can use and source files you can
-change. This session begins by finding those files at the command prompt.
-You then build and run SAMPLE, a supplied program, before finishing with
-your saved work written to the card.
-
-## The prepared machine
-
-The examples use a TEC-1G prepared with the Tecos ROM and starter card.
-It has the required 32 KiB RAM chip in U9, the 4 MHz FAST setting and a
-PICO9918 display.
-The Matrix switch enables the matrix keyboard. The keypad non-maskable
-interrupt (NMI) jumper is off. The display uses the TEC Compact font at
-40 columns and 24 rows. [Appendix G](appendix-g-tec-1g.md) gives the hardware
-preparation details.
-
-The screen examples were captured from the host model, a software TEC-1G
-with this configuration. Unused blank rows are omitted from the excerpts.
+[Using Tecos](../using/index.md) is the first lesson on the machine. It
+starts at the prompt and ends with a program you can switch off and find
+again tomorrow. This chapter gives the facts underneath that lesson that
+the rest of this book relies on.
 
 ## The first prompt
 
-Power-on starts Tecos and displays the system name. The two names below
-it identify the card volumes on the drives:
+Power on with the Tecos ROM fitted and a starter card in the socket.
+The ROM starts its own console, mounts the card's volumes and loads
+`C:SHELL.COM`. The shell runs the card's startup file, prints a greeting
+and waits for a command. On a board with a VDP and the Matrix switch on,
+the screen looks like this.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen. The PICO9918's 40-column screen; right-hand blanks and empty bottom rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
 ```text
-
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>
 ```
 
-A *volume* is a disk's worth of files on the card. SYSTEM is on
-drive A and WORK on drive B. The final `A:SYSTEM>` is
-the command prompt. It identifies drive A as the *current drive* and SYSTEM
-as its volume. A file name without a drive letter refers to that drive.
+A *volume* is a disk's worth of files. A: holds WORK and B: holds STORE.
+Both are empty on a new card. C: always holds SYSTEM, with the shell and
+the programs. The prompt `A:WORK>` names the *current drive* and its
+volume. A file name without a drive letter means the current drive.
 
-The card's startup file runs `SHELL.SVC` and `GLCD.SVC` automatically.
-The shell reads your command lines. The GLCD line is for an optional
-graphics LCD. In this session it leaves the PICO9918 selected as the
-*console*, the display and keyboard used for commands. You can begin typing at the final `A:SYSTEM>`. The separate
-20 × 4 LCD also displays the system name and assigned drives.
+Nine more volumes hold the examples and the source of the programs.
+`CD` lists them all. `CD ASM` puts the assembly examples on the current
+drive. [Drives and user areas](05-drives-and-user-areas.md) explains the
+rules.
 
-## Files at the prompt
+## Where a program comes from
 
-`DIR` lists the files on the current drive. To get this listing, type `DIR`
-after the prompt and press Return. The prompt is already on screen, so it
-is not part of the command you enter. The same session produced:
+The commands `DIR`, `COPY`, `DEL` and the others in
+[Appendix J](appendix-j-command-reference.md) are part of the shell.
+Anything else you type is a file. Tecos looks for it on the current drive
+and then on SYSTEM, so `TED`, `TAS`, `BASIC`, `LIVE` and `CMDR` work from
+any volume.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen DIR. The PICO9918's 40-column screen after DIR; right-hand blanks and empty bottom rows omitted. -->
+This run assembles the supplied SAMPLE program and starts it. It uses the
+serial terminal so that the whole exchange stays visible.
+
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR
-
-STARTUP.CMD      128
-SHELL.SVC       3456
-GLCD.SVC         896
-TED.COM        16256
-TBUG.SVC       11136
-TBUG.HLP        4224
-TAS.COM        11264
-BAZC.RTL       13824
-MON3.SVC        3200
-MRUN.COM         640
-SAMPLE.ASM      4480
-DIGTONE.INC     1024
-TIMES.BAS        640
-BAZC.COM       18048
-BAZ.COM        23296
-15 files, 112512 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>
-```
-
-Each row after the blank line names a file and gives its size in bytes,
-counted in whole 128-byte records. For example, the 11,116-byte TBUG.SVC
-occupies 87 records and appears as 11,136 bytes.
-A file name has up to eight characters and a type of up to three characters.
-The listing shows them as you type them, separated by a full stop. In `SAMPLE.ASM`,
-SAMPLE is the name and ASM is the type. The `.ASM` file contains source
-text. A `.COM` file contains an executable program.
-
-On the earlier card shown above, `TAS` turns assembly source into an executable.
-`TED` edits text files. `TBUG.SVC` is the debugger, and `TBUG.HLP` its help.
-`BAZ` runs a BASIC program such as `TIMES.BAS` as you write it, and `BAZC`
-compiles a finished one, using the library `BAZC.RTL`. The startup files on that card are
-`SHELL.SVC`, `GLCD.SVC` and `STARTUP.CMD`. Leave them as supplied for this
-session. For the current tools, see [BASIC](../basic/index.md),
-[BASC](../basc/index.md) and [LIVE](../live/index.md).
-
-The totals below the files give their combined size and the free space on
-`A:SYSTEM`. This is the same drive and volume shown in the prompt. WORK
-on drive B starts empty, ready for your files.
-
-## Correcting and recalling a line
-
-A command runs when you press Return. Until then you can correct what you
-have typed. `dir` and `DIR` perform the same operation. Shift supplies
-capital letters and the symbols above the matrix keyboard's other keys.
-Each press sends a character and holding a key does not repeat it.
-
-Control keys use Ctrl with a letter. `^X` means hold Ctrl while pressing X.
-These command-line actions let you correct a name or start again:
-
-| Key | Action before Return |
-| --- | --- |
-| Backspace or `^H` | Removes the last character and erases it from the screen |
-| `^X` | Erases the whole line being typed |
-| `^U` | Discards the line, prints `#` and starts a new screen line |
-| `^W` | Brings back the previous command and earlier ones on further presses |
-| `^N` | Moves forward through recalled commands with an empty line past the newest |
-
-Recall lets you repeat a command such as `DIR` after changing a file.
-Return runs the recalled line. Before that you can remove its last
-characters with Backspace or discard it with `^X`. Tecos stores these
-command lines and supplies `^W` and `^N` at the prompt, with or without
-the shell. Other programs have their own input rules. After bypassing
-startup in Chapter 8, recall and the other correction keys still work.
-
-A question mark after a command name can indicate a typing error. You can
-enter the corrected command at the next prompt. `^C` at an empty prompt
-starts a *warm boot*: the command processor restarts and displays the
-prompt again.
-
-## Drive A and drive B
-
-A drive letter followed by a colon changes the current drive. `B:` selects
-WORK and `A:` returns to SYSTEM. This screen follows the listing above
-with both drive commands:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen DIR B: A:. Full screen; trailing empty rows omitted. -->
-```text
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR
-
-STARTUP.CMD      128
-SHELL.SVC       3456
-GLCD.SVC         896
-TED.COM        16256
-TBUG.SVC       11136
-TBUG.HLP        4224
-TAS.COM        11264
-BAZC.RTL       13824
-MON3.SVC        3200
-MRUN.COM         640
-SAMPLE.ASM      4480
-DIGTONE.INC     1024
-TIMES.BAS        640
-BAZC.COM       18048
-BAZ.COM        23296
-15 files, 112512 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>B:
-B:WORK>A:
-A:SYSTEM>
-```
-
-Selecting another drive affects lookup for a plain file name. It leaves
-the files themselves in place. Returning to A selects the volume containing
-SAMPLE and the assembler for the next command.
-
-## Supplied source and a running program
-
-`TAS SAMPLE` assembles the supplied `SAMPLE.ASM` into `SAMPLE.COM`.
-The command needs only SAMPLE because TAS supplies the file types.
-A completed assembly produces this message:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'TAS SAMPLE'. Full screen; trailing empty rows omitted. -->
-```text
-
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>TAS SAMPLE
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>CD ASM
+A:ASM>TAS SAMPLE
 SAMPLE.COM written
 
-A:SYSTEM>
-```
-
-Assembly creates an executable while leaving the `.ASM` source available
-for reading and editing. A later source edit takes effect in the program
-only after you assemble it again.
-
-The command `SAMPLE` loads and starts `SAMPLE.COM`. Its greeting and screen
-size appear before it returns to the prompt:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'TAS SAMPLE' SAMPLE. Full screen; trailing empty rows omitted. -->
-```text
-
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>TAS SAMPLE
-SAMPLE.COM written
-
-A:SYSTEM>SAMPLE
+A:ASM>SAMPLE
 Hello from Tecos.
-Screen: 40 by 24
+Screen: 0 by 0
 Back to the prompt.
 
-A:SYSTEM>
+A:ASM>DIR SAMPLE.*
+SAMPLE.ASM      4480
+SAMPLE.TBG      2048
+SAMPLE.COM       384
+3 files, 6912 bytes
+1900544 free on A:ASM
+A:ASM>
 ```
 
-SAMPLE reports the console dimensions, 40 columns by 24 rows. It also
-writes `Hello from SAMPLE` on the separate 20 × 4 LCD, displays `123456`
-on the digits and sounds a short speaker tone.
+TAS wrote `SAMPLE.COM`, the program, and `SAMPLE.TBG`, the symbol file
+that LIVE reads. `TAS` was found on SYSTEM and `SAMPLE` on the current
+drive.
 
-At the new `A:SYSTEM>` the program has finished. You can enter another
-command or finish the session using the precautions below.
+## What is safe to switch off
 
-## Saved work before reset or removal
+A finished command has closed its files. Tecos can still hold recently
+written blocks in memory for a moment, and it writes them while it waits
+at the prompt. Wait for the prompt, and if you have seen `Write pending`,
+wait for `Cache clear` as well.
 
-A program can accept a record into cache before it reaches SD. Ordinary OS
-calls give queued data an opportunity to progress and required input attempts
-to drain it. Cold reset and power loss still discard changes left only in RAM;
-there is no timer that keeps writing while a program owns the CPU.
+An editor's text is separate. TED, BASIC and LIVE hold your changes in
+memory until you save them. Save and leave the program before you switch
+off, reset or take the card out.
+[Chapter 19](19-cache-and-persistence.md) follows a write from the
+program to the card.
 
-Finish the program and wait for the prompt before switching off, pressing
-reset or removing the card. A running program may hold new changes
-in memory between key waits.
+## Where to go next
 
-After `Write pending`, the next prompt is not proof of preservation.
-Failed acknowledged data remains in RAM even through warm boot. Resolve the
-failure on the original initialised backend and await `Cache clear` before
-reset. That notice does not close a file, repair rejected metadata, complete
-browser storage or prove physical durability. Reinserting a card is not
-permission to replay retained data onto it.
-
-Keep a separate copy of valuable work. [Chapter 6](06-cards-on-the-pc.md)
-explains card copies and recovery and
-[Appendix D](appendix-d-error-messages.md) explains the failure messages.
-
-Save the file and exit an editor normally before this step. The prompt cannot
-preserve edits that exist only inside the editor.
-
-The card must be out of the TEC-1G before you change it on a PC. After putting
-it back, press reset before using it again.
-
-## More on the card
-
-On starter 133, type `cd` at `A:WORK>` to list the volumes. The
-applications on SYSTEM remain available when you change the volume
-on either working drive.
-
-| Where to look | What you’ll find |
+| Task | Book |
 | --- | --- |
-| `cd asm` followed by `dir *.asm` | Assembly sources including SAMPLE, DEMO and HELLO3 |
-| `cd basic` followed by `dir *.bas` | BASIC sources including TIMES, BOUNCE and CAVERNS |
-| `cd work` | Your working volume on A: again |
-
-For the sprite game, look for `BOUNCE.BAS` in the
-[listing of the BASIC volume](../using/02-a-program-of-your-own.md#a-copy-of-times-bas).
-The [BASC manual](../basc/index.md) explains how to turn a saved
-listing into a command.
-
-## MON-3 on the earlier card
-
-For starter 133, follow [the HELLO3 example](appendix-j-command-reference.md#programs-on-the-starter-card).
-The following commands and screen belong to the earlier card.
-
-Programs written for the TEC-1G's MON-3 monitor use a separate service.
-First put the MON3 volume on A with `CD A:MON3`, then build the supplied
-HELLO3.ASM with `TAS HELLO3 HELLO3.BIN`. `MON3.SVC` installs the service
-and returns to the prompt, and `MRUN HELLO3.BIN` loads the binary you built
-at 4000h and runs it under the service. HELLO3 prints four lines on the
-20 × 4 LCD through MON-3's calls, then beeps:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --lcd 'CD A:MON3' 'TAS HELLO3 HELLO3.BIN' 'MON3.SVC' '@start MRUN HELLO3.BIN' '@run 100'. The LCD's four rows, trailing spaces removed. -->
-```text
-MON-3 ON TECOS
-LCD BY RST 10H
-DIGITS BY RST 20H
-KEY BEEPS, AD QUITS
-```
-
-HELLO3 then counts on the digits. A keypress sounds a beep and displays
-its code on the right two digits. With the Matrix switch enabled, the
-service reads the matrix keyboard, so Esc ends the program; with that
-switch off, AD on the keypad ends it. Either returns to the prompt,
-`A:MON3>`, with the service still installed for the next `MRUN`. The
-starter supplies the source. The binary is the file you built above.
-[Chapter 5](05-drives-and-user-areas.md) explains the service and its
-reserved memory.
-
-_The earlier screen examples were checked on the emulated TEC-1G on 5 December 2026._
+| The first lesson on the machine | [Using Tecos](../using/index.md) |
+| Commands, patterns, chains and scripts | [At the Tecos prompt](../shell/index.md) |
+| Two file panes and function keys | [Working in Commander](../commander/index.md) |
+| The machine in a browser | [Workbench and the SD card](../workbench/index.md) |
+| A MON-3 program under Tecos | [Drives and user areas](05-drives-and-user-areas.md) |

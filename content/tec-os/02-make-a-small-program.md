@@ -7,32 +7,18 @@ nav_group: "Using the machine"
 
 # 2. Make a small program
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-You can keep the source for a program on the card and change it whenever
-you need a different result. Here you create BANNER, a short greeting
-program, in TED. After saving and building it you change the greeting
-and run the new version.
+BANNER prints one line. It's small enough to type in a few minutes and
+it has every part a Tecos program needs. The later chapters build on the
+same shape.
 
-## A new source file
+## The source
 
-The tools are on A and your new file goes on B. At the `A:SYSTEM>` prompt,
-`A:TED B:BANNER.ASM` starts TED from A to edit BANNER.ASM on B. The drive
-prefixes locate the tool and source separately. Return runs the command.
-
-TED opens an empty editing area for the new file. Its last screen row
-shows TED and BANNER.ASM. `L1 C1` is the cursor position, line 1 column 1,
-and `*` marks unsaved work. Arrow keys move through the text. Backspace,
-also written `^H`, removes the character before the cursor. These keys
-now change the source text inside TED.
-
-A semicolon begins a comment, explanatory text for someone reading the
-source. Comments and blank lines produce no instructions in BANNER.COM.
-
-This complete source fits the 40-column screen. Enter each line with
-Return, including blanks and the final line. The instruction lines
-begin with two spaces. Retaining those spaces and the comments beginning
-with `;` keeps your file aligned with the positions used below.
+Start on a drive with room for your own files. This chapter uses STORE
+on B:, so type `B:` and then `TED BANNER.ASM`. Press Enter if TED asks
+whether to create the file. Enter these lines. The instruction lines
+begin with two spaces.
 
 <!-- The source the captures below assemble, put on B with tecvol put --text. -->
 ```asm
@@ -51,250 +37,92 @@ START:
 MSG: db "Hello from Tecos",13,10,"$"
 ```
 
-The final Return leaves the cursor at `L14 C1`. Blank lines count in
-these positions even though they produce no instructions. The next step
-uses line 14 to demonstrate a build error.
+A program loads at `0100h`, so `org $0100` tells TAS where its addresses
+start. `call 5` enters the BDOS, the part of Tecos that handles files and
+the console. C selects the operation and DE carries its argument. BDOS
+function 9 prints text up to a dollar sign. Bytes 13 and 10 end the line.
+The final `ret` goes back to Tecos through the return address the ROM
+placed on the stack. The ROM then warm boots and the prompt returns.
 
-## A rejected build and its repair
+[Editing with TED](../ted/index.md) covers the editor and
+[Assembling with TAS](../tas/index.md) the language.
 
-A build translates source text into the program's bytes. An error stops
-that translation and gives a position to repair. You can practise that
-repair before creating BANNER.COM: type `BROKEN` at line 14 and press
-Return. The cursor moves to `L15 C1`. `^S` saves BANNER.ASM and displays
-`Saved` on the status row. A saved text file can still contain errors.
+## Build and run
 
-Fn+9 saves the source and builds it, with TAS for an `.ASM` file. On the
-matrix keyboard Fn+9 is Fn with 9: hold Fn and press 9. Chapter 3 uses the
-same key to compile BASIC source with BAZC. This
-excerpt shows the rejected build before TED redraws its screen. The initial
-screen-clear controls, leading blank line and final editor redraw are omitted:
+Save with `Ctrl+S` and leave with `F10`. At the prompt, build the program
+and run it.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card banner-broken.img --board pico --screen '@start A:TED B:BANNER.ASM' '@fn 9' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
-A:SYSTEM>A:TAS B:BANNER.ASM
-BANNER.ASM:14:1: unknown instruction or directive
-
-A:SYSTEM>A:TED
-```
-
-The error names BANNER.ASM at line 14 column 1. `BROKEN` is an invalid
-instruction or directive. This first rejected build creates no BANNER.COM. TED reopens the source at the error. Its status row displays
-`unknown instruction or directive` in place of the usual file position.
-
-Left clears the message and moves the cursor to the end of the preceding
-line. The status now reads `L13 C37`. Down moves to the end of `BROKEN` at
-`L14 C7`. `^Y` deletes the cursor's whole line, and the cursor is at
-`L14 C1`, the end of the file. The source is now the complete listing above.
-
-`^S` saves the repaired text. Wait for `Saved` before `^Q` quits TED and
-returns to `A:SYSTEM>`. The prompt's read attempts pending writes. After
-`Write pending`, preserve RAM and resolve the original backend failure before
-awaiting `Cache clear`. A prompt alone does not prove file closure or browser
-preservation; cold reset discards pending data.
-
-Reopening `A:TED B:BANNER.ASM` reads the saved file and starts at `L1 C1`
-in this session. The deliberate extra line is gone. The corrected text
-has survived quitting TED because it was saved on the card.
-
-## The first successful run
-
-Fn+9 now assembles the corrected source into BANNER.COM. TED then
-reopens the source for further editing.
-
-Fn+5, Fn with 5, runs the program. It builds the source first if the program
-is out of date. The initial run
-produced this complete console text before the editor redraw. The initial
-clear-screen controls and leading blank line are omitted:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card banner-plain.img --board pico --screen '@start A:TED B:BANNER.ASM' '@fn 5' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
-```text
-A:SYSTEM>A:TAS B:BANNER.ASM
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS BANNER
 BANNER.COM written
 
-A:SYSTEM>A:TED
-
-A:SYSTEM>B:BANNER
+B:STORE>BANNER
 Hello from Tecos
 
-A:SYSTEM>A:TED
-Press a key
+B:STORE>DIR
+BANNER.ASM       384
+BANNER.TBG       640
+BANNER.COM       128
+3 files, 1152 bytes
+2068480 free on B:STORE
+B:STORE>
 ```
 
-`BANNER.COM written` confirms that assembly completed. BANNER prints the
-greeting. The `A:SYSTEM>A:TED` lines are commands to reopen the editor.
-TED combines its build and return commands on a line that the startup
-shell executes in order. Each command has its own prompt. Chapter 13
-explains this command chaining. At `Press a key` the output remains
-visible until Space returns you to the source at `L1 C1`.
+`BANNER.COM` is the program. `BANNER.TBG` holds the names of its labels
+for LIVE. Inside TED, `F9` builds without leaving the editor and `F5`
+builds and runs. Both save the file first.
 
-TAS also writes BANNER.TBG beside the other files on B. It holds the
-program's labels, which the TBUG debugger reads. Keep the three BANNER
-files together. This exercise uses the `.ASM`
-file for editing and the `.COM` file for running.
+## A rejected build
 
-![TED saves the source. TAS creates BANNER.COM and the CCP loads it at 0100h when you run it.](/images/tec-os/edit-build-run.svg)
+A mistake stops the build. Here `BROKEN` has been added as line 14.
 
-## The printed line
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
+```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS BANNER
+BANNER.ASM:14:1: unknown instruction or directive
 
-The greeting is stored in the program alongside the instructions that
-print it. TAS translates the instructions into bytes for the Z80 processor
-and includes the message as data.
+B:STORE>DIR
+BANNER.ASM       384
+1 file, 384 bytes
+2076672 free on B:STORE
+B:STORE>
+```
 
-`org $0100` sets the program's start address to `0100h`, where Tecos
-loads a COM program. The `$` prefix denotes hexadecimal in TAS source.
-`START:` and `MSG:` are labels for positions in the assembled program.
-START names the first instruction. MSG names the message bytes that follow.
-
-Registers are small storage locations inside the Z80. `C` holds a byte
-and `DE` is a register pair large enough for a memory address. `ld de,MSG`
-loads the address of the message, leaving its text in memory. `ld c,9`
-loads the number 9. The printing routine uses that number to select an
-operation and DE to locate the text.
-
-Programs call Tecos's console and file interface, the BDOS, through
-address `0005h`. Here `call 5` invokes function 9 to print the text at DE.
-Execution continues at the following instruction after the function
-returns. The final `ret` ends BANNER through Tecos's command processor,
-the CCP. Its warm boot displays a command prompt.
-
-`db` includes literal bytes in the program. The greeting supplies character bytes. The following 13 and 10 end
-the displayed line with carriage return and line feed. Function 9 stops before the `$` byte.
-This `"$"` is a data character, unlike the hexadecimal prefix in `$0100`.
-Changing the greeting requires keeping its quotes and final `,13,10,"$"`.
-
-A BDOS call may change register values. BANNER needs no earlier register
-values after printing because its next instruction returns to Tecos.
+The message gives the file, line and column. TAS leaves no new
+`BANNER.COM` behind. After `F9` or `F5`, TED opens the source again at
+the reported position.
 
 ## A changed greeting
 
-You can now change the text that BANNER prints. An arrow key clears a
-status message and restores TED's position display while moving normally.
-Left at the start of this file leaves the cursor at `L1 C1`.
+Put the source right, change the text to `Hello from Tecos!` and build
+again. The old program stays in use until a build succeeds, so check that
+the new text appears when you run it.
 
-<!-- Tecos 2d1e7054, ROM 04ab62be, starter card 48a9309f, TED b2f98bc: node tools/capture.mjs --card banner-plain.img --board pico --screen -- '@start A:TED B:BANNER.ASM' '@arrow DDDDDDDDDDDD' '@arrow RRRRRRRRRRRRRRRRRRRRRRRRR'. The editor status row shows L13 C26. With the Right sequence omitted it shows L13 C1. -->
-
-From `L1 C1`, twelve Down presses reach `L13 C1`, the MSG line. Twenty-five
-Right presses move to `L13 C26`, just before the quote after Tecos. Typing
-`!` inserts it inside the quoted greeting. The cursor moves to `L13 C27`
-and the `*` returns. Only this line changes:
-
-<!-- The edited source's MSG line. -->
-```asm
-MSG: db "Hello from Tecos!",13,10,"$"
-```
-
-`^S` saves the new text. Fn+9 then rebuilds BANNER.COM from that text.
-
-Fn+5 builds and runs the changed program. Its new greeting appears in
-this separate capture. The initial clear-screen controls and leading
-blank line are omitted:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card banner-edited.img --board pico --screen '@start A:TED B:BANNER.ASM' '@fn 5' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->
 ```text
-A:SYSTEM>A:TAS B:BANNER.ASM
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS BANNER !BANNER
 BANNER.COM written
 
-A:SYSTEM>A:TED
-
-A:SYSTEM>B:BANNER
+B:STORE>BANNER
 Hello from Tecos!
 
-A:SYSTEM>A:TED
-Press a key
+B:STORE>
 ```
 
-Space returns to TED. Both the saved source and rebuilt program now
-contain the exclamation mark. Saving source alone leaves the earlier COM
-unchanged, which is why the edit needs another build.
-
-## Saved source and the standalone program
-
-`^Q` quits the editor. Wait for `A:SYSTEM>` before a reset or card removal:
-the key read attempts pending data. After Write pending, resolve the original
-backend failure and await Cache clear before reset; a prompt alone does not
-prove file closure or browser preservation.
-
-A fresh machine with new RAM can read the edited source from the saved
-card. `A:TED B:BANNER.ASM` displays the exclamation mark and twelve Down
-presses reach MSG at `L13 C1`. This text was read from the file rather than
-retained from the earlier editor session.
-
-The executable can run independently after `^Q` and a successful
-empty-prompt `^C`. `B:BANNER` runs it from B while A remains current,
-without opening TED or assembling source. The final excerpt includes
-the quit's preservation step, the standalone run and a final `^C`:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card banner-edited.img 'A:TAS B:BANNER.ASM' '^C' B:BANNER '^C'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>A:TAS B:BANNER.ASM
-BANNER.COM written
-
-A:SYSTEM>^C
-A:SYSTEM>B:BANNER
-Hello from Tecos!
-
-A:SYSTEM>^C
-A:SYSTEM>
-```
-
-BANNER.ASM remains on the card, ready for another edit and build.
-
-## Several statements on a line
-
-The complete BANNER exercise uses a separate line for each instruction.
-A more compact source layout is optional. TAS accepts several statements
-on a line separated by a backslash, `\`. Thorium's `CHAIN.ASM`
-demonstration used this layout on an earlier starter card. Its main part
-can be entered in TED in the same way:
-
-```asm
-; Count five lines, numbered from 1.
-
-START:
-  ld b,5 \ ld c,'1'
-
-; Keep the count and print "LINE ",
-; then the line's digit. End the line,
-; get the count back and go round
-; again, or return to the CCP.
-
-LINE:
-  push bc \ ld de,TEXT
-  ld c,PRINT \ call BDOS
-  pop bc \ push bc \ ld e,c
-  ld c,CONOUT \ call BDOS
-  ld de,CRLF \ ld c,PRINT
-  call BDOS \ pop bc
-  inc c \ djnz LINE \ ret
-```
-
-Each `\` ends one statement and starts the next, so the first line of the
-loop is `push bc` followed by `ld de,TEXT`. A label stands alone on its
-line, as `START:` and `LINE:` do here, or begins the line. A label or an
-`EQU` cannot follow a `\`. A comment still runs from the semicolon to the end
-of the line. Lines as long as these take no comment of their own: the house
-style keeps an inline comment to code that ends by column 18, so a comment
-block above each label explains its group instead. Inside quotes a backslash is still an escape, as in `'\\'`
-for the backslash character, and does not separate statements.
-
-Both layouts assemble to the same bytes. On the earlier card,
-`TAS CHAIN` wrote 43 bytes and `CHAIN` printed `LINE 1` to `LINE 5`.
-The recommended layout has labels on their own lines. An instruction
-line contains at most three statements, and a comment block above the
-group explains it.
-
-A line's code, before its comment, can be at most 128 characters long,
-blanks included. A longer line is rejected, normally as `line too long` at
-column 129, whether it holds one statement or several. A line much longer
-than that can be cut by TAS's source window first and then gives the error of
-its cut text, but it is rejected either way. A comment may be any length.
-
-_Checked against the current Tecos starter card in the emulated TEC-1G, 5 December 2026._
+The `!` separates two commands on one line. A space and `&` in its place
+would run BANNER only if the build succeeded.
+[Results and command chains](13-results-and-command-chains.md) shows how
+a program reports success.

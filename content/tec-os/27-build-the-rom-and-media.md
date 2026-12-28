@@ -7,199 +7,155 @@ nav_group: "Inside Tecos"
 
 # 27. Build the ROM and media
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A successful assembly is useful only with the matching map and media.
-The map must label the instructions in that ROM and card programs must
-use interfaces the ROM supplies. Tecos writes the image, symbol map and
-memory census together. Media preparation then checks map provenance and
-ROM size and hash against the census.
+You can build the Tecos ROM in two places. The starter card carries the ROM's
+sources and TAS builds them on the TEC-1G itself. The Tecos repository on a PC
+builds the same ROM and also makes the starter card. Unchanged sources give the
+same 16,384 bytes either way.
 
-[Chapter 6](06-cards-on-the-pc.md) supplies the host setup for card tools.
-Building the system also requires the pinned assembler host below.
+The first section below needs only the machine. The rest of the chapter
+describes the PC build and the checks it makes.
+
+## Build the ROM on the TEC-1G
+
+The volume TECOS-SRC holds every source file of the ROM. You are invited to
+read them, change them and build your own. Put the volume on A: and read its
+guide first:
+
+```text
+CD A:TECOS-SRC
+TYPE README.TXT
+```
+
+`ROM.ASM` lists the parts in order and says what each does. `BOOT.ASM` follows
+Tecos as it starts and `SERVICES.ASM` holds the ROM calls. The guide's first
+change is a small one. The prompt shows `[more]` when a listing fills the
+screen. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[more]` to `[MORE]` on
+line 20. Leave the rest of the line alone. Save with `Ctrl+S`, quit with `F10`
+and type:
+
+```text
+BUILD
+```
+
+The build takes about three minutes and leaves `TECOS.ROM` on the volume. It
+ends with `Not the ROM in use`, because this ROM is now your own. Change the
+word back and build again. The build then ends with `Same as this ROM`.
+
+**BUILD makes `TECOS.ROM` but does not install it.** The file is the 16 KiB
+image for a ROM chip mapped at `C000h`. Nothing on the card writes it to the
+board and the ROM in use does not change. To run it, copy the file to a PC and
+program a chip or load the image into an emulator. Keep a working ROM chip
+before you try a new one.
+
+`CLEAN` deletes what BUILD made. If your changes take the ROM past 16 KiB, the
+build stops and leaves no `TECOS.ROM`. The PC build checks more placement rules
+than the card does, so build a larger change there too before you program a
+chip for everyday use.
+
+Tecos is free software under the GNU General Public License, version 3 or
+later. You can change it and give it away. Give your sources with it.
+
+The card's build has the same two passes as the PC's, described
+[below](#two-passes-to-place-the-workspace). `PROBE.ASM` measures the
+workspace, `MAKEROM` writes its address and `TECOS.ASM` takes in `ROM.ASM`.
+`MAKEROM` then cuts out the ROM and fills the rest with `FFh`.
 
 ## Prepared tools and selected assembler
 
-Preparation supplies two groups of inputs. Node.js 20 or later runs the
-host tools and `npm ci` installs locked dependencies. `npm run inputs`
-prepares TAS's TAS.COM, TED's TED.COM, Baz's BAZC.COM, BAZC.RTL, BAZ.COM,
-BOUNCE.BAS and LIFE.BAS, tecos-mon3's MON3.SVC and MRUN.COM, and TBUG's
-TBUG.SVC and TBUG.HLP. It also fetches MON-3's `MON3.BIN` and thirteen program
-and library sources. Only tests read those MON-3 inputs when comparing
-`MON3.SVC` with the original.
+Node.js 20 or later runs the PC tools and `npm ci` installs the locked
+dependencies. [Chapter 6](06-cards-on-the-pc.md) supplies the setup for card
+tools. Building the ROM also needs one pinned program from outside the
+repository, the TAS that assembles it. `npm run inputs` checks that file and
+fetches it when it is missing. The repository README gives the steps that
+prepare the assembler's host in `.inputs/tas-host`.
 
-The current product build selects TAS for every assembly: main ROM,
-board diagnostics, `GLCD.SVC`, `SHELL.SVC`, `DEMO.COM`, `SNAKE9.BIN` and test
-programs and services. `MON3.SVC` and `MRUN.COM` are pinned builds from
-tecos-mon3. The starter supplies HELLO3.ASM as source.
-`TAS HELLO3 HELLO3.BIN` builds its binary on the guest before MON3 runs it.
-The build has no atom-z80 dependency or alternate assembler selection. Historical trees from before the TAS
-ROM build require manual atom-z80 0.3.7 installation.
+That TAS is pinned by repository, commit, path, 11,173-byte size and SHA-256 in
+`test/inputs.json`. Its host is pinned to TAS commit
+`e153f0ba9a7034210cb7e1efa2f85d5ac2e830de`. Every use checks the file before
+running it. A file that does not match its pin stops the build. `npm run pin`
+moves the pin.
 
-Binary and host pins are checked independently. TAS.COM is pinned to
-TAS `9f3fa5c1a640fe43a82a2ea75711741f501c4fae` and its prepared host
-to `e153f0ba9a7034210cb7e1efa2f85d5ac2e830de`. The source README's
-Build and test procedure creates a temporary host, installs locked
-dependencies and verifies it before moving it to `.inputs/tas-host`.
-Repeating preparation validates an existing host. Checks cover the runner,
-lock file, locked Z80 runtime and 11,173-byte TAS binary.
+Everything else comes from the Tecos repository. The pinned TAS assembles the
+ROM, the diagnostics, `VDP.SVC`, `GLCD.SVC`, `SHELL.COM`, `DEMO.COM`,
+`MON3.SVC` and `CMDR.COM`. The TAS on the card is a newer one from `apps/tas`.
+It builds itself and assembles LIVE. TED comes from `apps/ted` and BASIC from
+`apps/basec`.
 
-This TAS also writes Intel HEX when the output name ends in `.HEX`, as in
-`TAS NAME NAME.HEX`: data records at the source's own 16-bit addresses with
-their checksums, a gap left where the source leaves one, and the end record.
-Its `.COM`, `.BIN` and `.SVC` output and its `.TBG` symbol file are as before.
-The header above names the revision of this chapter's captures; this
-paragraph and the one before it describe the TAS pinned now.
+Selection uses the variable named in `test/inputs.json` first, `TAS_COM`,
+then `.inputs/TAS.COM` and then a sibling checkout. An empty override or a
+file with the wrong hash stops the operation. Assembly uses prepared local
+files and downloads nothing.
 
-The following `57a8c38` assembler-transition account is historical,
-including its byte-equivalence comparison. This TAS takes several statements
-on a line and rejects a line with more
-than 128 characters of code, as
-[Chapter 2](02-make-a-small-program.md#several-statements-on-a-line)
-describes. Tecos source uses a statement per line within
-that limit. The ROM, `GLCD.SVC`, `MON3.SVC`, `DEMO.COM`, `HELLO3.BIN`
-and test programs therefore kept their earlier `dbee66a` assembly bytes.
-The TAS pinned now likewise assembles the ROM, `SHELL.SVC` and `MON3.SVC` to
-the same bytes as the TAS before it.
-ROM maps assign a statement to each source line. The build therefore
-rejects a `\` outside quotes and comments in ROM source.
-
-Selection uses an explicit `TAS_COM`, `TED_COM`, `BAZC_COM`, `BAZC_RTL`,
-`BOUNCE_BAS` or other variable named in `test/inputs.json` first, followed
-by `.inputs/NAME`, then legacy sibling files such as `../tas/dist/`,
-`../ted/dist/`, `../baz/dist/` or `../baz/examples/`.
-Every selected file must match size and SHA-256.
-Empty overrides or mismatched binaries stop the operation rather than
-falling through. Input preparation can fetch
-a pinned copy when only the sibling is absent or stale. The temporary
-download is verified before replacement.
-
-Assembler-host selection uses `TECOS_TAS_HOST` or defaults to
-`.inputs/tas-host`. An empty override fails. Assembly consumes prepared
-local files and performs no downloads.
-With preparation complete, `npm run build` produces the TAS-built main
-ROM. `npm run diag` assembles `DIAG.HEX` and `DIAG.BIN` for MON-3 at
-`4000h`. `npm run media` prepares distribution files. Chapter 28 explains
-using the diagnostics.
+| Command | Result |
+| --- | --- |
+| `npm run build` | The ROM, its symbol map and its memory census |
+| `npm run diag` | `DIAG.HEX` and `DIAG.BIN` for MON-3, used in [Chapter 28](28-diagnose-the-machine.md) |
+| `npm run media` | The programs, the recipe and the starter card in `dist/` |
+| `npm run web` | The browser page in `web/dist/` |
+| `npm test` | The host and emulator tests |
 
 ## Generated configuration, geometry and font
 
 Generated files keep host definitions and ROM declarations consistent.
 Before writing them, the build validates the font, retained originals and
-complete notices.
-It writes `config.asm`, `format.asm`, `geom.asm` and `font.asm` under
-`src/gen/`. The first two contain equates and the last two contain ROM
-data, each marked as generated.
+complete notices. It writes five files under `src/gen/`:
 
-`config.asm` defines `WSBASE`, version values `VERHI`, `VERLO`, `ROMVER`
-and serial delay counts. The inspected version is 0.1, printed in the boot
-banner and LCD top row.
+| File | Contents |
+| --- | --- |
+| `wsbase.asm` | `WSBASE`, the start of the resident workspace |
+| `config.asm` | The version and the serial delay counts |
+| `format.asm` | The card format's field offsets and limits |
+| `geom.asm` | The geometry table and disk parameter blocks |
+| `font.asm` | The packed font |
+
+The version is 0.1, printed at power-on.
 The serial calculation uses 4,000,000 Hz and 4,800 baud with the instruction
 costs of the transmit, receive and polling loops. It produces `TXDLY`,
 `TXSTOP`, `RXDLY`, `RXHALF` and `RXPOLL`. Their values are 49, 105,
-50, 70 and 77.
-A count outside 1–255 raises an error. [Chapter 17](17-console-paths.md) explains their
-bit-level timing scope.
+50, 70 and 77. A count outside 1–255 raises an error.
+[Chapter 17](17-console-paths.md) explains their bit-level timing scope.
 
 `format/format.json` defines `TECOSVOL`, the header and descriptor sizes,
-field offsets, volume and drive limits and both DPBs. `gen/format.asm`
-turns these into equates. `HCOUNT EQU 14` and `DMOUNT EQU 14` refer to
-fields in different structures. `gen/geom.asm` emits `FMTMAG`, `GEOTAB`
-and `DPB1`/`DPB2`. Each geometry-table entry has an id, payload length
-and DPB address.
-
-The host reads that same JSON through `tools/lib/format.mjs`.
-`geometryInfo` requires 64 records per track, no reserved tracks, zero
-`CKS` and allocation vectors no larger than 256 bytes. It checks block
-size, `EXM`, directory allocation, payload and record-count consistency.
-Shared definitions prevent offset drift.
-They do not make ROM and host validation identical, as
+field offsets, volume and drive limits and both disk parameter blocks. The
+build turns these into equates and tables. The host tools read the same JSON
+through `tools/lib/format.mjs`, so the ROM and `tecvol` cannot disagree about
+an offset. They still make separate checks, as
 [Chapter 18](18-card-blocks-and-volumes.md) explains.
 
 `FONT` comes from the selected TEC Compact data in `format/font5x7.txt`.
-Its 96 characters from `20h` through `7Fh` have eight rows each. Each row has
-five pixels in bits 7–3. The build packs them into 384 bytes, four a glyph and
-two rows a byte, with an eight-byte `FONTW` table for the four glyphs that
-use the fifth column. The parser requires a unique header
-for every code from `20h` through `7Fh`. It requires eight rows per character
-and rejects malformed or misplaced pixel data before generating `DB` lines.
-The font package checks SHA-256 identities for the selected font, both
-retained original inputs and the complete `format/FONT-NOTICES.txt`.
-The notices record the derivative's
-sources, edits and limits of the original glyph attribution.
-
-In the `6c31d32` build the packed font occupies `C18Ch–C30Bh` and `FONTW`
-follows at `C30Ch`. The PICO console's pattern load calls `FNTGLY` directly and
-GLCD takes each glyph through numbered service 17.
-The historical
-`57a8c38` ROM kept the 768-byte table at `C198h–C497h`. The tests use the same font parser.
+Its 96 characters from `20h` through `7Fh` have eight rows each. The build
+packs them into 384 bytes, four a glyph and two rows a byte. An eight-byte
+`FONTW` table follows for the four glyphs that use the fifth column. The
+packed font occupies `C143h–C2C2h`. The font package checks SHA-256 identities
+for the selected font, both retained original inputs and
+`format/FONT-NOTICES.txt`, which records the sources and edits.
 
 ## Source order and reserved RAM
 
-Assembly order distinguishes declarations from emitted image bytes.
-The following complete include sequence is the historical `57a8c38` source
-excerpt. Current source also includes `cpm/ccpdir.asm` after `cpm/ccp.asm`,
-`cpm/ccpterm.asm` after `cpm/ccpcmd.asm` and `hk.asm` before `loader.asm`;
-the retained excerpt is not relabelled:
+`src/rom.asm` is a commented list of includes and nothing else. Assembly order
+separates declarations from emitted bytes:
 
-```asm
-	%INCLUDE	"abi.inc"
-	%INCLUDE	"gen/config.asm"
-	%INCLUDE	"gen/format.asm"
-	%INCLUDE	"layout.asm"
-	%INCLUDE	"ram.asm"
-	%INCLUDE	"reset.asm"
-	%INCLUDE	"abi.asm"
-	%INCLUDE	"tables.asm"
-	%INCLUDE	"gen/geom.asm"
-	%INCLUDE	"gen/font.asm"
-	%INCLUDE	"text.asm"
-	%INCLUDE	"boot.asm"
-	%INCLUDE	"bios.asm"
-	%INCLUDE	"console.asm"
-	%INCLUDE	"keyboard.asm"
-	%INCLUDE	"term.asm"
-	%INCLUDE	"video.asm"
-	%INCLUDE	"tms.asm"
-	%INCLUDE	"pico.asm"
-	%INCLUDE	"lcd.asm"
-	%INCLUDE	"sd.asm"
-	%INCLUDE	"vol.asm"
-	%INCLUDE	"volsvc.asm"
-	%INCLUDE	"volutil.asm"
-	%INCLUDE	"cpm/ccp.asm"
-	%INCLUDE	"cpm/ccpfile.asm"
-	%INCLUDE	"cpm/ccpmut.asm"
-	%INCLUDE	"cpm/ccpcmd.asm"
-	%INCLUDE	"cpm/bdos.asm"
-	%INCLUDE	"cpm/bdosfile.asm"
-	%INCLUDE	"cpm/bdosrec.asm"
-	%INCLUDE	"cpm/bdosfn.asm"
-	%INCLUDE	"cpm/bdoslog.asm"
-	%INCLUDE	"cpm/bdoscon.asm"
-	%INCLUDE	"services.asm"
-	%INCLUDE	"cache.asm"
-	%INCLUDE	"loader.asm"
-	%INCLUDE	"end.asm"
-```
+| Part | Files, in order |
+| --- | --- |
+| Names, no bytes | `abi.inc`, `gen/wsbase.asm`, `gen/config.asm`, `gen/format.asm`, `layout.asm`, `ram.asm` |
+| Reset and data | `reset.asm`, `abi.asm`, `tables.asm`, `gen/geom.asm`, `gen/font.asm`, `text.asm` |
+| Boot and console | `boot.asm`, `bios.asm`, `console.asm`, `keyboard.asm`, `term.asm`, `termrows.asm`, `video.asm`, `tms.asm`, `vdpoff.asm`, `lcd.asm` |
+| Card and volumes | `sd.asm`, `vol.asm`, `volsvc.asm`, `volutil.asm` |
+| Prompt | `cpm/ccp.asm`, `cpm/ccpload.asm`, `cpm/ccpdir.asm`, `cpm/ccpcmd.asm`, `cpm/ccpterm.asm` |
+| BDOS | `cpm/bdos.asm`, `cpm/bdosfile.asm`, `cpm/bdosrec.asm`, `cpm/bdosblk.asm`, `cpm/bdosfn.asm`, `cpm/bdoslog.asm`, `cpm/bdosalv.asm`, `cpm/bdoscon.asm` |
+| Services | `services.asm`, `cache.asm`, `hk.asm`, `loader.asm`, `registry.asm`, `svcfile.asm`, `end.asm` |
 
-The first four includes establish names before use. `abi.inc` defines
-published interface addresses and numbers. Generated configuration and
-format files supply equates. `layout.asm` names ports, latch values,
-page-zero fields and fixed RAM locations.
+The first files establish names before use. `abi.inc` defines the published
+interface addresses and numbers. `layout.asm` names ports, latch values,
+page-zero fields and fixed RAM locations. `ram.asm` selects `WSBASE` and
+reserves variables and stacks with unfilled `DS`. These addresses are not
+initial data to copy from ROM.
 
-RAM declarations also precede the ROM origin. `ram.asm` first selects
-`WSBASE` and reserves variables and stacks with unfilled `DS`. These
-addresses are not initial data to copy from ROM. Its second origin is
-`RAMBIOS+BIOSLEN`, placing upper state after the 51-byte BIOS table.
-The build interprets TAS-map
-reservations before extracting the ROM extent.
-
-`reset.asm` then selects `ORG $C000`. `abi.asm`, four data files and
-routine files follow. Consecutive includes keep each CCP, BDOS and volume
-routine group together in the image.
+`reset.asm` then selects `ORG $C000`. The data files and routine files follow.
 [Chapter 15](15-state-and-memory.md) explains the declared workspace's
-lifetimes independently of assembly order.
+lifetimes.
 
 ## Two passes to place the workspace
 
@@ -208,290 +164,175 @@ stack and variable declarations. It ends immediately below the RAM BIOS
 table at `BF00h`. The build obtains its size from an assembled label
 rather than duplicating the declaration count.
 
-A probe assembly starts with `WSBASE = 8000h`. Its real `BDOSRME` label
-minus `8000h` gives size. Subtracting that size from `BF00h` gives the
-final base. The build regenerates configuration, assembles again and
-checks reported `WSBASE`. Missing markers, equates masquerading as labels
-and invalid extents stop placement.
+A probe assembly starts with `WSBASE = 8000h`. Its real `SHEND` label
+minus `8000h` gives the size. Subtracting that size from `BF00h` gives the
+final base, `BA59h` in this build. The build writes it to `wsbase.asm`,
+assembles again and checks the reported `WSBASE`. A missing marker, an equate
+in its place or an invalid extent stops placement.
 
-The TAS path stages the included sources under unambiguous CP/M names.
-It rejects an include escaping the source root, repeated includes,
-unsupported statements and a missing real workspace marker. Its conversion checks
-TDBG origin, extent, checksum, padding, source definitions and emission
-positions before extracting ROM bytes. It also validates RAM reservations
-against their allowed extent. The resulting D8 map records source files,
+The build then checks the TAS symbol file against the sources before it takes
+the ROM bytes. The resulting map in Debug80's D8 format records source files,
 labels and segments.
-
-These TAS checks validate constructed artifacts. They establish neither
-runtime behaviour nor physical-board qualification.
 
 ## Image regions and their addresses
 
-The resulting ROM has a fixed 16 KiB extent at `C000h–FFFFh`. Reset
-and numbered-call entries occupy its beginning, followed by read-only data
-and code. Unused space forms a final gap:
+The ROM has a fixed 16 KiB extent at `C000h–FFFFh`:
 
 | Addresses | Bytes | Region |
 | --- | ---: | --- |
 | `C000h–C002h` | 3 | Reset jump |
 | `C003h–C00Ah` | 8 | ROM interface |
-| `C00Bh–C5D5h` | 1,483 | Read-only data |
-| `C5D6h–FBCFh` | 13,818 | Code |
-| `FBD0h–FFFFh` | 1,072 | Free |
+| `C00Bh–C425h` | 1,051 | Read-only data |
+| `C426h–FA9Eh` | 13,945 | Code |
+| `FA9Fh–FFFFh` | 1,377 | Free, filled with `FFh` |
 
-The table and raw build output here retain their historical recovery-build
-identity. The housekeeping source at `0701241` instead used 16,016/free 368, ROM
-`c95862634ee002bb9a5ef1d3d0ee8ea831e12fda4e96792b36454170aafabf7f`,
-data C00Bh–C61Fh (1,557), code C620h–FE8Fh (14,448), free FE90h–FFFFh
-(368). These identities do not constitute fresh native-book captures or final
-integration qualification. Without the
-SAVE and USER commands that source used 15,717/free 667, ROM
-`35893cab810bf6757e5992ec492ec37a113828674e33d10da2e48dfa706b0bc8`,
-data C00Bh–C608h (1,534), code C609h–FD64h (14,172), free FD65h–FFFFh (667).
+The first four regions use 15,007 of 16,384 bytes. The complete hash is
+`abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582`.
 
-In the cited build, 15,312 of 16,384 bytes are used. The complete hash is
-`ac86ad233696d22a46b4f98a4119c53b718bfe89881952a08e9f92223f3fa1c3`.
-Census regions use exclusive ends while the
-lookup table prints the final occupied address.
+`JP RSTENT` at `C000h` transfers control into the code. The interface at
+`C003h` contains `TNA`, major 6 and minor 14. `C008h` keeps three bytes that
+return `TN_EBAD` with carry, for programs that still call the old entry. The
+current entry is `TEC_SVC`, a jump at `BF40h` in RAM that boot sets. The boot
+overlay and entry path are explained in [Chapter 16](16-reset-and-boot.md).
 
-In the historical `57a8c38` ROM, `JP RSTENT` at `C000h` transfers
-control into the code at `C5D6h`. The interface at `C003h` contains `TNA`, major 5, minor 1 and a
-jump at `C008h` to `SVCDSP`. Its exclusive end is `C00Bh`.
-In the current ROM,
-`eb667f9`, the table holds `TNA`, major 6 and minor 4, and `C008h` keeps three
-bytes that return `TN_EBAD` with carry: the entry moved to `TEC_SVC`, a jump at
-`BF40h` in RAM that boot sets.
-That ROM holds 16,148 bytes with 236 free. The boot overlay and entry path
-are explained in [Chapter 16](16-reset-and-boot.md).
-
-Read-only data spans `ROMDATA` through exclusive `ROMCODE`. It groups
-BIOS jumps, keyboard tables, command names and handlers, BDOS dispatch,
-numbered services, geometry, font and messages under their consumer source
-names. The historical CWMSG example contained Write lost. Current source
-instead holds Write pending, Cache clear and Write error, followed by bootstrap
-retry words before ROMCODE.
-Cold boot copies the BIOS jumps to `BF00h` for execution through RAM.
-
-Routine bytes extend from `RSTENT` to `CODEEND` after the final include.
-The remaining ROM is filled with `FFh`. A mismatched symbol map
-can place plausible labels over different instructions. Image, map and
-census must therefore remain paired from the same build.
+Read-only data holds the BIOS jumps, keyboard tables, command words, BDOS
+dispatch, numbered services, geometry, font and messages. Cold boot copies the
+BIOS jumps to `BF00h` for execution through RAM. Every command but the few the
+prompt handles itself is in `SHELL.COM` on the card and takes no ROM.
 
 ## Placement and interface checks
 
-Before output publication, placement checks validate the assembled
-relationships below. Missing symbols stop the build and placement failures
-start with `placement check failed:`:
+The build checks the assembled image before it writes any output. A failure
+starts with `placement check failed:`. The main rules are:
 
-- The ROM byte extent fits within 16 KiB. `RESET` is at `C000h` and the
-  interface is at `C003h`. The data starts exactly at the interface's end.
-  Data and code have valid order, with exclusive `CODEEND` at or below
-  `10000h`.
-- The interface contains `TNA`, version 6.4 and, at `C008h`, a jump to
-  `HWSNO` that refuses calls, with an eight-byte extent. `SVCFMT` equals the PC writer's format constant.
-  Every `SVTAB` target is in the code and interface device bits equal their
-  `CONDEV` definitions.
-- PICO table offsets name the intended entries in `PITPL`. Debugger-visible
-  places have their declared offsets in `PIBLK`.
-- Service sources in `drivers/` and `svc*.asm` files in `test/programs/`
-  pass the ROM-literal interface check. The checked set must include
-  `drivers/glcd.asm` and `test/programs/svcdemo.asm`.
-This is a check of specific hexadecimal
-  spellings, not proof about every possible expression.
-- `RAMBIOS` is `BF00h` and `BDOSRME` equals it. `SDBYTE` follows the
-  51-byte BIOS table. Upper state ends by `C000h` and the BIOS stack ends
-  no higher than the CCP workspace.
-- The starter transient program area (TPA) has at least 45,830 bytes.
+- The ROM fits in 16 KiB with `RESET` at `C000h`, the interface at `C003h` and
+  the data directly after it.
+- The interface contains `TNA`, version 6.14 and the eight-byte extent.
+  `SVCFMT` equals the PC writer's constant. Every `SVTAB` target is in the code
+  and the interface's device bits equal the ROM's own.
+- The addresses in `src/shell.inc`, which `SHELL.COM` uses, match the
+  workspace.
+- Service sources in `services/` and the `svc*.asm` test programs reach the ROM
+  only through names in `abi.inc`. This check looks for particular hexadecimal
+  spellings and is not proof about every expression.
+- `RAMBIOS` is `BF00h`, the workspace ends there and the upper state ends by
+  `C000h`. Words that the ROM reads together stay together.
+- The starter's transient program area (TPA) has at least 45,830 bytes.
 
-The TPA check calculates layout without booting. `cardLayout` packs
-vectors downward from `WSBASE`, using `floor(DSM / 8) + 1` bytes each,
-then reserves the three-byte BDOS stub. Reference DSM values 511 and
-2047 require 64 and 256 bytes, 320 total.
-In `c8683f8` that two-volume entry is `B8F0h`, leaving 47,088 bytes from
-`0100h`, the build line's reported TPA. The starter card's four drives, all
-G2M, take 64-byte slots instead and give entry `B930h` and 47,152 bytes. An
-earlier build, with four 256-byte slots and SAVE's three workspace bytes,
-gave the starter entry `B6C5h` and 46,533 bytes. Memory map and media
-manifest describe starter layout. A different build needs its own census and ceiling.
+The TPA check calculates the layout without booting. It packs allocation
+vectors downward from `WSBASE`, using `floor(DSM / 8) + 1` bytes each, then
+reserves the three-byte BDOS stub. The starter's two G2M drives need 64 bytes
+each and its G8M SYSTEM drive 256. The entry is `B8D6h` and the TPA 47,062
+bytes before any service loads.
 
 ## Matching the ROM and media
 
 The build publishes three matching files in `build/tecos/`:
-`tecos.rom`, `tecos.d8.json` and `census.json`. The census records hash,
+`tecos.rom`, `tecos.d8.json` and `census.json`. The census records the hash,
 ROM regions, serial counts, RAM regions, card layout and stack extents.
-`tools/capture.mjs` locates labels through
-the D8 file beside its selected ROM.
+Tools such as `tools/capture.mjs` find labels through the D8 file beside the
+ROM. A map from another build can place plausible labels over different
+instructions, so keep the three together.
 
-An existing distribution also receives those files, with the census
-renamed `tecos.census.json`. Build updates existing manifest profile
-figures but leaves card contents and programs for media preparation.
-After success it copies `FONT-NOTICES.txt`
-into existing `dist/`. `npm run media` then
-prepares distribution outputs from the selected build.
+`npm run media` checks the ROM's length and hash against the census before it
+uses them. It then builds the card's programs and writes `dist/`:
 
-Media preparation validates the font package before preparing or replacing
-outputs. It checks that the map was
-generated by TAS, then checks ROM length and SHA-256 against the census.
-It assembles GLCD.SVC, SHELL.SVC, DEMO and SNAKE9.BIN with TAS. Recipe
-preparation also requires valid pinned TED, TAS, BAZC.COM, BAZC.RTL, BAZ.COM,
-BOUNCE.BAS, LIFE.BAS, MON3.SVC, MRUN.COM, TBUG.SVC and TBUG.HLP. HELLO3 is supplied as source only.
-At the CP/M prompt, `TAS HELLO3 HELLO3.BIN` builds its flat image with
-`ORG 4000h` for MON-3 to load. For GLCD.SVC and SHELL.SVC, the TAS service writer compares
-flat assemblies at `0100h` and `0200h`. It checks headers and relative
-symbols then packs relocation data. The distribution
-COM writer checks DEMO's declared zero-filled buffers.
+| Output | Contents |
+| --- | --- |
+| `tecos.rom`, `tecos.d8.json`, `tecos.census.json` | The ROM and its map and census |
+| `starter.img` | The starter card |
+| `starter.recipe.json` | Its volumes and files, with sizes and SHA-256 |
+| `files/` | The files that go on the card |
+| `DEMO.COM`, `MON3.SVC` | Copies beside the ROM |
+| `abi.inc` | The interface names for your own programs |
+| `FONT-NOTICES.txt`, `manifest.json` | The font's notices and the build's figures |
 
-The following starter-file account retains the declared recovery baseline
-`57a8c38`, recipe revision 14. Its file list and captured identities are
-historical; a later starter needs its own media receipts.
+The recipe for this card is revision 135. It has twelve volumes. WORK on A: and
+STORE on B: are empty G2M volumes. SYSTEM on C: is a G8M volume with 28 files,
+including the shell, both display drivers, `STARTUP.CMD`, TED, TAS, BASIC,
+Commander and LIVE. Nine more G2M volumes have no drive. ASM and BASIC hold
+examples and the seven whose names end in `-SRC` hold sources.
+[Chapter 5](05-drives-and-user-areas.md) shows how to put one on a drive.
 
-The starter recipe requests four equal drive slots. SYSTEM is G1M on A, WORK is G8M on B and PROJECTS is G1M on C.
-G1M volumes GAMES and SPARE remain unassigned. The logged drive is written
-behind. Internal revision 14 is the only recipe. The web page builds this same card
-so media no longer writes a separate page recipe.
+STARTUP.CMD names `VDP.SVC`, `GLCD.SVC` and `WELCOME`. One card therefore
+serves every display. [Chapter 26](26-startup-inside-the-ccp.md) explains how
+a driver for an absent display is passed over.
 
-A holds thirteen files. SHELL.SVC, GLCD and STARTUP supply resident
-services and startup. TED, TAS and SAMPLE support assembly development.
-BAZC, `BAZC.RTL`, TIMES and pinned BOUNCE.BAS supply the BASIC tools
-and examples. DEMO.ASM is program source. MON3.SVC supplies MON-3 and
-HELLO3.ASM its sample source. A generated HELLO3.BIN is a user file, so a
-system-service upgrade preserves it on an existing saved card.
+The final build line reports the reference TPA as well as ROM use. The
+reference card has two G2M drives and no G8M SYSTEM, so its figure is larger
+than the starter's:
 
-`STARTUP.CMD` holds two lines, `SHELL.SVC` and then the GLCD
-installation line. Media still builds and checks DEMO.COM but writes it
-beside the card's files, not onto the card, where `TAS DEMO` makes it. It
-also writes a copy of MON3.SVC beside the ROM.
-
-Component entries record each
-file's size and SHA-256. Assemblies and recipe construction finish before
-the output replacement begins. Output
-files are replaced individually after those preparation checks. The
-distribution also receives `FONT-NOTICES.txt` as a companion to its
-artifacts, separate from the thirteen card files.
-
-Media also writes `docs/memory-map.md` and refreshes the ROM-space spans
-in `docs/rom-services.md` from the census. The image profile is `tecos`. Any other command-line
-profile name is rejected.
-The same image supports the detected board devices. A responding PICO9918
-with the Matrix switch enabled starts at 40 columns. Explicit 80, 40 and
-32-column selections remain available while GLCD uses its card driver.
-
-The final build line reports the reference TPA as well as ROM use:
-
-<!-- Tecos eb667f9, ROM 35345e46: host-tool output, the last line of npm run -s build. -->
+<!-- Tecos 414d3e41, starter 135: the last line printed by npm run -s build. -->
 ```text
-tecos: ROM 16148/16384 bytes, TPA $0100-$B8EF (47088 bytes), sha256 35345e46de097f10
+tecos: ROM 15007/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 abf6d656ab3a6e81
 ```
 
-The displayed hash is a sixteen-digit prefix of full SHA-256
-`35345e46de097f10bdcafb9414c4553e1312bff8c86365b801b811d817aa2e7d`.
+The displayed hash is the first sixteen digits of the full SHA-256.
 
 ## HELLO through TED and TAS
 
 HELLO provides a small program for comparing the card and PC assembly
-routes. Its intentional error and repair are separate from Chapter 2's
-BANNER exercise. The complete source is:
+routes. The complete source is:
 
 ```asm
-; HELLO: print a line and return to the CCP.
-BDOS    EQU     $0005
+; HELLO: print a line and return.
 
-        ORG     $0100
-        LD      DE,MESSAGE      ; the string, ended by $
-        LD      C,9             ; BDOS function 9: print a string
-        CALL    BDOS
-        RET                     ; back to Tecos
-MESSAGE:DB      "Hello from the TEC-1G",13,10,"$"
+BDOS      EQU   $0005
+
+  ORG $0100
+  ld de,MESSAGE  ; the string, ended by $
+  ld c,9         ; print a string
+  call BDOS
+  ret            ; back to Tecos
+
+MESSAGE:
+  DB "Hello from the TEC-1G",13,10,"$"
 ```
 
-The entry origin matches CCP loading at `0100h`. Function 9 reads the
+The origin matches CCP loading at `0100h`. Function 9 reads the
 string from `DE` until `$`, omitting the terminator. Bytes 13 and 10
 produce the line ending. RET uses the return word placed by the CCP.
-TAS produces
-33 bytes.
+TAS produces 33 bytes.
 
-The editor example places source on B while TED and TAS remain on A.
-It uses PICO9918 at 80 columns. Saving the listing as `hello.asm` in the
-repository root permits this separate starter-image copy:
+You can type the listing into TED on the machine with `TED HELLO.ASM`, save it
+with `Ctrl+S` and quit with `F10`. To follow the recorded run, save the listing
+as `hello.asm` in the repository root and put it on a copy of the starter card:
 
 ```sh
 cp dist/starter.img work.img
-node tools/tecvol.mjs put work.img B hello.asm --text
+node tools/tecvol.mjs put work.img A hello.asm --text
 ```
 
-At `A:SYSTEM>`, `CON PICO 80` selects 80 columns. `B:` changes the
-working drive and `TED HELLO.ASM 7` positions the editor at CALL BDOS.
-Inserting `1` at the line start creates an assembly error. Fn+9 saves
-and supplies the shell chain `A:TAS HELLO.ASM` followed by `A:TED`.
-The PICO9918 displays the resulting diagnostic:
+TAS on the card builds and names the program:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
 ```text
-B:WORK>A:TAS HELLO.ASM
-HELLO.ASM:7:1: expected a label, instruction or directive
-
-B:WORK>A:TED
-```
-
-The diagnostic identifies filename, line and column. TED reopens there
-with the message on its status row. This screen retains the intervening
-blank rows so that source and status positions can be compared:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400'. Full screen; trailing empty rows omitted. -->
-```text
-; HELLO: print a line and return to the CCP.
-BDOS    EQU     $0005
-
-        ORG     $0100
-        LD      DE,MESSAGE      ; the string, ended by $
-        LD      C,9             ; BDOS function 9: print a string
-1        CALL    BDOS
-        RET                     ; back to Tecos
-MESSAGE:DB      "Hello from the TEC-1G",13,10,"$"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TED  HELLO.ASM    expected a label, instruction or directive  F1 Help  ^Q Quit
-```
-
-The repair uses backspace because the matrix keyboard has no Delete key.
-Right moves beyond `1` and `^H` removes it. Fn+5 saves, assembles and
-runs corrected HELLO. TED then waits for a key before redrawing:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img --board pico --screen 'CON PICO 80' B: '@start TED HELLO.ASM 7' '@press 1' '@fn 9' '@run 400' $'@press \x1b[C' $'@press \x08' '@fn 5' '@run 600'. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
-```text
-B:WORK>A:TAS HELLO.ASM
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>TAS HELLO
 HELLO.COM written
 
-B:WORK>A:TED
-
-B:WORK>HELLO
+A:WORK>HELLO
 Hello from the TEC-1G
 
-B:WORK>A:TED
-Press a key
+A:WORK>DIR
+HELLO.ASM        256
+HELLO.TBG        640
+HELLO.COM        128
+3 files, 1024 bytes
+2068480 free on A:WORK
+A:WORK>
 ```
 
-A key restores TED at line 7 and `^Q` exits. DIR lists five B files.
-TAS has written `HELLO.COM` and TBUG's symbol file `HELLO.TBG` beside the source. After the
-first successful build, `TED.PRJ` supplies the source for build keys.
-`TED.SES` retains the work file and editing position. These are program
-editing artifacts, separate from the ROM D8 map.
+TAS has written `HELLO.COM` and its symbol file `HELLO.TBG` beside the source.
+TED can also build and run the program with `F9` and `F5` and return to the
+line of an error, as [the TED book](../ted/03-a-diagnostic-with-an-address.md)
+shows.
 
 ## HELLO assembled on the PC
 
-PC assembly uses the same pinned TAS.COM through the prepared host.
+PC assembly uses the pinned TAS through the prepared host.
 `tools/lib/assemble.mjs` exposes `assembleProgram`, returning an image
 for origin `0100h`. With `hello.asm` in
 the repository root, the following writes `hello.com`:
@@ -505,44 +346,9 @@ writeFileSync(out, (await assembleProgram(src)).bytes);
 ' hello.asm hello.com
 ```
 
-The resulting 33 bytes match card-side `TAS HELLO`. A trace beginning
+The resulting 33 bytes match card-side `TAS HELLO`. A line beginning
 `tecos ROM` appears on standard error. COM contains the raw binary for
 origin `0100h`. Other Z80 assemblers can emit that form but number,
-equate and string syntax can differ.
-
-A separate image provides the test destination while preserving starter
-as the source copy:
-
-```sh
-cp dist/starter.img work.img
-node tools/tecvol.mjs put work.img B hello.com
-```
-
-`put` stores the name as `HELLO.COM` on B.
-Physical-board use requires installing `work.img` to the card through
-Chapter 6's `tecvol install` procedure. This host-model capture instead
-boots the image and enters `B:`, DIR and HELLO:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card work.img B: DIR HELLO. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>B:
-B:WORK>DIR
-
-HELLO.COM        128
-1 file, 128 bytes
-2076672 free on B:WORK
-B:WORK>HELLO
-Hello from the TEC-1G
-
-B:WORK>
-```
-
-The final blank line is produced by the CCP's program-return path.
+equate and string syntax can differ. `tecvol put` then copies `hello.com` to a
+card as it copied the source. [Chapter 6](06-cards-on-the-pc.md) covers
+writing an image to a card.

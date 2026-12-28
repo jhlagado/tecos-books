@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 17. Console paths
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A console call crosses several layers before reaching a key or display. The
 BDOS handles editing and output controls while the BIOS routes bytes to
@@ -42,14 +42,9 @@ offsets:
 | `2Dh` | `LISTST` | `BLISTST` |
 | `30h` | `SECTRAN` | `BSECTRN` |
 
-The fifteen returning slots now use HKBI2–HKBI16 wrappers before the
-original handlers listed above; cold/warm boot remain nonreturning paths.
-An outer wrapper attempts one queued line and owns the original return slot
-through APIRTPC/HKAPIRET. Nested calls inherit that context rather than stealing
-its return owner. RAM BIOS hooks and normal call-through remain intact.
-CONIN keeps required drainage; CONST/raw READER provide ordinary opportunities,
-not new full-drain or long-call deadlines. Replacing CONIN also replaces its
-input behaviour.
+Each returning entry first gives the cache a chance to write one waiting block,
+then runs the handler listed above. CONIN writes every waiting block before it
+waits for a key. Replacing CONIN therefore also replaces that behaviour.
 
 Cold boot copies the table to `BF00h`. Page zero's `0001h` word points to warm
 boot at `BF03h`, identifying the base by subtraction. BDOS names BIOCST,
@@ -74,9 +69,9 @@ output as follows:
 | Value | Physical console | Input source | Output path |
 | ---: | --- | --- | --- |
 | 0 | `TTY:` | serial port | serial port |
-| 1 | `CRT:` | matrix keyboard | PICO9918 |
+| 1 | `CRT:` | matrix keyboard | VDP, through `VDP.SVC` |
 | 2 | `BAT:` | serial port, with console filtering | direct discard |
-| 3 | `UC1:` | matrix keyboard | graphics LCD |
+| 3 | `UC1:` | matrix keyboard | 20 × 4 LCD, or the graphics LCD through `GLCD.SVC` |
 
 IOBYTE also reserves bits 2–3 for RDR, 4–5 for PUN and 6–7 for LST. Tecos
 ignores those fields for routing. Its reader, punch and list implementations
@@ -86,11 +81,13 @@ An IOBYTE write requests a console change. Programs may write it directly or
 use BDOS function 8 and read it with function 7. CONMOD records the applied
 mode separately. At BIOS status, input and output entries, CONSEL compares
 request and applied state and enters CONSW when they differ.
-STAT's `CON:=CRT:` uses this same standard
+A CP/M `STAT CON:=CRT:` would use this same standard
 request.
 
-Odd modes require a display table from PIVEC or GLVEC. A zero pointer falls
-back to serial. Otherwise CONSW copies seven routine vectors and the
+Odd modes require a display table. CRT takes its table from VDVEC, which
+`VDP.SVC` fills, and falls back to serial without one. UC1 takes GLVEC's table
+from `GLCD.SVC`. With none, or after `CON LCD`, it uses the ROM's own LCD table.
+CONSW copies seven routine vectors and the
 dimensions, resets the scroll region and records the mode. Unless the display
 is claimed it also restores display mode, homes the cursor and clears the
 screen. TTY and BAT set VWID and VHGT to zero.
@@ -102,18 +99,16 @@ changes a requested video mode to TTY. INFO returns the applied width and
 height in L and H. Serial dimensions are zero because Tecos cannot read the
 PC terminal's size. Programs must reread dimensions after changing consoles.
 
-CON sets the request and its reply's output call applies it.
-In this 40-column
-PICO run the banner, startup, first CON reply and typed `CON TTY` went to
-PICO. The serial capture begins with the changed console's reply and contains
-later input:
+CON sets the request and its reply's output call applies it. In this VDP run
+the banner, startup, first CON reply and typed `CON TTY` went to the display. The
+serial capture begins with the changed console's reply and contains later input:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --serial CON 'CON TTY' CON. Complete serial transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --serial CON 'CON TTY' CON. Complete serial transcript. -->
 ```text
-CON: TTY:
-A:SYSTEM>CON
-CON: TTY:
-A:SYSTEM>
+CON: TTY
+A:WORK>CON
+CON: TTY
+A:WORK>
 ```
 
 ## Input held at two levels
@@ -123,7 +118,7 @@ BIOS table. Both serial and keyboard input use that storage. CINTAKE returns
 the byte and clears RXFULL. A queued arrow sequence instead advances its next
 byte while keeping the flag set.
 
-BCONST applies any console request and displays a completed PICO row move
+BCONST applies any console request and displays a completed VDP row move
 before polling. It returns ready without another device read when RXFULL is
 set. Otherwise it calls KBPOLL for video or listens for a serial start bit.
 Public CONST, BCONSTC, also shows a cursor when video input is empty. BDOS
@@ -160,20 +155,20 @@ BDOS functions 2 and 9 reach OUTCHAR. Function 9 reads from DE until `$`.
 OUTCHAR expands tabs by emitting spaces until COLUMN is a multiple of eight.
 CHKKEY checks input before each emitted character.
 
-CHKKEY pauses on `^S`. A following `^C` goes through CHDROP to warm boot,
-cancelling any pending command remainder. Another resume key is consumed.
-Outside the pause, `^P` toggles LISTEN for list output. Other keys enter
-PENDCHR for the next BDOS read.
+A key found there goes into PENDCHR for the next BDOS read, whatever it is.
+Output never pauses and a control key typed during output does not end the
+program. CP/M's `^S` pause and `^P` printer copy are absent. A program that
+prints more than a screen can use the ROM's page service from [Appendix
+B](appendix-b-rom-services.md).
 
 ECHORAW updates COLUMN before calling output hooks because either replacement
 routine may change C. CR resets the column, backspace reduces it toward zero
-and bytes from space upwards increment it. With LISTEN enabled the byte goes
-to LIST first with BC saved. The routine then jumps to CONOUT.
+and bytes from space upwards increment it. The routine then jumps to CONOUT.
 
 Function 1 reads through GETCHAR and echoes through ECHOCHAR, including
 control bytes, with tabs expanded. Function 6 with `E = FFh` returns a waiting
 byte without echo or returns zero. Its output form sends E directly to CONOUT
-with no BDOS tab processing, polling, list copy or column update. A selected
+with no BDOS tab processing, polling or column update. A selected
 video terminal may still interpret controls.
 
 Function 10 stores an edited line through DE. Buffer byte 0 sets a maximum of
@@ -181,61 +176,22 @@ Function 10 stores an edited line through DE. Buffer byte 0 sets a maximum of
 input and is echoed without being stored. Reaching the maximum also ends input
 and echoes CR. The loop handles these editing keys:
 
-| Key | Input and echo effect |
+| Key | Effect |
 | --- | --- |
-| Backspace, `08h` | Remove the last character and send backspace, space, backspace to erase it |
-| Delete, `7Fh` | Remove the last character and echo that character as a printing-terminal rubout |
-| `^U` | Print `#`, start a new screen line and empty the input buffer |
-| `^R` | Print `#` and retype the buffered text on a new screen line |
-| `^X` | Erase the displayed input and empty the buffer |
-| `^E` | Start a new screen line while retaining the input buffer |
-| `^P` | Toggle the list copy without storing the key |
-| `^C` | Print `^C` and warm boot only while the buffer is empty, otherwise ignore the key |
+| Left, Right | Move the cursor within the line |
+| Backspace `08h`, Delete `7Fh` | Remove the character before the cursor |
+| `^C` | End the program with a warm boot while the line is empty, otherwise ignored |
 
-Deletion adjusts LINPTR and LINCNT. ERASE1 sends backspace, space and
-backspace directly to CONOUT so erasing does not copy those bytes to the
-printer. LINERASE repeats that operation for `^X` and history replacement.
+A character typed inside the line is inserted there. Other control keys are
+ignored. CP/M's `^U`, `^R`, `^X`, `^E` and `^P` have no function.
 
-In this run `^U` discards a partial command and `^R` reprints a complete
-command before Return:
+Up and Down recall earlier lines only at a command prompt. The prompt sets
+HFLAG before its function 10 call, and completing the line consumes the flag.
+Empty-line `^C` clears it through warm boot. [Chapter
+23](23-the-history-ring.md) explains the history.
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs $'TYPE X\x15DIR *.CMD' $'DIR *.CMD\x12'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>TYPE X#
-DIR *.CMD
-
-STARTUP.CMD      128
-1 file, 128 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>DIR *.CMD#
-DIR *.CMD
-
-STARTUP.CMD      128
-1 file, 128 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>
-```
-
-History recall is enabled only at a command prompt. The bare CCP sets HFLAG
-before its function-10 call, and ROM SHLINE sets it before entering the
-shell's LINE routine. That call can then use `^W` or `^N`, or Up and Down, to
-recall an older or newer line from the ROM's ring. An ordinary program
-receives those control bytes as text. Completing a marked line consumes HFLAG
-and stores nonempty input in the ring. Empty-line `^C` clears the flag through
-warm boot. [Chapter
-23](23-the-history-ring.md) explains the ring.
-
-The retained numeric console timings below are historical. Distinguish
-raw transfer cost from a complete wrapped call, whose entry can now attempt
-queued SD work; fresh containing-call measurements remain necessary.
+The figures below give the cost of the transfer alone. A complete console call
+can take longer because it may first write a waiting block to the card.
 
 ## Serial bits and timing
 
@@ -275,7 +231,7 @@ listening instead of returning console input. The build writes counts to generat
 than a tracked source file.
 
 A complete model TXBYTE takes 9,293 T-states. Serial BCONOUT takes 9,448
-including its surrounding work, about 420 characters per second at 4 MHz.
+including its surrounding work in an early build, about 420 characters per second at 4 MHz.
 
 Software buffering begins only after reception. A byte arriving between polls
 can be lost because the hardware provides no receive buffer. The PC must
@@ -298,9 +254,7 @@ PUNCH and READER as a separate PC byte channel while still respecting
 unbuffered receive timing.
 
 BAT takes console serial input with bit 7 stripped and NUL skipped. Its output
-returns directly from BCONOUT and goes to neither LIST nor PUNCH. BDOS `^P`
-copying remains independent: it may call RAM LIST before the byte reaches
-BAT's discard.
+returns directly from BCONOUT and goes to neither LIST nor PUNCH.
 
 ## Matrix scan and key bytes
 
@@ -331,7 +285,7 @@ LATCHV and the port. KBASCII uses KBSPEC's plain/shifted values for Return,
 Esc, space, quote and backslash and KBSHIFT for digits and punctuation.
 Letters are normally lowercase, uppercase with Shift or Caps Lock and
 `01h–1Ah` with Ctrl. Fn leaves the ordinary character unchanged, except for
-the four keys listed below.
+the keys listed below.
 
 Character keys include Return `0Dh`, Esc `1Bh`, backspace `^H` at `08h` and
 tab `^I` at `09h`. Each arrow alone instead produces three bytes:
@@ -352,14 +306,15 @@ Fn with a digit key gives a function key, with the bytes xterm sends:
 | Fn+6 to Fn+9 | Fn+6 to Fn+9 | `ESC [ 1 7 ~` to `ESC [ 2 0 ~` |
 | Fn+0 | Fn+0 | `ESC [ 2 1 ~` |
 
-Ctrl with an arrow gives the plain sequence. Shift with an arrow gives
-`ESC [ 1; 2 A` to `ESC [ 1; 2 D`. Fn with an arrow gives Page Up
+Shift with an arrow gives `ESC [ 1;2A` to `ESC [ 1;2D`. Ctrl changes the `2` to
+`5` and Ctrl with Shift changes it to `6`. Ctrl with Shift and S gives
+`ESC [ 115;6u`. Fn with an arrow gives Page Up
 `ESC [ 5 ~`, Page Down `ESC [ 6 ~`, Home `ESC [ H` and End `ESC [ F` for Up,
 Down, Left and Right. Shift with Tab gives back-tab, `ESC [ Z`. Fn gives `}`
 with the key after Z, `]` with period, `` ` `` with quote and `~` with
 backslash. Fn with any other key gives that key's plain character. For an
 escape sequence the keyboard puts ESC in RXCHAR, the address of the rest of
-the sequence, in a ROM table, in KBTP and its length, 2 to 5, in KBTN. Each
+the sequence in KBTP and its length in KBTN. Each
 CINTAKE read takes the next byte from KBTP and keeps RXFULL set until the
 last (`src/keyboard.asm`, `src/console.asm` and `KBTAILS` in
 `src/tables.asm`). An editor therefore receives matrix characters, arrow
@@ -369,7 +324,7 @@ sequences and function keys through the ordinary console byte interface.
 
 Serial sends bytes unchanged for the PC terminal to interpret. Video BCONOUT
 instead calls VTOUT, whose terminal processing uses selected display vectors.
-A claim on the selected PICO console discards output before that processing.
+A claim on the selected VDP console discards output before that processing.
 
 The terminal tracks position in VROW and VCOL. Its driver operations write
 with VPUT, read with VGET and clear row tails with VCLREOL. VRDROW and VWRROW
@@ -461,10 +416,10 @@ cp dist/starter.img con.img
 node tools/tecvol.mjs put con.img B term.com
 ```
 
-The 40-column PICO capture after exit contains the expected cells. Its text
+The 40-column VDP capture after exit contains the expected cells. Its text
 extraction omits attributes so R appears ordinary:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
 ```text
 AB
 
@@ -472,7 +427,7 @@ AB
 
          XR
 
-A:SYSTEM>
+A:WORK>
 ```
 
 Any command tail, for example `B:TERM S`, enables another 30 lines numbered
@@ -486,11 +441,12 @@ input wait or empty public CONST poll displays it. Output removes it first.
 There is no cursor cell while wrap is pending. Functions 2 and 9 poll without
 drawing a cursor, avoiding repeated inversions between characters.
 
-Both video consoles use an eight-word display table addressed by PIVEC or
-GLVEC. Six words name VPUT, VGET, VCLREOL, VREST, VRDROW and VWRROW. The
-seventh selects page operations and the last pairs columns with rows.
+Each display uses an eight-word table. VDVEC addresses the VDP's, GLVEC the
+graphics LCD's and LCTPL is the LCD's own table in ROM. Six words name VPUT,
+VGET, VCLREOL, VREST, VRDROW and VWRROW. The seventh selects page operations and
+the last pairs columns with rows.
 
-PICO uses two VRAM name tables to complete row moves off-screen. Page function
+The VDP driver uses two VRAM name tables to complete row moves off-screen. Page function
 0 shows a finished page, 1 begins a move and 2 ends it. TMSMBEG selects the
 hidden destination and copies rows outside the move. The move reads the shown
 page and writes the hidden one. A previous completed move is shown before the
@@ -498,67 +454,56 @@ next starts. Completion marks the page pending and CONST or CONIN reveals it
 by updating register 2.
 
 Terminal scrolling and line editing bracket their row copies with these page
-calls. VTFN dispatches them only for unclaimed PICO console output. GLCD needs
-no PICO page operation and leaves its seventh table word zero.
+calls. VTFN dispatches them only for unclaimed VDP console output. The LCD and
+the graphics LCD need no page operation and leave their seventh table word zero.
 
 ## Display registration and claims
 
-A display table is installed only after detection. TMSINIT tests VRAM `3FFFh`
-by writing and reading `5Ah` and `A5h` through ports BFh and BEh. Both must
-match. VIDINIT marks CDTMS and enters PISTART. With Matrix enabled it copies
-PITPL into PIBLK, selects 40 columns and writes PIVEC. Failed detection or disabled
-Matrix leaves serial selected. A responding chip with Matrix off has no
-console table and PIICLR's register-1 write of `80h` blanks it.
+The ROM detects a VDP but holds no driver for it. TMSINIT tests VRAM `3FFFh` by
+writing and reading `5Ah` and `A5h` through ports BFh and BEh. Both must match.
+VIDINIT then records the chip in CONDEV.
 
-TMSW selects 80, 40 or 32 columns with 24 rows by changing register template
-and row-address tables. PIBLK also contains the permanent PICO registry
-record, version 4, found through TN_FIND. It retains version 3's offsets and
-reserves VRAM `3000h–37FFh` from console writes at every width.
-CON uses PICOWID at offset 24 to change width. A
-claim prevents that operation.
+`VDP.SVC` checks that record, selects 40 columns and registers its table through
+DRVR, service 12, with `B = 1` and HL pointing to the table. `GLCD.SVC` checks
+the matrix keyboard and the panel's busy flag, then registers with `B = 3`. Its
+table gives 21 columns and eight rows on the 128 × 64 display. Any other mode
+returns TN_EBAD with carry and leaves the registration unchanged.
 
-For active CRT, TMSWID temporarily marks CONMOD serial while leaving the CRT
-request. The next console call reapplies the new dimensions and clears the
-display. Selected width survives warm boot in BIOS workspace. Bare CON CRT or
-CON PICO skips the width operation, preserving width and any claim.
+VIDHOOK rejects a table when Matrix was disabled at cold boot or that display
+already has one. Success stores the pointer and returns `HL = LINEBUF` for the
+driver's row transfers. A zero pointer removes the registration without those
+tests.
 
-At the cited revision PICO text is light green on black at every width.
-Palette values are the `31h` immediate in TMSCOL and the colour bytes in three
-register templates, with no added display-table field. Font loading builds `80h–FFh` as complements of
-`00h–7Fh`.
+During startup the first display to load keeps the console. Once a driver's
+table is the console, registering the other display from a startup line returns
+TN_ENODV and the CCP passes over it quietly. The same result covers a display
+that is not fitted. A typed `GLCD.SVC` may instead install while the VDP is in
+use. The console then stays on the VDP until `CON GLCD` selects the other
+display.
 
-GLCD.SVC supplies 21 columns and eight rows for the 128 × 64 graphics LCD.
-INIT gets the ROM font and probes the controller. It registers the table
-through DRVR, service 12, with `B = 3` and HL pointing to the table.
-SVDRV accepts UC1 mode 3
-only. Other modes return TN_EBAD with carry and unchanged registration. This
-rejects the former PICO.SVC's CRT mode 1 because ROM now supplies that table.
+The VDP driver offers 80, 40 or 32 columns with 24 rows. Its table also carries
+a registry record, version 4, found by the name `VDP` through TN_FIND. Console
+output leaves VRAM `3000h–37FFh` alone at every width. CON calls VDPWID at offset
+24 to change width, and a claim prevents that. The next console call applies the
+new dimensions and clears the display. The width lives in the driver and
+survives warm boot. Bare `CON VDP` keeps the current width and any claim. Text is
+light green on black.
 
-During startup a nonzero table with IOBYTE set to CRT returns TN_ENODV. The CCP
-suppresses it as device absence. A typed GLCD.SVC may instead install while
-PICO remains applied. SVCGO retains CRT when CONMOD is CRT and otherwise
-selects UC1. Later CON UC1 can select the installed table without another load.
+Removing a driver adjusts request and applied state separately. The VDP
+driver's REMOVE changes a CRT request to UC1, which is always available with the
+matrix keyboard. Removing the graphics LCD's driver leaves the UC1 request in
+place, where it now means the ROM's LCD. VIDHOOK marks a removed console serial
+without changing IOBYTE, so the next call selects the display IOBYTE asks for.
+Removing an idle driver leaves the other display's text undisturbed.
 
-VIDHOOK rejects nonzero registration when Matrix was disabled at cold boot or
-GLVEC already holds a table. Success stores GLVEC and returns `HL = LINEBUF`
-for driver row transfers. A zero pointer removes registration without those
-rejection tests.
-
-GLCD removal adjusts request and applied state separately. REMOVE first finds
-PICO and changes a UC1 request to CRT when that record exists. It then
-unregisters UC1 through DRVR. VIDHOOK marks an applied UC1 mode serial without
-changing IOBYTE. The next call therefore selects available PICO or falls back
-to serial. Removing idle GLCD during CRT operation leaves PICO text
-undisturbed.
-
-Direct PICO drawing starts with a VIDEO claim through service 3. VTOWN reports
-the claim to terminal code only while PICO is the console. That combination
-suppresses output, cursor changes and page operations. Another selected
-console can continue during PICO graphics.
+Direct VDP drawing starts with a VIDEO claim through service 3. VTOWN reports
+the claim to terminal code only while the VDP is the console. That combination
+suppresses output, cursor changes and page operations. Another selected console
+can continue during VDP graphics.
 
 Release and warm boot enter HWVREL. With no claim it returns immediately.
-Otherwise a PICO table supplies restoration of registers, font and page even
-when UC1 is current. Clearing and homing occur only for a PICO console.
-Without a PICO table release preserves the program's display state. Warm boot
-first runs PIICLR, however, whose `80h` register-1 write blanks a bare chip.
-This release precedes page-zero rebuilding.
+Otherwise the driver's table supplies restoration of registers, font and page
+even when another display is current. Clearing and homing occur only when the VDP
+is the console. Without a driver, release preserves the program's display state.
+Warm boot runs VIDICLR first, however, and its `80h` register-1 write blanks a
+chip with no driver. This release precedes page-zero rebuilding.

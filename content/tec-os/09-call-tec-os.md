@@ -7,7 +7,7 @@ nav_group: "Writing programs"
 
 # 9. Call Tecos
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A program that prints a prompt and reads an answer needs console input and
 output. The BDOS supplies both through the selected console. Your program can
@@ -58,7 +58,7 @@ a pair and moves it up by two. Restore pairs in reverse order: `HL` then `BC`
 must be popped as `BC` then `HL`. `PUSH AF` preserves `A` together with the
 flags.
 
-The inherited stack has 46 bytes below the CCP's return word. A call uses two
+The inherited stack has 54 bytes below the CCP's return word. A call uses two
 until it returns and two saved pairs use another four. Small programs can fit
 balanced calls and saves in that allowance. Deeper nesting needs a private
 stack. Chapter 11 explains where to put it and how changing `SP` affects
@@ -135,66 +135,58 @@ need not survive. `GOT` supplies a fixed acknowledgement. The input remains in
 `BUF` and is not printed again. The final `RET` uses the CCP's inherited
 return word.
 
-On drive B, `TAS LINE` builds LINE.COM from that source. The serial capture
-starts with the build:
+Type `B:` and `TAS LINE` to build LINE.COM. Then run `LINE` and enter `HELLO`
+followed by Return:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
 ```text
-B:WORK>TAS LINE
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>B:
+B:STORE>TAS LINE
 LINE.COM written
-```
 
-Running `LINE` and entering `HELLO` followed by Return continues the same
-capture:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Console excerpt; terminal controls and editor redraw outside the selected span omitted. -->
-```text
-B:WORK>LINE
+B:STORE>LINE
 HELLO
 GOT
 
-B:WORK>
+B:STORE>
 ```
 
 The displayed `HELLO` is function 10's input echo. Its buffer receives count 5
 and the five letters. Function 9 then prints `GOT` and the final `RET` reaches
 warm boot through `0000h`.
 
-Return, line feed or a full buffer ends function 10's input. Backspace removes
-the last character, `^X` erases the line and `^R` reprints it. A `^C` ends the
-program only on an empty line. It is ignored within a nonempty line. History
-recall belongs to the CCP prompt so `^W` and `^N` are ordinary input bytes in
-a program's function-10 call.
+Return, line feed or a full buffer ends function 10's input. Left and Right
+move within the line and new characters go in at the cursor. Backspace and
+Delete both remove the character before it. A `^C` ends the program only on an
+empty line. It is ignored within a nonempty line, as are the other CP/M 2.2
+editing keys such as `^X` and `^R`. Up and Down recall commands at the prompt
+only. A program's function-10 call ignores them.
 
 ## Input while output is running
 
-Functions 1, 2, 9 and 10 expand tabs to the next eight-column stop measured
-from the last carriage return. They also copy output to the list device while
-`^P` enables that copy. The list device is CP/M's printer interface. Tecos
-normally discards its bytes so toggling the copy has no visible effect unless
-that routine has been replaced.
+Functions 1, 2 and 9 expand tabs to the next eight-column stop measured from
+the last carriage return. Function 10 shows a tab as one space.
 
-| Key | Effect |
-| --- | --- |
-| `^P` | Turns the copy of console output to the list device on or off |
+Functions 2 and 9 also check for a key before each printed character. They
+keep the first one they find for the next BDOS console read and carry on
+printing. That includes `^S`, `^C` and `^P`, which CP/M 2.2 would act on
+during output. Tecos leaves them for the program to read. There is room for
+one key only, so a stream typed while the program is busy is lost after the
+first character.
 
-Output calls also let you pause a long display. Functions 2 and 9 check for
-input before each printed character. `^S` pauses until another key. Resuming
-with `^C` ends the program through warm boot. Any other resume key is
-consumed. A `^P` received outside the pause toggles the list copy as it does
-during line input.
-
-An ordinary key received during output is retained for the next BDOS console
-read. Output continues without reading further keys until that byte has been
-consumed. Its single-byte capacity cannot store a stream typed while the
-program is busy.
+A program with long output should offer its own pause. The ROM's pager,
+services 19 and 20 in [Appendix B](appendix-b-rom-services.md), stops at each
+screenful and works on every display.
 
 ## Direct input and the console functions
 
 An interactive program can use function 6 to handle keys without echo or line
 editing. With `E = FFh` it polls input, returning a waiting byte in `A` or
 zero. The call neither waits nor echoes. Every other value of `E` is printed
-directly without BDOS tab expansion, pause checking or list copy. Both forms
+directly without BDOS tab expansion or the check for a waiting key. Both forms
 suit a full-screen program but the selected console still interprets its own
 control bytes. Chapter 17 explains that terminal processing.
 
@@ -225,17 +217,16 @@ warm boot. A jump to `0000h` or BDOS function 0 has the same destination.
 Console input and error handling also reach warm boot in these cases:
 
 - `^C` while a function-10 line is empty.
-- `^C` after `^S` has paused output through function 2 or 9.
 - A key pressed after a default-mode BDOS error such as
   `Bdos Err On B: Bad Sector`.
 
-These last three exits pass through the BDOS abort path. They have different
-consequences for an unfinished command chain, explained in Chapter 13. Chapter
-10 describes disk errors and the modes that return them to your program.
+Both pass through the BDOS abort path, which drops the rest of a command
+chain as Chapter 13 explains. Chapter 10 describes disk errors and the modes
+that return them to your program.
 
 Warm boot rebuilds the low-memory jumps and restarts the CCP while retaining
 installed services and console selection. It flushes pending card writes
-before another program loads. A successful flush puts those bytes on the card.
-A failed acknowledged line stays queued; continuation is cancelled and
-separate notices describe pending data and later completion. This does not
-close an unclosed file. Chapter 16 traces that sequence.
+before another program loads. If a write fails, the block stays in memory for
+another attempt, Tecos prints `Write pending` and the rest of the command
+chain is dropped. Warm boot can't close a file your program left open.
+Chapter 16 traces the sequence.

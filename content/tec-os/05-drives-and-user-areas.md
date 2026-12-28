@@ -13,7 +13,7 @@ WORK? Give ASM a drive letter and use that letter in the file name.
 ## Drive letters and volumes
 
 A volume holds files on the card. A drive letter gives you a short
-way to name the volume. On a fresh starter 133 card, type `cd` to
+way to name the volume. On a fresh starter 135 card, type `cd` to
 list the volumes. Three of them have drive letters.
 
 | Drive | Volume | Size | Contents at first use |

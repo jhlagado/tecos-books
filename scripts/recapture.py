@@ -150,6 +150,8 @@ def capture(cmd, tecos, cards, work, whole=False, console=False, loose=False):
         out = out.split('--- LCD\n', 1)[1]
     elif '--screen' in cmd:
         out = out.split('--- screen\n', 1)[1]
+    if not loose:  # a cleared screen starts the transcript again, as on a terminal
+        out = re.split(r'\x1b\[H\x1b\[2J', out)[-1]
     lines = []
     for raw in out.split('\n'):
         cells = []

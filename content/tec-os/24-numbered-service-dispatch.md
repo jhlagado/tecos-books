@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 24. Numbered-service dispatch
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Numbered calls let programs use ROM services without embedding routine
 addresses. A call to `TEC_SVC` must find the selected routine while leaving
@@ -22,7 +22,7 @@ The stable entry is `TEC_SVC`, a three-byte jump at `BF40h` in RAM. Boot
 writes the JP opcode and points it at `SVCDSP`. A resident service may replace the destination word to see
 calls first and pass the rest on; boot and the release of a service's pages
 restore it. The ROM's own table at `C003h` holds the signature `TNA`, ABI
-version bytes 6 and 4, and at `C008h` the retired entry, three bytes that
+version bytes 6 and 14, and at `C008h` the retired entry, three bytes that
 return `TN_EBAD` with carry. The caller
 supplies the number in `C` and arguments in `B`, `DE` and `HL`. Since `A`
 carries no argument, dispatch can use it and flags immediately.
@@ -32,22 +32,24 @@ carries no argument, dispatch can use it and flags immediately.
 translator. None touches the disk or the console, so none is a housekeeping
 point. Every other call from outside the operating system then marks an outer
 context and attempts one eligible line of queued writes on its private worker
-stack; nested and busy calls inherit that context. An outer entry saves its
+stack. Nested and busy calls inherit that context. An outer entry saves its
 original return address in `APIRTPC` and substitutes `HKAPIRET` in the
 caller's return word, adding no live handler word. Return balances the
 context and stack and preserves the operation's results.
 A callback's
 physical worker stack does not make BDOS reentrant.
 
-The table has 28 entries, 0–27. `SVGO` compares `C` through `A` with the
-exclusive bound `TN_COUNT`, 28. Numbers 28 and above reach `HWBAD`, which
+The table has 35 entries, 0–34. `SVGO` compares `C` through `A` with the
+exclusive bound `TN_COUNT`, 35. Numbers 35 and above reach `HWBAD`, which
 loads `TN_EBAD` and falls into `HWERR` without altering `B`, `DE` or `HL`. The
-result is status 1 with carry set and Z clear. Retired numbers 1, 4, 5, 7, 8, 15 and 26 have
-`HWSNO`, the same label, in the table, and return the same way.
+result is status 1 with carry set and Z clear. The retired numbers have
+`HWSNO`, the same address, in the table and return the same way. They are 1,
+4, 5, 7, 8, 10, 14, 15, 16, 26 and 28. A retired number is never given to a
+new service.
 
 Valid dispatch needs four temporary stack bytes. It pushes `HL` and
 `DE`, doubles the service number in `DE` and adds that offset to `SVTAB`.
-Twenty-eight address words occupy 56 ROM-data bytes. This routine table is separate from the table at
+Thirty-five address words occupy 70 ROM-data bytes. This routine table is separate from the table at
 `C003h`.
 
 The selected address replaces a saved word rather than requiring another
@@ -62,41 +64,34 @@ restore changes already made by a routine. `OR A` and `SCF` return nonzero
 status with carry set. Ordinary success uses `XOR A` and `RET` for status
 zero, Z set and carry clear.
 
-`FIND` and `LIST` instead return registry-specific results, including
+`FIND` is one service that returns more than a status. It gives the registry
 generation in `A`. The ABI normally preserves `IX`, `IY` and alternate
-registers. `MOUNT`, `UNMNT` and `DESC` may change `IX` and alternates. Other
-register results must be taken from the selected service contract.
-
-The sizes below are this build's. They do not price a containing call that
-can first perform queued writes or notices.
+registers. `MOUNT` and `DESC` may change `IX` and the alternates. Take every
+other register result from the contract of the service you call.
 
 ## The code behind the table
 
-Service numbers group several implementation boundaries. The four hardware
-calls, 0, 2, 3 and 6, the key translator, 21, and the character LCD's
-operations, 22–25 and 27, are in `src/services.asm`. Volumes 9–11 use
-`src/volsvc.asm`, explained in [Chapter 18](18-card-blocks-and-volumes.md).
-`DRVR`, 12, enters `SVDRV` for the display-driver table from
-[Chapter 17](17-console-paths.md). `FIND` and `LIST`, 13–14, enter the
-registry in `src/loader.asm`, explained in
-[Chapter 25](25-loading-and-removing-services.md). `SHELL`, 16, installs or
-clears the prompt hook through `SVSHL`. `PARSE`, 18, is the CCP's name parser
-and `PAGE` and `PRMPT`, 19 and 20, its pager and prompt.
+Service numbers group several implementation boundaries. The table gives each
+live number and the source that holds its routine:
 
-This 211-byte account covers dispatch, the generic exits and the four
-hardware routines:
+| Numbers | Work | Source |
+| --- | --- | --- |
+| 0 | `INFO`, the console and device state | `src/services.asm` |
+| 2, 22–25, 27 | The character LCD | `src/services.asm` |
+| 3 | `VIDEO`, the VDP claim | `src/services.asm` |
+| 6, 21 | `KEYS` and `ASCII`, the matrix keyboard | `src/services.asm` |
+| 9, 11 | `MOUNT` and `DESC` | `src/volsvc.asm`, [Chapter 18](18-card-blocks-and-volumes.md) |
+| 12 | `DRVR`, a display driver's table | `src/services.asm`, [Chapter 17](17-console-paths.md) |
+| 13 | `FIND`, the service registry | `src/registry.asm`, [Chapter 25](25-loading-and-removing-services.md) |
+| 17 | `GLYPH`, the ROM font | `src/services.asm` |
+| 18, 19, 20 | `PARSE`, `PAGE` and `PRMPT`, the CCP's name parser, pager and prompt | the CCP and console sources |
+| 29 | `RES`, load or remove a resident service from a program | `src/registry.asm` |
+| 30, 31, 33 | `FRESH`, `ROW` and `UC1`, for screen programs | `src/services.asm` |
+| 32 | `LINE`, a new row for a command's output | `src/cpm/ccp.asm` |
+| 34 | `BLOCK`, one 512-byte card block read or written directly | `src/volsvc.asm` |
 
-| Number | Name | Routine | Bytes |
-| ---: | --- | --- | ---: |
-| | dispatcher | `SVCDSP`, `SVGO` | 61 |
-| | exits | `HWSNO`, `HWBAD`, `HWERR` | 5 |
-| 0 | `INFO` | `HWSINFO` | 16 |
-| 2 | `LCD` | `HWSLCD` | 41 |
-| 3 | `VIDEO` | `HWSVID`, with `HWVREL` | 74 |
-| 6 | `KEYS` | `HWSKEYS` | 14 |
-
-Beside them are the key translator, 32 bytes, `FNTGLY`, 81, `SVDRV`, 35,
-`SVSHL`, 36, the LCD operations 22–25, 58, and `HWSLSV` for 27, 113.
+[Appendix B](appendix-b-rom-services.md) gives the arguments, results and
+stack bound of each.
 
 The digits, the speaker and the clock left the ROM at ABI 6.2, the joystick
 and positioned text with them. Their routines are library code a program
@@ -113,17 +108,17 @@ the devices. An outer call can first service pending SD data.
 The dimensions occupy `BFEAh` and `BFEBh` near the workspace's upper end.
 
 The returned bits describe different times. `CONDEV` holds what cold boot
-found and what the console has since installed. Bit 3, once the clock's
-cold-boot probe, is reserved and stays clear: `RtcClock` probes the clock each
-time it is called. `VCLAIM` instead holds the current PICO9918 claim as bit 4,
-`CDCLM`. INFO does not change the claim.
+found and what the console has since selected. Bits 0 and 1 are the matrix
+keyboard and a VDP that answered. Bits 2, 3 and 6 say that the GLCD, the LCD
+or the VDP is the console. Bit 5 records that `CON LCD` chose the LCD. `VCLAIM`
+instead holds the current VDP claim as bit 4, `CDCLM`. INFO does not change the
+claim.
 
-Status LCD output must also distinguish application text from recovery
-text. `HWSLCD` first validates row `B` below 4, returning `TN_EBAD` before
-writes otherwise. For row 3 it clears `CDWRD` in `CONDEV`, the mark for a
-ROM recovery word. Later recovery-word cleanup
-then leaves application text intact.
-[Chapter 26](26-startup-inside-the-ccp.md) explains the bottom-row use.
+`HWSLCD` first validates row `B` below 4 and returns `TN_EBAD` before any
+write otherwise. The LCD is also the ROM's own console display when neither a
+VDP nor a GLCD driver has taken over. A program that writes the panel through
+service 2 then shares it with the prompt, as
+[Chapter 12](12-use-the-boards-devices.md) explains.
 
 After validation, `LCDROWS` supplies the row address. `HWSLCD` sends it
 then writes exactly twenty bytes from `HL`, advancing after each and
@@ -193,35 +188,36 @@ enable low.
 
 ## Display claims
 
-A program using PICO9918 VRAM directly must prevent console drawing from
+A program using VDP memory directly must prevent console drawing from
 altering it. `VIDEO` records a claim for that interval. It first validates
 `B` as 0 or 1 then requires `CDTMS` in `CONDEV`. Invalid mode returns
-status 1 and absent PICO9918 returns status 2 before a claim is changed.
+status 1 and an absent VDP returns status 2 before a claim is changed.
 
 Claiming hides the cursor when `CONMOD` is `CMCRT` and stores `CDCLM`
 in `VCLAIM`. `VTOWN` combines mode and claim,
-returning nonzero only for a claimed PICO9918 selected as console.
+returning nonzero only for a claimed VDP selected as console.
 Console drawing on that device stops while output
 to another selected console can continue.
 
-HWVREL returns when it finds no claim. Otherwise `HWVREL` clears
-`VCLAIM` and checks `PIVEC`. Cold boot points it at `PIBLK` when the
-PICO9918 responds and the Matrix switch enables the keyboard.
-Zero leaves the chip in its program-configured state. A present table
-supplies its fourth word, offset 6, for restoration through `VHLJP`.
+`HWVREL` returns when it finds no claim. Otherwise it clears `VCLAIM` and
+reads `VDVEC`, the address of the VDP driver's table. The word is zero until
+`VDP.SVC` is installed and the chip then stays as the program left it. With a
+table present, `HWVREL` calls the table's fourth word, at offset 6, through
+`VHLJP`.
 
-The restore routine reinstates the mode, font and displayed page. Release also
-clears the screen and homes the cursor when the PICO9918 is the console.
-Warm boot calls `PIICLR`
-and then `HWVREL` before `PZINIT`. `PIICLR` clears the tracked interrupt-enable
-bit and writes register 1 with the chip's interrupt off, so the interrupt is off
-before page zero is rebuilt. A restore during a claim keeps a tracked enable bit
-that the program set through `PICOREG`. A program's claim ends with its exit.
+The driver's restore routine reinstates the mode, font and displayed page.
+Release also clears the screen and homes the cursor when the VDP is the
+console. Warm boot calls `VIDICLR` and then `HWVREL` before `PZINIT`. `VIDICLR`
+turns off the chip's interrupt before page zero is rebuilt. It asks the
+driver to do so through the word at offset 12 or writes `80h` to register 1
+itself when no driver is installed. A program's claim ends with its exit.
 
 Positioned text is the console's. `PUTAT`, service 7, which wrote cells at a
 row and column through the video driver, is retired. A program sends
-`ESC [ r; c H` and the terminal in `src/term.asm` moves the cursor; Chapter
-12's PLACE does so.
+`ESC [ r; c H` and the terminal in `src/term.asm` moves the cursor, as Chapter
+12's PLACE does. A screen program that redraws whole rows can use `ROW`, 31.
+It copies up to a row of cells to one place, cuts them at the right edge and
+interprets no control characters.
 
 ## The ROM font
 
@@ -244,18 +240,18 @@ table's address in ABI 5.1, now returns status 1.
 The selected font is TEC Compact from `format/font5x7.txt`. The package check
 verifies the selected font's identity.
 
-GLCD installation depends on service 17. `INIT` calls it first, for a space.
-Before ABI 5.2 the number is outside the table and returns carry, and INIT
-exits before probing the controller.
+`VDP.SVC` and `GLCD.SVC` are display drivers on the starter card and both take
+their glyphs from the ROM. Neither carries a font of its own.
 
 ## Space on the caller's stack
 
 The hardware calls and GLYPH use the caller's stack and avoid BDOS calls.
 Resident bytes such as `VCLAIM` and `CONDEV` hold their state. They can
 therefore run from service INIT or inside a BDOS call without re-entering
-BDOS. MOUNT and UNMNT are exceptions: both call function 37 and require
+BDOS. MOUNT is an exception. It calls function 37 and requires
 entry from outside an existing BDOS call. PAGE and PRMPT print through the
-BDOS's console calls.
+BDOS's console calls. RES reads a file through the BDOS and requires interrupts
+to be disabled on entry.
 
 A stack bound counts additional space below the caller's return address.
 This applies even when the caller is already using part of the BDOS or
@@ -266,5 +262,6 @@ interrupt state.
 
 KEYS and GLYPH each need at most four additional bytes, just the
 dispatcher's saves, and ASCII two. INFO needs 6 and LCD 10. VIDEO's bound is
-12 bytes, the largest hardware bound. A caller therefore needs
-12 free bytes for a claim and four for a keyboard scan.
+12 bytes, the largest of the hardware calls. A caller therefore needs
+12 free bytes for a claim and four for a keyboard scan. MOUNT, DESC and BLOCK
+need 24.

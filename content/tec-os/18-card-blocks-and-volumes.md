@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 18. Card blocks and volumes
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 A file read must reach the right volume and the right bytes within that
 volume. The BIOS starts with CP/M's 128-byte records and maps each to a
@@ -63,7 +63,7 @@ failure:
 | Header size is 512 and descriptor size is 32 | `23h` |
 | Volume count is 1–8 for minor 0, otherwise 1–127 | `24h` |
 | Header checksum equals the 16-bit sum of the other 510 bytes | `25h` |
-| For a nonzero minor version, drives is 0–4 | `23h` |
+| For a nonzero minor version, drives is 0–3 | `23h` |
 
 The minor version determines the remaining validation path. Minor 0 uses
 format 1.0 checks. Every nonzero minor selects the 1.1-style checks,
@@ -87,7 +87,7 @@ its assigned drive. Any later failure calls `UNMOUNT`. The returned result
 therefore has all assignments mounted or all drives empty.
 
 Each descriptor must describe a supported payload. A zero volume id,
-unsupported flag bits, unknown geometry, wrong payload length or invalid
+unsupported flag bits, unknown or retired geometry, wrong payload length or invalid
 start returns `26h`. Only the read-only flag bit is permitted. Length must
 match the geometry with a zero upper word. The start must be nonzero and
 aligned to eight blocks, placing the first possible payload at block 8.
@@ -101,11 +101,11 @@ volume. In standard-capacity mode it can equal `00800000h`, leaving
 has no corresponding byte-address ceiling.
 
 Drive assignment is checked separately from payload placement. `FFh` means
-unmounted and 0–3 mean A–D. A nonzero header drives count further bounds
-the assignment. A repeated drive returns `29h` and an empty A after the
-walk returns `2Ah`. Volume ids must be nonzero but
-need not be unique. Descriptor byte 15 is reserved. Write policy follows
-the logged drive, as Chapter 19 explains.
+unmounted and 0–2 mean A–C. A nonzero header drives count further bounds
+the assignment. An 8 MiB volume may be assigned to C only when that count is
+three. A repeated drive returns `29h` and an empty A after the walk returns
+`2Ah`. Volume ids must be nonzero but need not be unique. Descriptor byte 15 is
+reserved. Write policy follows the logged drive, as Chapter 19 explains.
 
 Host validation differs at several of these boundaries. It checks duplicate ids
 and, for nonzero minor versions, duplicate labels.
@@ -130,37 +130,34 @@ ending exactly at `800000h` mounts. The straddling volume also mounts in
 high-capacity mode. Beyond-image cases assert error 5 with no image changes.
 These describe source test cases, not newly executed results.
 
-The short-image capture demonstrates the later read failure. Its card is
-a copy of `dist/starter.img` shortened to 6,160 blocks:
+The short-image capture demonstrates the later read failure. Its card puts
+SYSTEM first, copied from `dist/starter.img`, then ends partway through STORE:
 
 ```sh
-cp dist/starter.img build/short.img
-truncate -s 3153920 build/short.img
+node tools/tecvol.mjs create build/short.img --drives 3 \
+  --volume G8M:SYSTEM:C --volume G2M:WORK:A --volume G2M:STORE:B
+dd if=dist/starter.img of=build/short.img bs=512 skip=10240 seek=2048 \
+  count=16384 conv=notrunc
+truncate -s 11542528 build/short.img
 ```
 
-WORK starts at block 6,144, so the remaining blocks include only sixteen of
-B's thirty-two directory blocks. Logging B in reaches the missing seventeenth
-block and reports an error. A's directory is still accessible afterwards:
+STORE starts at block 22,528 and the image holds 22,544, so only sixteen of B's
+thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
+block and reports an error. SYSTEM's directory is still accessible afterwards:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR A:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>DIR B:
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>DIR B:
 
 Bdos Err On B: Bad Sector
-A:SYSTEM>DIR A:*.CMD
-
+A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-1933312 free on A:SYSTEM
-A:SYSTEM>
+8101888 free on C:SYSTEM
+A:WORK>
 ```
 
 A damaged header fails earlier, before a drive is available. Cold boot
@@ -175,7 +172,7 @@ printf X | dd of=build/bad.img bs=1 seek=0 conv=notrunc
 
 The `H` key produced another diagnostic prompt:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 No volume mounted, error 21
@@ -198,7 +195,7 @@ is read-only. A separate `DRVIDX` byte stores
 the container index plus one or zero for an empty drive.
 
 The geometry byte also identifies an empty entry: zero means no volume.
-For an empty drive or a number past D, `SELDSK` returns `HL` = 0 and leaves
+For an empty drive or a number past C, `SELDSK` returns `HL` = 0 and leaves
 `DSKCUR` unchanged. Otherwise it sets `DSKCUR` and returns the disk parameter
 header, or DPH. `DPHADR` locates it at `DPHTAB + 16 × drive`.
 `MNDPH` fills its sixteen bytes as follows:
@@ -212,22 +209,24 @@ header, or DPH. `DPHADR` locates it at `DPHTAB + 16 × drive`.
 | 12 | `CSVDUM`, unused because `CKS` is zero |
 | 14 | Allocation-vector pointer set by `ALVINIT`, left intact by `MNDPH` |
 
-The three supported geometries have 64 records per track, no reserved tracks
+The two supported geometries have 64 records per track, no reserved tracks
 and four directory allocation blocks. The remaining parameters determine
 their payload sizes and allocation layout:
 
-| Parameter | G8M (`DPB1`) | G1M (`DPB2`) | G2M (`DPB3`) |
-| --- | ---: | ---: | ---: |
-| Geometry id | 1 | 2 | 3 |
-| Payload in SD blocks | 16,384 | 2,048 | 4,096 |
-| Allocation-block size | 4 KiB | 2 KiB | 4 KiB |
-| Allocation blocks | 2,048 | 512 | 512 |
-| Directory entries | 512 | 256 | 512 |
-| Tracks | 1,024 | 128 | 256 |
-| `SPT` / `BSH` / `BLM` | 64 / 5 / 31 | 64 / 4 / 15 | 64 / 5 / 31 |
-| `EXM` / `DSM` / `DRM` | 1 / 2047 / 511 | 0 / 511 / 255 | 1 / 511 / 511 |
-| `AL0` / `AL1` | `F0h` / 0 | `F0h` / 0 | `F0h` / 0 |
-| `CKS` / `OFF` | 0 / 0 | 0 / 0 | 0 / 0 |
+| Parameter | G2M (`DPB3`) | G8M (`DPB1`) |
+| --- | ---: | ---: |
+| Geometry id | 3 | 1 |
+| Payload in SD blocks | 4,096 | 16,384 |
+| Allocation-block size | 4 KiB | 4 KiB |
+| Allocation blocks | 512 | 2,048 |
+| Directory entries | 512 | 512 |
+| Tracks | 256 | 1,024 |
+| `SPT` / `BSH` / `BLM` | 64 / 5 / 31 | 64 / 5 / 31 |
+| `EXM` / `DSM` / `DRM` | 1 / 511 / 511 | 1 / 2047 / 511 |
+| `AL0` / `AL1` | `F0h` / 0 | `F0h` / 0 |
+| `CKS` / `OFF` | 0 / 0 | 0 / 0 |
+
+Geometry id 2 named a 1 MiB volume. It is retired and the ROM refuses it.
 
 Fixed-media handling leaves `CKS` zero. CP/M uses that check vector to
 detect disk changes on removable floppy drives. Tecos uses the DPH scratch
@@ -270,9 +269,8 @@ must survive unless the allocation block is new. The BDOS identifies the
 case in `C`: type 0 is data, type 1 is directory and type 2 starts a newly
 allocated allocation block. `WRITE` saves this in `CWTYPE` then maps the
 record. The WRITE handler rejects a read-only drive with BIOS error 1 before
-changing the requested record's directory marks or cached bytes. An outer
-housekeeping opportunity can already have written previously acknowledged
-data. Mapping and type workspace may also have changed.
+changing the requested record's directory marks or cached bytes. An earlier
+waiting block may already have been written on entry. Mapping and type workspace may also have changed.
 
 File callers normally encounter the BDOS `R/O` check before a write
 reaches that BIOS boundary. Function 16, close, differs: on read-only media
@@ -282,8 +280,7 @@ read-only error instead.
 
 Directory changes also affect the next allocation-vector rebuild. Marking
 uses the mapped address, regardless of whether the caller supplied type 1.
-The directory occupies the first thirty-two SD blocks of G8M or G2M or
-sixteen of G1M. A write there sets the DPH word at byte offset 4 to 1. It raises the
+The directory occupies the first thirty-two SD blocks. A write there sets the DPH word at byte offset 4 to 1. It raises the
 word at byte offset 6 to at least
 `(BLKOFF + 1) × 16`. This covers all sixteen directory entries in the block.
 The next warm reset schedules a changed logged-in drive for rebuilding
@@ -306,20 +303,15 @@ prevent an out-of-order write from using stale state to clear a filled
 block. This safety depends on the type-2 contract.
 A direct BIOS caller must not label existing data as newly allocated.
 
-Persistence keeps its directory-after-data rule: prerequisites must succeed
-before the directory image reaches SD. Failure rejects and drops that metadata
-image so retries cannot publish it later. Acknowledged data stays queued.
-Off the logged drive CPEND retains its single pending boundary; ordinary outer
-entry now also attempts an eligible line. Chapter 19 explains the full policy.
+Data always reaches the card before the directory that names it. If a data
+block fails, the directory image is dropped and never written later. The data
+itself stays in the cache. On drives other than the logged one a single pending
+block collects its records. Chapter 19 explains the full policy.
 
-Sequential new allocation can still avoid pre-reads and received records
-preserve their neighbours. Entry service can commit the preceding update between
-public calls, however, so four separately issued records can cause four SD writes.
-The old receipt for a sixteen-record file—six writes including directory
-updates—remains historical, not current housekeeping traffic. It was taken
-with `SAVE 8 X.COM`, a ROM command that has since been removed. Measure a
-sixteen-record file again, with exact byte and file-length checks, before
-pricing the new call path.
+Sequential new allocation therefore avoids pre-reads, and four records written
+in order to one block normally cost one card write. The block being filled is
+held back from ordinary entry service until its last record arrives or a flush
+point writes it.
 
 ## Bytes on the card interface
 
@@ -391,9 +383,8 @@ physical capacity.
 
 ## Reading and writing a block
 
-The cycle figures here retain the declared `57a8c38` host-model
-measurement scope. They do not include new ordinary-entry work or establish
-a new containing-call or physical-card deadline.
+The cycle figures here come from the host model running an early Tecos build,
+`57a8c38`. They cover the transfer alone and set no limit for a physical card.
 
 A read begins with `SDREAD` sending `CMD17`. Nonzero R1 returns error 5,
 `SDECMD`. With R1 zero, the driver waits for the data token: `FFh` continues
@@ -440,27 +431,26 @@ SD errors to likely causes and recovery.
 Runtime volume changes must preserve pending file writes before replacing
 a drive's address range. The shell's `CD` uses the numbered ROM service
 interface, calling `TEC_SVC` at `BF40h` with the service number in `C`.
-Three services expose the container:
+Two services expose the container:
 
 | Service | Arguments and effect |
 | --- | --- |
-| 9, `MOUNT` | `B` = drive 0–3, `E` = container index. Mount that volume on the drive. |
-| 10, `UNMNT` | `B` = drive 1–3. Empty B, C or D. |
+| 9, `MOUNT` | `B` = drive 0 or 1, `E` = container index. Mount that volume on A or B. |
 | 11, `DESC` | `E` = index, `HL` = 32-byte destination. Copy the descriptor and substitute the current drive byte or `FFh` for unmounted. |
 
-Each operation's handler begins through `VSIN`: `VSMNT`, `VSUNM` and `VSDSC` copy
-the drive argument into `C` and invalidate `MNTCB`. Descriptor reads
+Service 10 once emptied a drive and is retired. Both handlers, `VSMNT` and
+`VSDSC`, begin through `VSIN`. It copies the drive argument into `C` and
+invalidates `MNTCB`. Descriptor reads
 therefore start afresh. Completion returns `A` = 0 with carry clear.
 Rejection returns `TN_EBAD`, 1, with carry set.
 
-Validation precedes an assignment change. Mount rejects drives past D,
-indices past the table, volumes already mounted and payloads too large for
-the drive's allocation-vector slot. Mounting a volume on its existing drive
-also counts as already mounted. Descriptor reads can fail. Payloads of
-16,384 SD blocks or more require a 256-byte slot. Smaller payloads require
-at least 64 bytes, giving the G8M and the G1M or G2M requirements respectively.
-Unmount rejects A and
-numbers past D. Describe rejects an invalid index or failed table read.
+Validation precedes an assignment change. Mount rejects drives past C, indices
+past the table, volumes already mounted and payloads too large for the drive's
+allocation-vector slot. On a card with a SYSTEM volume C is fixed and also
+rejected. So is the drive holding an open `.CMD` script. Mounting a volume on its
+existing drive counts as already mounted. An 8 MiB volume requires a 256-byte
+slot and a 2 MiB volume at least 64 bytes. An 8 MiB volume whose default drive
+is C goes only there. Describe rejects an invalid index or failed table read.
 
 The register contracts are in [Appendix B](appendix-b-rom-services.md).
 Each service uses at most 24 stack bytes below its return address, including
@@ -480,59 +470,43 @@ all storage and workspace bytes.
 
 After flushing, mount changes the copied descriptor's drive field and
 clears the old entry. `MNONE` installs the entry and DPH then `DRVIDX`
-receives index plus one. Unmount clears the entry. Both operations clear
-the sequential no-pre-read key and call BDOS function 37 to reset the drive.
-Its next use logs it in from the directory.
+receives index plus one. The operation clears the sequential no-pre-read key
+and calls BDOS function 37 to reset the drive. Its next use logs it in from the directory.
 
 Replacing the default drive also requires BDOS function 14 to select it
 again. Functions 27 and 31 then refer to the new allocation vector and DPB.
-This happens after publication. A subsequent directory-read failure uses
-ordinary BDOS error handling and cannot use the earlier validation rollback
-boundary. These calls use the BDOS private stack.
-Programs must invoke mount and unmount outside an ongoing BDOS call.
+This happens after publication, so a directory that then fails to read does not
+bring the old volume back. In returned-error mode the service returns
+`TN_EBAD`. These calls use the BDOS private stack.
+Programs must invoke mount outside an ongoing BDOS call.
 
-The new assignment exists in RAM. Mount and unmount leave the header's
+The new assignment exists in RAM. Mount leaves the header's
 drive fields unchanged even though flushing can write pending data. A
 recognised reset can retain the assignment. Power-on, an unrecognised reset
 or failed reselection reloads the card defaults through boot mounting.
 
-The starter card reserves room for runtime changes. Its format 1.1 header
-has drives = 4, causing cold boot to allocate four slots sized for the
-card's largest geometry. Every starter volume is G2M, so each slot is 64
-bytes and any starter volume fits any drive. In this
-capture, service 11 supplies the descriptor list for `CD ?`. Service 9
-mounts GAMES on the empty D for `CD D:GAMES`. `CD C:WORK` fails because WORK
-is already mounted on B:
+The starter card reserves room for runtime changes. Its format 1.1 header has
+drives = 3. A and B each receive a 64-byte slot, which fits every 2 MiB volume on
+the card, and C receives 256 for the 8 MiB SYSTEM. In this capture, service 11
+supplies the descriptor list for `CD ?`. Service 9 mounts ASM on A for
+`CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD ?' 'CD D:GAMES' 'CD C:WORK'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>CD ?
+CD [d:][volume]
 
-A:SYSTEM>SHELL.SVC
+A:WORK>CD ASM
+A:ASM>CD B:ASM
+ASM is on A:
 
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CD ?
-
-SYSTEM      A:
-WORK        B:
-ASM
-BASIC
-MON3
-GAMES
-A:SYSTEM>CD D:GAMES
-D:GAMES
-A:SYSTEM>CD C:WORK
-WORK is on B:
-
-A:SYSTEM>
+A:ASM>
 ```
 
-Reserving those slots reduces program memory. The four 64-byte slots use
-256 bytes. A G8M volume anywhere on such a card would make every slot 256
-bytes, 1,024 in all. The starter TPA before any service loads is
-47,152 bytes, `0100h`–`B92Fh`. Format 1.0 reserves
-slots only for drives mounted at cold boot. Later mounts must fit those
-slots, so a G8M payload cannot replace a G1M-sized slot.
+Reserving those slots reduces program memory. The three slots use 384 bytes. An
+8 MiB volume that could go on A or B would make those two slots 256 bytes each,
+768 in all. The starter's program area with no service loaded is 47,062 bytes,
+`0100h–B8D5h`. Format 1.0 reserves slots only for drives mounted at cold boot.

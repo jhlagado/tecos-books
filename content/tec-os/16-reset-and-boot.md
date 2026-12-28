@@ -7,11 +7,11 @@ nav_group: "Inside Tecos"
 
 # 16. Reset and boot
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Returning from a program must prepare another command without discarding the
 resident system. Warm boot rebuilds the program environment while retaining
-drive selection, services and history. Reset or BIOS entry 0 instead starts
+the drives, services and history. Reset or BIOS entry 0 instead starts
 cold boot. It checks RAM and rebuilds workspace, mounts and cache before
 joining the warm path.
 [Chapter 15](15-state-and-memory.md#the-workspace-across-a-program-exit) maps
@@ -62,13 +62,14 @@ COLD orders the work accordingly:
 5. The workspace clear runs from `WSBASE` to `WSEND`. `SP` then moves
    to `STKTOP`, the BDOS stack. No program is using that stack yet.
 6. `CONINIT` starts serial input/output, reads the Matrix switch and probes
-   the PICO9918. A responding PICO9918 with that switch on becomes the
-   40-column console. Otherwise serial remains selected.
+   the VDP. With that switch on the ROM's 20 × 4 LCD becomes the console.
+   Otherwise serial remains selected. A VDP that answers is only recorded
+   here. Its console needs `VDP.SVC`, which startup loads later.
    The banner goes to the selected console.
 7. `MEMINIT` clears EXPAND 1 and marks every cache line empty before
    mounting needs a cache line.
-8. `COLDRT` sets the BDOS stack afresh. `LCDINIT` clears the 20 × 4 LCD
-   and the top row receives `Tecos 0.1  TEC-1G`.
+8. `COLDRT` sets the BDOS stack afresh. `LCDINIT` clears the LCD unless it is
+   the console.
 9. `SDINIT` starts the card. `MOUNT` reads and validates the container
    table through the cache and fills the drive table. Either failure jumps
    to `DIAG`, the diagnostic prompt.
@@ -79,24 +80,26 @@ COLD orders the work accordingly:
     (TPA). There are no loaded services yet.
 12. The ROM's seventeen BIOS jumps are copied to `BF00h`. Warm boot
     leaves this RAM table in place, including replacement entries.
-13. `SHOWVOL` prints one console line per mounted drive. `LCDVOLS` writes
-    the letters and labels of A and B to LCD rows 1 and 2.
-14. Page zero's drive byte receives A, with user area 0. Execution continues
-    into warm boot, whose `PZINIT` builds page zero once.
+13. `SHOWVOL` prints one console line per mounted drive and keeps each label
+    for the prompt. A read-only drive is marked.
+14. Page zero's drive byte receives A, with user area 0. SYSTEM's drive is
+    recorded for program lookup.
+15. The shell is selected and `STARTUP.CMD` is marked to run. A key held on
+    the hexadecimal keypad skips both, so the ROM's own prompt appears instead.
+    Execution continues into warm boot, whose `PZINIT` builds page zero once.
 
-Page-zero clearing sets IOBYTE to zero for TTY serial. PISTART changes its
-console field to 1 for CRT only with a responding PICO and Matrix enabled.
-This occurs before banner output. With Matrix off the console remains serial
-and PICO console state is not initialised even when the chip answers.
+Page-zero clearing sets IOBYTE to zero for TTY serial. With the matrix
+keyboard present `LCCINIT` changes its console field to 3, UC1. That name means
+the LCD until `GLCD.SVC` supplies the graphics display. This occurs before
+banner output. With Matrix off the console remains serial.
 
-Boot can continue with no status LCD. LCDWAIT polls its busy flag at most 256
-times per command or character so absence adds a bounded delay. LCD rows
-represent A and B only. Row 3 displays CARD? in diagnostics or GLCD? after a
-failed CON UC1 load.
+Boot can continue with no LCD fitted. LCDWAIT polls its busy flag at most 256
+times per command or character so absence adds a bounded delay. When the LCD is
+not the console, the ROM clears it at cold boot and leaves it to programs.
 [Appendix G](appendix-g-tec-1g.md) gives the connections.
 
-A diagnostic `R` retries from step 8 through COLDRT. It resets the stack and
-LCD before starting and mounting the card again. Existing memory is retained
+A diagnostic `R` retries from step 8 through COLDRT. It resets the stack
+before starting and mounting the card again. Existing memory is retained
 and no second banner is printed. MOUNT clears its table-block marker so
 validation rereads required table blocks from the card even if cached.
 
@@ -105,7 +108,7 @@ validation rereads required table blocks from the card even if cached.
 ## RAM before the workspace
 
 The resident workspace and stacks require `8000h–BFFFh`, with cache storage in
-the other bank. The prompt's history ring is part of that workspace.
+the other bank. The prompt's history is part of that workspace.
 RAMCHK must establish both bank views before console
 initialisation while still using the fixed-RAM stack.
 
@@ -146,9 +149,7 @@ RSLCAP accepts the old layout only under these conditions:
 - The word in `STUBAD` points to three bytes containing `JP BENTRY`,
   where `BENTRY` is this ROM's BDOS entry.
 - The word at `0006h` is at least `7A00h`, the lowest service page. It
-  equals `STUBAD` or names a page boundary no higher than `STUBAD`'s page
-
-.
+  equals `STUBAD` or names a page boundary no higher than `STUBAD`'s page.
 
 The `7A00h` floor is tested before STUBAD comparison. The page-boundary
 alternative permits a resident service's lower entry word. PZTOP is not
@@ -156,7 +157,7 @@ compared because it may still hold the previous committed ceiling during INIT.
 A reset after a hung INIT can therefore be recognised. Matching depends on
 this build's STUBAD location and BENTRY address, so another layout may fail.
 
-Recognition copies the 32-byte drive table to RSLBUF at `0100h`. That
+Recognition copies the 24-byte drive table to RSLBUF at `0100h`. That
 fixed-RAM buffer survives clearing and diagnostic retries. Failure instead
 marks the saved A geometry zero and uses the card's defaults.
 
@@ -168,7 +169,8 @@ RESEL runs after mount and vector allocation so the card's normal policy still
 determines slots and TPA. Its first phase changes no assignments. It compares
 card descriptors against every saved drive using all eight entry bytes: start,
 length, geometry and flags. Each descriptor must match the first eligible
-saved drive and fit its vector slot.
+saved drive and fit its vector slot. On a card with a SYSTEM volume a saved set
+whose drive C is not an 8 MiB volume is refused at once.
 
 A read failure, undersized slot or unmatched saved drive leaves the complete
 default selection intact. Only a complete match enters the second phase, which
@@ -176,39 +178,22 @@ copies saved entries and matched indexes and builds their DPHs. This phase
 completes without card reads or a failure exit. A saved empty drive remains
 empty even if the card assigns it a volume by default.
 
-Here `CD D:GAMES` assigns GAMES to an empty D. After reset the descriptors
-still match so the boot list includes D:
+Here `CD A:ASM` puts ASM on drive A in place of WORK. After reset the
+descriptors still match, so the greeting returns with ASM on A:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CD D:GAMES' @reset. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CD D:GAMES
-D:GAMES
-A:SYSTEM>
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-D: GAMES
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:ASM>
 ```
 
 Only volume assignments survive that recognised reset. Cold boot clears page
 zero, workspace and EXPAND 1. It discards loaded services, registry, open-file
-state and cache data. The workspace clear empties the history ring too.
-Startup then installs it again as the capture shows. Console selection is
-repeated from PICO detection and the Matrix switch.
+state and cache data. The workspace clear empties the prompt's history too. Startup
+then runs again and loads the display drivers a board needs. The first console
+is chosen again from the Matrix switch.
 
 Reset loses dirty bytes still in cache. Already written card bytes remain with
 no rollback. Later resets may keep reapplying the assignment while recognition
@@ -248,26 +233,20 @@ follow it. `JP 0000h`, BDOS function 0 and an accepted function 47 also reach
 warm boot.
 
 Some exits first cancel the current command remainder through CHDROP. These
-include empty-line `^C`, `^C` resuming a `^S` pause and default-mode BDOS
-errors. Function 45's returned-error modes avoid that error exit. A default
+include empty-line `^C`, `^C` at a page pause and default-mode BDOS errors. Function 45's returned-error modes avoid that error exit. A default
 selection error such as `Bdos Err On B: Select` prints and waits for a key
 before cancellation.
 
-Prompt input uses function 10 through either the shell's LINE entry or the
-bare CCP. An empty-prompt `^C` therefore takes the same exit:
+The shell and the ROM's own prompt both read a line with function 10. An
+empty-prompt `^C` therefore takes the same exit:
 
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs '^C'. Complete captured console transcript. -->
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>^C
-A:SYSTEM>
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>
+A:WORK>
 ```
 
 Warm boot reconstructs the environment in this sequence:
@@ -275,86 +254,78 @@ Warm boot reconstructs the environment in this sequence:
 1. `DI` disables maskable interrupts. `LATCLAS` is written to `LATCHV`
    and the port before `SP` is set to the BIOS stack. Selecting EXPAND 0
    first makes that stack visible.
-2. `PIICLR` ends any program's PICO9918 interrupt session, even with no
-   claim. It clears the tracked interrupt-enable bit and, on a detected
-   chip, rewrites register 1 with the interrupt off. `HWVREL` then releases
-   any program claim and restores the driver state. With `PIICLR`'s write
-   first, the chip's interrupt is off before page zero is rebuilt. The source makes no promise about the
+2. `VIDICLR` ends any program's VDP interrupt session, even with no claim.
+   With `VDP.SVC` loaded it asks the driver to rewrite register 1 with the
+   interrupt off. On a detected chip with no driver it writes `80h`, which
+   also blanks the display. `HWVREL` then releases any program claim and
+   restores the driver state. With `VIDICLR`'s write first, the chip's interrupt is off before page zero is rebuilt. The source makes no promise about the
    board's NMI wiring.
 3. `PZINIT` rebuilds the entry jumps, stub and restart vectors.
 4. Bit 7 of `SVCBSY` is cleared. An interrupted service `INIT` or `REMOVE`
    does not leave the loader busy.
 5. `CPMINIT` clears `CCPCLR` through the byte before `BDOSRME`, including
-   the BDOS state and error mode. It keeps the command text below that
-   span, restores DMA to `0080h`, sets the command maximum to 127 and
+   the BDOS state and error mode. One key waiting for the BDOS is saved
+   across the clear. It keeps the command text above that span, restores DMA to `0080h`, sets the command maximum to 127 and
    fills the CCP stack guard with `A5h`. It also clears `BUFOK`, invalidating
    the old no-pre-read key.
 6. `VREST` restores the display mode for a video console. `VTREGR` resets
    the scroll region to the whole screen.
-7. `CWBOOT` attempts a bounded first-dirty pass. Failed acknowledged lines
-   stay queued, but CHPOS cancels remaining command continuation. The private
-   reporter distinguishes pending data, a successfully drained reported episode
-   and an otherwise unreported error without a dirty retry.
+7. `CWBOOT` tries once to write every queued block. Blocks that fail stay
+   queued. The rest of the command line is dropped and the return code becomes
+   a failure. A notice reports `Write pending`, `Cache clear` or `Write error`.
 8. `CCPENT` receives the page-zero drive byte in `C`.
 
 BUFOK clearing prevents an old continuation key from skipping a required block
 read. A fresh type-2 allocation may still start by clearing its block instead
 of reading.
 
-Function 47 uses the same boundary. Success permits its replacement command;
-failure cancels continuation but preserves acknowledged dirty data. Warm entry
-resets abandoned round/context after selecting classic memory, not the queue's
-payloads.
+Function 47 uses the same boundary. When every write succeeds its replacement
+command runs. When one fails the command is dropped and the unwritten data stays
+in the cache.
 
 CCP entry selects its stack, sets WRFLAG and calls BDOS 13. That flagged reset
 retains clean logged-in drives whose allocation-vector sums match. A changed
 directory requires scanning to its recorded mark and a vector mismatch
-requires a full scan. STBOOT prepares startup once after cold boot before
-command-source checks. Later warm boots retain its file position.
+requires a full scan. The CCP then loads `SHELL.COM` from SYSTEM. The shell
+reads `STARTUP.CMD` a line at a time and keeps its place in resident memory
+across each warm boot. [Chapter 22](22-chains-across-warm-boot.md) follows that
+exchange.
 
 ### Bootstrap recovery before commands
 
-Disk reset and saved-drive selection use returned-error mode. On refusal,
-CCP clears incomplete LOGINV/WARMV and continuation, retains dirty data and
-prints Disk reset failed / Enter retries. It admits neither normal commands,
-shell LINE nor programs until default disk state is valid. CR retries reset;
-LF, ordinary keys and input Ctrl-C do not. Output pause Ctrl-S/Ctrl-C remains
-a deliberate warm-boot escape.
-Printing/input may still service writes before Enter. No SDINIT or card identity
-check occurs here: Enter is not permission to replay onto an inserted card.
-A saved non-A drive is restored after success. A cold-start record
-already buffered before saved-drive refusal waits and runs once afterward,
-not inside recovery. Cold mount's R retry diagnostic remains separate.
+Disk reset and saved-drive selection use returned-error mode. If either fails
+the CCP drops the login state and any waiting commands, keeps the unwritten
+data and prints:
+
+```text
+Disk reset failed
+Enter retries
+```
+
+Nothing else runs until the default drive can be read. Enter tries again.
+Other keys do nothing. This path does not start the card again or compare its
+identity, so put the same card back before pressing Enter. Startup that had not
+yet begun still runs afterwards. The `R` at the cold-boot diagnostic prompt is
+separate.
 
 ## Boot costs
 
-The retained measurements below use Tecos `be50c71` with the host model,
-serial board and starter card. They predate the current stack reservations.
-At 4 MHz each 4,000,000 T-states represents a second.
+These measurements are from an early Tecos build, `be50c71`, on the host model
+with a serial console. Starter 135 loads its shell and drivers differently and
+has not been timed. The figures show the relative cost of each step. At 4 MHz
+each 4,000,000 T-states represents a second.
 
 Cold boot took 1,371,831 T-states from reset's first instruction to CCP entry,
-about 0.34 seconds. MEMINIT used 346,677 mainly clearing EXPAND 1. Container
-block 0 took 219,232 to read. Startup then loaded SHELL.SVC and attempted
-GLCD.SVC. The first prompt's BCONIN entry was reached at 8,844,833 T-states,
-about 2.2 seconds, measured before executing that entry instruction. Serial
-BCONOUT took 9,448 T-states per echoed character and the banner contains 25.
+about 0.34 seconds. Clearing EXPAND 1 used most of MEMINIT's 346,677. Reading
+container block 0 took 219,232. Each serial character took 9,448.
 
-An unchanged warm boot took 32,494 T-states, about 8 milliseconds, from WBOOTR
-to CCP STARTED where the shell prompt begins. It read no card blocks. CPMINIT
-used 7,222, empty CWBOOT used 8,437 and CCP entry with disk reset used 14,295.
-The clear covered 324 bytes from CCPCLR to just below BDOSRME.
-
-After a sixteen-record file was written on A the same warm interval took
-146,209 T-states. That revision's ROM had CP/M's SAVE command, since removed,
-and `SAVE 8 X.COM` wrote the file. Rebuilding A's vector through the last
-used directory entry added roughly 114,000. Cached directory blocks supplied
-all reads. An ordinary program's
+An unchanged warm boot took 32,494 T-states, about 8 milliseconds, and read no
+card blocks. After a sixteen-record file was written on A the same interval took
+146,209. Rebuilding A's vector through the last used directory entry added
+roughly 114,000 with all reads supplied by the cache. An ordinary program's
 function 13 instead logged A out and scanned the whole directory, taking
-1,063,001 T-states even from cache. First selection of B after cold boot,
-function 14, read 32 directory blocks for its 512 entries and took 9,159,227
-T-states.
+1,063,001 T-states even from cache. The first selection of B after cold boot
+read 32 directory blocks for its 512 entries and took 9,159,227.
 
 The automated warm-boot test uses a different card and limit. Its unchanged
 case requires no block reads, an unchanged vector and at most 386,604 T-states.
-That assertion is separate from the
-starter-card measurements above.

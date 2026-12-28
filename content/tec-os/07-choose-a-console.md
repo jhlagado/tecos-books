@@ -7,340 +7,160 @@ nav_group: "Using the machine"
 
 # 7. Choose a console
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-The console is the input and output used for commands. You can switch
-from the prepared PICO9918 screen and matrix keyboard to a serial terminal
-or the graphics LCD. `CON` selects the pair. Its reply appears on the
-newly selected display so the next command must use that console's keyboard.
+The console is the display that shows command output together with the
+keyboard that supplies input. Tecos uses one console at a time. `CON`
+reports it or moves it. The reply appears on the newly selected display,
+so your next key goes to that console's keyboard.
 
-## Devices and their names
+[Workbench and the SD card](../workbench/index.md) shows the same choices
+in the browser.
 
-A serial terminal is a PC terminal program connected to the board's
-FTDI serial port. Both the PICO9918 and graphics LCD use the TEC-1G
-matrix keyboard. All three can be connected but only a selected
-console receives command output and supplies command input.
+## The four displays
 
-| Console name | Keys from | Output to |
-| --- | --- | --- |
-| `TTY:` | serial terminal | serial terminal |
-| `CRT:` | matrix keyboard | PICO9918 |
-| `UC1:` | matrix keyboard | graphics LCD |
-| `BAT:` | serial port | nowhere |
+| Console | Keys from | Text size | Driver |
+| --- | --- | --- | --- |
+| LCD | Matrix keyboard | 20 × 4 | In the ROM |
+| VDP | Matrix keyboard | 40, 80 or 32 × 24 | `C:VDP.SVC` |
+| GLCD | Matrix keyboard | 21 × 8 | `C:GLCD.SVC` |
+| Serial | Serial terminal | Counted as 80 × 24 | In the ROM |
 
-The PICO9918 console has the CP/M device name `CRT:`. The graphics LCD
-console is `UC1:`. `CON` also accepts the descriptive aliases `PICO`
-and `GLCD`. Chapter 17 explains how these selections are stored in memory.
+With the Matrix switch on, the ROM starts on the character LCD. The
+stock startup file then tries `VDP.SVC` and `GLCD.SVC`. A VDP takes the
+console at 40 columns when one answers. Otherwise a graphics LCD takes it.
+With neither, the LCD stays in use. With the Matrix switch off, Tecos
+uses the serial terminal.
 
-The PICO9918 supports 80, 40 or 32 columns, each with 24 rows. The
-128 × 64 graphics LCD displays 21 columns and 8 rows. The separate
-20 × 4 character LCD displays boot status, not the command console.
-Programs can write to it through the ROM calls in Chapter 12.
+The VDP here is a TMS9918A-compatible card such as the PICO9918. Both
+drivers are resident services and take program space while they are
+loaded. [Appendix C](appendix-c-memory-map.md#the-cpu-s-address-space) gives
+the sizes.
 
-A program's warm boot keeps the selected console. Reset performs a
-cold boot and checks the board configuration again. A responding
-PICO9918 with the Matrix switch enabled starts as `CRT:` at 40 columns
-before the banner. Otherwise Tecos starts on `TTY:`. A startup file
-can then load the graphics LCD console, as Chapter 8 explains.
+## Moving the console
+
+| Command | Console |
+| --- | --- |
+| `CON` | Report the console in use |
+| `CON LCD` | Character LCD |
+| `CON VDP` | VDP at its present width |
+| `CON VDP 80`, `CON VDP 40`, `CON VDP 32` | VDP at that width |
+| `CON GLCD` | Graphics LCD |
+| `CON TTY` | Serial terminal |
+
+The shell loads `VDP.SVC` or `GLCD.SVC` from SYSTEM when you first ask
+for one. This run starts on the VDP, moves to the graphics LCD and back,
+and lists the services.
+
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
+```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+46080 bytes free  CD
+A:WORK>CON
+CON: VDP
+A:WORK>CON GLCD
+CON: GLCD
+A:WORK>CON VDP 80
+CON: VDP
+A:WORK>SERVICES
+GLCD 4
+VDP 3
+A:WORK>
+```
+
+The two drivers together take ten pages, 2,560 bytes. `UNLOAD` removes
+the newest one. If it is driving the console, the console falls back to
+another display.
+
+CP/M programs know the console by four older names, which `CON` also
+accepts. `TTY` is serial. `CRT` is the VDP. `UC1` is the graphics LCD or
+the character LCD. `BAT` reads the serial port and prints nothing. A name
+may end in a colon. [Chapter 17](17-console-paths.md) explains how these
+names are stored.
+
+## A display that is missing
+
+On a serial-only board both drivers refuse to load. `CON` says so and the
+console stays where it was.
+
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
+```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>CON
+CON: TTY
+A:WORK>CON VDP
+VDP unavailable
+
+A:WORK>CON GLCD
+GLCD unavailable
+
+A:WORK>CON VDP 50
+VDP unavailable
+
+A:WORK>CON
+CON: TTY
+A:WORK>
+```
+
+In the startup file the same missing display passes without a message, so
+one startup file can serve several boards.
+
+## A silent console
+
+`CON BAT` sends output nowhere, and `CON TTY` moves it to a terminal that
+may not be connected. The machine is still running. Type the command that
+brings your display back without waiting for a prompt. From BAT, use the
+serial terminal. In this run `DIR` printed nothing on the terminal between
+the two `CON` commands.
+
+<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
+```text
+Tecos 0.1 HELP CMDR
+B:STORE C:SYSTEM
+47062 bytes free  CD
+A:WORK>CON BAT
+CON: TTY
+A:WORK>
+```
+
+Reset also restores a visible console, but it discards writes that have
+not reached the card.
 
 ## The serial terminal
 
-A serial connection needs 4800 baud, 8 data bits, no parity and 2 stop
-bits. The board must run at FAST, 4 MHz, because Tecos generates the
-serial timing in software. A different clock changes that timing.
-Appendix G lists the physical preparation requirements.
+Set the terminal to 4800 baud, 8 data bits, no parity and 2 stop bits.
+The board must run at 4 MHz because the ROM times each bit in software.
+Programs that position the cursor need a terminal that understands ANSI
+sequences.
 
-Output bytes reach the serial terminal unchanged. The PC terminal
-program interprets control characters and escape sequences, so programs
-that position a cursor or clear the screen need ANSI support. Command
-pagination assumes 80 columns and 24 rows. Tecos cannot read the
-terminal window's actual size.
-
-There is no hardware receive buffer on the board. Input is caught only while
-Tecos polls the serial line. It polls while waiting for a key and briefly
-during ordinary text output. Keys typed by hand at the prompt are caught.
-Pasting text or typing ahead of a busy program can lose characters. A host
-model's queued input does not establish that the physical board can receive a
-paste.
-
-## Moving between displays
-
-`CON` alone reports the selected console as `CON: TTY:`, `CON: CRT:`,
-`CON: UC1:` or `CON: BAT:`. BAT discards that output. A name after CON
-selects the console, with an optional colon. `CON TTY` and `CON TTY:`
-therefore perform the same selection.
-
-The transcripts in this chapter are host-model captures, not observations of
-a physical board.
-
-`CON TTY` entered on the matrix keyboard switches from the PICO9918
-to the serial terminal. The command appears on the old display. Its
-reply and next prompt appear on the new one. Only serial output is
-included in this capture:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --serial 'CON TTY'. Complete serial transcript. -->
-```text
-CON: TTY:
-A:SYSTEM>
-```
-
-The first serial line is the reply because the boot text appeared on
-the PICO9918. That display keeps its old picture and receives no more
-console output. Input now comes from the PC terminal. `CON CRT` typed
-there restores the matrix keyboard and PICO9918.
-
-Selecting another display clears it and positions the cursor at the
-top left. A program holding a PICO9918 display claim prevents the clear
-until its claim ends, as Chapter 12 explains. Bare `CON CRT` and
-`CON PICO` retain the width and any active claim. Returning to the
-PICO9918 produces only this reply and prompt:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'CON TTY' 'CON CRT'. Full screen; trailing empty rows omitted. -->
-```text
-CON: CRT:
-A:SYSTEM>
-```
-
-An invalid console name is printed with a question mark. The selection
-remains unchanged, as this separate capture shows:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs 'CON XYZ'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON XYZ
-XYZ?
-
-A:SYSTEM>
-```
-
-## Choosing the PICO9918 width
-
-A width command changes the PICO9918 layout and selects it as the
-console. `CON PICO 40` sets 40 columns and `CON CRT 32` sets 32. The
-space before the number is required. Both 80 and 40 columns use text
-mode and 32 columns uses Graphics I. All three have 24 rows. Applying a
-new width clears the screen.
-
-Cold boot starts the PICO9918 console at 40 columns when its probe succeeds
-and the Matrix switch is enabled. A warm boot keeps the selected width. Reset
-restores 40 before any startup width command runs. This capture selects 32
-columns, runs `TAS` with no name and then lists files across the row:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'CON PICO 32' TAS 'DIR /W'. Full screen; trailing empty rows omitted. -->
-```text
-CON: CRT:
-A:SYSTEM>TAS
-usage: TAS INPUT.ASM [OUTPUT.TYP
-]
-
-A:SYSTEM>DIR /W
-STARTUP.CMD  SHELL.SVC
-GLCD.SVC     TED.COM
-TBUG.SVC     TBUG.HLP
-TAS.COM      BAZC.COM
-BAZC.RTL     BAZ.COM
-MON3.SVC     MRUN.COM
-SAMPLE.ASM   DIGTONE.INC
-TIMES.BAS
-15 files, 1888K free
-A:SYSTEM>
-```
-
-The warm boot after TAS retains 32 columns. `DIR /W` fits two file
-names per row at this width, compared with six at 80 columns. Fifteen
-files therefore occupy eight rows.
-
-An unsupported width, a width after another device name or a number joined to
-`CRT` without a space produces a question mark. The console remains as it was:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico 'CON CRT80' 'CON TTY 40' 'CON PICO 50'. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON CRT80
-CRT80?
-
-A:SYSTEM>CON TTY 40
-40?
-
-A:SYSTEM>CON PICO 50
-50?
-
-A:SYSTEM>
-```
-
-A width command typed at the prompt also produces a question mark where cold
-boot did not start the PICO9918 console. The same line in `STARTUP.CMD` passes
-quietly on that board, as Chapter 8 explains.
-
-## An unavailable display
-
-`CON CRT` can select the PICO9918 only if its console started at cold
-boot with the matrix keyboard enabled. Otherwise it selects serial
-and reports `CON: TTY:`.
-
-`UC1:` needs the graphics LCD, matrix keyboard and `GLCD.SVC` driver.
-This resident service loads from A into RAM, reducing program space.
-The PICO9918 console is in ROM and requires no service file. Chapter 11
-explains the memory boundary.
-
-`CON UC1` loads `GLCD.SVC` from drive A if it is not installed. A failed load
-leaves the console where it was and shows `GLCD?` on the 20 × 4 LCD. Here both
-display selections leave a serial-only board on the terminal:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs CON 'CON CRT' 'CON UC1' CON. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON
-CON: TTY:
-A:SYSTEM>CON CRT
-CON: TTY:
-A:SYSTEM>CON UC1
-CON: TTY:
-A:SYSTEM>CON
-CON: TTY:
-A:SYSTEM>
-```
-
-With both displays fitted, cold boot selects the PICO9918 and the
-startup `GLCD.SVC` line installs nothing. `CON UC1` then loads the
-driver and selects the graphics LCD. This host-model text capture used
-both displays and the matrix keyboard:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico --screen 'CON UC1' CON. Full screen; trailing empty rows omitted. -->
-```text
-CON: UC1:
-A:SYSTEM>CON
-CON: UC1:
-A:SYSTEM>
-```
-
-Removing the graphics-LCD driver while it is the console selects the
-PICO9918 if its ROM console started. Otherwise output returns to serial.
-This separate run used both displays. It selected UC1, listed the
-services, removed the driver and reported the resulting console:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --board pico 'CON UC1' SERVICES UNLOAD CON. Complete captured console transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON UC1
-CON: UC1:
-A:SYSTEM>SERVICES
-GLCD 4
-SHELL 8
-A:SYSTEM>UNLOAD
-
-A:SYSTEM>CON
-CON: CRT:
-A:SYSTEM>
-```
-
-The final `CRT:` report confirms the return to PICO9918. GLCD was
-the newest service, so its removal leaves the shell installed.
-
-A graphics LCD and matrix keyboard can also be used without a terminal.
-The starter file installs `GLCD.SVC` before the first prompt when no
-PICO9918 console started. The graphics LCD then becomes the console.
-Chapter 8 explains these startup conditions.
-
-## A silent console and recovery
-
-`BAT:` is CP/M's batch-device name. Tecos reads its input from serial
-and discards its output. `CON BAT` therefore suppresses its own reply
-but commands typed on the serial terminal still run.
-
-`CON TTY` typed blind on that terminal brings the visible console back. The
-matrix keyboard is not the input device in `BAT:`. In this run `DIR`
-ran between the two `CON` commands but printed nothing on the terminal:
-
-<!-- Tecos 8e49cfd, ROM 35345e46, starter card 26ae28be: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
-```text
-Tecos 0.1 for TEC-1G
-A: SYSTEM
-B: WORK
-
-A:SYSTEM>SHELL.SVC
-
-A:SYSTEM>GLCD.SVC
-
-A:SYSTEM>CON BAT
-CON: TTY:
-A:SYSTEM>
-```
-
-The visible reply belongs to `CON TTY`, which also restores serial output. If a
-display goes quiet after a console change, the selected keyboard and display are
-the first things to check. A move to `TTY:` needs the serial terminal for both.
-A move to `CRT:` or `UC1:` needs the matrix keyboard. Reset selects the cold-boot console again but loses pending card writes. A console change lets you
-recover without resetting the machine.
+The board has no receive buffer. The ROM catches a character only while
+it is polling the line, which it does while waiting for a key and briefly
+during output. Pasted text can lose characters. Deleting or replacing a
+file asks for Y and then Enter on a serial terminal, so a late repeat of
+one key can't confirm it.
 
 ## The matrix keyboard
 
-`CRT:` and `UC1:` read the matrix keyboard. `TTY:` and `BAT:` read
-serial instead. Shift and Ctrl work as in the first session. Fn with a
-digit sends a function key, Fn+1 to Fn+9 and Fn+0 giving F1 to F10, and Fn
-with an arrow sends Page Up, Page Down, Home or End. With most other keys Fn
-produces the same character as the key alone. A modifier alone sends nothing,
-as do two ordinary keys held together.
+Hold Shift, Ctrl or Fn with another key. Fn with a digit gives a function
+key, `Fn+1` to `Fn+9` for F1 to F9 and `Fn+0` for F10. Fn with an arrow
+gives Page Up, Page Down, Home or End. Caps toggles Caps Lock and its
+lamp.
 
-Caps toggles Caps Lock and its CAPS lamp. While it is on, letters are
-capitals regardless of Shift. The `{` key produces `[` and the other
-keys keep their usual behaviour.
+Four characters have no key of their own. Fn gives `}` with the key after
+Z, `]` with period, `` ` `` with the quote key and `~` with backslash.
 
-The arrow keys send standard ANSI sequences. Programs such as `TED` read them on
-the matrix keyboard too. No key alone gives `]`, `}`, `` ` `` or `~`: Fn gives
-`}` with the key after Z, `]` with period, `` ` `` with the quote and `~` with
-backslash. The keyboard has no Delete key. Backspace remains the way to remove the character before the
-cursor. On a serial terminal that has Delete, its command-line effect differs
-from backspace:
+A key is sent once when you press it. Holding it does not repeat it. A
+quick press while a program is busy with something else can be missed.
 
-| Key | Effect |
-| --- | --- |
-| Delete, `7Fh` | Removes the last character and prints it again, as CP/M 2.2 does on a printing terminal |
+## Text on a display
 
-A matrix key is sent once when pressed. Holding it does not repeat it. A press
-and release while the program is busy elsewhere can be lost. Chapter 17 explains
-the scan timing and character encodings.
-
-## Text and the cursor on a display
-
-Tecos draws display-console text at the cursor and advances it a
-column for each printable character. Control characters move the cursor
-or clear the screen. Supported ANSI sequences provide these operations
-and reverse video. They also insert or delete characters and lines.
-Chapter 17 lists the exact subset. Programs using other sequences
-may require a serial terminal with fuller ANSI support.
-
-While a program waits for input on a display, the cursor appears as the reverse
-image of the character underneath it. The next output byte removes that cursor.
-No cursor is drawn while its position is past the right edge. A character in the
-last column leaves the cursor past the edge. Wrapping occurs when another
-printable character follows. A full-width line followed by carriage return and
-line feed leaves no extra blank row.
+The LCD, GLCD and VDP share one terminal in the ROM. It draws a character
+at the cursor and moves on. A character in the last column leaves the
+cursor just past the edge, and the next printable character starts the
+new row. Supported ANSI sequences move the cursor, clear parts of the
+screen, insert and delete text and select reverse video. The LCD has no
+reverse video, so reversed text looks like the rest.
+[Chapter 17](17-console-paths.md) lists the sequences.

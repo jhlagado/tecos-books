@@ -24,3 +24,15 @@ place to keep files and C:SYSTEM holds the tools.
 
 To return to your own files after visiting an example volume, leave the
 program and type `cd work`.
+
+## Change Tecos itself
+
+The card also holds the sources of the ROM. Type `cd a:tecos-src` and then
+`type readme.txt` for a first change to try. You edit one word with TED,
+type `build` and wait about three minutes for your own ROM image.
+
+BUILD makes `TECOS.ROM` but does not install it. The ROM in the board stays as
+it is until you program a chip on a PC. Tecos is free software under the GNU
+GPL, version 3 or later, so you can change it and share it with its sources.
+[Build the ROM on the TEC-1G](../tec-os/27-build-the-rom-and-media.md#build-the-rom-on-the-tec-1g)
+gives the steps.

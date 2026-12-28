@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix A. BDOS functions
 
-_Tecos 0.1, ABI 6.14, starter 133._
+_Tecos 0.1, ABI 6.14, starter 135._
 
 BDOS calls give a program a common interface to files and the console.
 The table identifies the registers for each function number. The numbered

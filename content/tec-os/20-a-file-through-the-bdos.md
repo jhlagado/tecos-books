@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 20. A file through the BDOS
 
-<!-- Checked against Tecos eb667f9 and its starter card on 5 December 2026; captures are rerun with scripts/recapture.py. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 Writing records and publishing a file's directory state are separate
 operations. Make creates the directory entry. Later writes update the
@@ -53,7 +53,7 @@ entry stores the user number where the FCB stores its drive. Allocation
 maps contain sixteen one-byte numbers for volumes of at most 256 blocks
 or eight two-byte numbers for larger volumes. `FCBLOCK` and `BLOCKIDX`
 select the width from the high byte of `DSM`, the last block number.
-All three Tecos
+Both Tecos
 geometries exceed 256 blocks and therefore use eight two-byte numbers.
 
 Larger files require extents because an entry has limited map space.
@@ -61,21 +61,20 @@ A logical extent contains 128 records, or 16 KiB. An entry holds as many
 extents as its allocation map permits. The disk parameter block, or DPB,
 supplies the geometry for this calculation:
 
-| Field | G1M | G8M | G2M | Meaning |
-| --- | ---: | ---: | ---: | --- |
-| `SPT` | 64 | 64 | 64 | records a track |
-| `BSH` | 4 | 5 | 5 | records a block, as a power of 2 |
-| `BLM` | 15 | 31 | 31 | records a block, less 1 |
-| `EXM` | 0 | 1 | 1 | extents an entry holds, less 1 |
-| `DSM` | 511 | 2,047 | 511 | the last block's number |
-| `DRM` | 255 | 511 | 511 | the last directory entry's number |
-| `AL0`, `AL1` | `F0h`, 0 | `F0h`, 0 | `F0h`, 0 | the directory's blocks, a bit each |
-| `CKS` | 0 | 0 | 0 | the check vector's length |
-| `OFF` | 0 | 0 | 0 | reserved tracks |
+| Field | G2M | G8M | Meaning |
+| --- | ---: | ---: | --- |
+| `SPT` | 64 | 64 | records a track |
+| `BSH` | 5 | 5 | records a block, as a power of 2 |
+| `BLM` | 31 | 31 | records a block, less 1 |
+| `EXM` | 1 | 1 | extents an entry holds, less 1 |
+| `DSM` | 511 | 2,047 | the last block's number |
+| `DRM` | 511 | 511 | the last directory entry's number |
+| `AL0`, `AL1` | `F0h`, 0 | `F0h`, 0 | the directory's blocks, a bit each |
+| `CKS` | 0 | 0 | the check vector's length |
+| `OFF` | 0 | 0 | reserved tracks |
 
-The same eight map cells describe different amounts of data on these
-geometries. G1M's 2 KiB blocks give 16 KiB, an extent per entry. The 4 KiB
-blocks of G8M and G2M give 32 KiB, two extents per entry and `EXM` = 1.
+Both geometries use 4 KiB blocks. Eight map cells therefore describe 32 KiB,
+which is two extents per entry and `EXM` = 1.
 
 ### Directory searches
 
@@ -127,13 +126,13 @@ Entry separates the caller's stack from BDOS working storage. The original
 `CALL` leaves its return word on the caller's stack. `BENTRY` saves that
 stack pointer in `OLDSP`, selects the BDOS private stack and saves `DE`
 in `PARAM`. The selected function's normal work and its BIOS
-calls use that stack. Maintenance temporarily switches to the housekeeping
-worker without changing the logical caller's restrictions.
+calls use that stack. Entry may also write one waiting cache block, on a small
+stack of its own.
 
 Dispatch first tests the seven supported CP/M 3 numbers above 40: 44, 45,
 46, 47, 48, 99 and 108. Appendix A lists their
 contracts. Chapter 13 explains 47 and 108 and the error section below
-explains 45. After ordinary entry service, all other numbers above 40 return zero.
+explains 45. All other numbers above 40 return zero.
 
 A function from 0 to 40 has a routine in `FNTAB`, a table of 41 words.
 Functions 38 and 39,
@@ -211,14 +210,14 @@ BIOS `MAPREC` recombines them and extracts
 `BLKOFF` and `BLKSLOT`, the card-block offset and quarter-block position
 from Chapter 18.
 
-The address calculation can be followed for record 37 of extent 0.
-The file is on G1M drive A and its third map cell contains block 300. `FCBADDR` gives 0 × 128 +
-37 = 37 and 37 shifted right by 4 is 2, the third cell. `POSREC` shifts 300 left
-by 4 to get 4,800 and adds 37 AND 15, which is 5. The record is 4,805 of the
-volume and 4,805 divided by 64 is track 75, sector 5. `MAPREC` makes 75 × 64 + 5
-= 4,805 again. `BLKOFF` is 4,805 divided by 4, card block 1,201 of the volume,
+The address calculation can be followed for record 37 of extent 0. The file is on
+a G2M volume and its second map cell contains block 300. `FCBADDR` gives 0 × 128 +
+37 = 37 and 37 shifted right by 5 is 1, the second cell. `POSREC` shifts 300 left
+by 5 to get 9,600 and adds 37 AND 31, which is 5. The record is 9,605 of the
+volume and 9,605 divided by 64 is track 150, sector 5. `MAPREC` makes 150 × 64 + 5
+= 9,605 again. `BLKOFF` is 9,605 divided by 4, card block 2,401 of the volume,
 and `BLKSLOT` is the remainder, 1. The card block is the volume's start block
-plus 1,201.
+plus 2,401.
 
 Address calculation rejects a damaged map before transfer. `POSREC`
 calls `CHKBLK` to compare the block number with `DSM`. A number beyond
@@ -256,7 +255,7 @@ Open reconstructs FCB state from the directory. Function 15 uses mode 1
 and copies bytes 1–31. Name wildcards become
 the matching entry's characters. The FCB retains its requested extent.
 The entry's `RC` describes its highest extent, so an earlier extent in a
-two-extent G8M entry receives 128 records. A later empty extent receives
+two-extent entry receives 128 records. A later empty extent receives
 zero. Open returns slot 0–3 or `FFh` for no matching extent.
 
 Function 20 reads `CR` to DMA and advances the position.
@@ -331,7 +330,7 @@ scan bound.
 
 This check avoids the directory traffic caused by an ordinary CP/M 2.2
 warm reset. That reset logs drives in again on selection, reading thirty-two
-card blocks for G8M. Chapter 16 records model timings. Tecos's CCP still
+card blocks. Chapter 16 records model timings. Tecos's CCP still
 calls function 13 but first sets `WRFLAG`. The
 flag routes reset to `WRESET`.
 
@@ -370,8 +369,7 @@ A program's explicit reset preserves CP/M 2.2 semantics. Function 13
 finds `WRFLAG` clear and empties `LOGINV` and `WARMV`, forcing full scans
 on later selection. Function 37 instead
 removes the drives selected by the bits in `DE` from those vectors and the read-only
-vector. `MOUNT` and `UNMNT` use it after
-replacing a volume.
+vector. `MOUNT` uses it after replacing a volume.
 
 Mounting the default drive also selects it with function 14 and logs the
 new volume in. Functions 27 and 31 then return
@@ -381,27 +379,28 @@ that volume's allocation-vector and DPB pointers.
 
 The file lifecycle is implemented by Portable CP/M's BDOS, written from
 the documented CP/M 2.2 interface without Digital Research source.
-Tecos assembles its six files in this order:
+Tecos assembles its eight files in this order:
 
 | File | Contents |
 | --- | --- |
 | `bdos.asm` | the entry, the dispatch and the console functions |
 | `bdosfile.asm` | the disk reset, the selection of a drive and the functions on whole entries: open, close, search, delete, make, rename and the attributes |
-| `bdosrec.asm` | the records, the FCB's fields and the allocation of blocks |
+| `bdosrec.asm` | the records and the FCB's fields |
+| `bdosblk.asm` | block numbers, allocation, record positions and the next extent |
 | `bdosfn.asm` | the functions that read the BDOS's tables and the directory search |
-| `bdoslog.asm` | the directory records, the login and the allocation vectors |
+| `bdoslog.asm` | the directory records and the login |
+| `bdosalv.asm` | the allocation vectors and the drive masks |
 | `bdoscon.asm` | the errors and the console's output |
 
-The historical `57a8c38` ROM map places the BDOS between `BDOSBAS` at `E573h` and its last
-byte at `F34Dh`, before `SVCDSP`: 3,547 bytes. Chapter 27 describes the ROM
-layout. The function table and four disk-error strings also reside in ROM.
-Hooks must therefore use a
-writable RAM interface.
+On starter 135's ROM the BDOS code runs from `E008h` to `EE7Bh`, 3,700 bytes.
+Chapter 27 describes the ROM layout. The function table and disk-error strings
+also reside in ROM. Hooks must therefore use a writable RAM interface.
 
 Writable working state occupies `BDOSRAM` through exclusive `BDOSRME`,
-`BE6Dh–BEFFh` on the starter card. Its top contains
+`BDBEh–BE4Bh` on the starter card. Its top contains
 the 64-byte stack. Warm boot clears this block as
-a fresh disk load would, then sets DMA to `0080h`.
+a fresh disk load would, except for one key waiting to be read, then sets DMA to
+`0080h`.
 
 State needed across warm boots remains outside that cleared block.
 `LOGINV` records built allocation vectors in BIOS workspace.
@@ -421,7 +420,7 @@ A failed file operation can either return control or end the program.
 The four disk messages first identify the failure, following `Bdos Err On`
 and the drive letter:
 
-- `Select`, code 4, for a drive past D, a drive with no volume or a `?`
+- `Select`, code 4, for a drive past C, a drive with no volume or a `?`
   drive byte outside function 17.
 - `R/O`, code 2, for a change to a drive that function 28 has made read-only
   or to a volume the card marks read-only.
@@ -433,8 +432,7 @@ and the drive letter:
 Each failure enters `BDERR` with its message and code. Function 45 sets
 `ERRMODE` to select the reporting path. By default, `DISKMSG` prints the message and
 `GETCHAR` waits for a key. A key retained
-during output can satisfy that wait. `^P` toggles list output. `^S` consumes
-a resume key and `^C` at that pause aborts.
+during output can satisfy that wait.
 Whatever recovery key was used, `CHDROP` ends the program through warm boot.
 The failed call does not return. It also drops
 the remaining command chain, described in Chapter 22.
@@ -462,7 +460,7 @@ vectors. ROM residence also relocates hooks to the writable RAM BIOS table
 from Chapter 11 rather than patched BDOS instructions.
 
 Appendix A lists the CP/M 3 extensions, unsupported returns and console
-differences. Chapter 17 explains console mechanisms. All three disk geometries
+differences. Chapter 17 explains console mechanisms. Both disk geometries
 have `CKS` = 0, so no directory check vector detects a card changed during
 use. Before changing a
 card on the PC, it must be preserved and removed through Chapter 6's

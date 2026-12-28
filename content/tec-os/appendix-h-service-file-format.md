@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix H. The service file format
 
-<!-- Checked against Tecos fe2bdd7b and starter 133. The od commands below use the files from npm run media. -->
+<!-- Checked against Tecos 414d3e41 and starter 135. The od commands below use the files from npm run media. -->
 
 A resident service must fit into the RAM available when it is loaded.
 Its file records the bytes to install, required registry records and
@@ -77,7 +77,7 @@ measured fields and routine offsets:
 Leave the measured sizes, dependency count and routine-offset fields zero in the
 source. Supply `SVCFMT` in the format byte. `makeSvc` overwrites that byte with
 its own format value.
-The TAS on starter 133 preserves the supplied format byte. It writes the dependency count only when the source defines `DEPS`. Leave the count at zero for a service without dependencies.
+The TAS on starter 135 preserves the supplied format byte. It writes the dependency count only when the source defines `DEPS`. Leave the count at zero for a service without dependencies.
 
 ## The dependencies
 
@@ -126,7 +126,7 @@ boot Tecos checks bit 2 on the lowest resident only. It clears the
 bit before attempting removal. A refusal leaves the service installed
 with the bit clear.
 
-On starter 133, `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` gives
+On starter 135, `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` gives
 `45 58 01 02 29 00 20 20 20 20 20 20 20 20 00 01`. The state byte
 `02h` requests execution and the entry offset is `0029h`, or 41.
 The ROM loads `SHELL.COM` as a transient program. It takes no resident
@@ -173,7 +173,7 @@ od -A x -t x1 -N 48 dist/files/GLCD.SVC
 od -A x -t x1 -j 918 dist/files/GLCD.SVC
 ```
 
-<!-- Tecos fe2bdd7b, starter 133. Run both od commands above and collapse repeated spaces. -->
+<!-- Tecos 414d3e41, starter 135. Run both od commands above and collapse repeated spaces. -->
 ```text
 0000000 44 04 00 01 67 00 96 03 00 00 55 00 02 00 06 38
 0000010 00 47 4c 43 44 20 20 20 20 31 01 56 01 5b 01 fd
