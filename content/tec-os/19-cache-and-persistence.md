@@ -97,7 +97,7 @@ with EXPAND 1 selected, so that part of a copy uses `LDIR`. A buffer in EXPAND 0
 such as `DIRBUF`, shares the window with the cache. The copy must then switch the
 latch between each byte read and write. For a faster copy, put the buffer below `8000h`.
 
-READ measures the effect over a whole file. It opens the command-line file and
+Use READ to compare two runs over a whole file. It opens the command-line file and
 repeats function 20 reads to `0080h`:
 
 ```asm

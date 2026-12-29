@@ -227,16 +227,11 @@ the pattern. The backup must be kept until the run finishes.
 
 ## Diagnostic evidence and limits
 
-The model test checks the diagnostic's control flow and address arithmetic.
-`test/diag.test.mjs` executes it in Debug80 with a stub monitor. Every
-case reaching SD8 checks that write addresses exclude blocks 0–7, the
-container and final card block. It also compares blocks 0–7 and every
-volume block afterwards. Fixtures include starter, byte-addressed, fake
-and wrapping cards, writes redirected to block 3 and failed restores.
-These checks concern modelled responses and card state. They say nothing
-about a particular board.
+SD8 works out where it can write from the card layout. A faulty
+controller can still send a write to the wrong block. Keep your
+backup until you have checked the files on the card.
 
-MON-3 in the socket also leaves Tecos power-on behaviour untested.
+While MON-3 occupies the ROM socket you can’t check Tecos power-on behaviour.
 Reset overlay, cold boot, mount and console need a separate run with the
 Tecos ROM fitted. The diagnostic does not check the VDP's picture,
 8 × 8 LEDs, speaker or status LEDs. SDREAD also leaves CRC bytes unchecked.

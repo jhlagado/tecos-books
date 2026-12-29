@@ -22,9 +22,9 @@ usable at each step.
 
 Reset begins at `0000h` while Tecos code lives at `C000h`. The latch resets
 to `00h`, mapping the first 2 KiB of ROM into `0000h–07FFh` as well as
-`C000h–C7FFh`. Bit 0 controls that overlay. The initial JP RSTENT enters high
-ROM before the overlay is removed so execution continues from unchanged
-storage.
+`C000h–C7FFh`. Bit 0 controls that overlay. The first instruction, `jp RSTENT`, jumps
+to the reset routine in `src/boot.asm`. The CPU is then fetching instructions
+from high ROM, where removing the overlay leaves them in place.
 
 RSTENT distinguishes reset from a low-RAM exit by reading `0002h`. The overlay
 supplies HIGH(RSTENT), the first jump's high target byte, selecting COLD. With

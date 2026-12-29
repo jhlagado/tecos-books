@@ -229,9 +229,6 @@ roughly three and a half bit times per status-listen attempt. A NUL restarts
 listening instead of returning console input. The build writes counts to generated `src/gen/config.asm`, an output rather
 than a tracked source file.
 
-A complete model TXBYTE takes 9,293 T-states. Serial BCONOUT takes 9,448
-including its surrounding work in an early build, about 420 characters per second at 4 MHz.
-
 Software buffering begins only after reception. A byte arriving between polls
 can be lost because the hardware provides no receive buffer. The PC must
 therefore leave time for the receiving program to reenter CONIN or READER

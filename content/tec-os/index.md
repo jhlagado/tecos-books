@@ -54,12 +54,12 @@ the [greeting program](02-make-a-small-program.md) without prior assembly
 experience.
 The explanation beside the listing covers the instructions and data it uses.
 The later programming chapters assume you can read a short Z80 listing with
-labels, registers and branches. Each Tecos call, buffer and stack contract
-is explained before an example depends on it.
+labels, registers and branches. For the chapters on the ROM, keep the [memory map](appendix-c-memory-map.md)
+handy. [Chapter 15](15-state-and-memory.md) shows how to find a label in the source.
 
 Other displays and serial terminals have a separate configuration chapter.
-You can also use the software machine in a browser. Its controls and
-card-saving rules are in [Appendix I](appendix-i-web-page.md).
+You can also use the software machine in a browser. For ROM files and
+startup changes see [Appendix I](appendix-i-web-page.md).
 
 ## Using the machine
 
@@ -117,8 +117,8 @@ card-saving rules are in [Appendix I](appendix-i-web-page.md).
 | [F. tecvol](appendix-f-tecvol.md) | Host commands and options |
 | [G. Hardware preparation](appendix-g-tec-1g.md) | Required setup, ports and hardware constraints |
 | [H. Service format](appendix-h-service-file-format.md) | Header fields, dependencies and relocation data |
-| [I. Web page](appendix-i-web-page.md) | Controls, input, saved cards and imports |
-| [J. Command reference](appendix-j-command-reference.md) | Exact syntax, names, wildcards and search rules |
+| [I. Web page](appendix-i-web-page.md) | ROM downloads, saved cards and startup changes |
+| [J. Command reference](appendix-j-command-reference.md) | Name parsing, program lookup and partial failures |
 
 ## Runs and source
 

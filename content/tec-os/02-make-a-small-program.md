@@ -17,7 +17,9 @@ shows how to print a message and return to the prompt.
 Start on a drive with room for your own files. This chapter uses STORE
 on B:, so type `b:` and then `ted banner.asm`. Press Enter if TED asks
 whether to create the file. Enter these lines. The instruction lines
-begin with two spaces.
+begin with two spaces. A label names an address. Here `START:` marks
+the first instruction and `MSG:` marks the first byte of the greeting.
+When you use the address, write the name without the colon.
 
 <!-- The source the captures below assemble, put on B with tecvol put --text. -->
 ```asm

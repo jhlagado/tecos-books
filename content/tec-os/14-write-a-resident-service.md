@@ -19,8 +19,8 @@ Memory loaded from a COM file at `0100h` becomes available for later programs
 after exit. A resident service instead reserves 256-byte pages that survive
 warm boot. Reset discards it. UNLOAD removes only the newest service and only
 when its flags and removal routine permit it. [Appendix
-J](appendix-j-command-reference.md#resident-services) gives the
-commands for installing, listing and removing services.
+J](appendix-j-command-reference.md#resident-services) explains how the shell
+starts an installed service.
 
 A service may operate hardware as a driver or supply callable routines as a
 library. The starter card's GLCD.SVC is a display driver. COUNT intercepts each character on its way to the console. The routine
@@ -489,13 +489,11 @@ handler at `0038h` runs only after a program or service enables them with EI.
 
 ### The ROM's addresses
 
-ROM access uses the fixed `C003h` table, the `TEC_SVC` entry and abi.inc names
-because internal addresses can move. Format 4 dates from ABI 5, and ABI 6
-moved the entry from `C008h` to `TEC_SVC`, so an ABI 5 ROM could load a
-format-4 service whose calls it cannot answer. A service that calls the ROM
-therefore checks major 6 at INIT, as a transient client does. Calls added in a
-later minor version still need their results checked. GLCD needs GLYPH, added
-at ABI 5.2.
+Use the names in `abi.inc` for the ROM table at `C003h` and the service
+entry `TEC_SVC`. Internal addresses can move. The service file format
+tells the loader how to install the file. It says nothing about which
+ROM calls are available. In INIT, check for major version 6 and the
+minor version your calls require. Check the result of each call too.
 
 makeSvc rejects source ROM literals from `$C000–$FFFF` and `0C000h–0FFFFh`
 after excluding comments. Decimal, binary and other expressions can evade this

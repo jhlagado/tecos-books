@@ -758,7 +758,7 @@ routines through that record. Appendix B lists the table. Its register, fill,
 write and read entries require a claim. The width entry requires the display
 to be unclaimed.
 
-GLYPH, service 17 added in ABI 5.2, writes one character's eight rows, top
+GLYPH, service 17, writes one character’s eight rows, top
 row first, into eight bytes at HL. Five pixels occupy bits 7–3 in each row,
 and bit 7 of the character gives inverse rows. TEC Compact has 96 characters
 beginning at `20h`. Both display drivers draw through it. The ROM keeps the

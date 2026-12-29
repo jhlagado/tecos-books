@@ -148,6 +148,6 @@ node tools/capture.mjs --board serial --card startup-practice/practice.img tas
 Check that the welcome screen returns and the line 4 error is gone.
 Keep the original backup until you’ve seen the restored card start.
 
-_The startup, warm return and keypad bypass were checked in the
+<!-- _The startup, warm return and keypad bypass were checked in the
 TEC-1G model with a serial console. Physical keypad timing remains
-to be checked._
+to be checked._ -->

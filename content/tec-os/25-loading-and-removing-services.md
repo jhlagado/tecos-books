@@ -431,8 +431,6 @@ Header flags reserve RST 7's slot before INIT can install its jump.
 The claim check reads only the first byte. Even a JP into ROM from a
 finished program blocks the slot until reset or explicit repair. A claimed
 slot is cleared before the sweep regardless of its current target.
-Tests cover
-a second claim and clearing a claimed slot whose target was elsewhere.
 
 Unclaimed vectors remain the service's cleanup responsibility. A jump
 at `0038h` to retained memory can pass the sweep without any header
@@ -444,9 +442,8 @@ interrupts can then repeat without service.
 
 Stack checks depend on accurate declarations too. The additional limits
 are 8 BDOS bytes, 12 BIOS bytes and 12 CCP bytes above no-service use.
-[Chapter 15](15-state-and-memory.md) separates
-base measurements, limits and the reserved quarter-stack margin. The
-loader adds declarations rather than measuring callbacks.
+[Chapter 15](15-state-and-memory.md) shows where each stack sits.
+The loader adds the declared sizes. It cannot measure a callback’s stack use.
 
 GLCD declares 2, 0 and 6 bytes and so does VDP. Together they take the whole
 CCP allowance and COUNT's additional 2 then cannot fit. With one display

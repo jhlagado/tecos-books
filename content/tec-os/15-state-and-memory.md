@@ -63,14 +63,15 @@ Each build fixes the workspace layout. BIOS, CCP and BDOS blocks lie below the
 other retained bytes lie above it. ram.asm reserves this storage with DS. Boot
 code supplies initial values rather than copying workspace bytes out of ROM.
 
-Cold boot clears WSBASE through WSEND. Warm boot clears only CCPCLR through
+Cold boot clears the workspace from `WSBASE` up to the end marker `WSEND`.
+Warm boot clears only the region from `CCPCLR`, the first scratch byte, through
 the BDOS block's end. The CCP file control blocks and command history lie below CCPCLR.
 The command line itself lies above the BDOS block. Between them are
 the parser’s temporary storage, the CCP stack and the BDOS state. This
 placement preserves unexecuted command text across exit while resetting the
 next program's BDOS environment.
 
-Warm boot treats the storage regions as follows:
+The table summarises what survives a warm boot.
 
 | Storage | Warm-boot treatment |
 | --- | --- |
@@ -81,9 +82,8 @@ Warm boot treats the storage regions as follows:
 | State above that table | Outside the sweep, with selected fields updated separately |
 | EXPAND 1 | Outside the sweep, with dirty cache lines flushed |
 
-Warm boot also changes some fields outside the area it clears. Warm boot
-restores EXPAND 0 and LATCHV, releases a VDP claim and clears the loader busy
-flag. It restores display mode and full-screen scrolling. CPMINIT reinstates
+Outside the cleared area, warm boot restores EXPAND 0 and the saved latch
+value (`LATCHV`), releases a VDP claim and clears the loader busy flag. It restores display mode and full-screen scrolling. CPMINIT reinstates
 DMA at `0080h`, command maximum 127 and the `A5h` stack guard. It also saves
 and restores the BDOS's one pending key, so a key typed as a program ends
 reaches the prompt.

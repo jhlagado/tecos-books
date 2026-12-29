@@ -17,19 +17,15 @@ serial output from the same command.
 
 ## A shared machine
 
-Tests, the web page and capture tool share `host/machine.mjs`, so many
-workflows exercise the same machine wrapper. It imports the Debug80
-TEC-1G runtime and byte-string helper without Node dependencies. The test
-wrapper supplies Node file access while the browser supplies storage and
-controls.
+The command-line emulator and the local web page both use
+`host/machine.mjs` to run the Debug80 TEC-1G model. On the PC you
+can read and write image files directly. The web page uses browser
+storage.
 
-The caller supplies a ROM and its matching symbol map. `symbolsFromD8`
-converts names to uppercase address entries used for input-loop detection
-and memory watches. Those observations follow labels rather than fixed
-ROM offsets. They still require the map for that ROM. Successful symbol
-lookup cannot validate an unrelated map.
-[Chapter 27](27-build-the-rom-and-media.md) explains paired artifact
-preparation.
+Use the ROM and its symbol map from the same [build](27-build-the-rom-and-media.md).
+The model uses addresses from the map to recognise input loops and
+watch memory writes. A different build can have all the same labels
+at different addresses.
 
 Record the options you pass to the machine constructor. The transcript
 alone won’t identify all the hardware you selected.
@@ -68,26 +64,22 @@ another image or an empty socket but leaves ROM driver state and cached
 blocks intact. [Chapter 6](06-cards-on-the-pc.md) explains
 reset after PC-side card changes.
 
-Tecos's SD range tests assert separate limits.
 In byte-addressed mode the ROM rejects volumes beyond its last addressable
 block, `7FFFFFh`. Access beyond the model image returns the card's parameter
 error in R1 and the ROM reports SD error 5 without transferring data.
-High-capacity mode uses block numbers directly. These tests do not measure a
-real card's capacity.
+High-capacity mode uses block numbers directly.
 [Chapter 18](18-card-blocks-and-volumes.md) follows the ROM checks.
 
-Clock-dependent tests need a separate time assumption. Machine attaches
+For a program that reads the time, choose how the clock advances. The model attaches
 DS1302 at `FCh` with automatic RTC attachment disabled. Without `clock`,
 it uses host time. A supplied date instead advances through emulated
 cycles at 4 MHz. Writes establish a new cycle-based starting value too.
 Pausing or slowing host execution therefore does not advance a supplied
 clock merely through elapsed wall time.
 
-The ordinary test starts at 1 January 2026, 12:00. Capture starts at
-1 November 2026, 12:00. Reproduction must preserve the selected clock.
-T-states count Z80 cycles: at 4 MHz each is a quarter microsecond and
-four million make an emulated second. Host wall duration measures
-something different.
+The capture tool starts at noon on 1 November 2026. At 4 MHz,
+four million Z80 cycles make one second on the emulated clock,
+however long the PC takes to execute them.
 
 ## Console bytes, serial bytes and screens
 
@@ -178,15 +170,12 @@ Execution control also limits what a capture demonstrates. `runUntil`
 stops on a predicate or fails at its cycle limit, including an early CPU
 halt. `expect` checks output only after it grows then permits bounded
 settling for the final display character.
-A matched output pattern is a stopping condition. Other required state
-changes still need their own observation.
-
-Prompt recognition combines state with text. `waitingForInput` locates
-named polling ranges and `ready` also checks startup completion and line input
-by the CCP or `SHELL.COM`. Capture uses that state plus a prompt suffix,
-treating full screens and retry prompts separately. Prompt-like program output can confuse a
-suffix-only wait. Persisted results or specific state must distinguish
-completion from similar-looking output.
+A program can print a line that looks like a prompt. Before sending
+another command, check that the machine is waiting for input.
+`waitingForInput` checks whether the CPU has reached a polling loop.
+`ready` also checks that startup has finished and the CCP or shell is
+reading a line. The capture tool checks both the machine state and
+the end of the output.
 
 `type` sends serial characters only when the ROM is waiting, completing
 reception before sending the next. With a video console it uses matrix keys,
@@ -196,11 +185,9 @@ the page and capture tool. Unsupported queued matrix characters can fall
 back to serial.
 This pacing differs from a physical terminal sending characters as typed.
 
-Capture accepts command lines, control-key notation and `@key`, `@press`,
-`@start`, `@run`, `@reset`, `@fn` and `@arrow`. Source defines each wait and cycle bound.
-It prints the starting card's SHA-256 to stderr, identifying input bytes
-rather than the card after execution. A reproducible
-sequence also needs ROM, matching symbols, runtime and application inputs.
+Use `@key` for a single key at a pause or `@reset` to restart the machine.
+The SHA-256 printed on the error stream identifies the card at the start
+of the run. Read back a changed file to check what you saved.
 
 Reset and RAM export preserve different state. `reset` restarts CPU
 and latches while retaining RAM and card. `ramImage` copies mapped

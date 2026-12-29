@@ -335,7 +335,7 @@ scan bound.
 
 This check avoids the directory traffic caused by an ordinary CP/M 2.2
 warm reset. That reset logs drives in again on selection, reading thirty-two
-card blocks. Chapter 16 records model timings. Tecos's CCP still
+card blocks. The Tecos CCP still
 calls function 13 but first sets `WRFLAG`. The
 flag routes reset to `WRESET`.
 

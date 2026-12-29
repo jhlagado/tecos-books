@@ -246,9 +246,8 @@ The first four regions use 15,142 of 16,384 bytes. The complete hash is
 `b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be`.
 
 `JP RSTENT` at `C000h` transfers control into the code. The interface at
-`C003h` contains `TNA`, major 6 and minor 14. `C008h` keeps three bytes that
-return `TN_EBAD` with carry, for programs that still call the old entry. The
-current entry is `TEC_SVC`, a jump at `BF40h` in RAM that boot sets. The boot
+`C003h` contains `TNA`, major 6 and minor 14. At boot Tecos sets up
+`TEC_SVC`, a jump at `BF40h` in RAM. The boot
 overlay and entry path are explained in [Chapter 16](16-reset-and-boot.md).
 
 Read-only data holds the BIOS jumps, keyboard tables, command words, BDOS
