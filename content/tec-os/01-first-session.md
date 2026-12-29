@@ -83,10 +83,8 @@ drive.
 
 ## Switching off safely
 
-A finished command has closed its files. Tecos can still hold recently
-written blocks in memory for a moment, and it writes them while it waits
-at the prompt. Wait for the prompt, and if you have seen `Write pending`,
-wait for `Cache clear` as well.
+Wait for the prompt before switching off. If you see `Write pending`,
+leave the card in place and follow [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 An editor's text is separate. TED, BASIC and LIVE hold your changes in
 memory until you save them. Save and leave the program before you switch

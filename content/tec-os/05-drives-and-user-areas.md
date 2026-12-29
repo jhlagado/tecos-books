@@ -13,7 +13,7 @@ change which volume B: refers to, then put STORE back on B:.
 ## Drive letters and volumes
 
 A volume holds files on the card. A drive letter gives you a short
-way to name the volume. On a fresh starter 135 card, type `cd` to
+way to name the volume. On a fresh starter card, type `cd` to
 list the volumes. Three of them have drive letters.
 
 | Drive | Volume | Size | Contents at first use |
@@ -70,7 +70,7 @@ how the shell reads STARTUP.CMD on SYSTEM.
 ## User areas
 
 A CP/M user area groups files on a volume. A program can select
-which group it works with by calling BDOS function 32. The prompt always uses area 0. There’s no `USER`
+which group it works with. The prompt always uses area 0. There’s no `USER`
 command. If a program leaves a file in another area, the next
 command at the prompt won’t find it there.
 

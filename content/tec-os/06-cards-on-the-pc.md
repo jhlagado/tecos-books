@@ -30,7 +30,7 @@ hashes will differ if you've changed the card.
 ## A copy before a change
 
 Save your work, leave the program and wait for the prompt before you take
-a card out. If you have seen `Write pending`, wait for `Cache clear`.
+a card out. If you see `Write pending`, follow [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 **Never change a card on the PC while Tecos is using it.** Tecos keeps
 copies of the card's blocks and free-space maps in memory. Reset the

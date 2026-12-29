@@ -112,10 +112,12 @@ one startup file can serve several boards.
 
 ## A silent console
 
-`CON BAT` sends output nowhere, and `CON TTY` moves it to a terminal that
-may not be connected. The machine is still running. Type the command that
-brings your display back without waiting for a prompt. From BAT, type `con tty` on the serial terminal and press Enter. In this run `DIR` printed nothing on the terminal between
-the two `CON` commands.
+After `con tty`, use the serial terminal to select your display again.
+If you have no terminal, switch Matrix on and reset the board.
+
+After `con bat`, the console is silent. On the serial terminal, type
+`con tty` and press Enter even though you can’t see the command.
+Here `dir` produces no visible output between the two console changes.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
 ```text

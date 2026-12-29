@@ -14,7 +14,7 @@ last successful build, even if you’ve since changed `TIMES.BAS`.
 
 ## A copy of TIMES
 
-On starter 135, `TIMES.BAS` is on the BASIC volume. The editor
+You’ll find `TIMES.BAS` on the BASIC volume. The editor
 `BASIC.COM`, compiler `BASC.COM` and runtime library `BASC.RTL` are
 on drive C, the SYSTEM volume.
 

@@ -24,14 +24,14 @@ begin with two spaces.
   org $0100
 
 ; Print one line to the console.
-; Takes nothing. Returns to the CCP.
+; Takes nothing. Returns to Tecos.
 ; Changes AF, BC, DE and HL.
 
 START:
-  ld de,MSG      ; Text for BDOS.
+  ld de,MSG      ; Address of text.
   ld c,9         ; $ ends the text.
   call 5
-  ret            ; CCP warm boot.
+  ret            ; Back to Tecos.
 
 MSG: db "Hello from Tecos",13,10,"$"
 ```
@@ -111,10 +111,12 @@ the reported position.
 
 Open `ted banner.asm` again. Remove `BROKEN` if you added it.
 Change the greeting inside the quotes to `Hello from Tecos!`, save
-with `Ctrl+S` and leave with `F10`. Type `tas banner !banner`. The old program stays in use until a build succeeds, so check that
-the new text appears when you run it.
+with `Ctrl+S` and leave with `F10`. Type `tas banner &banner`.
+The `&` runs BANNER only if TAS succeeds. If you left a mistake in
+the source, you’ll see the error instead of the old greeting.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->
+<!-- Earlier unconditional run
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -128,8 +130,8 @@ Hello from Tecos!
 
 B:STORE>
 ```
+-->
 
-The `!` separates two commands on one line. A space and `&` in its place
-would run BANNER only if the build succeeded.
+Look for `Hello from Tecos!` with the new exclamation mark.
 [Results and command chains](13-results-and-command-chains.md) shows how
 a program reports success.

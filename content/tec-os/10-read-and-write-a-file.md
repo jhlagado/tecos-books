@@ -260,8 +260,70 @@ before going on.
 A write transfers every byte of the 128-byte buffer. A two-letter text line
 followed by CR and LF uses four bytes. Its remaining 124 bytes can be `1Ah`. A
 binary file uses those bytes as data with no special interpretation of `1Ah`.
-This sequence describes calls verified from source. It is not a newly captured
-program run.
+Save this program as `write.asm` on B: with TED. It first tries to open
+NOTE.TXT. If that succeeds, the name is taken and the program leaves
+the file alone. For a new file, `ds` supplies the 24 zero bytes at the
+end of the FCB and the 124 padding bytes at the end of the record.
+
+```asm
+  org $0100
+  ld de,file
+  ld c,15        ; Already there?
+  call 5
+  inc a
+  jr nz,exists
+
+  ld de,file
+  ld c,22        ; Make NOTE.TXT.
+  call 5
+  inc a
+  jr z,failed
+  ld de,line
+  ld c,26        ; Select the buffer.
+  call 5
+  ld de,file
+  ld c,21        ; Write one record.
+  call 5
+  push af        ; Keep write result.
+  ld de,file
+  ld c,16        ; Close even on error.
+  call 5
+  inc a
+  jr z,badclose
+  pop af
+  or a
+  jr nz,failed
+  ld c,48        ; Flush the cache.
+  call 5
+  or a
+  ret z
+  jr failed
+badclose:
+  pop af
+failed:
+  ld de,error
+  jr say
+exists:
+  ld de,taken
+say:
+  ld c,9
+  jp 5
+
+error:    db    "Write failed$"
+taken:    db    "NOTE.TXT exists$"
+file:     db    0,"NOTE    TXT"
+          ds    24,0
+line:     db    "OK",13,10
+          ds    124,$1A
+```
+
+At `B:STORE>` type `tas write &write`, then `type note.txt`. You should
+see `OK`. Run `write` again and you’ll see `NOTE.TXT exists`. If you
+already have NOTE.TXT, use an empty practice volume for the first run.
+
+Why save AF after the write? The close call changes A. With the result
+on the stack, the program can close a partial file and still report a
+failed write. Both paths after close take the saved word off the stack.
 
 A successful function 21 updates `CR`, the record count and allocation state.
 Refill the buffer before each following write. The DMA address stays selected
@@ -282,11 +344,6 @@ directory performs this ordering. An unmodified FCB may close without a
 directory write. Function 48 supplies an explicit flush after closing. Chapter
 19 explains the cache ordering and failures.
 
-Tecos holds changed blocks for the current drive and writes them during later
-system calls and while it waits at the prompt. Another drive's block waits
-only until the next transfer needs its place. A program can't rely on either
-delay. After `Write pending`, some data is still in memory even though the
-prompt has returned.
 
 A write result of 1 or 2 can follow earlier successful records. Close that
 partial file and check the close result before reporting progress. A failed
@@ -308,9 +365,5 @@ Function 30 sets file attributes through bits in the FCB's name/type fields. A
 program can use it to set the system attribute described with DIR. Check its
 result as with other file calls. Appendix A defines the attribute bits.
 
-An ordinary exit writes the queued blocks before another program loads. If a
-write fails, the block stays queued for another attempt, Tecos prints
-`Write pending` and the rest of the command chain is dropped. `Cache clear`
-follows once the queue has reached the card. Neither notice says that a file
-was closed. A directory update that failed is not retried, so check the
-result of close and of function 48. Cold reset discards queued data.
+A failed directory update is lost even if the data reaches the card.
+For `Write pending`, see [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).

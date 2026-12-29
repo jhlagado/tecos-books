@@ -31,15 +31,12 @@ existing software can run alongside programs written specifically for the
 TEC-1G. Compatibility depends on the memory available and the operating-system
 calls, terminal features and hardware a program uses.
 
-Starter 135 has twelve volumes. A: starts on WORK, B: on STORE and
-C: on SYSTEM. Start with [Work with files](04-work-with-files.md)
-and [Commands at startup](08-commands-at-startup.md) for exercises
-on this card. [Appendix J](appendix-j-command-reference.md) lists
-the current commands.
+Start with [Using Tecos](../using/index.md), then try [First session](01-first-session.md).
+The starter card has twelve volumes. A: starts on WORK, B: on STORE and
+C: on SYSTEM. For everyday commands see the [Shell reference](../shell/05-reference.md).
+[Appendix J](appendix-j-command-reference.md) explains how the shell runs them.
 
-The examples use the emulator. The book describes starter 135 and
-also includes captures from starter 163. File sizes and directory
-listings can differ between the two cards. The ROM's sources are on the card in TECOS-SRC and
+The ROM's sources are on the card in TECOS-SRC and
 [Chapter 27](27-build-the-rom-and-media.md) shows how to change and build them
 there.
 
@@ -129,8 +126,6 @@ The demonstrations and measurements use the Debug80 TEC-1G host model,
 a software implementation of the machine. They are not physical-board runs.
 The diagnostics chapter distinguishes software-test results from evidence
 collected on a particular board.
-
-Each chapter names the source revision used to check its claims.
 
 A transcript shows the prompt, the command typed after it and the output.
 The startup greeting clears the screen, so most transcripts begin with it. Any other omitted output is

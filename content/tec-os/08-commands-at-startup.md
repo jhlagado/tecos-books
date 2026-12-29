@@ -7,14 +7,13 @@ nav_group: "Using the machine"
 
 # 8. Commands at startup
 
-A message that appears once when you turn on the machine can tell you
-whether your startup commands ran. You’ll add one to a practice card,
-deliberately stop the script on its fourth line and restore the
-original file.
+Add a greeting to your practice card so you can see when startup finishes.
+If you have a PC as well, you can try a script that stops on its fourth
+line and then restore the original file.
 
 ## A short file of commands
 
-On starter 135 the ROM starts `C:SHELL.COM`. The shell reads
+The ROM starts `C:SHELL.COM`. The shell reads
 `STARTUP.CMD` in user area 0 on SYSTEM, even when A: holds a volume
 other than WORK. At `A:WORK>` type `type c:startup.cmd` to read the file
 without running it. On an unmodified card you’ll see the three lines
@@ -33,10 +32,19 @@ character LCD needs no display line. See
 [Appendix I](appendix-i-web-page.md#startup-preparation) before
 changing the display commands yourself.
 
-For the exercise use the Tecos checkout with its built ROM and starter
-image. Run all the PC commands from the root of that checkout.
-You’ll keep the practice files in a new directory beneath it. They use the serial machine model directly, so
-Workbench won’t rewrite the practice file.
+## An extra line on the machine
+
+On a practice card, type `ted c:startup.cmd`. Go to the end of the file
+and add `echo Ready` on a line of its own after `WELCOME`. Press Enter,
+save with Ctrl+S and leave with F10. Type `type c:startup.cmd` to check
+the last line. On the next cold start, look for `Ready` below the greeting.
+To undo the change, delete that line in TED and save again.
+
+The rest of this chapter is an optional PC exercise. You’ll need Node.js
+and a Tecos source checkout with the ROM and starter image built
+as in [Chapter 27](27-build-the-rom-and-media.md). Run the commands
+from the checkout’s top directory. They use the included `tecvol` tool
+and the serial emulator, so Workbench won’t change the display lines.
 
 ## A deliberate failure
 

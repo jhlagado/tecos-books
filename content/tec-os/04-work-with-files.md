@@ -12,7 +12,7 @@ In this exercise you’ll take an assembly source file from ASM, copy
 it to STORE and give the copy a new name. At the end you’ll delete
 just the copy and check that the original is still there.
 
-Use a fresh starter 135 card. At `A:WORK>` type `cd`. A: holds WORK,
+Use a fresh starter card. At `A:WORK>` type `cd`. A: holds WORK,
 B: holds STORE and C: holds SYSTEM. If you use an existing card, first check that B: holds STORE.
 Use `dir b:trial.asm` and `dir b:test.asm` to check that neither
 name is in use. If either name is in use, switch to a fresh practice card.

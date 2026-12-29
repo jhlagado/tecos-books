@@ -366,50 +366,6 @@ keypad press with the NMI jumper fitted can execute FCB bytes as instructions.
 The supported setup keeps this jumper off. Appendix G explains the wiring and
 distinguishes NMI from maskable interrupts.
 
-## The bank window and latch copy
-
-A write-only latch needs a RAM copy for later updates. Tecos keeps the last
-system-latch value at `0040h` in fixed BIOS scratch RAM. Cache routines can
-read it even while EXPAND 1 hides the workspace. Any program writing port
-`FFh` must write the same value to `0040h` or later latch updates will reuse
-stale bits. Leave both untouched unless changing the latch. Cold boot clears
-page zero and initialises the copy. Tecos leaves `0041h–004Fh` unused
-afterwards. MON3.SVC reserves those bytes during a session and releases them
-at `EXIT` or warm boot.
-
-Cold boot clears EXPAND 1 and prepares the following cache storage:
-
-| Addresses | Contents |
-| --- | --- |
-| `8000h–BBFFh` | the block cache's 30 lines, each with room for one card block of 512 bytes |
-| `BC00h–BC9Dh` | the cache's table: the card block each line holds and whether it has changes |
-| `BD00h–BFFFh` | free |
-
-The prompt's command history occupies resident workspace rather than this
-bank.
-
-Unused bank storage is not additional TPA. Tecos supplies no program
-bank-allocation interface for the free range.
-
-Selecting EXPAND 1 hides the BDOS entry, BIOS table, workspace and program
-code above `7FFFh`. The inherited stack and return word disappear too. A call
-through `0005h` then jumps into cache bytes. Stack writes can corrupt data
-that a later flush sends to the card. Putting a private stack in fixed RAM
-does not restore access to the hidden BIOS or BDOS.
-
-A limited recovery path exists for `JP 0000h` with EXPAND 1 selected. Its
-page-zero jump enters `BF03h` in the other bank. If untouched, those unused
-bytes are zero and execute through to ROM at `C000h`. The reset entry tests
-the high byte at `0002h` and selects warm boot instead of cold boot. Warm boot
-restores EXPAND 0 and writes the queued blocks. Any that fail stay
-in memory and the command chain is dropped. Chapter 10 explains the file-state limits.
-
-Recovery depends on the page-zero jump and bank bytes remaining intact. It
-cannot repair overwritten cache data. Reset and BIOS function 0 take the cold
-path instead. Reset stops a crashed or looping program but discards pending
-writes. It may retain volume assignments after checking them against the card.
-Chapter 16 explains that recognition.
-
 ## The raw BIOS console interface
 
 Direct BIOS access requires the same memory and stack discipline. The BDOS

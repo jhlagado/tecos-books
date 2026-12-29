@@ -51,7 +51,6 @@ before a call and where to find the results. Tecos places its table at
 | `C003h` | `ABITAB` | the letters `TNA` |
 | `C006h` | `ABIMAJ` | the major version, 6 |
 | `C007h` | `ABIMIN` | the minor version, 14 |
-| `C008h` | | the retired entry: it returns `TN_EBAD` with carry |
 | `BF40h` | `TEC_SVC` | a jump to the numbered services |
 
 The signature `TNA` distinguishes the table from unrelated bytes at the same
@@ -60,9 +59,8 @@ version reported by INFO is a separate value.
 
 A caller checks `TNA` and major version 6 before calling `TEC_SVC`. Require an
 exact major match because a new major can renumber services. A minor version
-usually adds services. A few old numbers have been retired along the way and
-now return an error, so test the result of each call. A program using a later
-addition must check the minor version too.
+usually adds services. Check the minor version if you need a later addition
+and test the result of each call.
 
 `TEC_SVC` is a three-byte jump in RAM that boot points at the ROM's
 dispatcher, which selects by service number. It is not a table of fixed
@@ -98,22 +96,16 @@ the call. The calls preserve IX, IY and the alternate registers. Appendix B
 gives the individual contracts.
 
 A number at or above `TN_COUNT`, 35, returns status 1 while preserving B, DE
-and HL. The first nine numbers were the hardware's. Four remain:
+and HL. Four calls control the hardware directly.
 
 | Number | `abi.inc` | Does |
 | ---: | --- | --- |
 | 0 | `TN_INFO` | reports the board's devices, the ROM's version and the console's size |
-| 1 | | retired: the digits, now `DigScan` in `DIGTONE.INC` |
 | 2 | `TN_LCD` | writes one row of the 20 × 4 LCD |
 | 3 | `TN_VIDEO` | claims or releases the VDP |
-| 4 | | retired: the speaker, now `PlayTone` in `DIGTONE.INC` |
-| 5 | | retired: the joystick, which a program reads from port `FEh` |
 | 6 | `TN_KEYS` | reads the matrix keyboard's rows |
-| 7 | | retired: text at a position, now the console's `ESC [ r; c H` |
-| 8 | | retired: the clock, now `RtcClock` in `RTC.INC` |
 
-A retired number returns status 1 with carry. The remaining numbers use the
-same entry for other interfaces.
+The same entry also handles these calls.
 
 | Numbers | Use | Explained in |
 | --- | --- | --- |
@@ -131,8 +123,7 @@ than treating A as hardware status.
 Hardware calls run on the caller's stack. VIDEO's bound is the largest at 12
 bytes below the CALL return address. That fits Chapter 11's inherited 54-byte
 allowance if the caller's nesting and saves leave enough room. Appendix B
-lists every bound. These figures are documented bounds rather than newly
-measured peaks.
+lists every bound.
 
 The four hardware services make no BDOS calls. They can therefore run inside a
 BDOS operation, for example from a BIOS-table hook. That rule does not cover
@@ -444,7 +435,6 @@ For B = 120 the interval is 1,971 T-states and the frequency about 1,015 Hz.
 DE = 400 lasts about 0.2 seconds as in LCDMSG. For a duration in seconds,
 calculate half cycles as frequency × 2 × seconds. B = 0 represents 256 and
 gives about 482 Hz. B = 1 gives about 29,851 Hz. DE = 0 returns without sound.
-These values follow from instructions rather than a hardware measurement.
 
 The caller remains inside `PlayTone` until the sound finishes. A nonempty tone
 ends with the speaker off. Throughout it the serial transmit bit remains idle
@@ -772,8 +762,7 @@ GLYPH, service 17 added in ABI 5.2, writes one character's eight rows, top
 row first, into eight bytes at HL. Five pixels occupy bits 7–3 in each row,
 and bit 7 of the character gives inverse rows. TEC Compact has 96 characters
 beginning at `20h`. Both display drivers draw through it. The ROM keeps the
-font packed, so there is no table address to take. FONT, service 15, is
-retired and returns status 1.
+font packed, so there is no table address to take.
 
 ## Text at a screen position
 
@@ -781,8 +770,7 @@ Positioned text is the console's work. The console's terminal takes
 `ESC [ r; c H`, which moves the cursor to row r and column c, counted from 1,
 and `ESC [ 7 m` and `ESC [ 0 m`, which turn reverse video on and off. Chapter
 17 lists the sequences. Because they are ordinary console output a program
-needs no ABI check, and the same bytes work on a serial ANSI terminal. PUTAT,
-service 7, which once wrote text at a position, is retired.
+needs no ABI check, and the same bytes work on a serial ANSI terminal.
 
 PLACE writes Tecos at row 11, column 31, and again in reverse video on the row
 below, then moves the cursor to the start of row 14:

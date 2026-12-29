@@ -227,7 +227,7 @@ that return them to your program.
 
 Warm boot rebuilds the low-memory jumps and restarts the CCP while retaining
 installed services and console selection. It flushes pending card writes
-before another program loads. If a write fails, the block stays in memory for
-another attempt, Tecos prints `Write pending` and the rest of the command
-chain is dropped. Warm boot can't close a file your program left open.
+before another program loads. A failed write stops the command chain
+(see [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error)).
+Warm boot can’t close a file your program left open.
 Chapter 16 traces the sequence.

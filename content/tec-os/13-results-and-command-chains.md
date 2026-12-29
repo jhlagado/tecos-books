@@ -351,7 +351,11 @@ zero. Its leading space is permitted and skipped, so `RUN DIR` supplies
 `0080h`.
 
 Later pieces were never part of that tail. In `RUN CD B:!DIR *.COM`, RUN
-supplies ` CD B:` only. Replacing the original line removes its later DIR:
+supplies ` CD B:` only. Replacing the original line removes its later DIR.
+
+Here RUN.COM is the only program on B:. Your listing includes any other
+COM files you’ve built there. Watch which commands run after `CD B:`
+and `NOSUCH`. Neither should produce a second listing.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
 ```text

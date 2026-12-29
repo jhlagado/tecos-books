@@ -119,6 +119,9 @@ CHARS:	DW	0		; the count itself
 
 ### The header
 
+You can build COUNT.SVC with TAS on the card or with `makeSvc`, the
+PC file writer in `tools/lib/svc.mjs`. Both fill in parts of the header.
+
 The service begins with a 25-byte header at `0100h`. Source supplies its name,
 flags, extra-memory request and stack declarations. Leave routine offsets,
 sizes and dependency count zero for the file writer. Both TAS and
@@ -183,6 +186,54 @@ the loader to release the service. Carry set reports refusal and leaves it
 installed. A refusing routine must therefore leave the service and its
 external state usable.
 
+## The CHARS client
+
+Save this second listing as `chars.asm`. COUNT publishes a table of
+routines under its name. CHARS asks the ROM to find that table, then
+calls its first routine to read the count.
+
+```asm
+; CHARS: print the count that COUNT.SVC publishes, in hex.
+BDOS	EQU	$0005
+%INCLUDE "ABI.INC"
+
+	ORG	$0100
+	CALL	CHKHW		; the numbers below hold only on ABI 6
+	JP	NZ,NOTHW	; prints and ends the program
+	LD	DE,NAME		; the record's eight-byte name
+	LD	B,1		; the least interface version
+	LD	C,TN_FIND	; the registry's find
+	CALL	TEC_SVC
+	LD	DE,NONE
+	JP	C,SAY		; carry: no such record, so print and end
+	CALL	CALLHL		; offset 0 of the table: HL = the count
+	PUSH	HL		; the low byte, for after the label
+	LD	A,H		; the high byte first
+	LD	DE,MSG		; the label
+	CALL	LABHEX		; A is the high byte
+	POP	HL
+	LD	A,L		; the low byte, on the same line
+	CALL	HEX
+	LD	DE,CRLF		; end the line
+	JP	SAY		; prints and ends the program
+
+; Call the routine at HL, whose RET returns to the caller of CALLHL. Changes
+; what that routine changes.
+CALLHL:	JP	(HL)
+
+NAME:	DB	"COUNT   "	; the record to find
+NONE:	DB	"no COUNT "	; printed when there is no record
+	DB	"record"
+	DB	13,10,"$"
+MSG:	DB	"count $"	; the label before the count
+CRLF:	DB	13,10,"$"
+%INCLUDE "HWLIB.ASM"
+```
+
+Z80 has no indirect CALL instruction. CALLHL jumps through HL with the
+existing return address still on the stack. GETCNT's RET therefore resumes
+after `CALL CALLHL`.
+
 ## Assembly, installation and measurements
 
 TAS selects service-file output from the explicit type. `TAS NAME OUT.TYP`
@@ -197,8 +248,7 @@ as described below.
 
 The recipe creates a separate `svc.img` with [Chapter 6](06-cards-on-the-pc.md)'s host tools. Save
 COUNT as `count.asm` alongside the PC sources. It also needs Chapter 12's
-HWLIB.ASM, Chapter 11's `area.asm` and the `chars.asm` client listed under
-Publishing a record. Each retained capture identifies its run revision:
+HWLIB.ASM, Chapter 11's `area.asm` and the `chars.asm` client above.
 
 ```sh
 cp dist/starter.img svc.img
@@ -542,56 +592,12 @@ still pass the version check.
 A *client* is a program or service calling a published routine. FIND takes
 `C = TN_FIND`, service 13, DE pointing to the eight-byte padded name and B
 holding the minimum version. Carry clear returns the table in HL and registry
-generation in A. Carry set means no match. CHARS uses that lookup with
-HWLIB.ASM's helpers:
-
-```asm
-; CHARS: print the count that COUNT.SVC publishes, in hex.
-BDOS	EQU	$0005
-%INCLUDE "ABI.INC"
-
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW	; prints and ends the program
-	LD	DE,NAME		; the record's eight-byte name
-	LD	B,1		; the least interface version
-	LD	C,TN_FIND	; the registry's find
-	CALL	TEC_SVC
-	LD	DE,NONE
-	JP	C,SAY		; carry: no such record, so print and end
-	CALL	CALLHL		; offset 0 of the table: HL = the count
-	PUSH	HL		; the low byte, for after the label
-	LD	A,H		; the high byte first
-	LD	DE,MSG		; the label
-	CALL	LABHEX		; A is the high byte
-	POP	HL
-	LD	A,L		; the low byte, on the same line
-	CALL	HEX
-	LD	DE,CRLF		; end the line
-	JP	SAY		; prints and ends the program
-
-; Call the routine at HL, whose RET returns to the caller of CALLHL. Changes
-; what that routine changes.
-CALLHL:	JP	(HL)
-
-NAME:	DB	"COUNT   "	; the record to find
-NONE:	DB	"no COUNT "	; printed when there is no record
-	DB	"record"
-	DB	13,10,"$"
-MSG:	DB	"count $"	; the label before the count
-CRLF:	DB	13,10,"$"
-%INCLUDE "HWLIB.ASM"
-```
-
-Z80 has no indirect CALL instruction. CALLHL jumps through HL with the
-existing return address still on the stack. GETCNT's RET therefore resumes
-after `CALL CALLHL`.
-
+generation in A. CHARS uses HWLIB.ASM to print the count.
 Before lookup CHKHW validates the signature and major version. A COM file may
 be running on another system where `BF40h` is unrelated memory. After COUNT is
 unloaded the captured CHARS run reports `no COUNT record`.
 
-No call lists the whole registry. LIST, service 14, was retired at ABI 6.10. To check which services provide a routine, look up each record by name.
+To check which services provide a routine, look up each record by name.
 FINDS does that for the two display drivers and COUNT:
 
 ```asm
