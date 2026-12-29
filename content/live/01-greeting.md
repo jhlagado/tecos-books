@@ -29,7 +29,7 @@ Press `E` to edit, then `Ctrl+Enter` to insert a line above `RET`.
 The arrow beside `0100` marks the line you’re typing. In the Editor
 screens here, `~` represents that LCD character.
 
-<!-- live:empty | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | insert-above-ret -->
+<!-- live:empty | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | insert-above-ret -->
 ```text
  0100~
  0100 RET
@@ -43,7 +43,7 @@ Type `LD A,100` and press Enter. We’re trying to load a number into
 `A`, an eight-bit register. LIVE reads numbers in hexadecimal. The
 largest number that fits in a byte is `FF`, so `100` is one too many.
 
-<!-- live:range | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | error-out-of-range -->
+<!-- live:range | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | error-out-of-range -->
 ```text
  0100~LD A,100
  0100 RET
@@ -93,7 +93,7 @@ MSG: DB "Hello, Mark!"
 4. Press Enter on the blank line at `012Ah` to finish inserting.
    Press Esc to return to the Debugger, then `Ctrl+S` to save.
 
-<!-- live:saved | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | ctrl-s-saved -->
+<!-- live:saved | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | ctrl-s-saved -->
 ```text
 →0100>LD A,03      .
  0102 LD (LEFT),A  .
@@ -115,7 +115,7 @@ Press `P` to select the instruction at the program counter, then `F5`
 once. You should see three lines of `Hello, Mark!` on the video display.
 The LCD shows what you can do next.
 
-<!-- live:ended | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/greet-134/replay.mjs | run-f5 -->
+<!-- live:ended | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | run-f5 -->
 ```text
 Program ended
 Ctrl+F5 restart
@@ -132,4 +132,4 @@ the program and the second lets LIVE show you the names you used.
 In [The Editor](02-editor.md) you’ll find the count by name and
 follow the instructions that use it.
 
-_Checked in emulation on starter 134 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+_Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._

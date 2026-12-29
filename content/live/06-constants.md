@@ -30,7 +30,7 @@ putting any bytes in the program.
 On `LD A,02` press Enter. Press Backspace twice to remove `02`,
 type `COUNT` and press Up.
 
-<!-- live:constant | Tecos 42b5396d, starter 134, Books 1c8a4ee | node studies/p11-books/evidence/changes-134/replay.mjs | constant-with-addrs -->
+<!-- live:constant | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/changes.mjs | constant-with-addrs -->
 ```text
  0100
      ~COUNT EQU 0004
@@ -64,4 +64,4 @@ After a cold start with the same card, `dir` on WORK should show
 greeting. Open `live greet`, press `E` and press Up from the first
 instruction. Look for `COUNT EQU 0001` above `LD A,COUNT`.
 
-_Checked in emulation on starter 134 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+_Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
