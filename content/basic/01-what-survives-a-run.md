@@ -27,7 +27,7 @@ The first line is wider than the LCD. As you type, the line scrolls to the left 
 
 BASIC runs the lines in numerical order. Line `10` defines a function called `FNH`. It takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `SQR` takes the square root of the sum to give the length of the longest side.
 
-Line `20` asks for the height and stores your answer in `A`. Line `30` uses `A` as the height in `FNH(A)` and prints the result.
+At the `SIDE?` prompt on line `20`, enter the length of the vertical side. BASIC takes this as the height and stores it in `A`. Line `30` uses `A` as the height in `FNH(A)` and prints the result.
 
 Press `F5` (`Fn+5` on the matrix keyboard). At `SIDE?`, type `4` and press `Enter`. You should see `5` above `[Edit]`. The program has finished. Press `Space` to return to the listing.
 
@@ -85,4 +85,4 @@ At `A:WORK>`, enter `basic tri`. Check the end of line `10` with `Ctrl+Right`, t
 
 The version you discarded printed `8`. The file on the card still has `20` in the formula, so it prints `6`. Press `Space` and quit with `Ctrl+Q`. You’ll use this copy of `TRI.BAS` in [Chapter 2](02-how-do-i-recover-my-work.md).
 
-_Checked against Tecos starter 164 (source and emulated four-line LCD and matrix keyboard), 29 December 2026._
+<!-- Checked against Tecos starter 164 (source and emulated four-line LCD and matrix keyboard), 29 December 2026. -->

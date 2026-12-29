@@ -7,7 +7,7 @@ nav_group: A command of your own
 
 # 2. Compiler errors and run-time errors
 
-Use the writable starter card from [the TRIAL exercise](01-which-version-did-i-build.md). At the Tecos prompt, run `dir b:` and check that JUMP.BAS, JUMP.COM, RECIP.BAS and RECIP.COM are free. Choose unused names if you already have those files.
+Use the writable starter card from [the TRIAL exercise](01-which-version-did-i-build.md). At the Tecos prompt, run `dir b:` and check that `JUMP.BAS`, `JUMP.COM`, `RECIP.BAS` and `RECIP.COM` are free. Choose unused names if you already have those files.
 
 ## A line the program never reaches
 
@@ -23,7 +23,7 @@ Press `F5`. Check for 42 and press `Space` at `[Edit]` to return to the listing.
 
 Press `F9` and save as `b:jump.bas`. Wait for BASIC to reopen with `?SYNTAX ERROR IN 30` at the top. BASC checks the whole listing, including line 30. The opening parenthesis starts an expression that never finishes.
 
-Press `Space` to resume editing, then `F10` to exit. Use `dir b:` to check that JUMP.BAS is present and JUMP.COM is absent. `F9` saved the source before the compiler checked it. At the Tecos prompt, type `basc b:jump` to compile that same file. Look for the same error message at the prompt, where you started the compiler.
+Press `Space` to resume editing, then `F10` to exit. Use `dir b:` to check that `JUMP.BAS` is present and `JUMP.COM` is absent. `F9` saved the source before the compiler checked it. At the Tecos prompt, type `basc b:jump` to compile that same file. Look for the same error message at the prompt, where you started the compiler.
 
 ## The repaired build
 
@@ -55,4 +55,4 @@ Reopen the file with `basic b:recip.bas`. Press `Down` and `Ctrl+X` to cut line 
 
 Press `F9` to rebuild, then return to Tecos and run `b:recip` with each input again. Check that 2 still gives one half and that 0 reaches the message on line 40. For zero, line 20 jumps straight to the message. For any other number, line 30 prints the result and `END` stops the program before it reaches the message.
 
-_Checked against Tecos starter 162 (source) and starter 134 (emulated VDP and matrix keyboard), 29 December 2026._
+<!-- Checked against Tecos starter 162 (source) and starter 134 (emulated VDP and matrix keyboard), 29 December 2026. -->

@@ -50,4 +50,4 @@ Enter `4`. This time `b:trial` prints `6`, because `BASC` read the updated `TRIA
 
 On the starter card, `BASIC.COM`, `BASC.COM` and `BASC.RTL` are on `SYSTEM`. `BASC.RTL` is a collection of routines for compiled programs. `BASC` reads this library from the drive it was loaded from and includes the routines the program needs in `TRIAL.COM`. Running `TRIAL.COM` requires neither `TRIAL.BAS` nor `BASC.RTL`.
 
-_Checked on the emulated TEC-1G with starter 164, VDP and matrix keyboard, 29 December 2026._
+<!-- Checked on the emulated TEC-1G with starter 164, VDP and matrix keyboard, 29 December 2026. -->

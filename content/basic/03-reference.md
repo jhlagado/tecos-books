@@ -7,6 +7,8 @@ nav_group: Reference
 
 # 3. Keys, prompts and errors
 
+Look up statements and functions in the [BASIC language reference](04-language.md) and build errors in [BASC messages](../basc/03-reference.md).
+
 If a run stops with a line number, press `Space` at `[Edit]` to return to that line. For a message on the editor’s top row, look under **Messages during editing and running**.
 
 ## Starting BASIC
@@ -35,7 +37,7 @@ At the Tecos prompt, `basic` appends `.BAS` when no file type is given. Inside B
 | Arrows | Move by character or line |
 | `Ctrl+Left`, `Ctrl+Right` | Jump to the start or end of the line |
 | `Ctrl+Up`, `Ctrl+Down` | Move one screen of source |
-| `Shift` with arrows or `Ctrl`+arrows | Select whole lines in reverse video |
+| `Shift` with arrows or `Ctrl`+arrows | Select whole lines. The four-line LCD shows no highlight. Press `Esc` to clear the selection |
 | `Ctrl+A` | Select all lines |
 | `Ctrl+C` | In the editor, copy selected lines or the current line to `C:CLIP.TXT`. During a run, break out of a loop, `WAIT` or `INPUT` |
 | `Ctrl+X` | Cut selected lines or the current line to `C:CLIP.TXT` |

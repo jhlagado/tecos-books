@@ -32,3 +32,4 @@ The matrix keyboard has no forward `Delete` key. To remove the character under t
 1. [Running and saving a first program](01-what-survives-a-run.md)
 2. [Saving versions and recovering from errors](02-how-do-i-recover-my-work.md)
 3. [Keys, prompts and errors](03-reference.md)
+4. [BASIC language reference](04-language.md)
