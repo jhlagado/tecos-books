@@ -36,8 +36,8 @@ START:
 MSG: db "Hello from Tecos",13,10,"$"
 ```
 
-A program loads at `0100h`, so `org $0100` tells TAS where its addresses
-start. `call 5` enters the BDOS, the part of Tecos that handles files and
+Tecos loads the program at `0100h`. With `org $0100`, TAS calculates
+addresses from that starting point. `call 5` enters the BDOS, the part of Tecos that handles files and
 the console. The two `ld` instructions put the address of the text labelled
 `MSG` in register pair DE and the function number in register C. BDOS
 function 9 prints text up to a dollar sign. Bytes 13 and 10 end the line.

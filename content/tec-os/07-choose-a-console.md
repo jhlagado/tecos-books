@@ -10,9 +10,9 @@ nav_group: "Using the machine"
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 The console is the display that shows command output together with the
-keyboard that supplies input. Tecos uses one console at a time. `CON`
-reports it or moves it. The reply appears on the newly selected display,
-so your next key goes to that console's keyboard.
+keyboard that supplies input. Tecos uses one console at a time. Type `con`
+to see which one you’re using. When you change consoles, look for the
+reply on the new display and use its keyboard for the next command.
 
 [Workbench and the SD card](../workbench/index.md) shows the same choices
 in the browser.
@@ -69,7 +69,8 @@ VDP 3
 A:WORK>
 ```
 
-The two drivers together take ten pages, 2,560 bytes. `UNLOAD` removes
+`SERVICES` lists the newest driver first. In this run GLCD occupies
+four pages and VDP three. At 256 bytes a page that’s 1,792 bytes. `UNLOAD` removes
 the newest one. If it is driving the console, the console falls back to
 another display.
 
@@ -112,8 +113,7 @@ one startup file can serve several boards.
 
 `CON BAT` sends output nowhere, and `CON TTY` moves it to a terminal that
 may not be connected. The machine is still running. Type the command that
-brings your display back without waiting for a prompt. From BAT, use the
-serial terminal. In this run `DIR` printed nothing on the terminal between
+brings your display back without waiting for a prompt. From BAT, type `con tty` on the serial terminal and press Enter. In this run `DIR` printed nothing on the terminal between
 the two `CON` commands.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->

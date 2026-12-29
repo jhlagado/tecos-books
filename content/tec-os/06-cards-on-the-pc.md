@@ -55,8 +55,12 @@ first copy untouched and work on another.
 
 ## Files in and out
 
-These commands put a text file on STORE in a copy of the starter card,
-list the volume and read the file back.
+**Move your backup to a safe place before you continue.** The first
+command below overwrites `card.img`. Run this example in a separate
+copy of the Tecos checkout or rename your backup first.
+
+You’ll put a text file on STORE in a copy of the starter card, list
+the volume and read the file back.
 
 ```sh
 cp dist/starter.img card.img
@@ -82,7 +86,8 @@ The volume argument is a drive letter, a label or an id. `ASM` reaches a
 volume that has no drive. Every command uses user area 0 unless you add
 `--user N`.
 
-Tecos sees the file after the next cold start.
+Start Tecos with the edited image and type `type b:note.txt`. Check
+that both lines appear.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
 ```text
@@ -127,9 +132,10 @@ container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) w
   -: TECOS-SRC   id 12 G2M start 59392 rw 53 file(s), 1622016 bytes free
 ```
 
-Each row gives a drive or `-`, the label, the id, the geometry, the
-starting block and whether the volume can be written. The header asks for
-three drives. A and B can hold any volume of either size. C holds SYSTEM.
+Read the ASM row from the left. The dash means there’s no drive
+letter. ASM is volume 4, with layout `G2M`, starting at block 26624.
+`rw` means you can read and write it. The last two figures count
+files and free bytes. The header specifies three drives. A and B can hold any volume of either size. C holds SYSTEM.
 
 A volume has one of two geometries.
 
@@ -173,6 +179,8 @@ container: format 1.1, 43008 blocks (22020096 bytes), 4 volume(s), 3 drive(s) wa
 `SHELL.COM` is the one program a card can't do without. The rest is up to
 you. Add `:ro` after the drive to protect a whole volume. An 8 MiB work
 volume costs 384 bytes of program space, even while it has no drive.
+Compare the serial greetings. With the larger WORK volume you have
+46,678 bytes free instead of 47,062.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
 ```text
@@ -229,7 +237,8 @@ standard-capacity card is addressed in bytes and the ROM reaches its first
 
 ## Recovery after a power cut
 
-CP/M keeps no journal and Tecos doesn't add one. A file's data is written
+Neither CP/M nor Tecos keeps a journal, a log of changes you could
+replay after a power cut. A file's data is written
 before the directory entry that names it. Once a program has closed a file
 without an error, its data has been accepted and the entry follows it.
 Work still in memory at the moment of the cut is lost.

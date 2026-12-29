@@ -34,8 +34,8 @@ character LCD needs no display line. See
 changing the display commands yourself.
 
 For the exercise use the Tecos checkout with its built ROM and starter
-image. The commands below run on the PC in a fresh working directory
-under that checkout. They use the serial machine model directly, so
+image. Run all the PC commands from the root of that checkout.
+You’ll keep the practice files in a new directory beneath it. They use the serial machine model directly, so
 Workbench won’t rewrite the practice file.
 
 ## A deliberate failure
@@ -70,7 +70,9 @@ node tools/tecvol.mjs get startup-practice/practice.img C STARTUP.CMD startup-pr
 cmp startup-practice/practice.txt startup-practice/check.txt
 ```
 
-Start the model and ask it to run `tas` once the prompt appears.
+Start the model with the practice image. The final argument, `tas`,
+runs the assembler after startup so you can check whether returning
+from a program runs the script again.
 
 ```sh
 node tools/capture.mjs --board serial --card startup-practice/practice.img tas
@@ -97,7 +99,7 @@ the script, even before a `!` on the same line.
 ## Program exits and resets
 
 With no filename, TAS prints its usage and returns to the prompt.
-Look for the single occurrence of `First marker`. The return from TAS
+Check that `First marker` appears only once, before the TAS message. The return from TAS
 causes a warm boot. The shell resumes without opening the startup file
 again. Reset starts the cold boot sequence again. A recognised reset
 can retain your drive assignments. SYSTEM stays on C: on this card.

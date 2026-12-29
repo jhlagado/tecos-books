@@ -76,7 +76,7 @@ A:ASM>
 ```
 
 `Screen: 0 by 0` is SAMPLE’s report for this serial session. The
-numbers describe the local screen, not the size of your terminal.
+screen service returns zero for both columns and rows on serial.
 TAS wrote `SAMPLE.COM`, the program, and `SAMPLE.TBG`, the symbol file
 that LIVE reads. `TAS` was found on SYSTEM and `SAMPLE` on the current
 drive.
