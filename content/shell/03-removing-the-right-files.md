@@ -36,11 +36,11 @@ Esc cancel
 Cancelled
 ```
 
-`dir samp1.txt` confirms that the file is still there. Repeat the command and press `Enter`. The answer is `1 deleted`.
+Type `dir samp1.txt` to check that the file is still there.
 
 ## A fresh key press
 
-On the matrix keyboard, the press that sends the command can’t also confirm it. Release `Enter`, check the name and press `Enter` again to delete or `Esc` to cancel.
+On the matrix keyboard the press that sends the command can’t also confirm it. Type `del samp1.txt` again. Release `Enter`, check the name and press `Enter` again. The answer is `1 deleted`.
 
 ## The serial question
 

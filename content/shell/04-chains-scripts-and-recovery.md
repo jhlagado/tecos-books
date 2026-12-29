@@ -103,7 +103,9 @@ The script starts, but `TAS` prints `cannot read file`. The commands inside a sc
 
 You’ll see `Line 2 failed`. The script stops before `pause` and `echo Finished`.
 
-A script stops at the first failed command, even in the middle of a line. If the line reads `tas nosuch &sample !echo Finished`, the script stops at `tas nosuch` and never prints `Finished`. Return with `a:`.
+A script stops at the first failed command, even in the middle of a line. If the line reads `tas nosuch &sample !echo Finished`, the script stops at `tas nosuch` and never prints `Finished`.
+
+Type `a:` to return to WORK.
 
 Three limits are useful to know. One script can't start another. A script can't use `cd` to change the volume on the drive it is being read from. While it runs, it can't be deleted, moved or replaced, and Tecos reports `Script is running` if you try.
 
@@ -125,7 +127,7 @@ If the display isn’t fitted, you’ll see `GLCD unavailable` or `VDP unavailab
 
 `con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back. Deleting and replacing files from the terminal takes [`Y` and then `Enter`](03-removing-the-right-files.md#the-serial-question).
 
-A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Load it and list what is in memory:
+A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Type `services` to check what’s already loaded. If `MON3` is already there, leave it in place and skip to [the ROM prompt](#the-prompt-without-the-shell). Otherwise load it and list the services again.
 
 ```text
 mon3.svc
@@ -136,7 +138,9 @@ services
 MON3 12
 ```
 
-The number is the memory it occupies in pages of 256 bytes, so `MON3` takes 3,072 bytes. On a GLCD or VDP the display's own service is listed too. `unload` removes the service loaded last. Remove `MON3` before running a program that needs the memory.
+The number is the memory it occupies in pages of 256 bytes, so `MON3` takes 3,072 bytes. On a GLCD or VDP the display's own service is listed too. `unload` removes the service loaded last.
+
+Type `unload` to remove `MON3`. Type `services` again and compare the list with the one you started with.
 
 ## The prompt without the shell
 

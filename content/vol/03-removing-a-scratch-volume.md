@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 3. Removing a scratch volume
 
-Use the disposable card from Chapter 2. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Stop with `Esc` if you see a deletion prompt. You should see three refusals.
+Use the disposable card from Chapter 2. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Expect all three deletion attempts to fail. If you see a deletion prompt, press `Esc` to cancel.
 
 ```
 vol /d system
@@ -37,4 +37,4 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Check the image on a PC with `tecvol verify` and keep the offline copy available for recovery.
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+<!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

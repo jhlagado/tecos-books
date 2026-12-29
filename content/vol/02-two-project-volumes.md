@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 2. Two project volumes
 
-Allow 2 MiB for NOTES and 8 MiB for BIGWORK. Adding those 10 MiB to the 31 MiB starter gives a 41 MiB practice image. Workbench reads the length from the header at the start of the image. The program below updates that length and recalculates the checksum, the number used to check the header.
+The starter image is full. Make a larger copy so you can add 2 MiB for NOTES and 8 MiB for BIGWORK. Adding those 10 MiB to the 31 MiB starter gives a 41 MiB practice image. Workbench reads the length from the header at the start of the image. The program below updates that length and recalculates the checksum, the number used to check the header.
 
 ## A practice card for Workbench
 
@@ -47,7 +47,7 @@ vol /n bigwork 8
 
 For `vol /n notes`, look for NOTES and the default size of 2 MiB. Release `Enter` and press it again to confirm, or press `Esc` to cancel. VOL restarts Tecos after each change. Look for the prompt on the startup display. To work on the LCD again, enter `con lcd` there.
 
-Wait for the prompt before you enter `vol /n bigwork 8`. Check for BIGWORK and 8 MiB before confirming. Use `vol notes` and `vol bigwork` to check that both volumes are empty and have no drive letters. You now have 14 of the 15 volumes this format allows.
+Wait for the prompt before you enter `vol /n bigwork 8`. Check for BIGWORK and 8 MiB before confirming. Use `vol notes` and `vol bigwork` to check that both volumes are empty and have no drive letters. You now have 14 of the 15 volumes VOL can create on one card.
 
 ## A file to reopen
 
@@ -79,4 +79,4 @@ type sample.asm
 
 You can check the 8 MiB volume from either working drive. The file you copied to DRAFT should still open under its original filename. Press `Esc` to finish the listing. Leave these mounts in place for [the removal exercise](03-removing-a-scratch-volume.md).
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+<!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

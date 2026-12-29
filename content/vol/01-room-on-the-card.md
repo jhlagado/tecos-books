@@ -19,4 +19,4 @@ The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark t
 
 In [the next lesson](02-two-project-volumes.md) you’ll make a larger practice card for Workbench.
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+<!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

@@ -110,10 +110,26 @@ unsaved changes, press `Enter` to save, `N` to discard or `Esc` to keep
 editing. If you press `Enter` and the save succeeds, you return to the
 panels. If the save fails, you return to the editor with your text intact.
 
-Press `F10` at the panels to leave Commander. In the viewer and editor,
-`F10` and `Ctrl+Q` leave the cursor and selection where they are.
+Press `F10` at the panels to leave Commander. In Commander’s viewer and quick editor, `F10` and `Ctrl+Q` do nothing. Use `Esc` to return to the panels.
 
 The quick editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
+
+## A command menu with F9
+
+To give WORK its own menu, type `ted cmdr.mnu` at `A:WORK>`. Add these lines, keeping any commands already there. Save with `Ctrl+S` and quit TED with `Ctrl+Q`.
+
+```text
+List files=dir
+Read this file=type $
+```
+
+Start `cmdr` and press `F9` with WORK active. Choose **List files** and press `Enter`. Look for `CMDR.MNU` in the directory. Press a key to return to the panels.
+
+Select `CMDR.MNU` and open `F9` again. Move to **Read this file**. Below the list you’ll see the command with `A:CMDR.MNU` in place of `$`. Press `Ctrl+Enter` to edit the command before running it or `Esc` to close the menu.
+
+Commander reads the first 1,024 bytes. Each line has a label, an equals sign and a command. A line without `=` is a heading. Labels show up to 19 characters. The command must fit in 39 characters after Commander puts in the filename. A longer command gives `Too big`.
+
+Commander tries the active volume first, then the drive it started from (normally SYSTEM). Press `Tab` to switch menus. With no usable menu on either drive, `F9` shows Info.
 
 ## A program for each type of file
 

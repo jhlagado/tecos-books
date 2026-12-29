@@ -29,6 +29,6 @@ Look for the prompt `A:ASM>` after the first command. The second prints the open
 | A file is missing after you’ve changed drives | Check the prompt, then use `dir` and `cd` to [check the files and volumes](../shell/01-a-name-at-the-prompt.md). |
 | TAS reports an error in your source | [Find the line in TED](../ted/03-a-diagnostic-with-an-address.md). |
 | You expected a COM file after assembly | [Check what TAS produced](../tas/01-what-did-tas-make.md). |
-| The normal prompt has disappeared and Tecos asks for the shell | [Recover the shell](../shell/04-chains-scripts-and-recovery.md). |
+| The prompt looks the same, but `dir` gets the reply `DIR?` | [Recover the shell](../shell/04-chains-scripts-and-recovery.md#the-prompt-without-the-shell). |
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+<!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

@@ -27,6 +27,8 @@ The volume row gives way to a file as soon as you press another key. To show the
 
 ## Drive letters and panels
 
+With `A:WORK` active, press `F7`. Leave the list open while you find the choices below.
+
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
 Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive, as in the first row of the table below: if you choose `STORE` on the left, both panels view the same `B:STORE` volume.
 
@@ -47,9 +49,7 @@ volumes leaves the files on both volumes intact.
 
 ## A volume for the panel
 
-The supplied assembly programs are on a volume called `ASM`. With `A:WORK` active, press `F7`.
-
-Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, and `Left`, `Right` or `Both` shows which panel has it. The selection arrow marks the volume that `Enter` will choose.
+The supplied assembly programs are on a volume called `ASM`. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, and `Left`, `Right` or `Both` shows which panel has it. The selection arrow marks the volume that `Enter` will choose.
 
 The list is longer than the LCD. Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
@@ -101,6 +101,8 @@ The GLCD shows one panel of six files, with both volumes on the top row and a co
 
 On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, putting `*` for a marked file first and `>` for the current file beside it. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, as does the quick editor on current cards.
 
+## Help with F1
+
 Press `F1` to see one action per line. The LCD shows four lines at a time.
 Press `Down` to scroll past `F10 Quit`. The next four shortcuts start with
 `Ctrl` and offer the selected filename. Scroll further for the four
@@ -116,4 +118,4 @@ Press `F3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. To re
 
 Press `F7`. The list starts at `BASIC`, with `ASM` just above the visible rows. Press `Up` once, then `Enter`. Press `Left` to check that `A:ASM` is active and `B:STORE` is on the right.
 
-_Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD._
+<!-- Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD. -->

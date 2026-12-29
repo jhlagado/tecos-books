@@ -7,17 +7,17 @@ nav_group: On the machine
 
 # 2. Keys in a program
 
-Type `basic` at the prompt and press `Enter`. Leave the untitled program empty. Press `F1` (`Fn+1` on the TEC-1G keyboard). On starter 160 and later, use `Up` and `Down` to scroll through the editing keys. On starter 134 the shortcuts fit on one screen.
+Type `basic` at the prompt and press `Enter`. Leave the untitled program empty. Press `F1` (`Fn+1` on the TEC-1G keyboard).
 
-<!-- Tecos 42b5396d | starter 134 | 20 × 4 LCD, matrix at A:WORK> | basic Enter Fn+1 -->
+<!-- Tecos 9657e636 | starter 164 | 20 × 4 LCD, matrix at A:WORK> | basic Enter Fn+1 -->
 ```text
-F5 Run F9 Build
-^F Find ^R Replace
-^O Open ^S Save
-^Q/F10 Quit Esc Out
+Up/Down Scroll
+Esc Back
+F5 Run
+F9 Build
 ```
 
-Read `^S` as “hold Ctrl and press S”. The slash in `^Q/F10` gives you two ways to quit, while `Esc` leaves the help screen itself and returns you to the untitled program. Press `Esc` to close help, then press `F10` to quit BASIC.
+The first two lines tell you how to read the list and get back to your program. The next two give the keys to run a program and build a file you can run from the prompt. Press `Down` to see another key, then `Up` to return to the top. Press `Esc` to close help and `F10` to quit BASIC.
 
 ## Help keys in each program
 
@@ -30,4 +30,4 @@ Read `^S` as “hold Ctrl and press S”. The slash in `^Q/F10` gives you two wa
 
 Next, [find a file after a command fails](03-when-a-name-isnt-found.md).
 
-_Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026._
+<!-- Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026. -->

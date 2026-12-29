@@ -14,7 +14,7 @@ Over three chapters you take a supplied assembly program from the `ASM` volume, 
 
 ## The machine for these lessons
 
-Begin with a fresh Tecos starter 164 card at `A:WORK>`. The chapters follow one another, and each expects the files the last one left.
+Begin with a fresh Tecos starter card at `A:WORK>`. The chapters follow one another, and each expects the files the last one left.
 
 The lessons use the TEC-1G's 20 × 4 LCD and matrix keyboard. The same keys work on the GLCD and the VDP, which show more files at once. Commander needs one of these displays. On a serial terminal use [the shell](../shell/index.md).
 

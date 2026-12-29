@@ -37,4 +37,4 @@ Type `help cd` and press `Enter` to open `CD Volumes` directly. Because you skip
 
 Next, [look up a key while you’re editing](02-keys-in-a-program.md).
 
-_Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026._
+<!-- Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026. -->
