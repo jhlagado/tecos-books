@@ -7,11 +7,9 @@ nav_group: Using LIVE
 
 # 5. A change during a run
 
-Change the first instruction of GREET to load two instead of three.
-How many greetings will you see if you’ve already passed that
-instruction?
+Let GREET store three in `LEFT` before you change the first instruction to load two. Count the greetings when you resume the run, then compare that with a run from the beginning.
 
-## Stop after the count has been stored
+## The count in memory
 
 Use the saved greeting from [Chapter 4](04-breakpoints.md). At
 `A:WORK>` type `live greet` and press Enter. Press `F8` twice.
@@ -53,7 +51,7 @@ At `Program ended` press `Ctrl+F5` and confirm `Enter restarts RAM`
 with Enter. The arrow returns to `0100h`. Press `F5` again. This
 time `LD A,02` runs and the program prints two greetings.
 
-## Save the finished program
+## The final value of LEFT
 
 Both runs ended with zero in `LEFT`. The copy you saved halfway
 through still has three there. Press `E` and accept `Keep RAM data?`

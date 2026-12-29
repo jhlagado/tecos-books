@@ -16,10 +16,9 @@ help for it. Left and Right turn the pages. Esc closes help.
 On the matrix keyboard hold Fn and press the digit for the function
 key. Use `Fn+0` for `F10`.
 
-## Before you answer a question
+## Confirmation keys
 
-**Read the prompt before pressing N.** It keeps your edits at an
-undefined name and discards them when you quit without saving.
+At `Enter drops edits`, press `N` to keep your work. At `Save? Enter/N/Esc`, the same key discards your changes. Press Esc there to return to the project.
 
 | Prompt | What the keys do |
 | --- | --- |

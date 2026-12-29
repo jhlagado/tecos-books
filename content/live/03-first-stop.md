@@ -7,9 +7,7 @@ nav_group: Using LIVE
 
 # 3. Your first stop
 
-When the first greeting appears, has the count already dropped to
-two? You can stop immediately after the print call and read the byte
-that holds the count.
+Stop as soon as the first greeting appears. Read the count at `LEFT` before you step any further. A value of `03` means the subtraction is still to come. A value of `02` means it has already happened.
 
 Use the card you saved in [A greeting for Mark](01-greeting.md).
 After a cold start, type `dir` at `A:WORK>`. Look for `GREET.COM`
@@ -74,7 +72,7 @@ Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that t
 
 ## The return address
 
-A call has to leave a way back. Press `K` for Stack and note the stack pointer, `SP`. On a call the Z80 subtracts two from `SP` and stores the address of the instruction following the call. Here that address is `0113h`. The low byte `13h` goes at the lower address and `01h` goes next. Stack shows the pair as a single word. A return takes that word off the stack and adds two to `SP`.
+Press `K` for Stack and note the stack pointer, `SP`. The stack is where the Z80 saves the address to return to after a call. On a call the Z80 subtracts two from `SP` and stores the address of the instruction following the call. Here that address is `0113h`. The low byte `13h` goes at the lower address and `01h` goes next. Stack shows the pair as a single word. A return takes that word off the stack and adds two to `SP`.
 
 Press `F7` to step over the call. You should see one greeting on the
 video display. The stack pointer has returned to `6DFBh`. Press `C`

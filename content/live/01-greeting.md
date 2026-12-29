@@ -7,7 +7,7 @@ nav_group: First session
 
 # 1. A greeting for Mark
 
-You’re going to print a greeting three times. Keeping a count in memory gives you a way to check how far the program has progressed each time you stop it.
+Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
 
 ## A new project
 
@@ -39,9 +39,7 @@ screens here, `~` represents that LCD character.
 
 ## The first instruction
 
-Type `LD A,100` and press Enter. We’re trying to load a number into
-`A`, an eight-bit register. LIVE reads numbers in hexadecimal. The
-largest number that fits in a byte is `FF`, so `100` is one too many.
+Try a number too large for `A`, an eight-bit register in the Z80. Type `LD A,100` and press Enter. LIVE reads `100` as hexadecimal, which is 256 in decimal. A byte holds at most `FF` in hexadecimal, or 255.
 
 <!-- live:range | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | error-out-of-range -->
 ```text
@@ -111,8 +109,7 @@ For a non-zero count the program goes on to print the message. `DE` holds its ad
 
 ## The first run
 
-Press `P` to select the instruction at the program counter, then `F5`
-once. You should see three lines of `Hello, Mark!` on the video display.
+The program counter holds the address of the next instruction to run. Press `P` to select that instruction, then press `F5` once. You should see three lines of `Hello, Mark!` on the video display.
 The LCD shows what you can do next.
 
 <!-- live:ended | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | run-f5 -->

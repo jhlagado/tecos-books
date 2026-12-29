@@ -7,12 +7,10 @@ nav_group: Using LIVE
 
 # 4. Breakpoints and the loop counter
 
-How many times does the program visit `AGAIN` to print three
-greetings? Set a breakpoint there and count the stops.
+A breakpoint stops the program just before it runs the instruction you marked. Set one at `AGAIN` and count the stops as the program prints three greetings.
 
 Open `live greet` at `A:WORK>` and press `F5` to run the program.
-If you’re still at `Program ended` from [Your first stop](03-first-stop.md),
-start here.
+If the LCD still shows `Program ended` from [Your first stop](03-first-stop.md), skip the command and go straight to `Ctrl+F5`.
 
 ## A stop by name
 
@@ -63,7 +61,7 @@ return. Repeat until the count reaches zero.
 
 On the fourth visit, step with `F8` three times. `LD A,(LEFT)` loads
 zero, `OR A` sets the zero flag and `JR Z,DONE` takes you to `RET`
-at `0119h`. The fourth visit ends the loop.
+at `0119h`. The first three visits each led to a greeting. The fourth tested the zero left after the last greeting.
 
 ## A single stop
 

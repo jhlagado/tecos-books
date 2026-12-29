@@ -38,8 +38,7 @@ type `COUNT` and press Up.
  0102 LD (LEFT),A
 ```
 
-The definition has no address. The instruction below it still
-starts at `0100h`. Press `Ctrl+S` to save. In the Debugger check
+The blank address beside `COUNT EQU 0004` tells you that the definition occupies no bytes. `LD A,COUNT` still starts at `0100h`. Its second byte now holds `04`. Press `Ctrl+S` to save. In the Debugger check
 for `LD A,COUNT` and press `F5`. You’ll see four greetings.
 
 ## A change in one place
@@ -57,7 +56,7 @@ Press `Ctrl+S` and then `F5`. You’ll get one greeting. Quit with
 `F10` and Enter. Type `greet` at the prompt and press Enter to
 run the saved program.
 
-## Check the saved name
+## The saved name after a restart
 
 After a cold start with the same card, `dir` on WORK should show
 `GREET.COM` and `GREET.TBG`. Run `greet` again. You’ll see one

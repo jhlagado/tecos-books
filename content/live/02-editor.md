@@ -7,7 +7,7 @@ nav_group: First session
 
 # 2. The Editor
 
-Where does the greeting keep its count? Open the project you saved in
+Find the byte called `LEFT` and trace the instructions that use it. Open the project you saved in
 [A greeting for Mark](01-greeting.md). Type `live greet` at `A:WORK>`
 and press Enter. When the Debugger opens, press `E` for the Editor.
 
@@ -31,8 +31,7 @@ of zero.
 
 Press `Ctrl+F`, then Down. The search wraps to `LD (LEFT),A`, where
 the program stores the count. Repeat the two keys to visit `LD A,(LEFT)`
-and again for `LD HL,LEFT`. Why did you miss `DEC (HL)`? It changes
-the count through `HL` without mentioning `LEFT`. Press `Ctrl+F`,
+and again for `LD HL,LEFT`. Find skips `DEC (HL)` because the name `LEFT` never appears in that instruction. The previous instruction put its address in `HL`, so `DEC (HL)` can subtract one from the count. Press `Ctrl+F`,
 then Up to return to `LD A,(LEFT)`.
 
 Try `Ctrl+F`, `0106`, Enter. You land at `0105h` because the byte at
