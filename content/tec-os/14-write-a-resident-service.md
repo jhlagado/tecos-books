@@ -23,9 +23,9 @@ J](appendix-j-command-reference.md#resident-services) gives the
 commands for installing, listing and removing services.
 
 A service may operate hardware as a driver or supply callable routines as a
-library. The starter card's GLCD.SVC is a display driver. COUNT does both a
-hook operation and a library operation: it intercepts console output and
-provides a count-reading routine.
+library. The starter card's GLCD.SVC is a display driver. COUNT intercepts each character on its way to the console. The routine
+that intercepts it is called a *hook*. A second routine lets another
+program read the count.
 
 Resident pages reduce the TPA available to later programs. Installation lowers
 the word at `0006h` below the BDOS entry jump, following [Chapter
@@ -161,8 +161,8 @@ the installed header.
 INIT runs after copying and relocation. CONSLOT derives CONOUT from the WBOOT
 word at `0001h`: CONST, CONIN and CONOUT follow it, putting CONOUT at +9.
 Another byte skips the JP opcode. INIT copies the old two-byte target to OLDCO
-and replaces it with MYCO. Complete every fallible operation before installing
-that hook. The failure paths below explain why cleanup cannot be assumed.
+and replaces it with MYCO. Finish every step that can fail before changing the jump. If INIT
+stops early, CONOUT could point to memory the next program will use.
 
 Carry clear returns successful initialisation. HL then names the first record
 to publish or zero for none. The loader validates the proposed records before
@@ -263,8 +263,9 @@ the other 214 are the gap between the first service's page and the BDOS stub. [C
 explains that allocation. These sizes describe this card rather than a fixed
 program ceiling.
 
-The second CHARS reading is higher than the first by the characters printed in
-between. The hook stays active through each program's warm boot.
+Subtract `004Ch` from `006Ah`. The difference, `1Eh`, represents 30
+characters sent through CONOUT between the two readings. The hook
+counts output from CHARS itself and stays active across warm boots.
 
 ### The PC file writer
 
@@ -320,7 +321,7 @@ reporting failure.
 ### A failed INIT
 
 Before returning carry set, INIT must reverse every external change, including
-disabling any interrupt source it started. Typed installation then prints the
+disabling any interrupt source it started. If you started the service at the prompt, the shell then prints
 `Cannot run` and the file name. A fatal default-mode card-read error can
 terminate it earlier.
 
@@ -590,8 +591,7 @@ Before lookup CHKHW validates the signature and major version. A COM file may
 be running on another system where `BF40h` is unrelated memory. After COUNT is
 unloaded the captured CHARS run reports `no COUNT record`.
 
-No call lists the whole registry. LIST, service 14, was retired at ABI 6.10. A
-program that wants to know which providers are present asks for each by name.
+No call lists the whole registry. LIST, service 14, was retired at ABI 6.10. To check which services provide a routine, look up each record by name.
 FINDS does that for the two display drivers and COUNT:
 
 ```asm
@@ -680,8 +680,9 @@ VDP 3
 B:STORE>
 ```
 
-The addresses depend on what is installed, so a program must look them up
-each time it runs. The VDP record leads to the graphics routines that
+VDP stays at `B519` in both lists. After installation, COUNT has a
+table at `B45F`. These are table addresses for this run. Look them up
+each time because they depend on which services are installed. The VDP record leads to the graphics routines that
 [Appendix B](appendix-b-rom-services.md) lists, which require Chapter 12's
 claim.
 
@@ -698,7 +699,8 @@ following lifetime rules distinguish transient clients from services:
   program has ended.
 - A service that needs another names the record as a dependency and may keep the
   pointer. The dependency must be installed first so it sits above the dependent
-  in memory. Only the lowest service can go so the dependent goes first.
+  in memory. UNLOAD removes the lowest service first, so the service that uses
+  the table goes before the one that supplies it.
 - A service that finds a later-installed provider cannot assume that its pointer
   survives removal. Find the record for each use or validate a cached pointer
   against the registry generation within its wrap limit.

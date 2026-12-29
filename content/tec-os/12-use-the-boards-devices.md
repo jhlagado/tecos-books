@@ -33,17 +33,17 @@ The ROM's routines are *numbered services*. A resident service such as
 the same program. A resident service can call a numbered routine through the
 same entry. Chapter 14 explains resident code.
 
-Not every device has a numbered service. Since ABI 6.2 the digits, the
-speaker and the clock are driven by routines a program assembles in from
-include files, `DIGTONE.INC` and `RTC.INC`. A program reads the joystick
+Since version 6.2 of the application binary interface (ABI), you
+assemble the digit and speaker routines into your program from
+`DIGTONE.INC` and the clock routines from `RTC.INC`. A program reads the joystick
 port itself, and positions text through the console's escape sequences.
 The ROM keeps what the operating system itself uses or must share.
 
 ## The ABI and its entry address
 
 Programs need a stable way to reach routines whose locations may change
-between builds. An *application binary interface*, or ABI, defines that entry
-together with register arguments and results. Tecos places its table at
+between builds. The ABI specifies the entry address, which registers to set
+before a call and where to find the results. Tecos places its table at
 `C003h`, after the reset jump, and its entry in RAM:
 
 | Address | Name | Contents |
@@ -294,9 +294,11 @@ MSGNC:	DB	", carry clear",13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
-These host commands copy ABI.INC, the two include files, HWLIB.ASM and this
-chapter's programs onto a starter-card copy. TAS then reads the includes from
-that card. The card's ASM volume also holds `DIGTONE.INC`, `RTC.INC` and
+For the full set of examples, save the listings in the Tecos directory
+as `hwlib.asm`, `board.asm`, `lcdmsg.asm`, `digclk.asm`, `now.asm`,
+`rows.asm` and `place.asm`. For BOARD alone, save the first two and
+use only `hwlib board` in the loop below. The commands copy the sources
+and include files to B: on a practice image. The card's ASM volume also holds `DIGTONE.INC`, `RTC.INC` and
 `FILEREC.INC`. `CD ASM` puts it on the current drive:
 
 ```sh
@@ -334,7 +336,9 @@ B:STORE>
 
 The `--board vdp` model has a VDP and the matrix keyboard. The startup file
 loaded `VDP.SVC` and selected it at 40 columns. INFO reported device byte
-`43h` and dimensions `28h` by `18h`, or 40 by 24:
+`43h` and dimensions `28h` by `18h`, or 40 by 24. Read `43h` as
+`40h` (VDP console) plus `02h` (VDP present) plus `01h` (matrix
+keyboard enabled).
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
@@ -469,7 +473,9 @@ touching the buffer. INFO's bit 3 no longer reports a clock.
 
 DIGCLK repeats that scan until BDOS function 6 returns a key. Every 32nd pass
 it reads the clock and converts hours, minutes and seconds into six patterns.
-Initialising the counter to 31 also makes the first pass read the clock:
+The counter starts at 31. On the first pass `INC (HL)` raises it to
+32 and `AND 31` keeps only the low five bits. They’re all zero, so
+`CALL Z,TOSEG` reads the time before the first scan.
 
 ```asm
 ; DIGCLK: the time on the 7-segment digits, until a key.
@@ -710,6 +716,9 @@ B:STORE>ROWS
 B:STORE>
 ```
 
+The eighth byte, `08`, shows bit 3 set in row 7. `JOY 00` means
+no joystick line was active.
+
 The joystick and matrix share inputs. The joystick read uses port `FEh` with
 address line 11 low, the same selection as KEYS row 3. The same run with `5`
 held therefore ends differently:
@@ -818,7 +827,8 @@ B:STORE>PLACE
 B:STORE>
 ```
 
-The copies land at the ends of rows 11 and 12, over whatever those rows held.
+The two words occupy columns 31 to 35 of rows 11 and 12, replacing
+whatever was there.
 PLACE leaves the cursor at the start of row 14, so the next prompt follows
 below it.
 

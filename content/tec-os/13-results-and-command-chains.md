@@ -9,9 +9,9 @@ nav_group: "Writing programs"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A build sequence should run a program only after a successful build. An editor
-must also reopen after the build tool ends. Tecos supports both through
-command chains and program return codes. `SHELL.COM` interprets the line. The
+After `tas banner` you may want to run BANNER only if the build
+succeeded. To edit the source again, you’ll want TED to open even if
+the build failed. You can make either choice on the command line. `SHELL.COM` interprets the line. The
 ROM prompt that remains without it accepts `!` between programs but has no
 conditional form.
 
@@ -45,10 +45,9 @@ A:WORK>dir b:
 A:WORK>
 ```
 
-A *piece* is the text between separators or the line's edges. Spaces and
-repeated separators collapse into a single separation. The second command
-line entered above therefore executes two commands while a line containing
-only spaces and `!` executes none. The shell echoes later pieces as typed
+Each part of a command line is a *piece*. The shell skips empty
+pieces and pieces containing only spaces. In `dir!!  ! dir b:!` only
+`dir` and `dir b:` run. A line of spaces and `!` runs nothing. The shell echoes later pieces as typed
 before capitalising them. The displayed `dir b:` therefore executes as
 `DIR B:`.
 
@@ -113,10 +112,10 @@ NOSUCH not found
 A:WORK>
 ```
 
-In the first line NOSUCH fails, skipping `DIR C:*.CMD` before `!` permits
-`DIR C:*.RTL`. The second line succeeds at `DIR C:*.RTL` and runs
-`&DIR C:*.CMD`.
-The third failure skips both conditional pieces.
+On the first line `NOSUCH` fails. The shell skips `DIR C:*.CMD`
+but runs `DIR C:*.RTL` because it follows `!`. On the second line
+the first `DIR` succeeds, so the second runs too. On the last line
+both listings depend on success and neither runs.
 
 The shell treats `&` as a separator only after a space, tab or another
 separator. Within a word it stays literal. `OK&TYPE` is therefore a single
@@ -195,8 +194,9 @@ therefore exits on a successful open with the initial code still 0. A missing
 file instead causes function 108 to set `FF00h`. EXISTS prints no text on
 either path.
 
-The example card also holds RUN, listed below. These commands copy both
-sources onto B in a starter-card copy so TAS can assemble them there:
+Save this listing as `exists.asm` and the RUN listing below as `run.asm`.
+Start with a fresh image so `NOTES.TXT` from the earlier example won’t
+already be on B:. Copy both sources to B: for TAS to assemble.
 
 ```sh
 cp dist/starter.img chain.img
@@ -271,7 +271,7 @@ handle but it does not set the shell result for you. A returned disk error
 permits the program and line to continue. Default-mode errors instead
 terminate the program and cancel the remaining pieces.
 
-## Ends that drop the line
+## Cancellation of the remaining commands
 
 An ordinary `RET`, `JP 0000h` or BDOS function 0 preserves later pieces across
 warm boot. The following events cancel them:
@@ -317,7 +317,7 @@ to program*.
 Place a zero-terminated line in memory and select its address as DMA with
 function 26. Function 47 validates and copies the line immediately, then ends
 the program through warm boot. It replaces all remaining commands from the
-original line. Acceptance does not return to the caller.
+original line. If the call returns, Tecos rejected the line.
 
 Warm boot first writes any queued blocks. If a write fails, Tecos keeps the
 data for another attempt and drops the replacement line. An accepted line may
