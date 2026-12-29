@@ -9,7 +9,7 @@ nav_group: Files and volumes
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. The serial question comes from the same card after CON TTY. -->
 
-You can cancel `del` until you confirm the deletion. For several files, one confirmation covers the whole group. Use `dir` first to check every name.
+One confirmation can delete several files. Check the names with `dir` and compare the count with the one `del` gives you. Files with the system attribute stay hidden in `dir` but can still match a pattern. If the count surprises you, press `Esc`.
 
 Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
 

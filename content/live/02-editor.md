@@ -13,8 +13,7 @@ and press Enter. When the Debugger opens, press `E` for the Editor.
 
 ## A name and its uses
 
-Press `Ctrl+F`, type `LEFT` and press Enter. Wait for each letter to
-appear in Find before typing the next. The `~` marks the selected
+Press `Ctrl+F` and type `LEFT`. LIVE searches again after each letter, so wait for it to appear in Find before typing the next. Press Enter. The `~` marks the selected
 line, `LEFT:`. Press Down once to select the byte it names.
 
 <!-- live:address | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/editor.mjs | find-left-data -->
@@ -79,4 +78,4 @@ for `Project saved`. Press `P` to find the program counter at `0100h`,
 then `F10` and Enter to quit. Keep both `GREET.COM` and `GREET.TBG`
 for [Your first stop](03-first-stop.md).
 
-_Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+<!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

@@ -31,6 +31,12 @@ The `/C` switch keeps comments and blank lines inside `NAME.TBG` for `LIVE` and 
 
 On a failed build TAS removes its work files, leaves any earlier output untouched and exits with `FF00h` through BDOS function 108 so `&` chains stop. When `TED.SES` is present, a failure writes its diagnostic line to `TED.ERR` and a successful build deletes `TED.ERR`.
 
+## Labels and comments
+
+Write a label with a colon, as in `LOOP:`. It can stand alone or precede an instruction or directive. For a constant the colon is optional. Both `COUNT EQU 3` and `COUNT: EQU 3` define the same value.
+
+A semicolon outside quotes starts a comment that runs to the end of the line. In `DB ";"` the semicolon is part of the string.
+
 ## Names, literals and operators
 
 Names start with a letter or `_`, continue with letters, digits or `_` up to 8 characters and are case-insensitive. A name starting with `.` is private to the global label above it.
@@ -44,17 +50,17 @@ Names start with a letter or `_`, continue with letters, digits or `_` up to 8 c
 | Location counter | `$` | Current assembly address |
 | Byte extraction | `LOW(X)`, `HIGH(X)` | Low or high byte of `X` |
 
-Expressions evaluate in signed 24-bit arithmetic and results must lie in `-32768` to `65535`. Read the table from the bottom up for the order of calculation. Multiplication comes before addition. At the same level, work from left to right.
+Expressions evaluate in signed 24-bit arithmetic and results must lie in `-32768` to `65535`. The highest precedence comes first. Multiplication comes before addition. At the same level, work from left to right.
 
 | Level | Operators |
 | --- | --- |
-| 1 | `\|` (bitwise OR) |
-| 2 | `^` (bitwise XOR) |
-| 3 | `&` (bitwise AND) |
-| 4 | `<<`, `>>` (shifts) |
-| 5 | `+`, `-` |
-| 6 | `*`, `/`, `%` (remainder: write a space before `%` if the next character is `0` or `1`) |
 | Prefix | `-`, `~`, `+` |
+| 6 | `*`, `/`, `%` (remainder: write a space before `%` if the next character is `0` or `1`) |
+| 5 | `+`, `-` |
+| 4 | `<<`, `>>` (shifts) |
+| 3 | `&` (bitwise AND) |
+| 2 | `^` (bitwise XOR) |
+| 1 | `\|` (bitwise OR) |
 
 A forward reference may contain one undefined name plus a constant from `-128` to `+127`. Instruction byte operands must lie in `0` to `255` (`DB` takes the low byte of any in-range value).
 
@@ -74,7 +80,7 @@ A forward reference may contain one undefined name plus a constant from `-128` t
 | `ISTR "text"` | Emits text with bit 7 set on the last byte |
 | `NAME EQU value` | Defines a constant whose value must already be known |
 | `END` | Compatibility no-op (takes no operand) |
-| `%INCLUDE "FILE"` | Includes another source file from the active volume |
+| `%INCLUDE "FILE"` | Includes another source file from the drive holding the main source file |
 | `%IF expr` / `%IF a == b` | Assembles the following lines when non-zero or equal |
 | `%ELSE` / `%ENDIF` | Balances `%IF` within the same file |
 
@@ -86,7 +92,7 @@ A backslash `\` outside quotes and comments separates multiple instructions or d
 | --- | --- |
 | Symbol name length | 8 characters |
 | Image span | Up to top of memory (65,279 bytes from `0100h`) |
-| Symbols and pending references | About 2,750 symbols alone on a full TPA (each pending reference takes 11 bytes until resolved) |
+| Symbols and pending references | About 2,750 symbols alone with the whole transient program area (TPA) available (each pending reference takes 11 bytes until resolved) |
 | Include nesting | 9 files deep (root plus 8 nested includes) |
 | Total source files in one build | 255 files |
 | Source line length (code before `;`) | 128 characters (comments may be any length) |

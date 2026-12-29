@@ -23,7 +23,7 @@ Delete the five letters of `Tecos` using `Delete` (or `Right` then `Backspace` f
 HELLO:    DB    "Hello from WORK."
 ```
 
-TED adds `WORK` to the text in memory. The piece table now points to the old text up to `Tecos`, the new word and the rest of the original line. The file on the card still contains `Hello from Tecos.`
+TED adds `WORK` to the text in memory. The asterisk beside the name means you have unsaved changes. The file on the card still contains `Hello from Tecos.`
 
 Press `F10` (`Fn+0`) or `Ctrl+Q` to quit. Because the buffer has unsaved changes, TED does not exit. The status row asks:
 
@@ -39,7 +39,7 @@ The prompt clears and the edited `HELLO:` line stays in view. Pressing `N` at th
 
 An 8.3 name has up to eight characters before the dot and up to three after it. Use `SAMP2.ASM` for your draft.
 
-Press `Ctrl+Shift+S` (Save As). The status row prompts `Save as: `. Type `SAMP2.ASM` and press `Enter`. If `SAMP2.ASM` already exists on the volume, TED asks `Replace SAMP2.ASM` and waits for a fresh `Enter` to overwrite or `N` or `Esc` to cancel. Here `SAMP2.ASM` is new, so TED stages the file through `SAMP2.$$$`, renames it into place, collapses the piece table into one file piece and shows `Saved` on the status row.
+Press `Ctrl+Shift+S` (Save As). The status row prompts `Save as: `. Type `SAMP2.ASM` and press `Enter`. If `SAMP2.ASM` already exists on the volume, TED asks `Replace SAMP2.ASM` and waits for a fresh `Enter` to overwrite or `N` or `Esc` to cancel. On the fresh card, look for `Saved` on the status row.
 
 Move the cursor one place to clear `Saved`. Look for `SAMP2` on the status row. From this point on, `Ctrl+S` saves directly to `SAMP2.ASM`.
 
@@ -51,7 +51,7 @@ Press `Ctrl+O`. Save As changed the current name, so on a fresh card the `Open:`
 
 Type `sample.asm` and press `Enter`. Press `Ctrl+G`, type `189` and press `Enter`. Press `Ctrl+Right` to see `Tecos.` at the end of the greeting.
 
-Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press `Enter` to return to your edit. Check for `SAMP2` on the status row. Go to line `189` with `Ctrl+G` and press `Ctrl+Right` to see `WORK.`
+Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press `Enter` to return to your edit. Check for `SAMP2` on the status row. TED takes you back to line 189. Press `Ctrl+Right` to see `WORK.`
 
 ## Checking both files from the prompt
 

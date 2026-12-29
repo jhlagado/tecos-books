@@ -15,17 +15,20 @@ Use a fresh **practice card** for this chapter. The installation exercise change
 
 ## Building a second assembler
 
-Start at `A:WORK>`. Mount the source volume and read its build instructions.
+Start at `A:WORK>`. Mount the source volume and read its build instructions. Press `Space` if the listing pauses.
 
 ```text
 cd a:tas-src
 type build.cmd
-build
 ```
 
-The command in `BUILD.CMD` is `C:TAS TAS TAS.COM`. The first name selects the assembler on `C:`. The second names `TAS.ASM` on the current drive, `A:`. The last tells TAS where to write the program. Wait for the prompt and check for errors before going on.
+The command in `BUILD.CMD` is `C:TAS TAS TAS.COM`. The first name selects the assembler on `C:`. The second names `TAS.ASM` on the current drive, `A:`. The last tells TAS where to write the program.
 
-Run `dir tas.*`. Look for the source, the new `TAS.COM` and its symbol file, `TAS.TBG`. The directory counts whole 128-byte records. On starter 162 the 94 records of `TAS.COM` occupy 12,032 bytes on disk, with 11,960 program bytes and 72 bytes of padding.
+Type `build`. Allow about 1 minute 45 seconds at 4 MHz. The command stays on screen while TAS works. Wait for `TAS.COM written` and the prompt. If you see an error, stop here.
+
+<!-- Tecos 9657e636, starter 164, LCD matrix. cd a:tas-src then build, about 412 million cycles from typing the command to the prompt. dir tas.* then install on the unedited volume. -->
+
+Run `dir tas.*`. Look for the source, the new `TAS.COM` and its symbol file, `TAS.TBG`. The directory counts whole 128-byte records. The 94 records of `TAS.COM` occupy 12,032 bytes including padding.
 
 ## Running the local copy
 
@@ -41,34 +44,13 @@ Look for `Hello from Tecos.` and the screen dimensions. On the 40-column VDP the
 
 ## Comparing the programs
 
-At `A:TAS-SRC>` run `a:tas tas tas2.com`. This time the assembler you just built reads the same source and writes a second program, `TAS2.COM`.
+At `A:TAS-SRC>`, type `install`. Do this before editing the source. The script builds a program called SETUP that compares your new `TAS.COM` with the one on SYSTEM. **If it offers to replace the assembler, press `Esc` and stop.** Check that you used the original source on a fresh practice card.
 
-Before editing anything, export the practice card as `practice.img`. On a computer with [Node.js](https://nodejs.org/) and the [Tecos tools](../tec-os/appendix-f-tecvol.md), put the image and the following program, `compare.mjs`, in the Tecos checkout beside the `tools` folder.
-
-```js
-import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import assert from 'node:assert/strict'
-
-function program(volume, name) {
-  const bytes = execFileSync(process.execPath, [
-    'tools/tecvol.mjs', 'get', 'practice.img', volume, name
-  ])
-  assert.equal(bytes.length, 12032)
-  return bytes.subarray(0, 11960)
-}
-
-const original = program('SYSTEM', 'TAS.COM')
-assert.deepEqual(program('TAS-SRC', 'TAS.COM'), original)
-assert.deepEqual(program('TAS-SRC', 'TAS2.COM'), original)
-console.log(createHash('sha256').update(original).digest('hex'))
-```
-
-Run `node compare.mjs` from the folder containing `practice.img`. It checks each file’s length, then compares the first 11,960 bytes and leaves out the padding. If either comparison fails, stop here. Otherwise compare the printed hash with the two halves in `BUILD.CMD`, read together. You’ve checked the program bytes of all three copies.
+For identical copies you’ll see `Checking`, then `Nothing to change` and `Line 2 failed`. The last message comes from the script. SETUP declined to install an identical copy, so the shell stopped at line 2. You can go on to make a change.
 
 ## A change you can see
 
-Return to the practice card. At `A:TAS-SRC>`, type `ted msg.asm`. Press `Ctrl+G`, type `115` and press `Enter`. On the `DB` line change only `usage` to `USAGE`. The similar line above it is a comment. Save with `Ctrl+S` and leave TED with `F10`.
+At `A:TAS-SRC>`, type `ted msg.asm`. Press `Ctrl+G`, type `115` and press `Enter`. On the `DB` line change only `usage` to `USAGE`. The similar line above it is a comment. Save with `Ctrl+S` and leave TED with `F10`.
 
 Run `build` again. **If the build fails, stop.** An older `TAS.COM` can still be on `A:`. Correct the error and rebuild before continuing.
 
@@ -89,6 +71,6 @@ After a power cut or `Rename failed`, keep both `.OLD` and `.SWP`. Check the car
 
 ## Cleaning up
 
-Once the original is running again, type `clean` on `A:TAS-SRC`. `CLEAN.CMD` removes the local TAS and SETUP programs and their symbol files. Use `dir tas.*` and reopen `MSG.ASM` to check that your sources and the edit remain. Remove the extra comparison copy separately with `del tas2.com` after checking the name.
+Once the original is running again, type `clean` on `A:TAS-SRC`. `CLEAN.CMD` removes the local TAS and SETUP programs and their symbol files. Use `dir tas.*` and reopen `MSG.ASM` to check that your sources and the edit remain.
 
 [Chapter 4](04-reference.md) lists the directives, operators, limits and error messages.

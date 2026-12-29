@@ -63,4 +63,4 @@ Press `Ctrl+S` to save the program and its names together. Press
 You’ll see two greetings. Keep `GREET.COM` and `GREET.TBG` for
 [Giving the count a name](06-constants.md).
 
-_Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+<!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

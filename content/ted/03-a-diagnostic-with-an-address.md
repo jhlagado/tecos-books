@@ -21,14 +21,9 @@ START:
 
 From column 1 press `Right` four times and type `x` so the line reads `ldx de,HELLO`. The first two spaces count as columns. `ldx` is not a Z80 instruction.
 
-Press `F9` (`Fn+9` on the matrix keyboard). Because `SAMP2.ASM` is not yet stored as the session's root file in `TED.SES`, the status row prompts `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
+Press `F9` (`Fn+9` on the matrix keyboard). For this first build the status row asks `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
 
-The root is the file TAS starts with. Tecos function 47 lets one program start another. Here’s how TED uses it to get you back to the mistake.
-
-1. TED saves `SAMP2.ASM` and writes `TED.SES` plus a placeholder `TED.ERR`.
-2. TED chains `C:TAS SAMP2.ASM!C:TED`.
-3. `TAS` prints `SAMP2.ASM:49:3: unknown instruction or directive` and writes the diagnostic to `TED.ERR`.
-4. TED starts again, reads `TED.ERR` and reopens `SAMP2.ASM` with the cursor on the `l` of `ldx`. The LCD shows only the start of the message. TED records the result in `TED.SES` and normally removes `TED.ERR`.
+The root is the file TAS starts with. Watch for `SAMP2.ASM:49:3: unknown instruction or directive`. The numbers mean line 49, column 3. Wait for TED to reopen the file. The cursor should be on the `l` of `ldx`.
 
 If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column instead, while still keeping `SAMP2.ASM` as the root file to build when you press `F9` again.
 
@@ -50,36 +45,31 @@ Back to the prompt.
 
 The program also writes `Hello from SAMPLE` to the LCD during the run. Further console output scrolls it away. At `Press a key`, press `Space` when the run finishes to return straight to `SAMP2.ASM` in TED.
 
-Quit TED with `F10` or `Ctrl+Q`, check `dir` on `A:WORK` and run `samp2` directly from the prompt:
+<!-- Tecos 9657e636, starter 164, LCD matrix. Follow Chapters 1–3 through the F5 repair, Space, Ctrl+Q, dir, Space. -->
 
-```text
-dir
-samp2
-```
+Quit TED with `F10` or `Ctrl+Q`. At `A:WORK>` type `dir`. Look for the two files you copied in Chapter 1, `SAMPLE.ASM` and `DIGTONE.INC`, along with `TED.SES` and `SAMP2.ASM`. Press `Space` at the pause. The build added `SAMP2.TBG` and `SAMP2.COM`, bringing the total to `6 files, 12544 B`. The clean build removed `TED.ERR`.
 
-`dir` lists `SAMP2.ASM`, `SAMP2.COM`, `SAMP2.TBG` and `TED.SES`, with `TED.ERR` removed by the clean build. Running `samp2` from the prompt prints the same `Hello from WORK.` greeting, showing that the program on disk produces the same output as `F5`.
+Type `samp2` at the prompt. You should see the same `Hello from WORK.` greeting you saw with `F5`.
 
 ## Selection, indenting and replace
 
-Reopen `SAMP2.ASM` to practise block edits and replacement.
+Type `ted newname.asm` at `A:WORK>` to start an empty draft. You’ll discard it after the exercise. The copy step replaces whatever is on the clipboard.
 
-Hold `Shift` with any arrow key, `Ctrl+Left`, `Ctrl+Right`, `Ctrl+Up` or `Ctrl+Down` to extend a selection. On the four-line LCD the selected characters look the same as the rest of the text. Keep track of where you started and watch the cursor as you move. `Ctrl+A` selects the whole document. A plain move key or `Esc` clears the selection without changing text, while typing, `Enter`, `Backspace` or `Delete` replaces it.
-
-With one or more lines selected, press `Tab` to indent every selected line by two spaces and `Shift+Tab` to outdent them by two spaces. Without a selection, `Tab` inserts two spaces at the cursor and `Shift+Tab` outdents the current line.
-
-To replace text safely, find it first with `Ctrl+F` so the cursor sits at an exact match of the current search query. Then press `Ctrl+R`. The status row prompts `Replace: `. Type the replacement text and press `Enter`. TED replaces just that match and shows `Replaced` on the status row. If no query is active, `Ctrl+R` reports `No search`. If the cursor is not on a match, it reports `Not found`.
+Type `red blue`. Press `Ctrl+Left` to return to column 1. Hold `Shift` and press `Right` three times to select `red`. On the LCD the letters look the same. Check for `C4` on the status row.
 
 ## Copy, cut and paste
 
-TED shares a plain-text clipboard file named `CLIP.TXT` on the SYSTEM volume (`C:`).
+Press `Ctrl+C` to copy the selection. Press `Ctrl+Right` to go to the end, then `Space` and `Ctrl+V`. The line should read `red blue red`. To move text instead of copying it, use `Ctrl+X` to cut the selection before you paste.
 
-- Select text with `Shift` and a move key, then press `Ctrl+C` to copy it to `CLIP.TXT` and clear the selection.
-- Press `Ctrl+X` to write the selection to `CLIP.TXT` and then remove it from the buffer. TED deletes the selected text only after `CLIP.TXT` is written and closed cleanly, so a write failure rings the bell and leaves your text intact.
-- Move to the destination and press `Ctrl+V` to insert `CLIP.TXT` at the cursor. If a selection is active, `Ctrl+V` replaces it.
+Press `Ctrl+F`, type `blue` and press `Enter`. The search starts at the end of the line and wraps to the beginning. With the cursor on `blue`, press `Ctrl+R`, type `green` and press `Enter`. Look for `Replaced` and `red green red`.
+
+Press `Ctrl+Left`, then `Tab`. The line moves two spaces to the right. Press `Shift+Tab` to bring it back. To indent several lines together, select them first.
+
+Press `Ctrl+Q` and answer `N` to discard the draft. The clipboard copy of `red` stays in `C:CLIP.TXT`.
 
 ## Limits and failed-save recovery
 
-TED's piece table holds files up to 65,535 bytes because offsets are 16-bit. Opening a larger file stops at the prompt with `EDIT error 04`. The piece table holds 400 pieces and TED stores the text you type in a separate area of RAM. If either fills up during a long editing session, the status row shows `Full`. Press `Ctrl+S` to save, collapse the pieces back into one file piece and free the space for new text.
+TED can open files up to 65,535 bytes. Opening a larger file stops at the prompt with `EDIT error 04`. TED keeps up to 400 pieces of text in a list and stores new text in a separate area of memory. If either fills up, the status row shows `Full`. Press `Ctrl+S` to save the text as one piece and make room for more edits.
 
 TED writes the complete draft to `NAME.$$$` and closes it. Once TED can reopen that file for reading, it renames the original to `NAME.BAK` and the new file to `NAME.EXT`.
 

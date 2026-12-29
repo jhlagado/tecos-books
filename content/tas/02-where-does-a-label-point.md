@@ -72,11 +72,11 @@ The HEX record reads:
 
 Use `jr` for distances from `-128` to `+127` bytes. If TAS reports `relative jump out of range` here, use the three-byte `jp` instead.
 
-Forward references in TAS allow one undefined name plus a constant offset from `-128` to `+127`, such as `jp TABLE+4`. An `EQU` value must already be known where it stands, otherwise TAS stops with `must be known here`.
+TAS can assemble a jump before it knows where the destination is. An `EQU` is different. Its value must already be known when TAS reaches it.
 
 ## Private labels, conditions and chained statements
 
-Longer programs often repeat short loop names such as `.loop` in several routines. TAS names can be up to 8 characters of letters, digits and underscores, case-insensitive. Any name starting with `.` is private to the global label above it. Each new global label closes the previous private scope and opens a fresh one, while an `EQU` leaves the current scope open.
+Two routines can each have a loop called `.loop`. The dot makes the name private to the global label above it. A new global label ends that scope. An `EQU` leaves it open.
 
 Create `LOOP1.ASM` on `A:WORK` using two separate `.loop:` labels, a `%IF` build switch and `\` to chain short statements onto one line:
 
@@ -151,7 +151,9 @@ TAS prints:
 LOOPBAD.ASM:23:1: private label not defined before this global label
 ```
 
-On the four-line LCD the filename and position may have scrolled away by the time the prompt returns. Line 23 is `PRINTB:`, the global label that closed the scope. TAS reached `PRINTB:` without a definition for `.missing`. It returned `FF00h`, so the shell skipped `loopbad`. If an earlier `LOOPBAD.COM` had already existed on `A:WORK`, TAS would have left it intact on disk and deleted its temporary `$$O`/`$$D` work files. Running `loopbad` on a separate line after a failed build would silently run that older binary. Chaining with `&` (or pressing `F5` in TED) prevents a failed build from executing stale code.
+On the four-line LCD the filename and position may have scrolled away. Line 23 is `PRINTB:`. TAS reached this new global label without finding a definition for `.missing` in the previous routine.
+
+The shell skipped `loopbad` because the build failed. An older `LOOPBAD.COM` would still be on the card. Typing `loopbad` separately would run that older program. Keep the commands together with `&` or use `F5` in TED.
 
 ![Assembling and running LOOP1, LOOP0 and the failing LOOPBAD with & chaining on a 40-column VDP display.](/images/sessions/tas-loop-err.svg)
 

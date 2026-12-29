@@ -125,7 +125,7 @@ At `0101h`, `41` has become `42`. The checksum has fallen by one from `ED` to `E
 :00000001FF
 ```
 
-In this example you saw two TAS literal forms: `$0100` for hexadecimal and `'A'` for a character constant. TAS also accepts trailing `h` for hexadecimal when preceded by a digit (`041h`, because `FFh` without a leading digit is a symbol name), `%01000001` or `01000001b` for binary and escapes such as `\r`, `\n`, `\t` and `\xHH` inside quotes.
+In `$0100` the dollar sign tells TAS to read the digits as hexadecimal. In `'A'` the quotes tell TAS to use the character code, `41h`. See [Names, literals and operators](04-reference.md#names-literals-and-operators) for the other ways to write a byte.
 
 ![Intel HEX output for ONE.ASM and ONEB.ASM showing the single byte change from 41 to 42 at 0101h.](/images/sessions/tas-one-hex.svg)
 

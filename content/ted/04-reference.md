@@ -15,7 +15,7 @@ Look up `EDIT error NN` and `Save failed NN` in separate tables at the end of th
 TED [NAME.EXT [LINE]]
 ```
 
-Type `ted samp2.asm 49` to open line 49. Omit the number to start at line 1.
+Type `ted samp2.asm 49` to open line 49. Omit the number to start at line 1. If the file doesn’t exist, `ted newname.asm` opens an empty draft under that name. Save it to create the file.
 
 With no file name, TED checks `TED.SES` and `TED.ERR` in the current area. It uses the first available entry in this order.
 
@@ -33,7 +33,7 @@ On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1`
 | Key | Action |
 | --- | --- |
 | `F1` | Open the command screen. `Up` and `Down` scroll, `Left` and `Right` page, `Esc` or `F1` returns |
-| `Ctrl+N` | Start a new empty unnamed document (unmarked until the first edit) |
+| `Ctrl+N` | Start a new empty unnamed document. An asterisk beside the name marks unsaved changes |
 | `Ctrl+O` | Open another file. When a previous filename is offered, `Enter` returns to its saved line. Clear the name with `Backspace` before typing another |
 | `Ctrl+S` | Save the current document (prompts `Save as:` when unnamed) |
 | `Ctrl+Shift+S` | Save As under a new 8.3 filename. Asks before replacing an existing file |
@@ -97,11 +97,10 @@ Startup errors return to the prompt as `EDIT error NN`:
 | Code | Meaning |
 | --- | --- |
 | `01` | Invalid command-line filename or reserved extension (`.BAK` or `.$$$`) |
-| `02` | Named file not found |
 | `03` | Unsupported control byte found in the file, reported with `L<line> C<col>` |
 | `04` | File exceeds the 65,535-byte limit |
 | `05` | Storage error while reading or reopening the file |
-| `06` | TPA too small to start TED |
+| `06` | Too little program memory to start TED |
 
 A failed save keeps your draft in RAM. TED attempts to restore the original file. If rollback fails, check `NAME.BAK`. The two digits in `Save failed NN` are hexadecimal.
 

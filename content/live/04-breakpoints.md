@@ -9,13 +9,13 @@ nav_group: Using LIVE
 
 A breakpoint stops the program just before it runs the instruction you marked. Set one at `AGAIN` and count the stops as the program prints three greetings.
 
-Open `live greet` at `A:WORK>` and press `F5` to run the program.
-If the LCD still shows `Program ended` from [Your first stop](03-first-stop.md), skip the command and go straight to `Ctrl+F5`.
+At `A:WORK>`, type `live greet` and press Enter. Check that the arrow is at `0100h`. Set the breakpoint before you run the program.
+
+<!-- Tecos 9657e636, starter 164, 40-column VDP and LCD matrix. Reopen the saved GREET pair from Chapter 1, N, Space, C, P, F5. First stop at 0105h. -->
 
 ## A stop by name
 
-Press `Ctrl+F5` and confirm `Enter restarts RAM` with Enter. You’re
-back at `0100h`. Press `N` for Names. Select `AGAIN` at `0105h` and
+Press `N` for Names. Select `AGAIN` at `0105h` and
 press Space. The dot beside the address marks the breakpoint.
 
 <!-- live:breakpoint | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/editor.mjs | bp-set-0105 -->
@@ -84,5 +84,5 @@ Finish any line of input already in progress first. Press `K` for
 Stack to inspect the return address. For a loop that never calls
 BDOS, set a breakpoint inside the loop before you run it.
 
-_The breakpoint exercise was checked in emulation on starter 163 with
-the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+<!-- The breakpoint exercise was checked in emulation on starter 163 with
+the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

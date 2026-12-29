@@ -7,7 +7,7 @@ nav_group: First session
 
 # 1. A greeting for Mark
 
-Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
+You’ll print `Hello, Mark!` three times. Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
 
 ## A new project
 
@@ -50,9 +50,7 @@ Error out of range
 ```
 
 The rejected line is still there. Press Backspace three times, type
-`03` and press Enter. This time LIVE asks `End run?`. Inserting the
-instruction will move `RET` and change the meaning of the address
-where the Debugger stopped. Press Enter to accept the change.
+`03` and press Enter. This time LIVE asks `End run?`. Even before you run the first instruction, the Debugger has a program ready to start at `0100h`. Your new instruction will take the place of `RET` at that address. Press Enter to accept the change.
 `RET` moves to `0102h` and a blank line opens above it.
 
 ## The listing
@@ -109,7 +107,9 @@ For a non-zero count the program goes on to print the message. `DE` holds its ad
 
 ## The first run
 
-The program counter holds the address of the next instruction to run. Press `P` to select that instruction, then press `F5` once. You should see three lines of `Hello, Mark!` on the video display.
+The program counter holds the address of the next instruction to run. If you select another line, `F5` runs until it reaches that line. Press `P` to select the program counter’s own line. Now `F5` runs until a breakpoint or the end of the program.
+
+Press `F5` once. You should see three lines of `Hello, Mark!` on the video display.
 The LCD shows what you can do next.
 
 <!-- live:ended | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | run-f5 -->
@@ -129,4 +129,4 @@ the program and the second lets LIVE show you the names you used.
 In [The Editor](02-editor.md) you’ll find the count by name and
 follow the instructions that use it.
 
-_Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+<!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

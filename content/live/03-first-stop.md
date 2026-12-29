@@ -12,7 +12,7 @@ Stop as soon as the first greeting appears. Read the count at `LEFT` before you 
 Use the card you saved in [A greeting for Mark](01-greeting.md).
 After a cold start, type `dir` at `A:WORK>`. Look for `GREET.COM`
 (128 bytes) and `GREET.TBG` (768 bytes). Type `live greet` and press
-Enter. Wait for the Debugger’s opening hint to clear.
+Enter. Wait for `DEBUG E Edit ^S Save` to clear from the bottom row.
 
 <!-- live:entry | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | reopen-settled -->
 ```text
@@ -100,4 +100,4 @@ the target is outside the program, so `F8` steps over this call too.
 Press `C`, `P` and `F5`. Two more greetings appear before the LCD
 shows `Program ended`. Press `F10` and confirm with Enter to quit.
 
-_Checked after a cold reopen in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP._
+<!-- Checked after a cold reopen in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

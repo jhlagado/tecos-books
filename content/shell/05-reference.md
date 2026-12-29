@@ -24,7 +24,9 @@ Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir
 
 A name can begin with a drive, as in `B:SAMPLE.ASM`. Without one, the command uses the current drive. A name has up to eight characters and a type of up to three. In a pattern `*` stands for the rest of the name or type and `?` for one character.
 
-Sizes are in bytes, rounded up to a multiple of 128.
+For example, `dir *4.*` gives the same listing as `dir *.*`. The first `*` takes up the rest of the name, so the `4` has no effect. Check the count before confirming a deletion. A pattern can also match [files hidden from the directory listing](../tec-os/appendix-j-command-reference.md#copy).
+
+Sizes are in bytes, rounded up to a multiple of 128. See [Appendix J](../tec-os/appendix-j-command-reference.md) for technical details.
 
 ## Drives and volumes
 
@@ -49,6 +51,7 @@ Volumes are 2 MiB or 8 MiB. `A:` and `B:` take either size. `C:` holds `SYSTEM`.
 | `SERVICES` | List the services in memory, newest first, with their size in 256-byte pages |
 | `UNLOAD` | Remove the newest service |
 | `CLS` | Clear the screen |
+| `WELCOME` | Display the startup message |
 
 ## Lines and scripts
 
@@ -127,5 +130,6 @@ On a serial terminal, wait for each `>` before answering:
 | `Script is running` | The file is the script in progress |
 | `Both files remain` | A move made its copy but couldn't delete the original |
 | `Cancelled` | You pressed `Esc` |
+| `DIR?` | You’re at the ROM prompt. Type `c:shell.com` to [restart the shell](04-chains-scripts-and-recovery.md#the-prompt-without-the-shell) |
 | `Cannot run SHELL.COM` | The ROM could not start the shell and tries Commander |
 | `Repair SYSTEM from B` | Neither the shell nor Commander could start. See [recovery](../tec-os/appendix-j-command-reference.md#recovery-from-a-missing-shell) |

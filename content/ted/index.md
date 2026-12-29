@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Editing with TED
 
-TED is the text and assembly editor for Tecos on the TEC-1G. It edits files up to 65,535 bytes directly on the storage card, remembers the source file you are building and chains straight to `TAS` to assemble and run your program without losing your place.
+TED is the text and assembly editor for Tecos on the TEC-1G. It edits files up to 65,535 bytes directly on the storage card, remembers the source file you are building and starts `TAS` to assemble and run your program without losing your place.
 
 You’ll need to be able to run a command at the Tecos prompt and switch volumes. Copy `SAMPLE.ASM` to `A:WORK`, find its greeting and save a second version. In Chapter 3 you’ll build that version with `TAS` and check the greeting on the screen.
 
