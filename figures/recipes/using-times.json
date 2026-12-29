@@ -15,7 +15,7 @@
       {"matrix":[24,2],"cycles":6000000},
       {"text":"SAM\r","cycles":4000000},
       {"text":"3\r","cycles":12000000},
-      {"frame":"Twelve rows","expect":{"0":"THEY ADD UP TO 234","3":"MORE?"}},
+      {"frame":"Twelve rows","expect":{"0":"THEY ADD UP TO 234","1":"THAT IS 19.5 ON AVER","3":"MORE?"}},
       {"text":"\r","cycles":4000000},
       {"text":" ","cycles":8000000},
       {"matrix":[41,1],"cycles":3000000},
@@ -23,12 +23,12 @@
       {"matrix":[6,1],"cycles":3000000},
       {"text":"\b\b6","cycles":3000000},
       {"matrix":[41,1],"cycles":3000000},
-      {"text":"/ 12\r","cycles":4000000},
+      {"text":"/12\r","cycles":4000000},
       {"text":"\b\b6","cycles":3000000},
       {"matrix":[24,2],"cycles":6000000},
       {"text":"SAM\r","cycles":4000000},
       {"text":"3\r","cycles":12000000},
-      {"frame":"Six rows","expect":{"0":"THEY ADD UP TO 63","3":"MORE?"}}
+      {"frame":"Six rows","expect":{"0":"THEY ADD UP TO 63","1":"THAT IS 10.5 ON AVER","3":"MORE?"}}
     ] }
   ]
 }

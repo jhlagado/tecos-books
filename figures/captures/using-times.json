@@ -13,7 +13,7 @@
     "preparedSha256": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "ea419d94ceed2405d6e5e97b54cf2bf01d53e33b83ce9cfa9b191f11586d8626"
+    "recipe": "3b08e9a9677c85a67343b4090ff508d83914c260d8b1aba9b191caf02f889759"
   },
   "frames": [
     {
@@ -39,12 +39,12 @@
     {
       "label": "Six rows",
       "display": "lcd",
-      "cycles": 225097249,
+      "cycles": 225050301,
       "cols": 20,
       "rows": 4,
       "chars": [
         "THEY ADD UP TO 63   ",
-        "THAT IS 5.25 ON AVER",
+        "THAT IS 10.5 ON AVER",
         "AGE.                ",
         "MORE?               "
       ],
