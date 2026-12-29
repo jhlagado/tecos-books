@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 4. Keys, limits and error codes
 
-This page gathers TED's command-line syntax, keyboard bindings, status messages, document limits and error codes in one place.
+Look up `EDIT error NN` and `Save failed NN` in separate tables at the end of this chapter. Keep TED open after a failed save so you can still save the draft under another name.
 
 ## Command line
 
@@ -15,7 +15,14 @@ This page gathers TED's command-line syntax, keyboard bindings, status messages,
 TED [NAME.EXT [LINE]]
 ```
 
-With a filename, TED opens `NAME.EXT` at line 1 or at `LINE` if given. With no filename, TED checks `TED.SES` and `TED.ERR` in the current area: it opens the last failed build at its error line and column, otherwise the last edited file at its saved position, otherwise the remembered root file, otherwise the area's only `.ASM` file.
+Type `ted samp2.asm 49` to open line 49. Omit the number to start at line 1.
+
+With no file name, TED checks `TED.SES` and `TED.ERR` in the current area. It uses the first available entry in this order.
+
+1. The file, line and column of the last build error
+2. The last edited file at the saved cursor position
+3. The root file of the project
+4. The only `.ASM` file in the area, if there is just one
 
 Filenames must be valid CP/M 8.3 names. TED reserves `.BAK` and `.$$$` for save staging and refuses to open or save files with those extensions.
 
@@ -62,7 +69,7 @@ Every confirmation prompt drains queued input before reading your answer. Releas
 | --- | --- |
 | `Saved` | File written, verified and renamed cleanly |
 | `Built` | `F9` assembled the root cleanly with `TAS` |
-| `Full` | Added-text arena or 400-piece table is full. Save with `Ctrl+S` to reclaim space |
+| `Full` | No room for more typed text or all 400 pieces are in use. Save with `Ctrl+S` to reclaim space |
 | `Found` | Search located a match |
 | `Wrapped` | Search wrapped past the start or end of the file to locate a match |
 | `Not found` | No match found for Find, or cursor is not on a match for Replace |

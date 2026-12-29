@@ -18,7 +18,7 @@ Begin with a fresh Tecos starter card at `A:WORK>`. The chapters follow one anot
 
 The lessons use the TEC-1G's 20 × 4 LCD and matrix keyboard. The same keys work on the GLCD and the VDP, which show more files at once. Commander needs one of these displays. On a serial terminal use [the shell](../shell/index.md).
 
-I’ve checked all three lessons on the four-line LCD in the emulator with starter 134.
+I checked the three lessons on the four-line LCD in the emulator with starter 134. On starter 144 and later, `F4` opens existing text files in TED or BASIC. Chapter 2 gives separate steps for TED.
 
 ## The keys
 

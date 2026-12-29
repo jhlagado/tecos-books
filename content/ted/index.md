@@ -8,7 +8,7 @@ nav_exclude: true
 
 TED is the text and assembly editor for Tecos on the TEC-1G. It edits files up to 65,535 bytes directly on the storage card, remembers the source file you are building and chains straight to `TAS` to assemble and run your program without losing your place.
 
-This manual is written for a MON 3 programmer who can run commands at the Tecos prompt and switch between volumes. Every chapter works on a disposable copy of `SAMPLE.ASM` on `A:WORK`, makes one change whose result you can predict and finishes with a file reopened from disk and assembled cleanly by `TAS`.
+You’ll need to be able to run a command at the Tecos prompt and switch volumes. Copy `SAMPLE.ASM` to `A:WORK`, find its greeting and save a second version. In Chapter 3 you’ll build that version with `TAS` and check the greeting on the screen.
 
 ## Keys on the TEC-1G
 

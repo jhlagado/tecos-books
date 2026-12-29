@@ -37,7 +37,7 @@ samp2
 
 It writes to the display, lights `123456` on the seven-segment display for about a second and beeps. Look for `Built in Commander.` as the last line before `[key]`.
 
-That confirms three things at once. The edit was saved, the build used the edited file and the program runs. Press a key to return to `B:STORE`.
+The new message tells you that TAS used your edited source. Press a key to return to `B:STORE`.
 
 There is a shorter way. Make `SAMP2.COM` current and press `Enter`. The program runs, but Commander returns the moment it ends, with no wait at `[key]`. Use plain `Enter` for a program that waits for you itself, and type the name when you need to read the output.
 
@@ -79,7 +79,7 @@ Press `F10` to leave. The prompt reads `B:STORE>`.
 
 ## A check from the prompt
 
-Commander's panels showed what it did. Now ask the shell:
+Check both directories from `B:STORE>`.
 
 ```text
 dir a:
@@ -109,7 +109,7 @@ Don't delete it yet. Work through these steps:
 
 1. Leave the card unchanged and make an image of it on a PC.
 2. Look at both volumes. An interrupted copy leaves its source whole.
-3. Open each candidate with `F3`, or run it if it is a program, and decide which one is complete.
+3. Inspect text files with `F3`. For a program, compare the bytes with a known good copy before running it.
 4. Copy the complete one to another volume and check it there.
 5. Remove the leftovers.
 

@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 4. Keys, messages and recovery
 
-This page gathers Commander's keys, the ways to start it and the messages you may see.
+For a failed copy or move, note the message and any file names before pressing a key. Look them up under [Recovery](#recovery).
 
 ## Starting Commander
 
@@ -179,4 +179,4 @@ After a failed quick save, Commander names the error and stage (such as `write` 
 
 If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe. Make an image of the card before trying a repair.
 
-The check after a copy is mostly made against Tecos's memory of what it has just written. It catches errors in the files and can't prove that the card itself is sound. Keep an image of the whole card on a PC.
+Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Keep an image of the whole card on a PC.

@@ -7,7 +7,7 @@ nav_group: Finding files
 
 # 1. The active pane and the current file
 
-Commander has two panels, and the LCD has room for only one of them. Before you press a key that changes a file, you need to know which panel is active, which file is current and which volume is on the other side. In this chapter you settle those three things, put a different volume in a panel and read a file without any risk of changing it.
+Each pane, or panel, lists the files on a drive. On the four-line LCD you see only the active panel. Before you copy a file, use the bottom row to check where the copy will go.
 
 ## Two panels, one display
 
@@ -91,7 +91,7 @@ Press `Esc` to end the search and `Esc` again to return to the panel.
 
 ## Files the viewer refuses
 
-Move to `HELLO.COM` and press `F3`. It holds machine code, so Commander stays in the panel and reports `Not text` on the bottom row. The file is unchanged. The same check protects a program if you press `F4`, the editing key, by mistake.
+Move to `HELLO.COM` and press `F3`. The file contains machine code. On starter 134 you see `Not text` and stay in the panel. On current cards you see the bytes as hexadecimal numbers in the read-only HEX viewer. Press `Esc` to return.
 
 A text file can also be too long. The viewer and editor hold the whole file in memory, with room for about 17,000 bytes (a little over 18,000 on the LCD). The exercise has an example.
 
@@ -99,7 +99,7 @@ A text file can also be too long. The viewer and editor hold the whole file in m
 
 The GLCD shows one panel of six files, with both volumes on the top row and a command prompt at the bottom. The VDP at 32 columns also shows one panel, 21 files deep. At 40 and 80 columns the VDP shows both panels side by side, each 21 files deep. On every VDP width the command prompt sits above a bottom row listing the function keys.
 
-On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, putting `*` for a marked file first and `>` for the current file beside it. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, while the built-in quick editor keeps its four-row, 20-column window.
+On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, putting `*` for a marked file first and `>` for the current file beside it. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, as does the quick editor on current cards.
 
 Press `F1` to see one action per line. The LCD shows four lines at a time.
 Press `Down` to scroll past `F10 Quit`. The next four shortcuts start with
@@ -112,6 +112,6 @@ their own Help lists.
 
 Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer from its size in the panel. Then restore `ASM` to the left panel.
 
-The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
+The file is 28,288 bytes. On starter 134 Commander reports `File too large`. On current cards press `Esc` to leave HEX before restoring `ASM`. Use [TED](../ted/index.md) to read the file as text. Finish with `Left` showing `A:ASM` on the left and `B:STORE` on the right.
 
 _Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

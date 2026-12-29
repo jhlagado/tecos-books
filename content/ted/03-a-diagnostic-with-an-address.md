@@ -7,7 +7,7 @@ nav_group: Editing
 
 # 3. A diagnostic with an address
 
-TED does more than save text. When you press `F9` or `F5`, TED saves your draft, records the active project in `TED.SES` and chains directly to `TAS` through Tecos function 47. When `TAS` finds a syntax error, it writes the failing filename, line, column and message into `TED.ERR` and chains back to TED, which opens the exact line with the cursor on the mistake.
+Press `F9` to build a program or `F5` to build and run it. Both keys save your edits first. If the assembler finds an error, TED opens the file at the mistake. You’ll try this with a single extra letter.
 
 ## Introducing one error and building with F9
 
@@ -19,11 +19,11 @@ START:
   call SAY
 ```
 
-From column 1 press `Right` four times and type `x` so the line reads `ldx de,HELLO`. Predict what will happen when you press `F9`: `TAS` should reject `ldx` as an unknown instruction or directive, refuse to write `SAMP2.COM` and send TED back to the `ldx` line with the diagnostic on the status row.
+From column 1 press `Right` four times and type `x` so the line reads `ldx de,HELLO`. The first two spaces count as columns. `ldx` is not a Z80 instruction.
 
 Press `F9` (`Fn+9` on the matrix keyboard). Because `SAMP2.ASM` is not yet stored as the session's root file in `TED.SES`, the status row prompts `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
 
-Watch the automatic chain run:
+The root is the file TAS starts with. Tecos function 47 lets one program start another. Here’s how TED uses it to get you back to the mistake.
 
 1. TED saves `SAMP2.ASM` and writes `TED.SES` plus a placeholder `TED.ERR`.
 2. TED chains `C:TAS SAMP2.ASM!C:TED`.
@@ -67,7 +67,7 @@ Hold `Shift` with any arrow key, `Ctrl+Left`, `Ctrl+Right`, `Ctrl+Up` or `Ctrl+D
 
 With one or more lines selected, press `Tab` to indent every selected line by two spaces and `Shift+Tab` to outdent them by two spaces. Without a selection, `Tab` inserts two spaces at the cursor and `Shift+Tab` outdents the current line.
 
-To replace text safely, find it first with `Ctrl+F` so the cursor sits at an exact match of the current search query. Then press `Ctrl+R`. The status row prompts `Replace: `. Type the replacement text and press `Enter`. TED replaces that match in one splice and shows `Replaced` on the status row. If no query is active, `Ctrl+R` reports `No search`. If the cursor is not on a match, it reports `Not found`.
+To replace text safely, find it first with `Ctrl+F` so the cursor sits at an exact match of the current search query. Then press `Ctrl+R`. The status row prompts `Replace: `. Type the replacement text and press `Enter`. TED replaces just that match and shows `Replaced` on the status row. If no query is active, `Ctrl+R` reports `No search`. If the cursor is not on a match, it reports `Not found`.
 
 ## Copy, cut and paste
 
@@ -79,7 +79,7 @@ TED shares a plain-text clipboard file named `CLIP.TXT` on the SYSTEM volume (`C
 
 ## Limits and failed-save recovery
 
-TED's piece table holds files up to 65,535 bytes because offsets are 16-bit. Opening a larger file stops at the prompt with `EDIT error 04`. The piece table holds 400 pieces and typed text shares the RAM added-text arena. If either fills up during a long editing session, the status row shows `Full`. Press `Ctrl+S` to save, collapse the pieces back into one file piece and reclaim the arena.
+TED's piece table holds files up to 65,535 bytes because offsets are 16-bit. Opening a larger file stops at the prompt with `EDIT error 04`. The piece table holds 400 pieces and TED stores the text you type in a separate area of RAM. If either fills up during a long editing session, the status row shows `Full`. Press `Ctrl+S` to save, collapse the pieces back into one file piece and free the space for new text.
 
 When you save, TED writes the complete file to `NAME.$$$`, closes it, reopens it for reading and only then renames the old file to `NAME.BAK` and `NAME.$$$` to `NAME.EXT`. If a save fails, TED keeps your draft in RAM and attempts to restore the original. The status code is hexadecimal. `Save failed 16` means the target is read-only. Use `Ctrl+Shift+S` with a different writable name on the same volume. If you see `Save failed 15`, the rollback failed. Keep your draft open and check `NAME.BAK` before reusing the original name.
 

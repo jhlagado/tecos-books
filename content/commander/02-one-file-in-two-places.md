@@ -21,7 +21,7 @@ Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and t
 
 ## Room for the copy
 
-Press `F9` twice before copying (`F9` once opens the command menu, and `F9` a second time opens the space summary). Commander opens a four-row summary showing the free space on each drive (`Free A:` and `Free B:`, with the active drive first), `2 files` and their combined size (`5504`), and `Fits` on the fourth row.
+Press `F9` to open the command menu and `F9` again to check the space. The first two rows show `Free A:` and `Free B:` with the active drive first. Check for `2 files` and `5504` bytes on the third row and `Fits` on the fourth.
 
 `Fits` means that the other volume has room for both files. The answer allows for the way a volume hands out space in whole blocks, so many small files can need more than their total size. If there were too little room you would see `Too big`.
 
@@ -68,7 +68,7 @@ Press `Tab`. `STORE` now holds `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM` and `SPA
 
 ## A small edit
 
-Make `SAMP2.ASM` current on `B:STORE` and press `F4`. The quick editor has four rows of 20 columns on every display. A longer line scrolls sideways as you move along it.
+Make `SAMP2.ASM` current on `B:STORE`. First use `F3` to copy the old message. This works whichever editor you have.
 
 The program ends by printing `Back to the prompt.` You will change that message and keep a note of the old one.
 
@@ -83,9 +83,17 @@ DONE:     DB    "Back to the prompt."
 
 Hold `Shift` and press `Down`. Both lines show `*` in the last column. Press `Ctrl+C`. The bottom row says `Copied`, and the two lines are on the clipboard.
 
-Now change the message:
+Press `Esc` to return to the panel and `F4` to edit `SAMP2.ASM`. Choose the steps for the editor on your screen.
 
-1. Press `Up` twice. The first press takes you to `DONE:` and the second to the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
+### TED on starter 144 and later
+
+Press `Ctrl+F`, type `Back to the prompt.` and press `Enter`. With the cursor on the match, press `Ctrl+R`. At `Replace: ` type `Built in Commander.` and press `Enter`. Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. Continue at **The clipboard and a new file**.
+
+### Quick editor on starter 134
+
+Press `Ctrl+F`, enter `Back to the prompt.` again and press `Enter`. Press `Esc` to leave the search.
+
+1. Press `Up` once to reach the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
 2. Press `Ctrl+R`. The search text is still there from last time, so press `Enter`.
 3. At `Replace with`, type `Built in Commander.` and press `Enter`.
 4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
@@ -100,7 +108,7 @@ Press `Ctrl+S` to save the change. The editor shows `Saved` and stays open.
 
 Type a stray `X` and press `Esc`. Because the text has changed since you saved it, Commander opens a four-row prompt naming `SAMP2.ASM` on the top row, `Esc Back` on the third row and `Enter Save N Discard` on the fourth.
 
-`Esc` would take you back to the text. Press `N` to throw away the `X`. The version you saved is still on the card. View it with `F3` and search for `Built` if you want to be sure.
+`Esc` would take you back to the text. Press `N` to throw away the `X`. The version you saved is still on the card. To check, press `F3`, then `Ctrl+F`, type `Built` and press `Enter`. Press `Esc` twice to return to the panel.
 
 ## The clipboard and a new file
 
@@ -112,8 +120,8 @@ The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use th
 
 ## Exercise
 
-Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading line and leave with `N`. Then view the file with `F3`.
+Open `NOTES.TXT` with `F4`. Remove `Old message:` from the first line without saving. In TED press `Ctrl+Q`, then `N`. In the quick editor press `Esc`, then `N`. View the file with `F3`.
 
-The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
+The heading should still be there, followed by the two old lines. Press `Esc` to return to the panel. Look for these five files on `STORE`, `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
 _Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
