@@ -30,9 +30,9 @@ The volume row gives way to a file as soon as you press another key. To show the
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
 Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive, as in the first row of the table below: if you choose `STORE` on the left, both panels view the same `B:STORE` volume.
 
-With the left panel active, press `F7` to see the available volumes.
-The table shows three alternatives. Each starts with `A:WORK` on the
-left and `B:STORE` on the right.
+`F7` lists the available volumes. The table shows three possible
+choices, each starting with `A:WORK` on the left and `B:STORE` on the
+right.
 
 | Choose | Left panel | Right panel | Shell after `F10` |
 | --- | --- | --- | --- |
@@ -40,16 +40,16 @@ left and `B:STORE` on the right.
 | SYSTEM | `C:SYSTEM` | `B:STORE` | `A:WORK>` |
 | BASIC | `A:BASIC` | `B:STORE` | `A:BASIC>` |
 
-STORE and SYSTEM already have drives. Commander uses those drives
+STORE and SYSTEM already have drives, so Commander uses those drives
 where they are. BASIC needs a drive, so in this example Commander
-puts it on A. Select WORK again to bring it back. The switch leaves
-the files on both volumes intact.
+puts it on A. Choosing WORK later restores it to A, and switching
+volumes leaves the files on both volumes intact.
 
 ## A volume for the panel
 
 The supplied assembly programs are on a volume called `ASM`. With `A:WORK` active, press `F7`.
 
-Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, `Left` and `Right` (or `Both`) show which panel has it and the arrow marks the volume that `Enter` will choose.
+Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, and `Left`, `Right` or `Both` shows which panel has it. The selection arrow marks the volume that `Enter` will choose.
 
 The list is longer than the LCD (the starter card carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
