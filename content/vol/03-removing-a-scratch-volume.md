@@ -39,6 +39,10 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Keep your earlier backup separate.
 
-In Workbench, choose **Export image** on the suspect card and save it as `check.img`. Leave that card alone. In **Cards**, choose **Import image…** and select `before-delete.img`. Open the new entry and check that DRAFT holds `SAMPLE.ASM` and that BIGWORK is present. Choose **Run in emulator** on that entry. At the prompt, type `cd draft` and `cd b:bigwork` to restore the mounts for this exercise.
+On a board, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) to preserve the damaged state for later inspection. Put the suspect card aside. [Restore your latest good backup to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Compare the spare with that backup before putting it in the board and resetting. Check your volumes with `vol` and your files with `dir`.
 
-<!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->
+In Workbench, choose **Export image** on the suspect card and save it as `check.img` for later inspection. Leave that entry alone. In **Cards**, choose **Import image…** and select your latest good backup. If you have no good backup, keep the suspect card and its image intact.
+
+For this exercise the backup is `before-delete.img`. Open the new entry and check that DRAFT holds `SAMPLE.ASM` and that BIGWORK is present. Choose **Run in emulator** on that entry. At the prompt, type `cd draft` and `cd b:bigwork` to restore the mounts for this exercise.
+
+<!-- Restore and mounts rechecked on emulated starter 164, 29 December 2026. Earlier lesson checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

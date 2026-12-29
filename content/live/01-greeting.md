@@ -91,9 +91,9 @@ MSG: DB "Hello, Mark!"
    You should see `DONE:` and `RET` at the same address.
 3. Type the last three lines, starting with `LEFT: DB 00`. Press Enter
    after each one. The message extends past the right edge of the LCD.
+   Include the exclamation mark and closing quotation mark.
    You can replace `Mark` in `"Hello, Mark!"` with another four-letter
    name such as `Jane`. The blank line after the data will still be at `012Ah`.
-   Include the exclamation mark and closing quotation mark.
 4. Press Enter on the blank line at `012Ah` to finish inserting.
    Press Esc to return to the Debugger, then `Ctrl+S` to save.
 
@@ -137,4 +137,4 @@ the program and the second lets LIVE show you the names you used.
 In [The Editor](02-editor.md) you’ll find the count by name and
 follow the instructions that use it.
 
-<!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->
+<!-- Jane example replayed on emulated starter 164, 29 December 2026. Screens checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

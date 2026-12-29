@@ -194,15 +194,13 @@ After a failed copy, move, rename or save, the rows around the message can name 
 | --- | --- | --- |
 | `Write fail` with `Left` | The source is whole | Check the source, then remove the leftover and copy again |
 | `Write fail` with `Kept` after `F6` | The copy is complete. The source may not be | Check the copy before you delete the source |
-| `Write fail` with `Kept` after `F8` | Part of the file may be gone | Press `F8` again if you still want it deleted |
+| `Write fail` with `Kept` after `F8` | Part of the file may be gone | Verify a complete backup before pressing `F8` again |
 | `Bad copy` | The copy didn't match its source | Check the source, remove any leftover `$$$` file and copy again |
 | `Split name` after `F2` | The file is divided between two names | Press `F2` on the old name and give the same new name, before doing anything else (the same applies after `Ctrl+F6` or `Shift+F6` on one volume) |
-| `Split name` after a replacement | The destination is incomplete. The source is whole | Remove what is left at the destination and copy again |
+| `Split name` after a replacement | The destination is incomplete. The source is whole | Verify the source, remove what is left at the destination and copy again |
 
 After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card, then returns to the editor with `Not saved: text kept` after you press a key. Your edited text remains in memory until you leave the editor.
 
-If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe. Before trying a repair, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) or, in Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
+If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe.
 
-Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Keep a backup on your PC. On a board, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). In Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
-
-The `dd` command in the board instructions makes the backup. Its block count is for the 31 MiB starter layout. For a larger layout use the full image size in 512-byte blocks. You can skip the separate verification command if you don’t have the Tecos source and its `tecvol` tool.
+Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Before removing any files, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) on a board or [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) in Workbench. Follow [After an interruption](03-a-safe-way-back.md#after-an-interruption) to verify a complete copy on a working card before deleting anything.

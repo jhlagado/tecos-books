@@ -100,15 +100,21 @@ Leave the card in place while the busy mark is flashing. If the power fails duri
 
 Keep the file until you know what it contains.
 
-On a board, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). The `dd` command makes the image. Its block count covers the 31 MiB starter layout only. For a larger layout use the full image size in 512-byte blocks. The separate `tecvol` check is optional and needs the Tecos source.
+On a board, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size and compare it with the image. If they match, put the spare in the board and reset it. Use the spare as your working card.
 
-If you’re already in Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
+In Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Keep the download unchanged. Choose **Cards → Import image…**, select the download and choose **Run in emulator** on the new entry.
 
-1. Keep the image unchanged. In Workbench choose **Cards → Import image…**, select the image and open the new entry. Choose **Run in emulator** and type `cmdr` at the prompt.
-2. Look at both volumes. An interrupted copy leaves its source whole.
-3. Inspect text files with `F3`. For a program, select the file on its volume in Workbench and choose **Download**. Download a known good copy from your backup too. Save them in a new folder as `trial.com` and `good.com`. In that folder run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. A match gives no output from `cmp` or a report of no differences from `fc.exe`. If the comparison fails or you have no trusted copy, leave the program alone.
-4. Copy the complete one to another volume and check it there.
-5. Remove the leftovers.
+1. Type `cmdr` at the prompt. Look on both volumes for the original, the destination and any temporary files.
+2. For text, press `F3` and read through to the end. Check the contents against a copy you trust. For a program, use the byte comparison below.
+3. If you can’t identify a complete file, keep all the versions and stop.
+4. On your working card, open another volume in the opposite panel. Select the complete file, press `Ctrl+F5` and give the copy an unused name. Leave Commander, wait for the prompt and restart Tecos. Reopen Commander with `cmdr` and check the new copy again as in step 2.
+5. Only when the new copy matches, use `F8` to remove the unwanted leftovers on the working card. Keep the original card and the backup intact.
+
+### Comparing programs
+
+On a board, leave Commander and wait for the prompt. Save and compare a fresh image of the working card under a different name each time you check a program. In Workbench, import that image. Workbench reads only the Tecos container described in the header. It rejects a truncated container. If you can’t import it or don’t have enough browser storage, keep every version and stop.
+
+In **Cards**, select the program on its volume and choose **Download**. Download a known good copy from your backup too. Save them in a new folder as `trial.com` and `good.com`. In that folder run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. A match gives no output from `cmp` or a report of no differences from `fc.exe`. On a board, return the working card to the board and reset it. Type `cmdr` to continue.
 
 The [recovery table](04-reference.md#recovery) explains the words Commander shows when it reports a failure itself.
 

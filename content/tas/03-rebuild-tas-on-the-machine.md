@@ -67,7 +67,7 @@ Type `a:tas` without arguments. Its message should now contain `USAGE`. Type `c:
 
 Keep `SETUP.COM` until you’ve checked the original. If the new assembler can’t build SETUP for `REVERT.CMD`, run `setup /r` on `A:TAS-SRC` to use the existing copy.
 
-After a power cut or `Rename failed`, keep both `.OLD` and `.SWP`. Check the card and read `README.TXT` on `TAS-SRC` before retrying. Confirm a pending `.SWP` swap only if you started a revert. Repeating a completed revert swaps the copies back.
+After a power cut or `Rename failed`, keep both `.OLD` and `.SWP`. [Export the practice card](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) and import it as a separate copy. Run that copy in the emulator. Type `dir c:tas.*` to see which names remain. If `TAS.COM` is present, run `c:tas` and look for `usage` or `USAGE`. If you can’t identify the running assembler, keep the export and start the exercise again on a fresh practice card. Confirm a pending `.SWP` swap only if you started a revert. Repeating a completed revert swaps the copies back.
 
 ## Cleaning up
 
