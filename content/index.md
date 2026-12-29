@@ -26,14 +26,12 @@ To change and build a program, start with [Editing with TED](ted/index.md)
 and [Assembling with TAS](tas/index.md). [BASIC on the TEC-1G](basic/index.md) starts with a three-line program. Then try
 [building a command with BASC](basc/index.md).
 
-In [Using LIVE](live/index.md), follow chapters 1 and 3 to write a
-greeting and step through it on starter 135.
+In [Using LIVE](live/index.md), follow chapters 1 to 6 to write a
+greeting, step through it, set breakpoints and patch instructions while
+stopped.
 
 [Tecos on the TEC-1G](tec-os/index.md) is the technical book and reference. It
 also shows how to [build the ROM on the machine](tec-os/27-build-the-rom-and-media.md#build-the-rom-on-the-tec-1g).
-
-These manuals are first drafts. Some figures and the other LIVE lessons
-describe earlier editions.
 
 <BookShelf />
 

@@ -61,6 +61,7 @@ Every confirmation prompt drains queued input before reading your answer. Releas
 | Message | Meaning |
 | --- | --- |
 | `Saved` | File written, verified and renamed cleanly |
+| `Built` | `F9` assembled the root cleanly with `TAS` |
 | `Full` | Added-text arena or 400-piece table is full. Save with `Ctrl+S` to reclaim space |
 | `Found` | Search located a match |
 | `Wrapped` | Search wrapped past the start or end of the file to locate a match |

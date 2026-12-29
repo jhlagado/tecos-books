@@ -25,7 +25,7 @@ build
 
 The command in `BUILD.CMD` is `C:TAS TAS TAS.COM`. The first name selects the assembler on `C:`. The second names `TAS.ASM` on the current drive, `A:`. The last tells TAS where to write the program. Wait for the prompt and check for errors before going on.
 
-Run `dir tas.*`. Look for the source, the new `TAS.COM` and its symbol file, `TAS.TBG`. The directory counts whole 128-byte records. The 93 records of `TAS.COM` occupy 11,904 bytes. The program uses the first 11,835 bytes. The remaining 69 bytes are padding.
+Run `dir tas.*`. Look for the source, the new `TAS.COM` and its symbol file, `TAS.TBG`. The directory counts whole 128-byte records. On starter 162 the 94 records of `TAS.COM` occupy 12,032 bytes on disk, with 11,960 program bytes and 72 bytes of padding.
 
 ## Running the local copy
 
@@ -54,8 +54,8 @@ function program(volume, name) {
   const bytes = execFileSync(process.execPath, [
     'tools/tecvol.mjs', 'get', 'practice.img', volume, name
   ])
-  assert.equal(bytes.length, 11904)
-  return bytes.subarray(0, 11835)
+  assert.equal(bytes.length, 12032)
+  return bytes.subarray(0, 11960)
 }
 
 const original = program('SYSTEM', 'TAS.COM')
