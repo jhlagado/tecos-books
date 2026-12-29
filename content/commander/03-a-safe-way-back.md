@@ -19,7 +19,7 @@ You can type a shell command without leaving Commander. Begin typing and the bot
 tas samp2
 ```
 
-Press `Enter`. The panels give way to the command's output. `TAS` reports `SAMP2.COM written`, and Commander prints `[key]` and waits so that you can read it.
+Press `Enter`. The panels give way to the command's output. `TAS` reports `SAMP2.COM written`, and because the command produced output Commander prints `[key]` and waits so you can read it. Commands that finish cleanly with no output return to Commander at once.
 
 Press `Space`. The panel refreshes with `NOTES.TXT` current. Scroll down to find the two new files on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
 
@@ -127,4 +127,4 @@ Before you press any keys, predict which panel is active, which file is current 
 
 `B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
 
-_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

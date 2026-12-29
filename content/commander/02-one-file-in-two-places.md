@@ -21,7 +21,7 @@ Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and t
 
 ## Room for the copy
 
-Press `F9` before copying. Commander opens a four-row summary. The first two rows show the free space on each drive (`Free A:` and `Free B:`, with the active drive first). The third row shows `2 files` and their combined size, `5504`, and the fourth row reports `Fits`.
+Press `F9` twice before copying (`F9` once opens the command menu, and `F9` a second time opens the space summary). Commander opens a four-row summary showing the free space on each drive (`Free A:` and `Free B:`, with the active drive first), `2 files` and their combined size (`5504`), and `Fits` on the fourth row.
 
 `Fits` means that the other volume has room for both files. The answer allows for the way a volume hands out space in whole blocks, so many small files can need more than their total size. If there were too little room you would see `Too big`.
 
@@ -116,4 +116,4 @@ Find out what the note is worth. Open `NOTES.TXT` with `F4`, delete the heading 
 
 The heading should still be there, followed by the two old lines. `STORE` should list five files: `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
-_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

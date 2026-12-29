@@ -25,7 +25,7 @@ Press `Tab`. The arrow moves to `B:STORE`, which is empty too. Press `Tab` again
 
 The volume row gives way to a file as soon as you press another key. To see it again without changing panels, press the arrow for the side you are on. `Left` selects the left panel and `Right` selects the right one.
 
-## What the drive letter means
+## Drive letters and panels
 
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
 A panel shows a volume through a drive. Left and Right are the two
@@ -104,7 +104,7 @@ A text file can also be too long. The viewer and editor hold the whole file in m
 
 The GLCD shows one panel of six files, with both volumes on the top row and a command prompt at the bottom. The VDP at 32 columns also shows one panel, 21 files deep. At 40 and 80 columns the VDP shows both panels side by side, each 21 files deep. On every VDP width the command prompt sits above a bottom row listing the function keys.
 
-On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, showing `>` for the current file and `*` for a marked one. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, while the editor keeps its four-row, 20-column window.
+On these displays the active volume's name is in inverse video and stays in view, with any marked count in brackets beside it. A file row uses two gutter columns, putting `*` for a marked file first and `>` for the current file beside it. When both panels are visible, `-` marks the current file in the inactive panel. The viewer fills the GLCD or VDP, while the built-in quick editor keeps its four-row, 20-column window.
 
 Press `F1` to see one action per line. The LCD shows four lines at a time.
 Press `Down` to scroll past `F10 Quit`. The next four shortcuts start with
@@ -119,4 +119,4 @@ Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer 
 
 The file is 28,288 bytes and Commander reports `File too large`. [TED](../ted/index.md) opens files of that size. You have finished when `Left` shows `A:ASM` on the left and `B:STORE` on the right.
 
-_Checked on the emulated TEC-1G with starter 134, four-line LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

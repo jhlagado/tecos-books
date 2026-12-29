@@ -33,7 +33,7 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `Esc` | Clear the marks, or cancel a question |
 | `Enter` | Run a `.COM`, `.SVC`, `.MN3` or `.CMD` file, or open another file |
 | Any printable character (other than `Space`) | Start a command on the active drive |
-| `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `TC.EXT` command |
+| `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `CMDR.EXT` command |
 | `Ctrl+N` | Edit a file by name, starting empty |
 | `Ctrl+O` | Edit a file by name, starting with the current one |
 | `F1` | Help |
@@ -42,7 +42,8 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `F5`, `F6` | Copy, move to the other panel |
 | `F7` | Choose a volume. Press `Enter` once to switch or `Esc` or `F7` to close the list without changing volumes |
 | `F8` | Delete |
-| `F9` | Show the free space and whether the files fit |
+| `F9` | Open the `CMDR.MNU` command menu (`Tab` switches between the volume's menu and `SYSTEM`) |
+| `F9` twice | Show the free space and whether the marked files fit |
 | `F10` | Leave Commander from the panels |
 
 A `.MN3` program needs `MON3.SVC` loaded first.
@@ -112,14 +113,15 @@ The editor takes plain text with tabs and consistent line endings, up to about 1
 
 ## A program for each type of file
 
-`Enter` on any other file opens the quick editor. You can choose a different program with a file called `TC.EXT` on `SYSTEM`. The starter card doesn't have one. Each line gives a type and a command, and `$` stands for the file with its drive:
+`Enter` on an associated file runs its configured program, and `F4` opens `.BAS` files in BASIC and other text files in TED on starter 144 and newer, returning to Commander when you quit. File associations live in `CMDR.EXT` on `SYSTEM`, where each line pairs a file type with a command and `$` stands for the file with its drive:
 
 ```text
 ASM=TED $
+BAS=BASIC $
 TXT=TED $
 ```
 
-A line that starts with `*=` covers every type not listed above it. `F3` and `F4` still open Commander's own viewer and editor.
+A line starting with `*=` covers every type not listed above it. Unassociated binary or oversized files open in read-only `HEX.COM` (`Ctrl+Up` and `Ctrl+Down` page through hex, and `F10` leaves). `F3` opens Commander's own viewer for plain text.
 
 ## Messages
 

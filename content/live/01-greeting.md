@@ -101,7 +101,7 @@ AGAIN:             .
 Project saved
 ```
 
-## How the count works
+## The greeting loop
 
 `LEFT` names a single byte, defined by `DB 00`. In `LD (LEFT),A` the brackets mean the byte at that address. The first two instructions put three there. At `AGAIN` the program reads the count back into `A`. The instruction `OR A` tests for zero without changing the value. If the count is zero, `JR Z,DONE` jumps to `RET` and the program ends.
 

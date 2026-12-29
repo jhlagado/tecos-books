@@ -63,6 +63,7 @@ A forward reference may contain one undefined name plus a constant from `-128` t
 | Directive | Effect |
 | --- | --- |
 | `ORG value` | Sets the origin before bytes are emitted, or advances forward with zero fill |
+| `BSS value` | Reserves uninitialised RAM at `value` before the output image without emitting bytes |
 | `DB item,...` | Emits byte values and quoted strings |
 | `DW value,...` | Emits 16-bit words, low byte first (no strings) |
 | `DS count` | Reserves `count` zero bytes (omitted as a gap in `.HEX`) |

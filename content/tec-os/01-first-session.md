@@ -40,7 +40,7 @@ Nine more volumes hold the examples and the source of the programs.
 drive. [Drives and user areas](05-drives-and-user-areas.md) explains the
 rules.
 
-## Where a program comes from
+## Command lookup
 
 The commands `DIR`, `COPY`, `DEL` and the others in
 [Appendix J](appendix-j-command-reference.md) are part of the shell.
@@ -78,7 +78,7 @@ TAS wrote `SAMPLE.COM`, the program, and `SAMPLE.TBG`, the symbol file
 that LIVE reads. `TAS` was found on SYSTEM and `SAMPLE` on the current
 drive.
 
-## What is safe to switch off
+## Switching off safely
 
 A finished command has closed its files. Tecos can still hold recently
 written blocks in memory for a moment, and it writes them while it waits
@@ -91,7 +91,7 @@ off, reset or take the card out.
 [Chapter 19](19-cache-and-persistence.md) follows a write from the
 program to the card.
 
-## Where to go next
+## Next books
 
 | Task | Book |
 | --- | --- |

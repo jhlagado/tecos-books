@@ -26,7 +26,7 @@ On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1`
 | Key | Action |
 | --- | --- |
 | `F1` | Open the command screen. `Up` and `Down` scroll, `Left` and `Right` page, `Esc` or `F1` returns |
-| `Ctrl+N` | Start a new empty unnamed document |
+| `Ctrl+N` | Start a new empty unnamed document (unmarked until the first edit) |
 | `Ctrl+O` | Open another file. When a previous filename is offered, `Enter` returns to its saved line. Clear the name with `Backspace` before typing another |
 | `Ctrl+S` | Save the current document (prompts `Save as:` when unnamed) |
 | `Ctrl+Shift+S` | Save As under a new 8.3 filename. Asks before replacing an existing file |

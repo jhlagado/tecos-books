@@ -113,8 +113,8 @@ Change line `30` to `30 PRINT SQR(-A)`, without saving. Predict what happens whe
 
 BASIC should report `?ILLEGAL QUANTITY ERROR IN 30` above `[Edit]`. Press a key and check that the cursor returns to line `30`. Now quit without saving (`F10`, then `N`), reopen `basic b:test` and run it with `4`. You should see `7` again, because the saved file on `STORE` was untouched.
 
-## Where to go next
+## Next steps
 
 To inspect `TRI.BAS` on `A:WORK` and `TEST.BAS` on `B:STORE` side by side without typing commands, continue to [Working in Commander](../commander/index.md). For a quick summary of the keys, prompts and messages from these two chapters, see [Keys, prompts and errors](03-reference.md).
 
-_Checked on the emulated TEC-1G with starter 134, the four-line LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

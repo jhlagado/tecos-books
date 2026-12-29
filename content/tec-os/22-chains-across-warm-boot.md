@@ -52,7 +52,7 @@ A name consumes at least a character, leaving at most 126 tail characters.
 `PREPPAGE` places the tail at `0081h` and appends zero. At maximum length that zero
 occupies `00FFh`. Another character would overwrite the loaded program at `0100h`.
 
-## Why the shell was loaded
+## Shell load reasons
 
 The event byte at `BE4Dh`, `CHPOS` in the ROM's source, has one bit for each reason:
 
