@@ -7,7 +7,9 @@ nav_group: A command of your own
 
 # 1. Which version did I build?
 
-Start with a new starter card in [Workbench](https://workbench.tec-os.org/). Use the VDP console and a writable copy of the card with STORE on B: and SYSTEM on C:. Run `dir b:` and check that neither TRIAL.BAS nor TRIAL.COM appears. If either file already exists, choose another unused name and use it throughout.
+If you edit a `.BAS` listing and save it with `Ctrl+S`, which version runs when you type the command name at the Tecos prompt? To see the difference between saved source and a compiled command, you will build a short program, change the source without recompiling and check both outputs.
+
+Start with a new starter card in [Workbench](https://workbench.tec-os.org/) on the VDP console, with `STORE` on `B:` and `SYSTEM` on `C:`. Run `dir b:` to confirm that `TRIAL.BAS` and `TRIAL.COM` are not already in use (pick another unused name if they are).
 
 ## The first build
 
