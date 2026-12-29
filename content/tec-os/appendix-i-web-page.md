@@ -30,9 +30,8 @@ C: points to SYSTEM, which holds the shell and programs such as
 `TIMES.BAS` and `BOUNCE.BAS` and on ASM for `HELLO3.ASM`.
 
 [Build details](https://workbench.tec-os.org/build.json) identifies the
-software on the site. Your own card may have older programs. Starting
-it leaves your choice of programs intact, including any tools you
-removed. You can keep that card and make a new starter card to try a
+software on the site. Your own card may have older programs. Starting an older card keeps its existing programs. Tools you removed
+stay off the card. You can keep that card and make a new starter card to try a
 later release.
 
 See [Using Tecos](../using/index.md) for a first session and the
@@ -55,14 +54,15 @@ The other displays are the graphics LCD (GLCD) and the four-line,
 | **Power cycle** | Clears RAM and restarts with the same card. |
 | **Change card** | Lets you choose another card or **Power off and take the card out**. |
 
-Close any open files in Tecos before you restart or change cards.
-A reset can interrupt a write even though it leaves RAM intact.
+Save and close open files before you restart or change cards. Reset
+keeps RAM contents at the instant of reset, but Tecos clears its
+cache as it starts. Wait for pending writes to finish first.
 
 ## Typing
 
 Click the machine display before typing. Workbench sends key presses
-and releases to the emulated keyboard matrix. Hold a key down for the
-machine's own repeat. Workbench ignores the browser's repeated presses.
+and releases to the emulated keyboard matrix. Workbench ignores repeated presses from the browser. Release the key
+and press it again to send another keystroke.
 If a button, link or form field has focus, click back on the display.
 The serial input has its own keyboard handling. Enter there sends a
 carriage return.
@@ -126,8 +126,8 @@ zeroes from the last record unless that whole record is zero. Forced
 text uses the full file when it cannot identify an end. Choose binary
 whenever those last bytes matter.
 
-Check the results for skipped names. Workbench can accept the other
-files in the same selection. Read-only files and volumes are protected.
+Check the result for each name. If Workbench skips one file, it can
+still accept the others in the same selection. Read-only files and volumes are protected.
 Workbench prepares the accepted files together and saves the new image
 before making it available. If preparation or saving fails, none of that
 batch takes effect.
@@ -199,4 +199,4 @@ npm run web
 npm start
 ```
 
-Open `http://127.0.0.1:8765`. The server serves `web/dist`.
+Open `http://127.0.0.1:8765`. The local page comes from `web/dist`.

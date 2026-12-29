@@ -9,22 +9,18 @@ nav_group: "Reference"
 
 <!-- Tecos 414d3e41, starter 135, Debug80 0.3.3 and TEC-1G documentation f67f3ca5. Source check, 28 December 2026. -->
 
-Board preparation and port use need separate checks. The configuration
-below identifies the RAM, clock and input settings Tecos requires.
-The port tables then identify the connections its code uses and the places
-where the host model differs from board documentation. Source inspection
-establishes the ROM's operations, not the response of an untested board.
-
-The prepared board has a 32 KiB RAM chip in U9 and uses the FAST setting
-with the 4 MHz oscillator. The hex-keypad non-maskable interrupt (NMI)
+Before switching on, check for a 32 KiB RAM chip in U9 and select
+FAST with the 4 MHz oscillator. The hex-keypad non-maskable interrupt (NMI)
 jumper stays off. Enable the Matrix switch when using the matrix keyboard. Chapter 28
 describes the board diagnostics, a program that MON-3 loads, and the serial
 log that records what a particular board did.
 
 ## The ports
 
-The individual drivers
-define their other ports.
+The table lists the ports used by Tecos and the example programs.
+Individual drivers define any additional ports. The descriptions come
+from the source. Where the model and board documentation differ,
+check the signals on your board before relying on the model.
 
 | Port | Direction | Device | Tecos's use |
 | --- | --- | --- | --- |
@@ -89,7 +85,7 @@ Tecos reads these three input bits:
 | Bit | Meaning | When read | Effect |
 | ---: | --- | --- | --- |
 | 0 | Matrix switch | Once at cold boot into `CONDEV` | Enables matrix scanning, the LCD console and display driver registration |
-| 6 | Keypad status | Once after listing the mounted drives | Zero skips `STARTUP.CMD` |
+| 6 | Keypad status | Once after listing the mounted drives | Zero bypasses the shell and `STARTUP.CMD` |
 | 7 | Serial receive line | During serial status and input calls | Supplies the incoming bits |
 
 `CONINIT` records the Matrix switch setting without testing for a
@@ -158,8 +154,9 @@ program and resident layouts once this check succeeds.
 ## The hex keypad and its NMI
 
 For the startup bypass, leave the NMI jumper off and hold a keypad
-key through reset until the drive list appears. Tecos tests bit 6
-once, after the listing. It skips the startup file if the bit is low.
+key through reset until the prompt appears. Keep holding it while the
+drives scroll past. Tecos samples bit 6 once, after the listing. A low
+bit selects the ROM prompt and skips the shell and startup file.
 This works in Debug80. Check the signal on the board before relying
 on the bypass. Chapter 8 gives the recovery procedure.
 
@@ -224,8 +221,9 @@ reads the seconds register and treats a value below `60h` as a responding
 clock. An empty port returning `FFh` fails that check. This is the library's
 presence test, not validation of every BCD digit or the date.
 
-Cold boot does not test the clock. Bit 3 of `INFO`'s `B`, once the
-clock-present flag, is retired, and the `RTC` service returns `TN_EBAD`.
+Cold boot does not test the clock. Bit 3 of `B` after `INFO` now
+indicates that the character LCD is the console. It used to indicate
+a clock. The retired `RTC` service returns `TN_EBAD`.
 `RTC.INC`'s `RtcClock` tests on each valid call and transfers seven BCD
 fields: seconds, minutes, hours, date, month, weekday and year.
 
@@ -258,6 +256,6 @@ latch afterwards. It uses no stack while the bank is visible.
 The retained `57a8c38` host-model
 measurement of Tecos's `SDREAD` is 219,232 T-states a block, about 55 ms
 at 4 MHz, as [Chapter 18](18-card-blocks-and-volumes.md) explains.
-For a board measurement, use SD3 to check initialisation and read
-margins and SD6 to measure read speed. Record the board, diagnostic
+On the board, use SD2 to check initialisation, SD3 to check how close
+read waits come to their limits and SD6 to measure read speed. Record the board, diagnostic
 image and timing method with the results.

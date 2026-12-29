@@ -171,9 +171,10 @@ its own refusals. The ROM stores zero for each piece at its recovery prompt and
 `FF00h` when it cannot start a program. A program that leaves the code alone
 therefore returns success.
 
-Scripts use the same test at each line. When the last command of a line fails, the
-shell prints `Line` with its number and `failed`, closes the script and returns to
-the prompt.
+In a script the shell checks for failure before taking the next piece.
+A failure stops the script even if `!` follows on the same line. The
+shell prints `Line` with its number and `failed`, closes the script
+and returns to the prompt.
 
 ![The shell tests the previous result for an ampersand continuation. An exclamation mark permits continuation regardless of that result.](/images/tec-os/command-chain.svg)
 

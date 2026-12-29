@@ -9,11 +9,10 @@ nav_group: "Reference"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. The od commands below use the files from npm run media. -->
 
-A resident service must fit into the RAM available when it is loaded.
-Its file records the bytes to install, required registry records and
-positions that need relocation. The header describes those operations.
-Some fields are overwritten during installation, so the on-disk header
-below differs from the installed header.
+Use the tables below when inspecting a `.SVC` file on the card.
+The loader replaces some header fields as it installs the service.
+For a dump of memory after installation, use the resident header in
+Chapter 25.
 [Write a resident service](14-write-a-resident-service.md) explains authoring.
 [Loading and removing services](25-loading-and-removing-services.md) follows
 installation and describes the resident header. The GLCD.SVC dump below
@@ -50,7 +49,7 @@ Offsets count from zero. Read each two-byte field in little-endian order, low by
 | 6 | 2 | The size of the header and image | The header and image end within the records read |
 | 8 | 2 | Extra memory after the image, not cleared | Adding the image size and extra RAM must fit in 16 bits. The loader rounds up to whole pages below the current ceiling. The base must be at least `7A00h` and at or above the memory limit set by the caller |
 | 10 | 2 | The size of the relocation data | The data ends within the records read |
-| 12 | 3 | Stack bytes added: BDOS, BIOS, CCP | Each is at most the room left on that stack, `SVCLIM`'s figure less what the services in have taken |
+| 12 | 3 | Stack bytes added: BDOS, BIOS, CCP | For each stack, subtract the installed services’ declarations from `SVCLIM`. The new declaration must fit in the remaining space |
 | 15 | 2 | `INIT`, from the header's start | As `REMOVE` |
 | 17 | 8 | The name, padded with spaces | None |
 
@@ -129,6 +128,9 @@ with the bit clear.
 On starter 135, `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` gives
 `45 58 01 02 29 00 20 20 20 20 20 20 20 20 00 01`. The state byte
 `02h` requests execution and the entry offset is `0029h`, or 41.
+Count from the start of the file. The 25-byte header and 16-byte
+execution record occupy the first 41 bytes, so execution starts
+immediately after the record.
 The ROM loads `SHELL.COM` as a transient program. It takes no resident
 pages.
 
@@ -147,9 +149,11 @@ is therefore written as bytes of 255 and then the rest:
 | 600 | `255, 255, 91` |
 | 509 | `255, 255, 0` |
 
-Image byte 600 is 601 bytes from header byte 24, which is 255 and 255 and 91
-more. When the rest is 0, as for image byte 509,
-the last byte is a gap of 0. That fixes the byte the 255s reached.
+Image byte 0 follows header byte 24, so reaching image byte 600
+takes 601 steps. Two skips of 255 leave 91. The byte `91` advances
+those last 91 positions and applies the fixup. For image byte 509,
+the two skips cover all 510 steps. A final zero applies the fixup
+without moving again.
 
 Every position reached by a gap must remain inside the header and image,
 below the size at offset 6. This includes the positions reached by a 255

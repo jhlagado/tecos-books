@@ -52,8 +52,8 @@ lines and lines that begin with `;` are passed over but still counted. A line ke
 its first 127 characters. A file is read to its end, however many records it has.
 
 Startup lines are quiet. The shell does not echo them, so only the commands' own
-output appears. A line's last command must succeed. If it fails, the shell prints the
-line's number, stops the file and gives you the prompt:
+output appears. If any command fails, the shell prints the line number, skips the
+rest of that line and the rest of the file and returns to the prompt.
 
 ```sh
 printf '; Three lines\nECHO Starting\nNOSUCH\nECHO Not reached\n' > startup.cmd
@@ -80,8 +80,8 @@ A:WORK>
 `Starting` comes from line 2. The comment counts as line 1, so
 `NOSUCH` fails on line 3 and `Not reached` never appears.
 
-To run the file again without a reset, type `c:startup.cmd`. The shell
-echoes the commands as it runs them as an ordinary script. Scripts do not nest. A startup line
+To run the file again without a reset, type `c:startup.cmd`. This time the shell runs it as an ordinary script and echoes each
+command. Scripts do not nest. A startup line
 that names another `.CMD` file gives `Script already open`.
 
 ## Startup origin

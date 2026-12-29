@@ -9,9 +9,9 @@ nav_group: "Reference"
 
 <!-- Command reference checked against Tecos 414d3e41 and starter 135. -->
 
-At `A:WORK>`, type `CD` to see the volumes on the card or `HELP`
+At `A:WORK>`, type `cd` to see the volumes on the card or `help`
 to look up a command. To find a file on another drive, include the
-drive in the command. For example, `DIR C:*.COM` lists programs on
+drive in the command. For example, `dir c:*.com` lists programs on
 SYSTEM and leaves you on WORK.
 
 ## The shell and the ROM prompt
@@ -96,8 +96,8 @@ For a bare program name the search proceeds in this order.
 | `.MN3` | Current drive, then SYSTEM |
 | `.CMD` | Current drive only, under the shell |
 
-The order matters. A `.COM` on SYSTEM takes precedence over a
-`.CMD` of the same name on WORK. Give the type to select it directly.
+A `.COM` on SYSTEM takes precedence over a `.CMD` of the same name
+on WORK. Include `.cmd` to run the script on WORK.
 `NAME.` selects only `NAME.COM`. A drive prefix restricts file lookup
 to that drive. If Tecos finds an executable but cannot load it, the
 search stops.
@@ -121,9 +121,11 @@ Changing a volume leaves its files intact. To release a volume, put
 another one on its drive. A volume can be on only one drive at a time.
 If `CD` reports that BASIC is on B:, type `B:` to use it there.
 
-Selecting the volume already on a drive does nothing. If a mount
-fails, the previous volume stays on the drive. A running script
-cannot change the volume on the drive holding its file.
+Selecting the volume already on a drive does nothing. If a change
+fails, check the drive with `cd b:` for B: or `cd a:` for A:.
+A failure before the change leaves the old volume in place. A read
+error while selecting the new volume can occur after the change.
+A running script cannot change the volume on the drive holding its file.
 
 ### DIR and TYPE
 
@@ -162,7 +164,9 @@ the matching names before they start. `DIR` omits files with the system
 attribute, so its listing can be shorter than the set the command acts on.
 
 When a writable destination exists, the shell asks before replacing it.
-Release any held key and answer the question.
+Release any held key first. If you tried the first copy above and
+then `copy *.asm b:`, the pattern includes `SAMPLE.ASM` again.
+Press `N` to keep the copy already on B: and continue.
 
 | Answer | Matrix keyboard | Serial terminal |
 | --- | --- | --- |
@@ -217,7 +221,9 @@ displays the text and waits for a key. With no text it displays
 `CON GLCD` for the graphics LCD or `CON TTY` for the serial terminal.
 `CON VDP 32`, `CON VDP 40` and `CON VDP 80` select the VDP width.
 
-The other device names are `CRT`, `BAT` and `UC1`. A device name may
+`CRT` selects the VDP. `UC1` uses the graphics LCD or the character
+LCD. `BAT` reads from serial and discards output. To see a prompt
+again from BAT, type `con tty` on the serial terminal and press Enter. A device name may
 end in a colon. Only `CRT` and `VDP` take a width. The shell can load
 the VDP and GLCD services from SYSTEM when first needed.
 
