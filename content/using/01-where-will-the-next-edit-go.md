@@ -1,11 +1,11 @@
 ---
-title: Where will the next edit go?
+title: Drives, volumes and the prompt
 parent: Using Tecos
 nav_order: 1
 nav_group: First session
 ---
 
-# 1. Where will the next edit go?
+# 1. Drives, volumes and the prompt
 
 Under MON 3 a program lives at an address in memory. Under Tecos it lives in a named file on the storage card, so the first thing to settle is where a new file will land. In this chapter you read the prompt, inspect an empty work area and find the tools that came with the card.
 

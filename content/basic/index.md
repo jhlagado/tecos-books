@@ -29,6 +29,6 @@ The matrix keyboard has no forward `Delete` key. To remove the character under t
 
 ## Chapters
 
-1. [What survives a run?](01-what-survives-a-run.md)
-2. [How do I recover my work?](02-how-do-i-recover-my-work.md)
+1. [Running and saving a first program](01-what-survives-a-run.md)
+2. [Saving versions and recovering from errors](02-how-do-i-recover-my-work.md)
 3. [Keys, prompts and errors](03-reference.md)

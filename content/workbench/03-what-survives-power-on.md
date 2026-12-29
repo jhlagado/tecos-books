@@ -1,11 +1,11 @@
 ---
-title: What survives a power cycle?
+title: Power cycles and saved cards
 parent: Workbench
 nav_order: 3
 nav_group: Getting started
 ---
 
-# 3. What survives a power cycle?
+# 3. Power cycles and saved cards
 
 **Power cycle** clears the emulated machine's RAM and starts Tecos again with the same card. In this lesson you'll check a saved note and see how Workbench prepares the card for the display you last used.
 

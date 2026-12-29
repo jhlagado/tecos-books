@@ -1,11 +1,11 @@
 ---
-title: Which machine am I using?
+title: Cards, displays and the keyboard
 parent: Workbench
 nav_order: 1
 nav_group: Getting started
 ---
 
-# 1. Which machine am I using?
+# 1. Cards, displays and the keyboard
 
 Open [Workbench](https://workbench.tec-os.org/). You'll use three views of the same setup. **Cards** lists the SD card images saved in this browser. A **Card** page shows the volumes and files on one image. **Emulator** shows the running TEC-1G and names the card it is using.
 

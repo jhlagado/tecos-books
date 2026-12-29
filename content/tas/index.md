@@ -12,7 +12,7 @@ This manual is written for a Z80 programmer who can edit and save text files wit
 
 ## Chapters
 
-1. [What did TAS make?](01-what-did-tas-make.md)
-2. [Where does a label point?](02-where-does-a-label-point.md)
+1. [Program files, HEX output and bytes](01-what-did-tas-make.md)
+2. [Labels, branches and build switches](02-where-does-a-label-point.md)
 3. [Rebuild TAS on the machine](03-rebuild-tas-on-the-machine.md)
 4. [Directives, operators, limits and errors](04-reference.md)

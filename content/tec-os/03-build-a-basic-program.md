@@ -27,9 +27,9 @@ shows how to check the saved copy after switching off.
 
 | What you want to do | Where to start |
 | --- | --- |
-| Run the listing in the editor with `F5` | [What survives a run?](../basic/01-what-survives-a-run.md) |
-| Save a listing and build a command with `F9` | [Which version did I build?](../basc/01-which-version-did-i-build.md) |
-| Find out why an older command still runs after an error | [Why did F5 work and F9 fail?](../basc/02-why-did-f5-work.md) |
+| Run the listing in the editor with `F5` | [Running and saving a first program](../basic/01-what-survives-a-run.md) |
+| Save a listing and build a command with `F9` | [Compiling a listing into a command](../basc/01-which-version-did-i-build.md) |
+| Find out why an older command still runs after an error | [Compiler errors and run-time errors](../basc/02-why-did-f5-work.md) |
 
 **Wait for `COM written` before testing a new build.** `F9` saves
 the source before calling the compiler. If the compiler finds an

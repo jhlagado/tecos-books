@@ -1,11 +1,11 @@
 ---
-title: Which pane owns the next action?
+title: The active pane and the current file
 parent: Commander
 nav_order: 1
 nav_group: Finding files
 ---
 
-# 1. Which pane owns the next action?
+# 1. The active pane and the current file
 
 Commander has two panels, and the LCD has room for only one of them. Before you press a key that changes a file, you need to know which panel is active, which file is current and which volume is on the other side. In this chapter you settle those three things, put a different volume in a panel and read a file without any risk of changing it.
 

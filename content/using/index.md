@@ -24,7 +24,7 @@ Commands appear in lower case throughout the book. Tecos accepts upper and lower
 
 ## Chapters
 
-1. [Where will the next edit go?](01-where-will-the-next-edit-go.md)
+1. [Drives, volumes and the prompt](01-where-will-the-next-edit-go.md)
 2. [A program of your own](02-a-program-of-your-own.md)
 3. [Tomorrow's session](03-tomorrows-session.md)
 4. [First-session reference](04-reference.md)

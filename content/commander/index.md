@@ -28,7 +28,7 @@ The matrix keyboard has no row of function keys. Hold `Fn` and press a digit: `F
 
 ## Chapters
 
-1. [Which pane owns the next action?](01-which-pane-owns-the-next-action.md)
+1. [The active pane and the current file](01-which-pane-owns-the-next-action.md)
 2. [One file in two places](02-one-file-in-two-places.md)
 3. [A safe way back](03-a-safe-way-back.md)
 4. [Keys, messages and recovery](04-reference.md)

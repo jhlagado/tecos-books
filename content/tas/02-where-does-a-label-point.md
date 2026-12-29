@@ -1,11 +1,11 @@
 ---
-title: Where does a label point?
+title: Labels, branches and build switches
 parent: TAS
 nav_order: 2
 nav_group: Building programs
 ---
 
-# 2. Where does a label point?
+# 2. Labels, branches and build switches
 
 <!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
 

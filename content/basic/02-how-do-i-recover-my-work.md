@@ -1,11 +1,11 @@
 ---
-title: How do I recover my work?
+title: Saving versions and recovering from errors
 parent: BASIC
 nav_order: 2
 nav_group: A program worth saving
 ---
 
-# 2. How do I recover my work?
+# 2. Saving versions and recovering from errors
 
 Once a program is worth keeping, two ordinary hazards matter right away. An edit can spoil a working file, and a running program can fail with an error or refuse to stop. In this chapter you save a second version on `STORE`, trigger and fix a reported error, interrupt a program that keeps running and reopen both files after switching the machine off.
 

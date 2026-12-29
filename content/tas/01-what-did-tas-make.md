@@ -1,11 +1,11 @@
 ---
-title: What did TAS make?
+title: Program files, HEX output and bytes
 parent: TAS
 nav_order: 1
 nav_group: Building programs
 ---
 
-# 1. What did TAS make?
+# 1. Program files, HEX output and bytes
 
 <!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
 

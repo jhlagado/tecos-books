@@ -1,11 +1,11 @@
 ---
-title: What travels in an image?
+title: Exporting and importing a card image
 parent: Workbench
 nav_order: 2
 nav_group: Getting started
 ---
 
-# 2. What travels in an image?
+# 2. Exporting and importing a card image
 
 In the [first lesson](01-which-machine-am-i-using.md) you found a file on the starter card. This time you'll put a note on a duplicate, export the whole card as an image file and import it back into Workbench. The note gives you something to look for when you open the imported card.
 
@@ -13,7 +13,7 @@ In the [first lesson](01-which-machine-am-i-using.md) you found a file on the st
 
 Open **Cards** and find the fresh starter card from the first lesson. Open the three-dot menu on its row and choose **Duplicate**. On the duplicate's row, choose **Rename…** and give it an unused name such as **Practice**. Choose **Save**. Leave the starter card in the library.
 
-In a text editor on your computer, save a plain text file named `NOTE.TXT` with the line `This note travels with the practice card.` Open **Practice** by clicking its name, select **A: WORK** and leave **Text** set to **text or binary, by file**. Choose **Upload…**, pick `NOTE.TXT` and confirm that it appears in the **WORK** file list. You can complete this whole exercise from **Cards** and **Card** while the emulator stays on the starter card.
+In a text editor on your computer, save a plain text file named `NOTE.TXT` with the line `This note is saved on the practice card.` Open **Practice** by clicking its name, select **A: WORK** and leave **Text** set to **text or binary, by file**. Choose **Upload…**, pick `NOTE.TXT` and confirm that it appears in the **WORK** file list. You can complete this whole exercise from **Cards** and **Card** while the emulator stays on the starter card.
 
 ## An export and an import
 

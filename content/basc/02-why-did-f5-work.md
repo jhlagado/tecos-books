@@ -1,11 +1,11 @@
 ---
-title: Why did F5 work and F9 fail?
+title: Compiler errors and run-time errors
 parent: BASC
 nav_order: 2
 nav_group: A command of your own
 ---
 
-# 2. Why did F5 work and F9 fail?
+# 2. Compiler errors and run-time errors
 
 Use the writable starter card from [the TRIAL exercise](01-which-version-did-i-build.md). At the Tecos prompt, run `dir b:` and check that JUMP.BAS, JUMP.COM, RECIP.BAS and RECIP.COM are free. Choose unused names if you already have those files.
 

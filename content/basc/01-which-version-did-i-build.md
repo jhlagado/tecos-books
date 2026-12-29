@@ -1,11 +1,11 @@
 ---
-title: Which version did I build?
+title: Compiling a listing into a command
 parent: BASC
 nav_order: 1
 nav_group: A command of your own
 ---
 
-# 1. Which version did I build?
+# 1. Compiling a listing into a command
 
 If you edit a `.BAS` listing and save it with `Ctrl+S`, which version runs when you type the command name at the Tecos prompt? To see the difference between saved source and a compiled command, you will build a short program, change the source without recompiling and check both outputs.
 

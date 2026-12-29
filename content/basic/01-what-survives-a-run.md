@@ -1,11 +1,11 @@
 ---
-title: What survives a run?
+title: Running and saving a first program
 parent: BASIC
 nav_order: 1
 nav_group: A program worth saving
 ---
 
-# 1. What survives a run?
+# 1. Running and saving a first program
 
 When you press `F5` in BASIC, your program runs straight from memory without touching the storage card. A clean run therefore proves your code works, not that it is safely saved.
 
