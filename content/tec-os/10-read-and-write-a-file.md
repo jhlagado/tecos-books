@@ -209,11 +209,11 @@ node tools/tecvol.mjs put show.img B hello.txt --text
 TAS on the card produces a 72-byte program. The run builds SHOW, prints the
 text file and then asks for a missing name:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS SHOW
 SHOW.COM written

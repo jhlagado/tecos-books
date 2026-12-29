@@ -123,7 +123,7 @@ Successful creation prints nothing.
 node tools/tecvol.mjs info build/my.img
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 container: format 1.0, 26624 blocks (13631488 bytes), 3 volume(s)
   A: SYSTEM      id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
@@ -155,7 +155,7 @@ printf 'X' | dd of=build/badsum.img bs=1 seek=25 conv=notrunc status=none
 node tools/tecvol.mjs verify build/badsum.img
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 tecvol: header checksum mismatch
 ```
@@ -171,15 +171,19 @@ On starter 135, A:WORK and B:STORE are empty. List SYSTEM on C.
 node tools/tecvol.mjs dir dist/starter.img C
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
  0 BASC.COM        24704
  0 BASC.RTL        15744
- 0 BASIC.COM       24832
- 0 CMDR.COM        12288
+ 0 BASIC.COM       25216
+ 0 CMDR.COM        12544
+ 0 CMDR.EXT          128
+ 0 CMDR.MNU          256
+ 0 CMDRHELP.HLP      768
  0 GLCD.SVC         1024
- 0 HELP.COM          640
+ 0 HELP.COM          768
  0 HELP.TXT         3840
+ 0 HEX.COM          1152
  0 LIVE_DBG.SVC    13696
  0 LIVE_DSK.SVC    10496
  0 LIVE_ED.SVC      8448
@@ -192,9 +196,9 @@ node tools/tecvol.mjs dir dist/starter.img C
  0 LIVE.SVC          768
  0 LIVEX.COM       12928
  0 MON3.SVC         3200
- 0 SHELL.COM        6272
+ 0 SHELL.COM        6656
  0 STARTUP.CMD       128
- 0 TAS.COM         11904
+ 0 TAS.COM         12032
  0 TED.COM         14464
  0 UNZIP.COM        5120
  0 VDP.SVC           896
@@ -237,7 +241,7 @@ Copying to the read-only volume fails without changing the image:
 node tools/tecvol.mjs put build/my.img ARCHIVE build/hello.txt
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 tecvol: volume is read-only
 ```
@@ -248,7 +252,7 @@ The invalid user value is rejected with status 2 before opening the image:
 node tools/tecvol.mjs put build/my.img A build/hello.txt --user 1.5
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 tecvol: --user "1.5": a user number 0 to 15
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -271,7 +275,7 @@ and block in the error.
 node tools/tecvol.mjs get build/my.img A HELLO.TXT --text
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 hello
 world
@@ -288,7 +292,7 @@ node tools/tecvol.mjs era build/my.img B TAS.COM
 node tools/tecvol.mjs era build/my.img B TAS.COM --user 3
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 tecvol: TAS.COM not found
 usage: tecvol create|info|verify|dir|put|get|era|recipe|install ... (see tools/tecvol.mjs)
@@ -305,7 +309,7 @@ node tools/tecvol.mjs era build/my.img B NOTE.TXT
 node tools/tecvol.mjs era build/my.img B NOTE.TXT --force
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 tecvol: 0/NOTE.TXT is read-only
 tecvol: 0/NOTE.TXT is read-only
@@ -340,10 +344,10 @@ node tools/tecvol.mjs recipe dist/starter.recipe.json build/book-fresh.img
 sha256sum build/book-fresh.img dist/starter.img
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
-f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534  build/book-fresh.img
-f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534  dist/starter.img
+a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e  build/book-fresh.img
+a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e  dist/starter.img
 ```
 
 The same recipe and matching inputs produce the same image bytes.
@@ -380,15 +384,15 @@ After the last `era` command, check that A holds just `HELLO.TXT` and `SHELL.COM
 node tools/tecvol.mjs dir build/my.img A
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
  0 HELLO.TXT         128
- 0 SHELL.COM        6272
+ 0 SHELL.COM        6656
 ```
 
 The same card's Tecos capture reads the text and lists all volumes:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' CD. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/my.img DIR 'TYPE HELLO.TXT' CD. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: SYSTEM
@@ -396,8 +400,8 @@ B: WORK
 
 A:SYSTEM>DIR
 HELLO.TXT        128
-SHELL.COM       6272
-2 files, 6400 bytes
+SHELL.COM       6656
+2 files, 6784 bytes
 2068480 free on A:SYSTEM
 A:SYSTEM>TYPE HELLO.TXT
 hello

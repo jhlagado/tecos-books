@@ -61,7 +61,7 @@ cp dist/starter.img stop.img
 node tools/tecvol.mjs put stop.img C startup.cmd --text --force
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card stop.img. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card stop.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: WORK

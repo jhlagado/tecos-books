@@ -103,7 +103,7 @@ CON sets the request and its reply's output call applies it. In this VDP run
 the banner, startup, first CON reply and typed `CON TTY` went to the display. The
 serial capture begins with the changed console's reply and contains later input:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --serial CON 'CON TTY' CON. Complete serial transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --serial CON 'CON TTY' CON. Complete serial transcript. -->
 ```text
 CON: TTY
 A:WORK>CON
@@ -419,7 +419,7 @@ node tools/tecvol.mjs put con.img B term.com
 The 40-column VDP capture after exit contains the expected cells. Its text
 extraction omits attributes so R appears ordinary:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
 ```text
 AB
 

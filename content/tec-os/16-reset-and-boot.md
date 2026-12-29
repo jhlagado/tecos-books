@@ -181,11 +181,11 @@ empty even if the card assigns it a volume by default.
 Here `CD A:ASM` puts ASM on drive A in place of WORK. After reset the
 descriptors still match, so the greeting returns with ASM on A:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:ASM>
 ```
 
@@ -240,11 +240,11 @@ before cancellation.
 The shell and the ROM's own prompt both read a line with function 10. An
 empty-prompt `^C` therefore takes the same exit:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '^C'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>
 A:WORK>
 ```

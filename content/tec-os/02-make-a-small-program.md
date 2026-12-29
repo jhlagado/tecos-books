@@ -52,11 +52,11 @@ placed on the stack. The ROM then warm boots and the prompt returns.
 Save with `Ctrl+S` and leave with `F10`. At the prompt, build the program
 and run it.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS BANNER
 BANNER.COM written
@@ -81,11 +81,11 @@ builds and runs. Both save the file first.
 
 A mistake stops the build. Here `BROKEN` has been added as line 14.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS BANNER
 BANNER.ASM:14:1: unknown instruction or directive
@@ -107,11 +107,11 @@ Put the source right, change the text to `Hello from Tecos!` and build
 again. The old program stays in use until a build succeeds, so check that
 the new text appears when you run it.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS BANNER !BANNER
 BANNER.COM written

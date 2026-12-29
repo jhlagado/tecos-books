@@ -67,7 +67,7 @@ node tools/tecvol.mjs get card.img B NOTE.TXT back.txt --text
 cmp note.txt back.txt
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
  0 NOTE.TXT          128
 ```
@@ -84,11 +84,11 @@ volume that has no drive. Every command uses user area 0 unless you add
 
 Tecos sees the file after the next cold start.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>TYPE B:NOTE.TXT
 A note from the PC.
 Second line.
@@ -110,21 +110,21 @@ the old image alone.
 node tools/tecvol.mjs info dist/starter.img
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
   A: WORK        id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
   B: STORE       id 2 G2M start 6144 rw 0 file(s), 2080768 bytes free
-  C: SYSTEM      id 3 G8M start 10240 rw 28 file(s), 8101888 bytes free
+  C: SYSTEM      id 3 G8M start 10240 rw 32 file(s), 8081408 bytes free
   -: ASM         id 4 G2M start 26624 rw 19 file(s), 1908736 bytes free
-  -: BASIC       id 5 G2M start 30720 rw 9 file(s), 1994752 bytes free
-  -: CMDR-SRC    id 6 G2M start 34816 rw 39 file(s), 1798144 bytes free
+  -: BASIC       id 5 G2M start 30720 rw 9 file(s), 1990656 bytes free
+  -: CMDR-SRC    id 6 G2M start 34816 rw 46 file(s), 1773568 bytes free
   -: TED-SRC     id 7 G2M start 38912 rw 44 file(s), 1683456 bytes free
   -: TAS-SRC     id 8 G2M start 43008 rw 37 file(s), 1708032 bytes free
   -: BASIC-SRC   id 9 G2M start 47104 rw 217 file(s), 520192 bytes free
-  -: UTIL-SRC    id 10 G2M start 51200 rw 51 file(s), 1691648 bytes free
+  -: UTIL-SRC    id 10 G2M start 51200 rw 52 file(s), 1679360 bytes free
   -: LIVE-SRC    id 11 G2M start 55296 rw 108 file(s), 1163264 bytes free
-  -: TECOS-SRC   id 12 G2M start 59392 rw 52 file(s), 1630208 bytes free
+  -: TECOS-SRC   id 12 G2M start 59392 rw 53 file(s), 1622016 bytes free
 ```
 
 Each row gives a drive or `-`, the label, the id, the geometry, the
@@ -161,7 +161,7 @@ node tools/tecvol.mjs put my.img C startup.cmd --text
 node tools/tecvol.mjs info my.img
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: host-tool output of the command above. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
 ```text
 container: format 1.1, 43008 blocks (22020096 bytes), 4 volume(s), 3 drive(s) wanted
   A: WORK        id 1 G8M start 2048 rw 0 file(s), 8372224 bytes free
@@ -174,11 +174,11 @@ container: format 1.1, 43008 blocks (22020096 bytes), 4 volume(s), 3 drive(s) wa
 you. Add `:ro` after the drive to protect a whole volume. An 8 MiB work
 volume costs 384 bytes of program space, even while it has no drive.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46678 bytes free  CD
+46678 bytes free
 A:WORK>CD
 
 WORK        A: 8 MiB
@@ -186,10 +186,10 @@ STORE       B: 2 MiB
 SYSTEM      C: 8 MiB
 SPARE       2 MiB
 A:WORK>DIR C:
-SHELL.COM       6272
-TAS.COM        11904
+SHELL.COM       6656
+TAS.COM        12032
 STARTUP.CMD      128
-3 files, 18304 bytes
+3 files, 18816 bytes
 8347648 free on C:SYSTEM
 A:WORK>
 ```

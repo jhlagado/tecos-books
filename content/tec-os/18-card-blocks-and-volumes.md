@@ -145,18 +145,18 @@ STORE starts at block 22,528 and the image holds 22,544, so only sixteen of B's
 thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
 block and reports an error. SYSTEM's directory is still accessible afterwards:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>DIR B:
 
 Bdos Err On B: Bad Sector
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 A:WORK>
 ```
 
@@ -172,7 +172,7 @@ printf X | dd of=build/bad.img bs=1 seek=0 conv=notrunc
 
 The `H` key produced another diagnostic prompt:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 No volume mounted, error 21
@@ -491,11 +491,11 @@ the card, and C receives 256 for the 8 MiB SYSTEM. In this capture, service 11
 supplies the descriptor list for `CD ?`. Service 9 mounts ASM on A for
 `CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>CD ?
 CD [d:][volume]
 

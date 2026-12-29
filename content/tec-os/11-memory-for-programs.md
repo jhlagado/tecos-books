@@ -125,11 +125,11 @@ node tools/tecvol.mjs put mem.img B area.asm --text
 On the serial-only host model no driver loads and TOP prints the starter
 card's bare limit:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS TOP
 TOP.COM written
@@ -145,11 +145,11 @@ runs, so it takes nothing. A board with both displays starts with `VDP.SVC`
 loaded. Adding `GLCD.SVC` lowers the limit again. This listing follows the
 output from one display to the other:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46080 bytes free  CD
+46080 bytes free
 A:WORK>B:
 B:STORE>TAS TOP
 TOP.COM written
@@ -260,11 +260,11 @@ ten to HL until carry stops. It then uses SBC to reverse the last subtraction
 and leave the remainder. Saving HL across function 2 preserves that remainder
 for the next digit.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS AREA
 AREA.COM written
@@ -500,11 +500,11 @@ node tools/tecvol.mjs put con.img B key.asm --text
 
 The serial capture builds KEY, then supplies `a`, `Z`, `^C`, Esc and Return:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS KEY
 KEY.COM written

@@ -138,11 +138,11 @@ return word.
 Type `B:` and `TAS LINE` to build LINE.COM. Then run `LINE` and enter `HELLO`
 followed by Return:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS LINE
 LINE.COM written

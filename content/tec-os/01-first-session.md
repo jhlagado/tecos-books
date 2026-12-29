@@ -22,11 +22,11 @@ The ROM starts its own console, mounts the card's volumes and loads
 and waits for a command. On a board with a VDP and the Matrix switch on,
 the screen looks like this.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46080 bytes free  CD
+46080 bytes free
 A:WORK>
 ```
 
@@ -51,11 +51,11 @@ any volume.
 This run assembles the supplied SAMPLE program and starts it. It uses the
 serial terminal so that the whole exchange stays visible.
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>CD ASM
 A:ASM>TAS SAMPLE
 SAMPLE.COM written

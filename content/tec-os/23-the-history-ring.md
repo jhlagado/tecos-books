@@ -43,11 +43,11 @@ The typed case is kept. The line is stored before function 10 returns and the sh
 folds it afterwards. Recalling `con` with the Up key in this VDP capture therefore
 gives lower-case text:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46080 bytes free  CD
+46080 bytes free
 A:WORK>con
 CON: VDP
 A:WORK>con
@@ -85,11 +85,11 @@ Return. The stored copy does not change.
 
 After two typed commands, two presses of Up and Return select CON in this capture:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46080 bytes free  CD
+46080 bytes free
 A:WORK>CON
 CON: VDP
 A:WORK>TYPE C:STARTUP.CMD
@@ -110,11 +110,11 @@ the bytes of the Up key.
 Warm boot keeps the history. A normal exit, function 0 and `^C` at an empty prompt all
 use it. Here Up after `^C` still recalls CON:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>CON
 CON: TTY
 A:WORK>
@@ -126,11 +126,11 @@ A:WORK>
 Reset clears the workspace, history included. A recognised reset keeps only the drive
 assignments. In this capture Up and Return after reset give an empty line:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>
 A:WORK>
 ```

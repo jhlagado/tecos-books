@@ -35,7 +35,7 @@ other display is fitted. With it off, the prompt uses the serial port.
 The following empty-socket model capture uses the matrix keyboard and the LCD.
 H repeats the prompt. The banner has scrolled off the four rows:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card none --board lcd --screen H. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card none --board lcd --screen H. Full screen; trailing empty rows omitted. -->
 ```text
 No volume mounted, e
 rror 01

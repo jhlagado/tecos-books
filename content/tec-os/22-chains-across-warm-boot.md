@@ -94,7 +94,7 @@ cp dist/starter.img start.img
 node tools/tecvol.mjs put start.img C startup.cmd --text --force
 ```
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: WORK
@@ -104,7 +104,7 @@ C: SYSTEM
 
 STARTUP.CMD      128
 1 file, 128 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 
 DIR C:*.CMD &TYPE C:STARTUP.CMD
 GLCD.SVC &CD

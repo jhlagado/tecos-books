@@ -102,11 +102,11 @@ file then moves the console to the graphics display. Console bytes include
 output for both. The greeting clears the screen, so this transcript starts
 there:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-45824 bytes free  CD
+45824 bytes free
 A:WORK>CON
 CON: GLCD
 A:WORK>
@@ -115,17 +115,17 @@ A:WORK>
 The serial port receives none of it, because neither display is the serial
 console:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
 ```text
 ```
 
 The decoded GLCD screen shows what the reader of the display sees:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-45824 bytes free  CD
+45824 bytes free
 A:WORK>CON
 CON: GLCD
 A:WORK>
@@ -228,7 +228,7 @@ node tools/tecvol.mjs put long.img A lines.txt --text
 GLCD has eight rows of 21 characters. A listing uses all eight and then
 waits with a block in the last cell:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
 ```text
 The graphics LCD has
 8 rows of 21 characte
@@ -244,7 +244,7 @@ Each of the first two file lines wraps across three rows. Counting starts at
 the listing's first row, so the command has scrolled away before the pause.
 The next capture sends x to continue:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
 ```text
 Five
 Six
@@ -261,7 +261,7 @@ also cancels later command pieces. Esc and Q preserve them, following
 Chapter 13. Here q stops at the first pause, leaving the remaining file text
 unprinted:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
 ```text
 8 rows of 21 characte
 rs.

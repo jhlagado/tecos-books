@@ -22,15 +22,15 @@ prompt and echoes each later command before running it. This is CP/M 3's
 command-chain form. The first captured line runs two commands and the second
 includes empty pieces:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>DIR C:*.CMD!TYPE C:STARTUP.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 A:WORK>TYPE C:STARTUP.CMD
 VDP.SVC
 GLCD.SVC
@@ -55,11 +55,11 @@ before capitalising them. The displayed `dir b:` therefore executes as
 Each piece executes as a complete command. A drive change carries
 into later pieces. Here `B:` makes B current before COPY creates `NOTES.TXT`:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:!COPY C:STARTUP.CMD NOTES.TXT!DIR
 B:STORE>COPY C:STARTUP.CMD NOTES.TXT
 B:NOTES.TXT
@@ -87,26 +87,26 @@ An ampersand after a space, `&`, makes the next piece conditional on success.
 Failure skips that piece without echoing it. Skipping preserves the failure
 result so another `&` also skips. A following `!` executes regardless:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>NOSUCH &DIR C:*.CMD !DIR C:*.RTL
 NOSUCH not found
 
 A:WORK>DIR C:*.RTL
 BASC.RTL       15744
 1 file, 15744 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 A:WORK>DIR C:*.RTL &DIR C:*.CMD
 BASC.RTL       15744
 1 file, 15744 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8101888 free on C:SYSTEM
+8081408 free on C:SYSTEM
 A:WORK>NOSUCH &DIR C:*.CMD &DIR C:*.RTL
 NOSUCH not found
 
@@ -129,11 +129,11 @@ A new line starts independently of the preceding result. It cannot begin with
 line in full and prints the form it expects. Tecos also omits CP/M 3's `:` conditional prefix and rejects a first
 piece beginning with `:`:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>&DIR *.CMD
 command &command
 
@@ -209,11 +209,11 @@ At `B:STORE>`, `TAS EXISTS` and `TAS RUN` create `EXISTS.COM` and
 and lists only when the file exists. The capture repeats it before and after
 COPY creates the file:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS EXISTS
 EXISTS.COM written
@@ -290,11 +290,11 @@ success. Otherwise the script stops, and the shell waits for typed input.
 Tecos has no drive D. TAS cannot open a file there. The key `x` ends the default
 BDOS error and the following CD is cancelled:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>TAS D:X !CD
 
 Bdos Err On D: Select
@@ -350,11 +350,11 @@ zero. Its leading space is permitted and skipped, so `RUN DIR` supplies
 Later pieces were never part of that tail. In `RUN CD B:!DIR *.COM`, RUN
 supplies ` CD B:` only. Replacing the original line removes its later DIR:
 
-<!-- Tecos 414d3e41, ROM abf6d656, starter 135: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP CMDR
+Tecos 0.1 HELP
 B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK>B:
 B:STORE>TAS RUN
 RUN.COM written
