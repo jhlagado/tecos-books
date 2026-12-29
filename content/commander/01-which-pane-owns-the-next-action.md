@@ -28,7 +28,7 @@ The volume row gives way to a file as soon as you press another key. To show the
 ## Drive letters and panels
 
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
-Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive: if you open `B:STORE` on both sides, pressing `F5` asks for a new filename so you can duplicate a file on `STORE` beside the original.
+Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive, as in the first row of the table below: if you choose `STORE` on the left, both panels view the same `B:STORE` volume.
 
 Starting from `A:WORK>` on a fresh card, here’s what happens if you
 open `F7` on the left, choose one volume and press `Enter` once.
