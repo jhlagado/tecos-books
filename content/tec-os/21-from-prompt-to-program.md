@@ -149,7 +149,8 @@ loop. That byte is the high byte of the entry word at `0006h`.
 
 An exact fit must be distinguished from an oversized file without writing into
 resident memory. At the ceiling, `LOADLIM` reads a further record into workspace
-`LOADBUF`. EOF confirms a fit. Another record or an error refuses the file.
+`LOADBUF`. If the read reaches EOF, the file fits. If it returns another record
+or an error, the loader rejects the file.
 `LOADOK` stores the rounded end in `LOADTOP` then closes.
 
 In default BDOS error mode, a failed card read instead prints `Bad Sector` and

@@ -18,7 +18,7 @@ use the prompt to find and run a program already on the card.
 Power on with the Tecos ROM fitted and a starter card in the socket.
 The ROM starts its own console, mounts the card's volumes and loads
 `C:SHELL.COM`. The shell runs the card's startup file, prints a greeting
-and waits for a command. On a board with a VDP and the Matrix switch on,
+and waits for a command. With a video display processor (VDP) and the Matrix switch on,
 the screen looks like this.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
@@ -32,7 +32,7 @@ A:WORK>
 A *volume* is a part of the card you can use as a separate disk. A: holds WORK and B: holds STORE.
 Both are empty on a new card. C: always holds SYSTEM, with the shell and
 the programs. The prompt `A:WORK>` names the *current drive* and its
-volume. A file name without a drive letter means the current drive.
+volume. Omit the drive letter to use a file on the current drive.
 
 Nine more volumes hold the examples and the source of the programs.
 Type `cd` to list them all. `cd asm` puts the assembly examples on the current

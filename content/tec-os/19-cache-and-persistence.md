@@ -315,8 +315,8 @@ separately:
 - `Write error` reports a failure that left nothing to retry, such as a
   directory block that was dropped.
 
-In function 45's silent `FFh` mode the notice waits until a later mode allows
-it.
+In function 45’s silent `FFh` mode, Tecos defers the notice until
+messages are enabled again.
 
 `Cache clear` covers cached records. It does not close a file or rewrite a
 dropped directory entry. After `Write pending` a prompt alone does not mean the

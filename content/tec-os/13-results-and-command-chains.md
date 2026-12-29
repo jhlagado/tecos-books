@@ -9,9 +9,9 @@ nav_group: "Writing programs"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-After `tas banner` you may want to run BANNER only if the build
-succeeded. To edit the source again, you’ll want TED to open even if
-the build failed. You can make either choice on the command line. `SHELL.COM` interprets the line. The
+Use `tas banner &banner` to run BANNER only after a successful build.
+Use `tas banner !ted banner.asm` to reopen the source even if the
+build fails. `SHELL.COM` interprets both separators. The
 ROM prompt that remains without it accepts `!` between programs but has no
 conditional form.
 
@@ -84,7 +84,8 @@ line begins.
 
 An ampersand after a space, `&`, makes the next piece conditional on success.
 Failure skips that piece without echoing it. Skipping preserves the failure
-result so another `&` also skips. A following `!` executes regardless:
+result so another `&` also skips. On a typed line a following `!` runs the next command even after
+failure. In a script, failure stops the script before the next piece.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text

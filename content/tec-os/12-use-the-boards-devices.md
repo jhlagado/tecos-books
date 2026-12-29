@@ -68,8 +68,8 @@ addition must check the minor version too.
 dispatcher, which selects by service number. It is not a table of fixed
 addresses for individual routines. Those routines may move between builds
 while the entry, numbers and argument contracts remain stable. A resident
-service may replace the jump's destination word to see calls first and pass
-the rest on. Boot and the release of a service's pages restore it. Only
+service can replace the jump’s destination word to intercept calls
+and pass on those it doesn’t handle. Boot and the release of a service's pages restore it. Only
 `C003h` is a fixed address in the ROM, beside the reset jump at `C000h`.
 
 The ROM and applications use constants from `src/abi.inc`, published as

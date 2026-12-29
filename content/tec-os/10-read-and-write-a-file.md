@@ -9,8 +9,8 @@ nav_group: "Writing programs"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Type `show hello.txt` once you’ve built SHOW and it prints `HELLO.TXT`. To read it the
-program needs a file name, a position within the file and memory for the
+The command `show hello.txt` prints the contents of `HELLO.TXT`.
+To read the file, SHOW needs a file name, a position within the file and memory for the
 incoming bytes. The BDOS keeps the name and position in a file control block.
 It transfers the data separately in fixed-size records. Writing uses the same
 two pieces of storage.
@@ -204,8 +204,8 @@ node tools/tecvol.mjs put show.img B show.asm --text
 node tools/tecvol.mjs put show.img B hello.txt --text
 ```
 
-TAS on the card produces a 72-byte program. The run builds SHOW, prints the
-text file and then asks for a missing name:
+TAS on the card produces a 72-byte program. Build SHOW with `tas show`, then try `show hello.txt` and
+`show nosuch.txt` to compare a successful read with a missing file.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
 ```text

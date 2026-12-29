@@ -37,10 +37,14 @@ MSG: db "Hello from Tecos",13,10,"$"
 ```
 
 Tecos loads the program at `0100h`. With `org $0100`, TAS calculates
-addresses from that starting point. `call 5` enters the BDOS, the part of Tecos that handles files and
-the console. The two `ld` instructions put the address of the text labelled
-`MSG` in register pair DE and the function number in register C. BDOS
-function 9 prints text up to a dollar sign. Bytes 13 and 10 end the line.
+addresses from that starting point. `START` marks the first instruction.
+The two `ld` instructions put the address of `MSG` in the register pair
+DE and the number 9 in register C.
+
+`call 5` enters the BDOS, the part of Tecos that handles files and the
+console. Function 9 prints the text at `MSG` up to the dollar sign.
+`db` defines the bytes of that message. The 13 and 10 after the greeting
+move the cursor to the start of the next line.
 The final `ret` goes back to Tecos through the return address the ROM
 placed on the stack. The ROM then warm boots and the prompt returns.
 

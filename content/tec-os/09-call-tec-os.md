@@ -178,7 +178,7 @@ during output. Tecos leaves them for the program to read. There is room for
 one key only, so a stream typed while the program is busy is lost after the
 first character.
 
-A program with long output should offer its own pause. The ROM's pager,
+If your program prints more than a screenful, pause between pages. The ROM's pager,
 services 19 and 20 in [Appendix B](appendix-b-rom-services.md), stops at each
 screenful and works on every display.
 

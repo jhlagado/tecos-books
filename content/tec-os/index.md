@@ -37,16 +37,18 @@ and [Commands at startup](08-commands-at-startup.md) for exercises
 on this card. [Appendix J](appendix-j-command-reference.md) lists
 the current commands.
 
-The captures come from starter 135 in the emulator unless a chapter says
-otherwise. The ROM's sources are on the card in TECOS-SRC and
+The examples use the emulator. The book describes starter 135 and
+also includes captures from starter 163. File sizes and directory
+listings can differ between the two cards. The ROM's sources are on the card in TECOS-SRC and
 [Chapter 27](27-build-the-rom-and-media.md) shows how to change and build them
 there.
 
 ## Starting with a prepared machine
 
-You need the matrix keyboard with the Matrix switch on. Tecos uses the board's
-20 × 4 character LCD as its screen and switches to a VDP or graphics LCD when
-one is fitted. The board needs a 32,768-byte RAM chip in U9,
+For the board’s own displays, use the matrix keyboard with the
+Matrix switch on. For a serial terminal, switch Matrix off. Tecos uses the board’s 20 × 4 character LCD first with Matrix on.
+The starter card then selects the video display processor (VDP) or
+graphics LCD if fitted. The board needs a 32,768-byte RAM chip in U9,
 the 4 MHz FAST setting, the Tecos ROM and a prepared starter card. The keypad
 non-maskable interrupt (NMI) jumper is off. [Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
 

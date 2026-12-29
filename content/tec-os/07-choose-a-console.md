@@ -26,10 +26,11 @@ in the browser.
 | GLCD | Matrix keyboard | 21 × 8 | `C:GLCD.SVC` |
 | Serial | Serial terminal | Counted as 80 × 24 | In the ROM |
 
-With the Matrix switch on, the ROM starts on the character LCD. The
-stock startup file then tries `VDP.SVC` and `GLCD.SVC`. A VDP takes the
-console at 40 columns when one answers. Otherwise a graphics LCD takes it.
-With neither, the LCD stays in use. With the Matrix switch off, Tecos
+With the Matrix switch on, the ROM starts on the character LCD. The shell
+runs `VDP.SVC` and then `GLCD.SVC` during startup. If a VDP answers,
+it takes the console at 40 columns, even with a graphics LCD fitted. With only a
+graphics LCD, the console moves there. With neither, the character
+LCD stays in use. With the Matrix switch off, Tecos
 uses the serial terminal.
 
 The VDP here is a TMS9918A-compatible card such as the PICO9918. Both
@@ -138,9 +139,9 @@ sequences.
 
 The board has no receive buffer. The ROM catches a character only while
 it is polling the line, which it does while waiting for a key and briefly
-during output. Pasted text can lose characters. Deleting or replacing a
-file asks for Y and then Enter on a serial terminal, so a late repeat of
-one key can't confirm it.
+during output. Pasted text can lose characters. To delete or replace a file on a
+serial terminal, press Y and then Enter at the two prompts. A late
+repeat of one key can’t confirm the operation.
 
 ## The matrix keyboard
 

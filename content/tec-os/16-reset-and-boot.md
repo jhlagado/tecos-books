@@ -258,8 +258,8 @@ Warm boot reconstructs the environment in this sequence:
    With `VDP.SVC` loaded it asks the driver to rewrite register 1 with the
    interrupt off. On a detected chip with no driver it writes `80h`, which
    also blanks the display. `HWVREL` then releases any program claim and
-   restores the driver state. With `VIDICLR`'s write first, the chip's interrupt is off before page zero is rebuilt. The source makes no promise about the
-   board's NMI wiring.
+   restores the driver state. This order disables the chip’s interrupt before
+   rebuilding page zero. It doesn’t establish how NMI is wired on the board.
 3. `PZINIT` rebuilds the entry jumps, stub and restart vectors.
 4. Bit 7 of `SVCBSY` is cleared. An interrupted service `INIT` or `REMOVE`
    does not leave the loader busy.

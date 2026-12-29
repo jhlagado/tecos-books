@@ -402,8 +402,8 @@ UNLOAD attempts only this owner, even when it is nonremovable. A refusal prints
 A program can do both jobs through `RES`, numbered service 29. `B` selects a
 load, a removal or a query of the current top. A load takes a file control
 block and the end of the program’s protected memory. A removal
-takes the top that the program expects and is refused if another service has
-been installed since. RES requires interrupts to be disabled and refuses calls
+takes the top address from the earlier query. If another service has
+been installed since then, the addresses differ and removal fails. RES requires interrupts to be disabled and refuses calls
 from INIT, REMOVE and the background worker.
 
 Record addresses remain valid only while the provider's pages remain
