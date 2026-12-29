@@ -129,7 +129,7 @@ Now copy `LOOP1.ASM` to `LOOP0.ASM`, change `MODE EQU 1` to `MODE EQU 0`, predic
 tas loop0 &loop0
 ```
 
-The screen prints `aaa!!`, showing that the `%ELSE` branch assembled in place of the `%IF` branch.
+The program prints `aaa!!`, because the `%ELSE` branch assembled in place of the `%IF` branch.
 
 ## Breaking a reference and guarding against stale binaries
 

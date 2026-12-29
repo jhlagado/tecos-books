@@ -37,7 +37,7 @@ Press `F5` (`Fn+5` on the matrix keyboard). The screen clears to `SIDE?`. Type `
 
 ## An experiment in memory
 
-Look at the top row now: `*Untitled`. The leading `*` marks unsaved changes in memory, showing that `F5` ran this short listing from memory without writing to the card.
+Look at the top row now: `*Untitled`. The leading `*` marks unsaved changes in memory.
 
 Change one number so you can tell the old and new versions apart. Move to line `10`, press `Ctrl+Right` to reach the end, press `Left` once to step inside the closing bracket, press `Backspace` to remove `9` and type `20`:
 
@@ -53,7 +53,7 @@ For `4`, 16 + 20 is 36, whose square root is `6`. Press `F5`, enter `4` and chec
 
 Whenever you want to check a shortcut on the LCD, press `F1` (`Fn+1`) to open the scrollable key list (`Up` and `Down` scroll, `Esc` returns to the listing).
 
-Press `Ctrl+S` to save. Because the listing has no name yet, the top row asks `File:`. Type `tri.bas` and press `Enter`. Inside BASIC's `File:` and `Open:` prompts you include the `.BAS` extension. BASIC converts the name to upper case, saves the listing as a plain text file on `A:WORK`, reports `Saved` and clears the `*` so the top row reads `TRI.BAS`.
+Press `Ctrl+S` to save. Because the listing has no name yet, the top row asks `File:`. Type `tri.bas` and press `Enter`. Inside BASIC's `File:` and `Open:` prompts you include the `.BAS` extension. BASIC converts the name to upper case, saves the listing as a plain text file on `A:WORK`, reports `Saved TRI.BAS` and clears the `*` so the top row reads `TRI.BAS`.
 
 Press `Ctrl+Q` or `F10` (`Fn+0`) to quit. With no unsaved changes, BASIC returns straight to `A:WORK>`. Check the card with `dir`:
 
@@ -77,4 +77,4 @@ Now test leaving with an unsaved edit: press `F10` (`Fn+0`). BASIC asks `Save? E
 
 Reopen `basic tri` and run it with `4`. You should see `6` again, because the card kept your saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays ready on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
 
-_Checked against Tecos starter 163 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
+_Checked against Tecos starter 164 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

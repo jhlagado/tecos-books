@@ -62,8 +62,9 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | Message | Meaning |
 | --- | --- |
 | `*` before the title | The listing in memory differs from the file on the card |
-| `Saved` | `Ctrl+S` wrote the listing to the card |
-| `Building` | `F9` is invoking `BASC` to compile the saved `.BAS` file |
+| `New NAME.BAS` | A new file was opened and the banner stays on the top row until the next key |
+| `Saved NAME.BAS` | `Ctrl+S` wrote the listing to the card |
+| `Build NAME.BAS` | `F9` is invoking `BASC` to compile the saved `.BAS` file |
 | `[Edit]` | The run has ended. Press a key (other than `Ctrl+C`) to return to the editor |
 | `Break in <line>` | `Ctrl+C` interrupted the run at `<line>`. Returning places the cursor on that line |
 | `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
@@ -71,8 +72,10 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?SYNTAX ERROR IN <line>` | A statement on `<line>` could not be parsed while running |
 | `Unfinished line` | A line could not be tokenised before running, for example when a line number is missing |
 | `No match` | Find or Replace found no occurrence of the search text |
+| `Duplicate line` / `DUPLICATE LINE` | A line number was repeated on the next row (reported on Run and Build respectively) |
+| `Line numbers must ascend` | A line number is lower than the line above it |
 | `Line too long` | A typed, replaced or pasted line exceeded the 255-character limit |
-| `FILE I/O` | A disk open, read or write failed. The listing in memory stays open |
+| `?FILE I/O NAME.BAS` | A disk open, read or write failed (naming the file when it cannot be opened). The listing in memory stays open |
 | `Clipboard error` | The shared clipboard on `SYSTEM` could not be read or written |
 | `Out of memory` | The program, names, variables, arrays or strings exceeded available RAM |
 
