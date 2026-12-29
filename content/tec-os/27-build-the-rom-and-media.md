@@ -84,7 +84,35 @@ chip for everyday use.
 Tecos is free software under the GNU General Public License, version 3 or
 later. You can change it and give it away. Give your sources with it.
 
-On starter 136 and newer, TAS assembles the ROM directly in one pass: `TAS TECOS.ASM TECOS.BIN` (or `TECOS.HEX` for Intel HEX) emits the raw ROM from `C000h` to the last byte of code. `WSBASE.ASM` sets the start of RAM, `RAM.ASM` reserves addresses with `BSS` without emitting bytes, and `ORG $C000` in `RESET.ASM` begins the output image. `BUILD` runs `C:TAS MAKEROM MAKEROM.COM &MAKEROM /D &C:TAS PACK PACK.BIN &MAKEROM /P` to pad the image with `FFh` to 16 KiB as `TECOS.ROM` and compare it with the ROM in use. If you add workspace bytes before `ShBlk`, lower `WSBASE` by the same amount, and TAS reports `BSS overlap` if the layout crosses a fixed address.
+### Assembling the raw ROM directly
+
+On starter 136 and newer, you can assemble the raw ROM on the card in a single
+`TAS` invocation, without the host's two-pass workspace probe:
+
+```text
+TAS TECOS.ASM TECOS.BIN
+```
+
+For Intel HEX output, give `TECOS.HEX` as the second name instead. The output
+runs from `C000h` to the last byte of code, rounded up on disk to whole
+128-byte records.
+
+`WSBASE.ASM` sets the starting address of RAM, `RAM.ASM` reserves workspace
+addresses with `BSS` without emitting bytes and `ORG $C000` in `RESET.ASM`
+starts the ROM image. If you add workspace bytes before `ShBlk`, lower
+`WSBASE` by the same amount first. TAS stops with `BSS overlap` if the layout
+crosses a fixed address.
+
+When you want the full 16 KiB Workbench image padded with `FFh`, run `BUILD`.
+`BUILD.CMD` invokes `MAKEROM` and `PACK` to produce `TECOS.ROM` and compare it
+against the ROM in use:
+
+```text
+C:TAS MAKEROM MAKEROM.COM &MAKEROM /D &C:TAS PACK PACK.BIN &MAKEROM /P
+```
+
+`BUILD` ends with `Same as this ROM` when the sources are unchanged, or
+`Not the ROM in use` when your edit changed the output.
 
 ## Prepared tools and selected assembler
 
