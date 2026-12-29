@@ -9,9 +9,9 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Returning from a program must prepare another command without discarding the
-resident system. Warm boot rebuilds the program environment while retaining
-the drives, services and history. Reset or BIOS entry 0 instead starts
+When a program returns to the prompt, Tecos performs a warm boot.
+It prepares memory for the next command and keeps the drives,
+services and command history. Reset or BIOS entry 0 instead starts
 cold boot. It checks RAM and rebuilds workspace, mounts and cache before
 joining the warm path.
 [Chapter 15](15-state-and-memory.md#the-workspace-across-a-program-exit) maps
@@ -47,9 +47,9 @@ does not execute it. A qualifying resident jump there is preserved instead.
 
 ## Cold-boot order
 
-Cold boot has two early dependencies. It must capture the previous drive
-selection before clearing it and test banked RAM before putting a stack there.
-COLD orders the work accordingly:
+Two steps must come early in cold boot. Tecos must save the drive
+selection before clearing the old workspace. It must also test the RAM
+banks before using either one for a stack.
 
 1. `DI`, the fixed-RAM boot stack at `8000h`, `LATCLAS` and interrupt
    mode 1 establish the initial execution state.
@@ -120,9 +120,9 @@ A second test checks that selecting another bank reaches different storage.
 DETECT receives LATEXP and `8000h`. It saves the byte in each view, writes the
 first byte's complement with the bit set and then rereads with the bit clear.
 
-A changed original byte means both views address the same RAM. An unchanged
-byte means separate regions. DETECT restores both saved bytes for separate
-regions or the original byte for shared storage and returns 2 or 1. It avoids
+If the original byte changed, both views address the same RAM. DETECT
+restores the original byte and returns 1. If it stayed the same, the
+banks are separate. DETECT restores both bytes and returns 2. It avoids
 stack access while the bit is set because that view may hide the stack.
 
 A failed end-byte test or any result other than 2 enters RAMBAD. It sends
@@ -178,7 +178,7 @@ copies saved entries and matched indexes and builds their DPHs. This phase
 completes without card reads or a failure exit. A saved empty drive remains
 empty even if the card assigns it a volume by default.
 
-Here `CD A:ASM` puts ASM on drive A in place of WORK. After reset the
+Here `cd asm` at `A:WORK>` puts ASM on drive A in place of WORK. After reset the
 descriptors still match, so the greeting returns with ASM on A:
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
@@ -237,8 +237,8 @@ include empty-line `^C`, `^C` at a page pause and default-mode BDOS errors. Func
 selection error such as `Bdos Err On B: Select` prints and waits for a key
 before cancellation.
 
-The shell and the ROM's own prompt both read a line with function 10. An
-empty-prompt `^C` therefore takes the same exit:
+The shell and the ROM's own prompt both read a line with function 10. Press `Ctrl+C` before typing anything. The second prompt below
+appears after warm boot. The startup greeting doesn’t run again.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
@@ -279,7 +279,7 @@ BUFOK clearing prevents an old continuation key from skipping a required block
 read. A fresh type-2 allocation may still start by clearing its block instead
 of reading.
 
-Function 47 uses the same boundary. When every write succeeds its replacement
+A replacement command from function 47 also depends on the flush. When every write succeeds its replacement
 command runs. When one fails the command is dropped and the unwritten data stays
 in the cache.
 

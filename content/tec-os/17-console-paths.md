@@ -9,12 +9,11 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A console call crosses several layers before reaching a key or display. The
-BDOS handles editing and output controls while the BIOS routes bytes to
-devices. A key taken during printing can be retained for a later read. An
-output byte may become serial bits or a cell in video memory. Tracing those
-transfers explains the pending-input rule from Chapter 9 and the hook limits
-from Chapter 14.
+Press a key while a program prints through BDOS function 2. The BIOS
+can receive the key and pass it to the BDOS before the program asks
+for input. A later BDOS read will find it there. A direct BIOS read
+can miss it. The same distinction affects which calls a console hook
+can intercept.
 
 ## The BIOS boundary
 
@@ -47,7 +46,7 @@ then runs the handler listed above. CONIN writes every waiting block before it
 waits for a key. Replacing CONIN therefore also replaces that behaviour.
 
 Cold boot copies the table to `BF00h`. Page zero's `0001h` word points to warm
-boot at `BF03h`, identifying the base by subtraction. BDOS names BIOCST,
+boot at `BF03h`. Subtract `03h` to get the table address. BDOS names BIOCST,
 BIOCIN and BIOCOT address the RAM entries. Replacing a jump intercepts
 BDOS calls through it as well as direct BIOS calls. Warm boot preserves the
 table. A transient replacement must therefore be restored before exit,
@@ -84,7 +83,7 @@ request and applied state and enters CONSW when they differ.
 A CP/M `STAT CON:=CRT:` would use this same standard
 request.
 
-Odd modes require a display table. CRT takes its table from VDVEC, which
+Modes 1 and 3 use a table of display routines. CRT takes its table from VDVEC, which
 `VDP.SVC` fills, and falls back to serial without one. UC1 takes GLVEC's table
 from `GLCD.SVC`. With none, or after `CON LCD`, it uses the ROM's own LCD table.
 CONSW copies seven routine vectors and the
@@ -99,7 +98,8 @@ changes a requested video mode to TTY. INFO returns the applied width and
 height in L and H. Serial dimensions are zero because Tecos cannot read the
 PC terminal's size. Programs must reread dimensions after changing consoles.
 
-CON sets the request and its reply's output call applies it. In this VDP run
+`CON` requests a change. The change takes effect as the shell prints
+the reply. In this VDP run
 the banner, startup, first CON reply and typed `CON TTY` went to the display. The
 serial capture begins with the changed console's reply and contains later input:
 
@@ -143,11 +143,10 @@ A warm boot preserves the byte already read into the BDOS reserve, including
 when a service warm boots from `INIT`. The next BDOS input call can read it.
 A cold reset clears the reserve.
 
-Raw CONIN cannot retrieve a byte already transferred to the BDOS reserve. A
-program printing through function 2 and reading through CONIN can therefore
-bypass input taken during output. Using the same interface for both directions
-avoids this split. Each reserve holds a byte already received, not an
-arbitrary queue while the CPU works elsewhere.
+After printing with function 2, use BDOS function 6 for a read
+without echo. It checks the BDOS reserve, which raw CONIN can’t reach.
+Each reserve holds one received byte. Neither can collect a stream
+of characters while the CPU is busy elsewhere.
 
 ## BDOS output and line input
 
@@ -260,7 +259,8 @@ returns directly from BCONOUT and goes to neither LIST nor PUNCH.
 
 Matrix input reads port FEh with a row mask on the high address lines. With
 `C = FEh`, IN A,(C) uses B's single low bit to select a row. Returned low bits
-indicate pressed switches. Key k is at row k / 8, bit k mod 8. Keys 0–2 are
+indicate pressed switches. Divide the key number by eight. The whole part gives the row and
+the remainder gives the bit. Key 59, for example, is in row 7 at bit 3. Keys 0–2 are
 Shift, Ctrl and Fn, 3–6 are arrows and 7 is Caps Lock.
 
 Cold boot records port `03h`'s Matrix-switch bit 0 in CONDEV. Without CDMTX,
@@ -416,8 +416,9 @@ cp dist/starter.img con.img
 node tools/tecvol.mjs put con.img B term.com
 ```
 
-The 40-column VDP capture after exit contains the expected cells. Its text
-extraction omits attributes so R appears ordinary:
+Run `b:term` at `A:WORK>`. Look for `AB` on the first row and `XR`
+on the fifth. The text capture omits the reverse-video attribute,
+so `R` looks ordinary here.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
 ```text

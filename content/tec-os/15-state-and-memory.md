@@ -10,10 +10,10 @@ nav_group: "Inside Tecos"
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 An ordinary program exit preserves services and command history but resets the
-BDOS state for the next program. These different lifetimes follow RAM
-boundaries: boot clears some regions, retains others and reconstructs selected
-values. Following those boundaries explains how a new program starts without
-dismantling its resident environment.
+BDOS state for the next program. For example, press Up at the prompt and you can recall the command
+that ran the program. Run another program and its first file read uses
+the default buffer again. Warm boot keeps the command history but
+resets the address of the file buffer.
 
 ROM holds the CCP's command processing, BDOS file and console operations and
 BIOS device routines. RAM holds their changing state. EXPAND 1 stores cache
@@ -60,8 +60,9 @@ other retained bytes lie above it. ram.asm reserves this storage with DS. Boot
 code supplies initial values rather than copying workspace bytes out of ROM.
 
 Cold boot clears WSBASE through WSEND. Warm boot clears only CCPCLR through
-the BDOS block's end. The CCP FCBs and command buffer lie below CCPCLR while
-parser scratch, CCP stack and all BDOS state lie inside the cleared span. This
+the BDOS block's end. The CCP file control blocks and command history lie below CCPCLR.
+The command line itself lies above the BDOS block. Between them are
+the parser’s temporary storage, the CCP stack and the BDOS state. This
 placement preserves unexecuted command text across exit while resetting the
 next program's BDOS environment.
 
@@ -76,15 +77,15 @@ Warm boot treats the storage regions as follows:
 | State above that table | Outside the sweep, with selected fields updated separately |
 | EXPAND 1 | Outside the sweep, with dirty cache lines flushed |
 
-Being outside the sweep does not make every value immutable. Warm boot
+Warm boot also changes some fields outside the area it clears. Warm boot
 restores EXPAND 0 and LATCHV, releases a VDP claim and clears the loader busy
 flag. It restores display mode and full-screen scrolling. CPMINIT reinstates
 DMA at `0080h`, command maximum 127 and the `A5h` stack guard. It also saves
 and restores the BDOS's one pending key, so a key typed as a program ends
 reaches the prompt.
 
-CPMINIT also clears BUFOK, invalidating the key that permits continued writes
-without a pre-read. Newly allocated blocks may still qualify for a clear
+CPMINIT also clears BUFOK. The next write can no longer rely on a
+previous write to skip reading the block first. Newly allocated blocks may still qualify for a clear
 without reading. Warm boot tries to write every queued block. Blocks that fail
 stay queued, and CWBOOT cancels the rest of the command line through CHPOS.
 
@@ -112,8 +113,8 @@ in L and VHGT in H, instead of reading private variables.
 
 Below the fixed workspace, allocation vectors vary with the card. A vector
 marks each used allocation block with a set bit. Login constructs it from the
-directory and later allocation scans RAM. Its size is `DSM / 8 + 1` bytes
-where DSM is the last block number. G2M's 511 requires 64 bytes and G8M's 2047
+directory and later allocation scans RAM. To find its size in bytes, divide the last block number (`DSM`) by
+eight, discard the remainder and add one. Block numbers start at zero. G2M's 511 requires 64 bytes and G8M's 2047
 requires 256.
 
 A drive's 16-byte disk parameter header, DPH, includes the vector pointer set
@@ -157,8 +158,8 @@ address.
 
 Before launching a program the CCP fills the `005Ch` FCB and `0080h` tail,
 which later doubles as default DMA. The CCP also writes load drive at `0050h`.
-PZINIT does not fill that byte. It copies the command FCB's drive code, 0 for
-current, 1 for A and so on, so a program found on SYSTEM gives 3 on a starter
+The CCP copies the command FCB’s drive code there, 0 for current,
+1 for A and so on, so a program found on SYSTEM gives 3 on a starter
 card. [Appendix
 C](appendix-c-memory-map.md#page-zero) lists the fields.
 
