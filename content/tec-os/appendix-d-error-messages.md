@@ -16,9 +16,9 @@ separate board diagnostics loaded by MON-3.
 
 ## Cold boot
 
-Cold boot checks the RAM once before the banner. This message goes straight to
-the serial port and Tecos then stops in a loop. It doesn't appear on a
-display or on the LCD.
+Cold boot checks RAM before printing the banner. If the check fails,
+Tecos sends the message below only to the serial port and stops in a
+loop. Check the serial terminal even if you normally use the LCD.
 
 | Message | Cause | Remedy | See |
 | --- | --- | --- | --- |
@@ -48,8 +48,9 @@ Codes `05h` to `0Ah` are the SD card driver's codes for a block read or write.
 They do not reach this prompt directly.
 The driver stores them in `SDERR`, with no later reader in the ROM. A failed
 table read during mounting becomes code `20h`. A failed BDOS transfer gives
-a disk error. Failed acknowledged warm-flush data remains queued with separate
-pending/clear/error notices. The
+a disk error. If a data block fails to write at warm boot, Tecos keeps it for
+another attempt. See `Write pending`, `Cache clear` and `Write error`
+below. The
 `CD` command's refusals are in their own table below.
 
 | Code | Meaning |
@@ -96,7 +97,7 @@ check. `create` and `put`, or a starter recipe, can construct a fresh image.
 
 The browser uses a high-capacity card model and rejects truncated images
 before opening them. It therefore does not reproduce the standard-capacity
-limit or Chapter 6's short-image failure through Open image. Other code
+limit or Chapter 18’s short-image failure through Open image. Other code
 27 causes remain ROM checks, including end overflow and the declared
 container bound.
 
@@ -197,12 +198,10 @@ recovery command cannot reach a working copy on B.
 
 ## The BDOS's errors
 
-The BDOS prints these messages when a disk operation can't be done at all.
-Each starts a new line. By default the BDOS then waits for a key and ends the
-program or command by warm boot with the rest of a chained line dropped,
-whatever the key returned by input. An ordinary key retained during
-message output can satisfy that wait. Output-time `^S` and `^P` still have
-their separate console effects.
+By default the BDOS prints the disk error on a new line and waits for
+a key. Any key ends the program through warm boot and cancels the
+remaining commands on that line. A key typed during output can satisfy
+the wait. Tecos saves `^S` and `^P` for input too.
 A program can take the errors itself with BDOS function 45. With `E` = `FFh`
 the error returns with `A` = `FFh`, `H` the code in the table and no message.
 With `FEh` the message is printed first and the error returns the same way.
@@ -249,7 +248,7 @@ command or program starts until the default disk is usable. Pending
 data stays in memory. A startup line awaiting drive selection can run
 once selection succeeds.
 
-Press `Enter` to retry. The ROM waits for a carriage return and ignores
+Make sure the same card is in the socket before pressing `Enter` to retry. The ROM waits for a carriage return and ignores
 a line feed or other keys. This retries the disk reset without initialising
 the card again. Use `R` only at the cold boot diagnostic prompt.
 

@@ -62,13 +62,16 @@ unchanged. The temporary file is neither reread nor explicitly synchronised
 to durable storage. `install` has a different failure boundary because it
 writes directly to the device.
 
-Never change a card on the PC while Tecos is using it. At the board's command
-prompt, close files and await successful writes before removal. A prompt after
-Write pending is insufficient: resolve the original backend refusal and wait
-for Cache clear. Warm boot retains acknowledged data, while cold reset discards
-it. Queue clearance is not FCB closure or browser storage.
-Reset after returning a PC-changed card because
-Tecos's cached blocks and allocation maps otherwise describe its old contents.
+Never change a card on the PC while Tecos is using it. Save and close
+your files before leaving the program. If you see `Write pending`,
+keep the same card in place and wait for `Cache clear` even if the
+prompt returns. Warm boot keeps pending data. Cold reset loses it.
+`Cache clear` confirms only that the queued blocks reached the image
+or card. Check separately that you closed the file and, in a browser,
+that the image was saved.
+
+After changing a card on the PC, put it back and reset Tecos to clear
+cached blocks and allocation maps from the old contents.
 Chapter 6 gives the copy-first procedure.
 
 Use a fresh `build/my.img` for this three-volume example. Keep the
@@ -89,10 +92,9 @@ one descriptor in the given order:
 | `DRIVE` | A–C or empty for an unassigned volume |
 | `:ro` | Read-only volume |
 
-Any other flag, `:wb` among them, is refused. No volume is marked written
-behind: Tecos writes behind the drive you are on, and descriptor byte 15 is
-reserved and written zero
-([Appendix E](appendix-e-container-format.md#the-header))
+`tecvol` rejects other flags, including `:wb`. Tecos delays writes
+according to the drive selected at the prompt. Descriptor byte 15
+is reserved and set to zero ([Appendix E](appendix-e-container-format.md#the-header)).
 
 `--align N` places volumes at multiples of N card blocks. The decimal value must
 be from 1 to 16,777,215 and must also be a multiple of 8. The default is 2,048
@@ -207,8 +209,10 @@ node tools/tecvol.mjs dir dist/starter.img C
  0 ZIP.COM          2176
 ```
 
-SYSTEM holds 28 files. `SHELL.COM` is 6,152 bytes in `dist/files` and
-occupies 49 records (6,272 bytes) on the card. `STARTUP.CMD` contains
+The starter 163 listing above has 32 files. Its `SHELL.COM` occupies
+52 records (6,656 bytes). On starter 135, SYSTEM holds 28 files and
+`SHELL.COM` is 6,152 bytes in `dist/files`, or 49 records (6,272 bytes)
+on the card. `STARTUP.CMD` contains
 `VDP.SVC`, `GLCD.SVC` and `WELCOME`, one per line.
 
 ## put
@@ -352,10 +356,14 @@ a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e  dist/starter.i
 
 The same recipe and matching inputs produce the same image bytes.
 Placement, fill bytes and file contents are fixed, so the PC's clock does
-not affect construction. The printed hashes identify the result for this
-recipe at `414d3e41`.
+not affect construction. The printed hashes are for starter 163 at `ba656075`. Compare the two
+hashes from your own run if you’re using another revision.
 
 ## install
+
+**Check the device name and back up the card before running this command.**
+`/dev/rdiskN` below stands for the removable card. Choosing the PC’s
+own disk would overwrite it.
 
 `install IMAGE DEVICE --yes` validates the image as a container, opens the
 device and writes from offset 0. Without `--yes` it gives a usage error.

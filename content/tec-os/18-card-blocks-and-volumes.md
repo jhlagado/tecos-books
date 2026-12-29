@@ -216,9 +216,9 @@ The two supported geometries have 64 records per track, no reserved tracks
 and four directory allocation blocks. The remaining parameters determine
 their payload sizes and allocation layout:
 
-| Parameter | G2M (`DPB3`) | G8M (`DPB1`) |
+| Parameter | G2M (`DPB`) | G8M (`DPB8M`) |
 | --- | ---: | ---: |
-| Geometry id | 3 | 1 |
+| Geometry id | 3 | 4 |
 | Payload in SD blocks | 4,096 | 16,384 |
 | Allocation-block size | 4 KiB | 4 KiB |
 | Allocation blocks | 512 | 2,048 |
@@ -229,7 +229,8 @@ their payload sizes and allocation layout:
 | `AL0` / `AL1` | `F0h` / 0 | `F0h` / 0 |
 | `CKS` / `OFF` | 0 / 0 | 0 / 0 |
 
-Geometry id 2 named a 1 MiB volume. It is retired and the ROM refuses it.
+The ROM rejects retired geometry ids 1 and 2. Id 2 once identified
+a 1 MiB volume.
 
 Fixed-media handling leaves `CKS` zero. CP/M uses that check vector to
 detect disk changes on removable floppy drives. Tecos uses the DPH scratch

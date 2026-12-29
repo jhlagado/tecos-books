@@ -9,10 +9,10 @@ nav_group: "Reference"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Starter image SHA-256 f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534. -->
 
-The ROM must locate a volume before it can read that volume's CP/M disk.
-A Tecos card starts with a container at block 0. Its header identifies
-each volume's location and geometry. The bytes and validation rules below
-support image decoders and diagnosis of rejected cards.
+Start at block 0 to locate a volume in a card image. Read the volume
+count from the header, then find the volume’s descriptor. It gives
+the starting block, length and geometry. For a rejected card, look up
+the mount error under [The checks and their codes](#the-checks-and-their-codes).
 [Cards on the PC](06-cards-on-the-pc.md) explains image operations and
 [Card blocks and volumes](18-card-blocks-and-volumes.md) follows mounting.
 
@@ -44,7 +44,10 @@ od -A x -t x1 -N 128 dist/starter.img
 000080
 ```
 
-The header's fields (`format/format.json`, `header`):
+The dump shows hexadecimal offsets down the left. The next table uses
+decimal offsets. For example, offset 16 is the start of row `000010`.
+Read `00 f8 00 00` with the low byte first to get `0000F800h`, or
+63,488 blocks. The field names come from `header` in `format/format.json`.
 
 | Offset | Bytes | Field | Starter card |
 | ---: | ---: | --- | --- |
@@ -123,8 +126,8 @@ CP/M directory.
 Block 0 holds the header and descriptors 0 to 14, at offsets 32 to 511. A 1.1
 card with more than 15 volumes goes on in blocks 1 to 7, 16 descriptors to a
 block. With block 0's 15 that gives the limit of 127.
-Descriptor `i`, for
-`i` of 15 or more, is in block `1 + floor((i − 15) / 16)`, at
+Count descriptors from zero. Descriptor 15 starts block 1 and
+descriptor 31 starts block 2. For `i` of 15 or more, descriptor `i` is in block `1 + floor((i − 15) / 16)`, at
 `32 × ((i − 15) mod 16)` within it. No volume can start below block 8 so
 blocks 1 to 7 remain outside every volume, whether or not the table uses
 them.

@@ -83,8 +83,8 @@ first `^Z` and converts the endings back. Leave the option out for
 programs and other binary files.
 
 The volume argument is a drive letter, a label or an id. `ASM` reaches a
-volume that has no drive. Every command uses user area 0 unless you add
-`--user N`.
+volume that has no drive. `put`, `get` and `era` use area 0 unless you add `--user N`.
+`dir` lists all areas unless you select one.
 
 Start Tecos with the edited image and type `type b:note.txt`. Check
 that both lines appear.
