@@ -76,3 +76,5 @@ TED writes the complete draft to `NAME.$$$` and closes it. Once TED can reopen t
 If a save fails, TED keeps your draft in RAM and attempts to restore the original. The status code is hexadecimal. `Save failed 16` means the target is read-only. Use `Ctrl+Shift+S` with a different writable name on the same volume. `Save failed 15` means TED couldn’t restore the original name. Keep your draft open and check `NAME.BAK` before reusing the original name.
 
 For the complete tables of keys, status messages, limits and error codes, see [Chapter 4](04-reference.md).
+
+[Assembling with TAS](../tas/index.md) follows a change in the source through to the bytes in the program file.

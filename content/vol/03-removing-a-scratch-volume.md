@@ -35,6 +35,8 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 ## An interrupted change
 
-VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Check the image on a PC with `tecvol verify` and keep the offline copy available for recovery.
+VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Keep your earlier backup separate.
+
+[Export the suspect image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) and name it `check.img`. The [Tecos source](https://github.com/jhlagado/tecos) includes a card utility called `tecvol`. With Node.js installed, put the image in the top folder of the downloaded source. Open a terminal there and run `node tools/tecvol.mjs verify check.img`. It checks the volume table and file allocation and lists the volumes. If it reports damage, keep the image and recover from your backup. Even a successful check can’t tell you whether the contents of a file are correct.
 
 <!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

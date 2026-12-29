@@ -11,3 +11,5 @@ Workbench runs a TEC-1G in your browser. Each card in the browser’s library is
 1. [Cards, displays and the keyboard](01-which-machine-am-i-using.md)
 2. [Exporting and importing a card image](02-what-travels-in-an-image.md)
 3. [Power cycles and saved cards](03-what-survives-power-on.md)
+
+[Keyboard and display problems](03-what-survives-power-on.md#keyboard-and-display-problems)

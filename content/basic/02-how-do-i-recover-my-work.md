@@ -123,6 +123,8 @@ BASIC should report `?ILLEGAL QUANTITY ERROR IN 30` above `[Edit]`. Press a key 
 
 ## Next steps
 
+In [BASC](../basc/index.md) you’ll build the triangle program as a command and find out why it can still give the old answer after you edit the listing.
+
 To inspect `TRI.BAS` on `A:WORK` and `TEST.BAS` on `B:STORE` side by side without typing commands, continue to [Working in Commander](../commander/index.md). For a quick summary of the keys, prompts and messages from these two chapters, see [Keys, prompts and errors](03-reference.md).
 
 <!-- Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026. -->

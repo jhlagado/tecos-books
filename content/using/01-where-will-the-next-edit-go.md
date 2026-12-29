@@ -97,7 +97,7 @@ Commander opens on `WORK` and reports `No files`. The bottom row shows both work
 ~A:WORK      B:STORE
 ```
 
-Press `Tab` to move the arrow to `B:STORE`, then press `F10` to leave Commander. You return to `A:WORK>`, where you started.
+Press `Tab` to move the arrow to `B:STORE`, then press `F10` to leave Commander. You return to `A:WORK>`, where you started. Switching panels leaves the shell drive alone.
 
 Tecos found `CMDR.COM` on `C:`. You started it on `A:`, so it opened the file list for `WORK`.
 

@@ -52,7 +52,9 @@ SAMPLE.COM       384
 2060288 free
 ```
 
-`SAMPLE.COM` is the executable program starting at `0100h` (384 bytes on disk in 128-byte CP/M records). `SAMPLE.TBG` is the version-4 symbol and statement file read by `LIVE`. During assembly TAS stages output under temporary work files (`SAMPLE.$$O`, `SAMPLE.$$D` and `SAMPLE.$$S`) and renames or removes them automatically when assembly succeeds.
+`SAMPLE.COM` is the executable program starting at `0100h` (384 bytes on disk in 128-byte CP/M records). `SAMPLE.TBG` is the version-4 symbol and statement file read by `LIVE`.
+
+During assembly TAS stages output under temporary work files (`SAMPLE.$$O`, `SAMPLE.$$D` and `SAMPLE.$$S`) and renames or removes them automatically when assembly succeeds.
 
 Run `sample` from `A:WORK>`:
 
@@ -60,7 +62,7 @@ Run `sample` from `A:WORK>`:
 sample
 ```
 
-On a 40-column VDP display the program prints:
+On the LCD, look for `Screen: 20 by 4` between the greeting and the last line. On a 40-column VDP the same program prints:
 
 ```text
 Hello from Tecos.
@@ -144,15 +146,15 @@ TAS refuses the build. On the four-line LCD the start of a long message can scro
 M3DEMO.ASM:18:1: COM output selected. COM must start at 0100H.
 ```
 
-Supply an explicit output filename with a non-`.COM` extension to build a flat binary at `$4000`:
+Give the output file the extension `.MN3` to build a flat binary at `$4000`:
 
 ```text
 tas m3demo m3demo.mn3
 ```
 
-TAS prints `M3DEMO.MN3 written` and creates `M3DEMO.MN3` alongside `M3DEMO.TBG`. Any output extension other than `.COM`, `.SVC` (relocatable Tecos driver) or `.HEX` (Intel HEX) produces a flat image at its first `ORG`. TAS reserves `.TBG` and any extension starting with `$` and refuses them on input or output.
+TAS prints `M3DEMO.MN3 written` and creates `M3DEMO.MN3` alongside `M3DEMO.TBG`. The `.MN3` file contains a flat image starting at the first `ORG`. See [Output types and reserved extensions](04-reference.md#command-line-and-switches).
 
-By default `TAS` records statements and symbols in `.TBG` without comments or blank lines. Add `/C` on the command line when you want `LIVE` or `LIVEX` to preserve comments and blank lines in the `.TBG` file:
+TAS normally leaves comments and blank lines out of the symbol file. To see them in LIVE or LIVEX, rebuild with `/c`:
 
 ```text
 tas sample /c

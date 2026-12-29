@@ -9,7 +9,7 @@ nav_group: Editing
 
 Change the console greeting in memory, then save the result as `SAMP2.ASM`. You can open either file afterwards to compare the greetings.
 
-## Separating RAM edits from disk
+## Changing the greeting before you save
 
 With `SAMPLE.ASM` open on `A:WORK` at `HELLO:`, move the cursor to the `T` of `Tecos` inside:
 
@@ -17,7 +17,7 @@ With `SAMPLE.ASM` open on `A:WORK` at `HELLO:`, move the cursor to the `T` of `T
 HELLO:    DB    "Hello from Tecos."
 ```
 
-Delete the five letters of `Tecos` using `Delete` (or `Right` then `Backspace` five times on the matrix keyboard) and type `WORK` so the line reads:
+On the matrix keyboard, press `Right` once and then `Backspace` once. Repeat that pair four more times. If your keyboard has a `Delete` key, you can press it five times instead. When the full stop follows the space after `from`, type `WORK`. Check the whole line:
 
 ```asm
 HELLO:    DB    "Hello from WORK."

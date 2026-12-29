@@ -62,3 +62,5 @@ greeting. Open `live greet`, press `E` and press Up from the first
 instruction. Look for `COUNT EQU 0001` above `LD A,COUNT`.
 
 <!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->
+
+To build a command from an assembly file at the prompt, try [Assembling with TAS](../tas/index.md).

@@ -117,7 +117,9 @@ When you switch on, the shell runs a script of its own. Read it:
 type c:startup.cmd
 ```
 
-The lines `VDP.SVC` and `GLCD.SVC` load the drivers for the two optional displays. A board without one of those displays passes over its line. The last command, `WELCOME`, displays the startup message. Tecos runs this script at a cold start and after a reset. Returning from a program doesn't run it.
+In Workbench you’ll see `WELCOME` alone after a start on the LCD. After a start on the 40-column VDP you’ll see `CON VDP 40` first. [Workbench sets up the console](../workbench/03-what-survives-power-on.md) and removes the two display driver commands from the starter script.
+
+On a board with the original starter image, `VDP.SVC` and `GLCD.SVC` load the optional display drivers. A board without one of those displays passes over its line. In both versions `WELCOME` prints the startup message. Tecos runs the script at a cold start and after a reset. Returning from a program doesn’t run it.
 
 ## Displays and loaded services
 
@@ -167,7 +169,7 @@ Tecos also starts at the ROM prompt if you hold a key on the hex keypad through 
 
 If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, you’ll see `Repair SYSTEM from B` and a repair command split across two rows. Type the command as one line at the ROM prompt, as shown below.
 
-You can practise the repair. Use a spare copy of the starter card for this section. First type `COPY C:SHELL.COM B:`. Check the copy with `DIR B:SHELL.COM` and compare the size with `DIR C:SHELL.COM`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
+You can practise the repair. Make a [practice copy of the starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) and open the copy. First type `copy c:shell.com b:`. Check the copy with `dir b:shell.com` and compare the size with `dir c:shell.com`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
 
 ```text
 del c:shell.com

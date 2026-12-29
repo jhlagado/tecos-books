@@ -46,7 +46,7 @@ Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing 
 | `F8` | Delete |
 | `F9` | Open the `CMDR.MNU` command menu (`Tab` switches between the volume's menu and `SYSTEM`) |
 | `F9` twice | Show the free space and whether the marked files fit |
-| `F10` | Leave Commander from the panels |
+| `F10` | Return to the shell. Changing panels keeps the current drive. Running a command selects the active panel’s drive. See [Which drive?](#which-drive). |
 
 A `.MN3` program needs `MON3.SVC` loaded first.
 
@@ -57,6 +57,10 @@ When you delete a file, overwrite one, replace text or leave an editor with unsa
 Filename, search and replacement fields show `Enter OK` and `Esc Cancel`. Press `Enter` to accept the text or `Esc` to cancel.
 
 With the same volume in both panels, `F5` asks for a new name and plain `F6` is refused (`Ctrl+F6` and `Shift+F6` rename in place, as `F2` does).
+
+### Which drive?
+
+Start Commander from `A:WORK>`. Press `Tab` to select `B:STORE` and then `F10`. You’re back at `A:WORK>` because selecting a panel leaves the shell drive alone. Start Commander again, press `Tab`, type `dir` and press `Enter`. Press a key at `[key]` and then `F10`. Running the command made B the current drive, so the prompt is `B:STORE>`.
 
 ### Choosing a filename
 

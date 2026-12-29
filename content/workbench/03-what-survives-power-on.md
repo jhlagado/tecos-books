@@ -24,3 +24,12 @@ When Tecos starts, it runs the commands in `C:STARTUP.CMD`. A `con` command move
 3. Enter `con vdp 40` so you can read the file on the wider display. Leave the machine running. The last start was on the LCD, so you should still find `WELCOME` alone. Enter `type c:startup.cmd` to check.
 
 Return to the four-line display with `con lcd`. For [Using Tecos](../using/index.md), start with a fresh card so the note on **Power practice** stays separate from your programs.
+
+## Keyboard and display problems
+
+| What you see | What to do |
+| --- | --- |
+| The page scrolls when you press an arrow key | Click inside the display. On a wide screen, check for **Keys: TEC-1G**. |
+| Only a display name and the **console** badge appear | Click the name to open the display. |
+| The prompt stays on another display | Click inside the console and type `con lcd`, `con glcd` or `con vdp 40`. Press `Enter`. |
+| The phone keyboard is missing | Tap inside the display. Use the touch keypad for function keys and arrows. |

@@ -67,14 +67,14 @@ Every confirmation prompt drains queued input before reading your answer. Releas
 
 | Message | Meaning |
 | --- | --- |
-| `Saved` | File written, verified and renamed cleanly |
-| `Built` | `F9` assembled the root cleanly with `TAS` |
+| `Saved` | File written, verified and renamed |
+| `Built` | `F9` assembled the root with `TAS` |
 | `Full` | No room for more typed text or all 400 pieces are in use. Save with `Ctrl+S` to reclaim space |
 | `Found` | Search located a match |
 | `Wrapped` | Search wrapped past the start or end of the file to locate a match |
 | `Not found` | No match found for Find, or cursor is not on a match for Replace |
 | `No search` | `Ctrl+R` pressed before any search query was set with `Ctrl+F` |
-| `Replaced` | Current match replaced cleanly |
+| `Replaced` | Current match replaced |
 | `No name` | Prompt received an invalid or reserved filename |
 | `No session` | `TED.SES` or `TED.ERR` could not be written |
 | `No source` | Build or Run target does not have an `.ASM` extension |

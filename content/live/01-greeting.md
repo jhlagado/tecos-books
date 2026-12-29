@@ -7,7 +7,9 @@ nav_group: First session
 
 # 1. A greeting for Mark
 
-You’ll print `Hello, Mark!` three times. Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
+You’ll put a name in the greeting and print it three times. The example uses `Mark`. You can substitute another four-letter name inside the quotes and keep the same addresses as the listing.
+
+Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
 
 ## A new project
 
@@ -109,7 +111,7 @@ For a non-zero count the program goes on to print the message. `DE` holds its ad
 
 The program counter holds the address of the next instruction to run. If you select another line, `F5` runs until it reaches that line. Press `P` to select the program counter’s own line. Now `F5` runs until a breakpoint or the end of the program.
 
-Press `F5` once. You should see three lines of `Hello, Mark!` on the video display.
+Press `F5` once. You should see three lines of `Hello, Mark!` on the video display, or the same greeting with the name you chose.
 The LCD shows what you can do next.
 
 <!-- live:ended | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | run-f5 -->

@@ -72,7 +72,13 @@ BASC checks the whole file, including lines beyond `END`. Correct the first erro
 
 | Message | Cause and remedy |
 | --- | --- |
-| `Output is read-only` | The existing `.COM` is protected. Use Save As to give the listing another name, then build that copy. |
+| `Build NAME.BAS` | BASIC has saved the listing and is starting BASC. Wait for the result. |
+| `Save as .BAS` | Use `Ctrl+Shift+S` to save the listing with a `.BAS` extension and try `F9` again. |
+| `No BASC.COM` | BASIC can’t open the compiler. Check for `BASC.COM` on SYSTEM. |
+| `Runtime library BASC.RTL not found` | Put `BASC.RTL` on the same drive as `BASC.COM`. |
+| `Runtime library BASC.RTL does not match` | Restore the compiler and library together from the same starter card. |
+| `Cannot load BASIC.COM` | The program is still in memory. With the card still in place, press a key to retry. If you removed the card, you’ll need to reset. Both `Esc` and a reset lose the program in memory. |
+| `Output is read-only` | BASC reserves `BASIC`, `BASC`, `BASE`, `BASEC`, `BAZC` and `BAZ` as command names. An existing `.COM` can also be write-protected. Use Save As to give the listing another name, then build that copy. |
 | `File I/O failed` | A file operation failed. Check the source drive and name, the runtime library, write access and free space on the destination. Inspect any retained files before retrying. |
 | `Final close failed`, `Source close failed`, `Temporary close failed` | BASC could not close the named kind of file during cleanup. Read the earlier error first. Preserve the card contents and check the files on a copy. |
 | `Temporary retained:` | The name that follows identifies a file left after a failed build. Record every name and back up the files before rebuilding. |

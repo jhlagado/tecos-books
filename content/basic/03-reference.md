@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 3. Keys, prompts and errors
 
-Look up statements and functions in the [BASIC language reference](04-language.md) and build errors in [BASC messages](../basc/03-reference.md).
+Look up statements and functions in the [BASIC language reference](04-language.md) and messages from the compiler and compiled programs in [BASC messages](../basc/03-reference.md).
 
 If a run stops with a line number, press `Space` at `[Edit]` to return to that line. For a message on the editor’s top row, look under **Messages during editing and running**.
 
@@ -72,6 +72,13 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
 | `?ILLEGAL QUANTITY ERROR IN <line>` | A function argument was out of range (such as `SQR` of a negative number) on `<line>` |
 | `?SYNTAX ERROR IN <line>` | A statement on `<line>` could not be parsed while running |
+| `Missing label` | A jump names a line that doesn’t exist. In `10 GOTO 90`, check the destination or add line 90. |
+| `?TYPE MISMATCH` | A number and a string have been mixed. Use `A=7` for a number or `A$="7"` for text. |
+| `?OUT OF DATA` | A `READ` ran past the last item. Add more `DATA` or use `RESTORE` to read it again. |
+| `?NEXT WITHOUT FOR` | Check the loop variable and make sure the program reaches `FOR` before `NEXT`. |
+| `?REDIM'D ARRAY` | The array already exists. Put `DIM` before the first use and outside any loop. |
+| `??` | `INPUT` still needs a value. For `INPUT A,B`, if you entered just `3`, enter the value for `B` now. |
+| `?EXTRA IGNORED` | You gave `INPUT` more values than it asked for. For `INPUT A,B`, enter two values separated by a comma. |
 | `Unfinished line` | BASIC could not convert the line to its internal form. Check for a missing line number |
 | `No match` | Find or Replace found no occurrence of the search text |
 | `Duplicate line` / `DUPLICATE LINE` | A line number was repeated on the next row (reported on Run and Build respectively) |
@@ -80,6 +87,8 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?FILE I/O NAME.BAS` | A disk open, read or write failed (naming the file when it cannot be opened). The listing in memory stays open |
 | `Clipboard error` | The shared clipboard on `SYSTEM` could not be read or written |
 | `Out of memory` | The program, names, variables, arrays or strings exceeded available RAM |
+
+For the numbers returned by `ERR`, see [Run errors](04-language.md#run-errors).
 
 ## Memory and saving on F5
 

@@ -75,7 +75,7 @@ Press `Right` to check that the other volume is `A:WORK`, then press `F6`.
 
 `F6` moves files. Commander copies each one, checks the copy and only then deletes the original. The result is `Moved` with `2/2`.
 
-Press `F10` to leave. The prompt reads `B:STORE>`.
+Press `F10` to leave. The prompt reads `B:STORE>` because you ran a command on B. [Which drive?](04-reference.md#which-drive) shows how to check this with `dir`.
 
 ## A check from the prompt
 
@@ -100,9 +100,9 @@ Leave the card in place while the busy mark is flashing. If the power fails duri
 
 Don't delete it yet. Work through these steps:
 
-1. Leave the card unchanged and make an image of it on a PC.
+1. In Workbench, [export the card image and import a copy](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Work on the copy. Keep the exported image unchanged.
 2. Look at both volumes. An interrupted copy leaves its source whole.
-3. Inspect text files with `F3`. For a program, compare the bytes with a known good copy before running it.
+3. Inspect text files with `F3`. For a program, select the file on its volume in Workbench and choose **Download**. Download a known good copy from your backup too. Save them in a new folder as `trial.com` and `good.com`. In that folder run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. A match gives no output from `cmp` or a report of no differences from `fc.exe`. If the comparison fails or you have no trusted copy, leave the program alone.
 4. Copy the complete one to another volume and check it there.
 5. Remove the leftovers.
 

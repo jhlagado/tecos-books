@@ -11,7 +11,7 @@ The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. Build
 
 <!-- Tecos 42b5396d, starter 134, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
 
-Use a fresh **practice card** for this chapter. The installation exercise changes the assembler on `C:`. Keep your working card separate.
+Use a [practice copy of a fresh starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) for this chapter. The installation exercise changes the assembler on `C:`. Keep your working card separate.
 
 ## Building a second assembler
 
@@ -63,7 +63,7 @@ Type `a:tas` without arguments. Its message should now contain `USAGE`. Type `c:
 1. Type `install`. Check the proposed replacement and press `Esc`. You’ll see `Cancelled` followed by `Line 2 failed`. That line of the script stopped because you declined the installation. Run `c:tas` again. You should still see `usage`.
 2. Type `install` again. Check the filename, release the keys and press `Enter`. The previous assembler stays on `C:` as `TAS.OLD`.
 3. Reset the machine. Type `cd a:tas-src`, then `c:tas`. This time look for `USAGE`.
-4. Type `revert` and press `Enter` to swap the two copies on `C:`. Run `c:tas` again and check for `usage`.
+4. Type `revert` and press `Enter`. Release the key and wait while TAS rebuilds SETUP. At `Swap with .OLD?`, press `Enter` again. Wait for `Swapped`. Run `c:tas` again and check for `usage`.
 
 Keep `SETUP.COM` until you’ve checked the original. If the new assembler can’t build SETUP for `REVERT.CMD`, run `setup /r` on `A:TAS-SRC` to use the existing copy.
 
@@ -74,3 +74,5 @@ After a power cut or `Rename failed`, keep both `.OLD` and `.SWP`. Check the car
 Once the original is running again, type `clean` on `A:TAS-SRC`. `CLEAN.CMD` removes the local TAS and SETUP programs and their symbol files. Use `dir tas.*` and reopen `MSG.ASM` to check that your sources and the edit remain.
 
 [Chapter 4](04-reference.md) lists the directives, operators, limits and error messages.
+
+In [Using LIVE](../live/index.md) you’ll stop a program between instructions and inspect the registers.

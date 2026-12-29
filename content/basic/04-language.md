@@ -7,7 +7,9 @@ nav_group: Reference
 
 # 4. BASIC language reference
 
-Each listing below is a separate program. At the Tecos prompt type `basic`, enter one listing and press `F5`. Press `Space` at `[Edit]` to return to the listing. [Chapter 3](03-reference.md) lists the editor keys. To compile a saved program, use the [BASC command](../basc/03-reference.md).
+Each listing below is a separate program. At the Tecos prompt type `basic`, enter one listing and press `F5`. Press `Space` at `[Edit]` to return to the listing. Before starting the next example, press `F10`, answer `N` at the save prompt to discard the example and type `basic` again. Save first if you want to keep your changes.
+
+[Chapter 3](03-reference.md) lists the editor keys. To compile a saved program, use the [BASC command](../basc/03-reference.md).
 
 - [Lines, names and values](#lines-names-and-values)
 - [PRINT, INPUT and the keyboard](#print-input-and-the-keyboard)
@@ -18,7 +20,7 @@ Each listing below is a separate program. At the Tecos prompt type `basic`, ente
 - [DIM, DATA and READ](#arrays-and-data)
 - [ON CHANGE and YIELD](#changes)
 - [Files and serial input](#files-and-serial-input)
-- [Error handling](#error-handling)
+- [Error handling](#error-handling) and [ERR numbers](#run-errors)
 - [Memory, ports and machine code](#memory-ports-and-machine-code)
 
 ## Lines, names and values
@@ -83,6 +85,8 @@ At `NAME?` enter `PAT` and press `Enter`. The greeting is `HELLO PAT`. The space
 
 ## Arithmetic and functions
 
+BASIC evaluates powers before a minus sign in front of a number. So `-2^2` gives −4 and `(-2)^2` gives 4. From highest to lowest, the order is `^`, unary minus, `*` and `/`, `\`, `MOD`, `+` and subtraction, comparisons, `NOT`, `AND`, `OR`, then `XOR`. Operators of equal priority work from left to right.
+
 Use parentheses to group calculations. `2+3*4` gives 14 and `(2+3)*4` gives 20. Write a hexadecimal word with `&H`, as in `&HFF` for 255 or `&HFFFF` for −1.
 
 | Form | Meaning |
@@ -134,7 +138,7 @@ Enter `2` to get `.5` or `0` to get `ZERO`. A jump with `GOTO 40` would go strai
 
 Compare values with `=`, `<>`, `<`, `>`, `<=` and `>=`. A true comparison gives −1 and a false one gives 0. `NOT`, `AND`, `OR` and `XOR` operate on bits. Both sides of `AND` are evaluated. Test a divisor on its own before dividing.
 
-`ON N GOTO 100,200,300` selects line 100 for 1, 200 for 2 and 300 for 3. Use `ON N GOSUB 100,200,300` to return after the selected routine.
+`ON N GOTO 100,200,300` selects line 100 for 1, 200 for 2 and 300 for 3. If there’s no matching destination, as with `N=0` or `N=4`, execution continues with the next statement. Use `ON N GOSUB 100,200,300` to return after the selected routine.
 
 ## Arrays and data
 
@@ -196,6 +200,28 @@ Use a channel number from 1 to 255. You can open one disk file and one serial co
 Line 40 prints `11` for division by zero and `20` for the line that caused it. `RESUME 30` continues at the numbered line. Always give a line number. Bare `RESUME` and `RESUME NEXT` give a syntax error.
 
 `ON ERROR GOTO line` sets a handler. A trapped error disables it, so set it again to catch another error. `ON ERROR GOTO 0` turns it off. A keyboard break bypasses the handler.
+
+### Run errors
+
+Use `ERR` to choose what to do and `ERL` to find the line. For example, replace line 40 above with `40 IF ERR=52 THEN PRINT "FILE ERROR"`. The division by zero now gives no message. To try the other case, change line 20 to `20 OPEN 1,"B:ABSENT.DAT","R"` after checking that the file is absent.
+
+| `ERR` | Message |
+| --- | --- |
+| 0 | `?NOT IMPLEMENTED` |
+| 1 | `?NEXT WITHOUT FOR` |
+| 2 | `?SYNTAX` |
+| 3 | `?RETURN WITHOUT GOSUB` |
+| 4 | `?OUT OF DATA` |
+| 5 | `?ILLEGAL QUANTITY` |
+| 6 | `?OVERFLOW` |
+| 7 | `?OUT OF MEMORY` |
+| 9 | `?BAD SUBSCRIPT` |
+| 10 | `?REDIM'D ARRAY` |
+| 11 | `?DIVISION BY ZERO` |
+| 13 | `?TYPE MISMATCH` |
+| 15 | `?STRING TOO LONG` |
+| 18 | `?UNDEF'D FUNCTION` |
+| 52 | `?FILE I/O` |
 
 ## Memory, ports and machine code
 
