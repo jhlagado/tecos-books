@@ -15,9 +15,11 @@ You need the six-row `TIMES.BAS` on `WORK`, with the pause at line 205.
 
 Always return to `A:WORK>` before switching off, because an open editor may still hold unsaved changes in memory.
 
-Switch the TEC-1G off and back on with the same card in place. Tecos boots with `WORK` on `A:` and `STORE` on `B:` just as before. Because cutting power cleared RAM, anything you open now comes straight from the card.
+In Workbench, wait for **Saved** and choose **Power cycle** in **Emulator**. This clears the machine’s working memory (RAM) and keeps the same card. **Reset** keeps RAM as well as the card, so it won’t test whether your file survived a loss of power. On a physical TEC-1G, leave the card in place and switch off and on again.
 
-Open the program and run it with `Fn+5`, entering your name and `3`:
+Look for `B:STORE` on the second row and `A:WORK>` on the last. In Workbench, click the LCD to type.
+
+Open the program and run it with `F5`, entering your name and `3`:
 
 ```text
 basic times
@@ -69,11 +71,11 @@ dir b:
 
 Because `times.bas` has no drive prefix, Tecos reads it from the current drive, `A:`. Confirm that `TIMES.BAS` appears in the `B:` listing, pressing `Space` if the pager pauses and waiting for the prompt before continuing.
 
-A copy on `STORE` protects you against a bad edit or an accidental deletion. Because it lives on the same card as `WORK`, it cannot help if the card itself is lost or damaged, so keep a card image on a PC as well.
+A copy on `STORE` protects you against a bad edit or an accidental deletion. Because it lives on the same card as `WORK`, it cannot help if the card itself is lost or damaged, so keep a copy on your computer too. In Workbench, wait for **Saved**, open **Cards**, select your card by name and choose [**Export image**](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Keep the downloaded file. Choose **Go to the emulator** and click the LCD to continue.
 
 ## A deliberate loss
 
-Check the backup before deleting anything. Open `basic b:times`, press `Fn+5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit. Continue only if the figures match and the prompt reads `A:WORK>`.
+Check the backup before deleting anything. Open `basic b:times`, press `F5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit. Continue only if the figures match and the prompt reads `A:WORK>`.
 
 ```text
 del times.bas
@@ -101,7 +103,7 @@ Check that `copy` reports `640 bytes`. Open the restored file with `basic times`
 
 ## Exercise
 
-Spoil the working copy on purpose: open `basic times`, change the loop limit on line 140 from `6` to `9` and save with `Ctrl+S`. Quit, switch the machine off and on, then run `copy b:times.bas a:` to restore the six-row version from `STORE`.
+Spoil the working copy on purpose: open `basic times`, change the loop limit on line 140 from `6` to `9` and save with `Ctrl+S`. Press `Left` to clear the save message and `Ctrl+Q` to quit. Repeat the [cold start](#a-cold-start), then run `copy b:times.bas a:` to restore the six-row version from `STORE`.
 
 Because a file of that name already exists on `WORK`, `copy` pauses to ask before overwriting it:
 
@@ -112,10 +114,8 @@ N skip  A all
 Esc cancel
 ```
 
-Press `Enter` to replace the spoiled file. Type `basic times`, press `Fn+5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit.
+Press `Enter` to replace the spoiled file. Type `basic times`, press `F5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit.
 
 ## Your next book
 
-[At the Tecos prompt](../shell/index.md) covers volumes, copying, moving, deleting, scripts and shell recovery in full. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) follow the same copy, edit, save and run rhythm in Z80 assembly, and [Using LIVE](../live/index.md) lets you stop an assembly program mid-run to inspect registers and memory.
-
-_Checked against Tecos starter 161 (source) and starter 134 (emulated 20 × 4 LCD and matrix keyboard), 29 December 2026._
+[At the Tecos prompt](../shell/index.md) covers volumes, copying, moving, deleting, scripts and shell recovery in full. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) show how to edit and run a Z80 assembly program, and [Using LIVE](../live/index.md) lets you stop an assembly program mid-run to inspect registers and memory.

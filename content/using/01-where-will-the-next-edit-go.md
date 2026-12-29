@@ -7,11 +7,13 @@ nav_group: First session
 
 # 1. Drives, volumes and the prompt
 
-In MON 3 you use an address to find a program in memory. In Tecos you use a file name and a drive letter to find a program on the card. Start by reading the drive letter in the prompt.
+In Tecos you use a file name and a drive letter to find a program on the card. Start by reading the drive letter in the prompt.
 
 ## The prompt
 
-Insert the starter card and switch on. The startup screen names the Tecos version alongside `HELP`, a command you will use shortly. The second row lists the volumes on drives `B:` and `C:`, the third reports the available program memory in bytes and the prompt appears on the bottom row:
+Start with the [starter card and keyboard](index.md#the-machine-for-these-lessons) you set up for this book. In Workbench, check the card name in **Emulator**. Once the prompt is on the four-line LCD, choose **Power cycle** to see the startup screen again. Click the LCD to type.
+
+The startup screen names the Tecos version alongside `HELP`, a command you will use shortly. The second row lists the volumes on drives `B:` and `C:`, the third reports the available program memory in bytes and the prompt appears on the bottom row:
 
 ```text
 A:WORK>
@@ -62,11 +64,19 @@ You can inspect another drive without leaving `A:` by giving its letter after `d
 dir c:
 ```
 
-The first screen lists `STARTUP.CMD`, `SHELL.COM`, `HELP.COM` and `VOL.COM` with their sizes in bytes.
+The first screen shows four files and their sizes in bytes.
 
-A blinking block appears in the bottom-right corner of the LCD. That block is the **pager**, which holds a long listing one screen at a time so you can read it. Press `Space` to see the next screen and `Esc` to stop early. Try pressing `Space` once, then `Esc`, and wait for the prompt to return before typing anything else. While the block blinks, the pager consumes the next key you press.
+<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, dir c: first screen -->
+```text
+BASC.RTL       15744
+CMDR.COM       12544
+CMDR.EXT         128
+CMDR.MNU         256
+```
 
-Every file name has two parts separated by a dot. In `TED.COM`, `TED` is the name and `COM` is the type. A `COM` file is a runnable program, started by typing its name alone.
+A blinking block appears in the bottom-right corner of the LCD. It means the **pager** has paused the listing so you can read one screen at a time. Press `Space` to see the next screen and `Esc` to stop early. Try pressing `Space` once, then `Esc`, and wait for the prompt to return before typing anything else. While the block blinks, the pager consumes the next key you press.
+
+A file name can have a type after a dot. In `TED.COM`, `TED` is the name and `COM` is the type. A `COM` file is a runnable program, started by typing its name alone.
 
 When you type a command, the shell handles built-ins such as `dir`, `cd`, `copy`, `type` and `del` itself. For anything else, Tecos looks for a `.COM` program of that name on the current drive first and then on `C:`. Keeping `SYSTEM` on `C:` means both the shell and every tool stay within reach whether you are working on `WORK`, `STORE` or any other volume.
 
@@ -78,7 +88,7 @@ Commander lets you work with files using function keys. The LCD shows one file l
 cmdr
 ```
 
-Commander opens on `WORK` and reports `No files`. The bottom row shows both work areas with a marker beside the active one:
+Commander opens on `WORK` and reports `No files`. The bottom row shows both work areas with a right arrow beside the active one. The `~` in this transcript represents that arrow.
 
 ```text
  No files
@@ -87,7 +97,7 @@ Commander opens on `WORK` and reports `No files`. The bottom row shows both work
 ~A:WORK      B:STORE
 ```
 
-Press `Tab` to move the marker to `B:STORE`, then hold `Fn` and press `0` (`F10`) to leave Commander. You return to `A:WORK>`, where you started.
+Press `Tab` to move the arrow to `B:STORE`, then press `F10` to leave Commander. You return to `A:WORK>`, where you started.
 
 Tecos found `CMDR.COM` on `C:`. You started it on `A:`, so it opened the file list for `WORK`.
 
@@ -99,12 +109,10 @@ Typing `help` opens a scrollable list of topics:
 help
 ```
 
-Press `Down` twice to highlight `CD Volumes`, then `Enter` to open it. Use `Down` and `Up` to read through the topic, press `Esc` to return to the topic list and press `Esc` or `Fn+0` (`F10`) to return to the prompt. You can also jump straight to a topic by naming it: `help cd` opens `CD Volumes` directly, and `Esc` or `Fn+0` returns you to the prompt.
+Press `Down` twice to highlight `CD Volumes`, then `Enter` to open it. Use `Down` and `Up` to read through the topic, press `Esc` to return to the topic list and press `Esc` or `F10` to return to the prompt. You can also jump straight to a topic by naming it: `help cd` opens `CD Volumes` directly, and `Esc` or `F10` returns you to the prompt.
 
 ## Exercise
 
-Switch to `B:` and start Commander from there, then leave it with `Fn+0`. Before typing anything else, predict which volume a plain `dir` will list. Run `dir` and check the prompt when the listing finishes.
+Switch to `B:` and start Commander from there, then leave it with `F10`. Before typing anything else, predict which volume a plain `dir` will list. Run `dir` and check the prompt when the listing finishes.
 
 You should see `B:STORE>`, because leaving a program returns you to the drive you launched it from. Type `a:` to return to `A:WORK>` for the next chapter.
-
-_Checked against Tecos starter 161 (source) and starter 134 (emulated 20 × 4 LCD and matrix keyboard), 29 December 2026._

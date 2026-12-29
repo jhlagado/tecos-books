@@ -35,20 +35,24 @@ cd b:basic
 
 Tecos replies `B:BASIC`. The first visit to a volume can take a few seconds. `STORE` is unmounted from `B:`, while its files stay untouched on the card.
 
-List the newly mounted volume, pressing `Space` at each pause until all three pages finish:
+List the newly mounted volume.
 
 ```text
 dir b:
 ```
 
-The first screen shows `TIMES.BAS` at the top:
+The first screen starts with `BOUNCE.BAS`.
+
+<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, dir b: page 1 -->
 
 ```text
-TIMES.BAS        640
-LIFE.BAS        3584
-BOUNCE.BAS      5376
-CAVERNS.TXT     4864
+BOUNCE.BAS      4992
+CAVERND1.TXT    2816
+CAVERND2.TXT    3200
+CAVERND3.TXT    3072
 ```
+
+Press `Space`. Look for `TIMES.BAS` on the third row of the second screen. Press `Space` again to reach the prompt.
 
 Copy `TIMES.BAS` to `A:`, naming the source file first and the destination drive second:
 
@@ -61,7 +65,7 @@ A:TIMES.BAS
 640 bytes
 ```
 
-Tecos confirms the destination and byte count. File sizes at the prompt are rounded up to multiples of 128 bytes, so a small edit can leave the reported figure unchanged.
+Tecos confirms the destination and byte count. Tecos counts the file in units of 128 bytes called *records*. Even a partly filled record counts in full. Five records give the 640 bytes shown here.
 
 Return `STORE` to `B:` and check `WORK`:
 
@@ -86,16 +90,17 @@ The prompt returns on the fourth row. You now have your own copy of `TIMES.BAS` 
 basic times
 ```
 
+<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, basic times -->
 ```text
- TIMES.BAS
+ TIMES.BAS F1 Help
 10 REM TIMES.BAS, a
 20 REM Build it wit
 30 REM then type TI
 ```
 
-The top row names the open file, and the three rows beneath it show a window onto the listing. Each line starts with a number, and BASIC executes lines in numerical order. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
+The top row names the open file and shows the help key, and the three rows beneath it show a window onto the listing. Each line starts with a number, and BASIC executes lines in numerical order. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
 
-Hold `Fn` and press `5` (`F5`) to run the program. Type `SAM` at the first prompt to match the screen below and press `Enter`, then type `3` and press `Enter`.
+Press `F5` to run the program. Type `SAM` at the first prompt to match the screen below and press `Enter`, then type `3` and press `Enter`.
 
 The table scrolls past quickly, leaving only the closing lines on screen:
 
@@ -119,9 +124,9 @@ Stopping the output while the total and average are still on screen is a useful 
 
 `INPUT` prints a prompt and waits for you to press `Enter`, storing whatever you type in `a$`. The program never reads `a$`, because the statement is there purely to hold the screen.
 
-The top row now reads `*TIMES.BAS`. The star means you’ve changed the program in memory and haven’t saved it yet.
+The top row now begins with `*TIMES.BAS`. The star means you’ve changed the program in memory and haven’t saved it yet.
 
-Before running the program, work out what it should print for `3`. Multiplying 3 by 1 through 12 gives results up to 36, with a total of 234 and an average of 19.5. Press `Fn+5`, enter your name and `3`, and verify both figures when the run pauses at `MORE?`. Press `Enter` to finish, then press any key at `[Edit]`.
+Before running the program, work out what it should print for `3`. Multiplying 3 by 1 through 12 gives results up to 36, with a total of 234 and an average of 19.5. Press `F5`, enter your name and `3`, and verify both figures when the run pauses at `MORE?`. Press `Enter` to finish, then press any key at `[Edit]`.
 
 ## A shorter table
 
@@ -146,7 +151,7 @@ Both numbers have to change together. Changing only line 140 would add six produ
 
 Leave the `12` in lines 70, 80 and 100 alone, because those lines set the highest input number the program accepts.
 
-Work out the total and average of 3, 6, 9, 12, 15 and 18. Press `Fn+5`, enter your name and `3` as before and compare your answers with the figures at `MORE?`. You should see 63 and 10.5.
+Work out the total and average of 3, 6, 9, 12, 15 and 18. Press `F5`, enter your name and `3` as before and compare your answers with the figures at `MORE?`. You should see 63 and 10.5.
 
 ![The end of the program at MORE, first with twelve rows and then with six.](/images/sessions/using-times.svg)
 
@@ -154,9 +159,9 @@ Press `Enter` at `MORE?` and any key at `[Edit]` to return to the listing.
 
 ## The change on the card
 
-The `*` is still showing on the top row because `Fn+5` ran the program from memory without writing to the card. If the power failed now, both edits would be lost.
+The `*` is still showing on the top row because `F5` ran the program from memory without writing to the card. If the power failed now, both edits would be lost.
 
-Press `Ctrl+S` and wait for the save message. Press `Left` to clear it and check that the star has gone. Press `Ctrl+Q` or `Fn+0` (`F10`) to quit to the prompt.
+Press `Ctrl+S` and wait for the save message. Press `Left` to clear it and check that the star has gone. Press `Ctrl+Q` or `F10` to quit to the prompt.
 
 If you quit while unsaved edits are still in memory, BASIC asks `Save? Enter/N/Esc`. Pressing `Esc` returns to the listing with your edits intact, while pressing `N` quits and discards them.
 
@@ -167,12 +172,10 @@ dir
 basic times
 ```
 
-`TIMES.BAS` still takes 640 bytes, because adding line 205 kept the file within the same 128-byte record count. Once BASIC opens, find line 140 and verify that it ends in `6`. That line was read back from the card after quitting cleared memory. Quit with `Ctrl+Q`.
+`TIMES.BAS` still takes 640 bytes, because the extra line fitted in the space left in the fifth record. Once BASIC opens, find line 140 and verify that it ends in `6`. That line was read back from the card after quitting cleared memory. Quit with `Ctrl+Q`.
 
 ## Exercise
 
-Open `basic times` again and change both the loop limit on line 140 and the divisor on line 200 from `6` to `9`, leaving line 205 in place and keeping the edits unsaved. Predict the total and average for `3`, then run the program with `Fn+5`.
+Open `basic times` again and change both the loop limit on line 140 and the divisor on line 200 from `6` to `9`, leaving line 205 in place and keeping the edits unsaved. Predict the total and average for `3`, then run the program with `F5`.
 
 You should see `THEY ADD UP TO 135` and `THAT IS 15 ON AVERAGE.` Press `Enter` at `MORE?` and `Space` at `[Edit]`. Press `Ctrl+Q` followed by `Esc`. Use `Ctrl+F` to find `140`, then `Ctrl+Right` to check for `9`. Press `Ctrl+Q` again and choose `N` to discard the edits. Reopen `basic times` and find line 140: it should still end in `6`, so the six-row version is safe on the card. Quit with `Ctrl+Q`.
-
-_Checked against Tecos starter 161 (source) and starter 134 (emulated 20 × 4 LCD and matrix keyboard), 29 December 2026._

@@ -7,11 +7,13 @@ nav_group: Files and volumes
 
 # 1. A name at the prompt
 
-<!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
+<!-- Original captures: Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
 In `ted sample.asm`, `ted` names the program and `sample.asm` names the file to edit. You’ll put the file on `A:` and run the editor from `C:` without typing either drive letter.
 
 ## Files on a drive
+
+Start with a fresh card for this book. In Workbench, save your work and choose **Cards** then **New starter card**. Click the display with the prompt and enter `con lcd` if you’re on a larger display.
 
 The prompt `A:WORK>` gives the current drive and the volume on it. `dir` lists that drive, or the one you name:
 
@@ -22,16 +24,18 @@ dir c:
 
 `WORK` is empty. `C:` holds the `SYSTEM` volume with the tools, and its listing fills several screens. Press `Space` at each pause to see the next screen. Each row is a file name and a size in bytes. The end of a full listing gives the number of files, their total size and the free space.
 
-`dir /w c:` packs the names together and leaves out the sizes and the summary, filling several screens on the four-line LCD:
+`dir /w c:` packs the names together and leaves out the sizes and the summary, filling several screens on the four-line LCD. Try it now.
+
+<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, dir /w c: page 1 -->
 
 ```text
-STARTUP.CMD
-SHELL.COM HELP.COM
-HELP.TXT VOL.COM
-XFER.COM UNZIP.COM
+BASC.COM BASC.RTL
+BASIC.COM CMDR.COM
+CMDR.EXT CMDR.MNU
+CMDRHELP.HLP
 ```
 
-Use `dir /w` when you only need to check whether a file is present. To check one particular file, name it directly:
+Press `Esc` at the pause to return to the prompt. Use `dir /w` when you only need to check whether a file is present. To check one particular file, name it directly:
 
 ```text
 dir c:ted.com

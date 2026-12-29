@@ -19,8 +19,6 @@ In a text editor on your computer, save a plain text file named `NOTE.TXT` with 
 
 On the **Practice** card page, choose **Export image**. Keep the downloaded `Practice.img` on your computer. The image holds the card's volumes and their files together, including your note on **WORK** and the supplied assembly files on **ASM**. The download gives you a copy you can keep outside the browser's card library.
 
-The card image contains the files on the card. The program that starts the TEC-1G comes separately in a ROM file. Choose **Card → Download Tecos ROM** to save `tecos.bin` on your computer. You can do this without opening a card. The download always gives you the supplied ROM, even if you used **Load ROM…** to try your own build. A fresh starter card includes the matching assembly source on [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md).
-
 Return to **Cards**, choose **Import image…** and select the downloaded image. Look for **Practice 2**. If that name is taken, Workbench uses the first available number. Make a note of the new name before you open either copy. Open the new entry. On **A: WORK**, tick the box beside `NOTE.TXT`, choose **Download** and open the downloaded note in your text editor. Check that it contains the line you saved. On **ASM**, find `SAMPLE.ASM` to see that the other volume came across too.
 
 ## Two independent copies
@@ -34,6 +32,8 @@ Delete the note from the imported copy and check the original.
 
 The exported `Practice.img` on your computer still contains the note. You can import it again to recover the card as it was when you exported it.
 
-Next, [check what survives a power cycle](03-what-survives-power-on.md).
+## The ROM file
 
-_Checked with starter 135 in Chromium at desktop and phone sizes, 28 December 2026._
+The card image contains the files on the card. The program that starts the TEC-1G comes separately in a ROM file. Choose **Card → Download Tecos ROM** to save `tecos.bin` on your computer. You can do this without opening a card. The download always gives you the supplied ROM, even if you used **Load ROM…** to try your own build. A fresh starter card includes the matching assembly source on [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md).
+
+Next, [check what survives a power cycle](03-what-survives-power-on.md).

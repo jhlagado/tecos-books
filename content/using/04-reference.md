@@ -28,21 +28,23 @@ Check the drive letter in the prompt before copying or deleting a file. At `A:WO
 
 ## Keys
 
+On the matrix keyboard use `Fn+5` for `F5` and `Fn+0` for `F10`.
+
 | Where | Keys | Action |
 | --- | --- | --- |
 | A paused listing | `Space` | Show the next screen |
 | A paused listing | `Esc` | Stop the listing |
 | The prompt | `Up`, `Down` | Bring back an earlier command |
-| BASIC | `Fn+5` | Run the program |
+| BASIC | `F5` | Run the program |
 | BASIC | `Ctrl+F` | Find text |
 | BASIC | `Ctrl+Left`, `Ctrl+Right` | Start and end of the line |
 | BASIC | `Ctrl+S` | Save |
-| BASIC | `Ctrl+Q` or `Fn+0` | Quit |
+| BASIC | `Ctrl+Q` or `F10` | Quit |
 | BASIC save question | `Esc` | Return to the listing with the edits still in memory |
 | BASIC save question | `N` | Quit and discard unsaved edits |
 | Commander | `Tab` | Change to the other drive |
-| Commander | `Fn+0` | Leave Commander |
-| Help | `Esc` or `Fn+0` | Leave Help |
+| Commander | `F10` | Leave Commander |
+| Help | `Esc` or `F10` | Leave Help |
 
 ## Messages and repairs
 
@@ -55,5 +57,3 @@ Check the drive letter in the prompt before copying or deleting a file. At `A:WO
 | `No matches` | `copy` or `del` found no such file | Use `dir` and check the drive in the prompt |
 | `0 files, 0 B` | The volume is empty | Check that the right volume is on the drive |
 | `?SYNTAX ERROR IN 10` in BASIC | The interpreter could not read the statement on line 10 | Press a key at `[Edit]` and correct line 10 |
-
-_Checked against Tecos starter 161 (source) and starter 134 (emulated 20 × 4 LCD and matrix keyboard), 29 December 2026._
