@@ -15,13 +15,13 @@ use the same calls whether text goes to a serial terminal or a board display.
 
 ## A COM program and its calls
 
-The CCP loads a `.COM` file at `0100h` and starts its first instruction there.
+The console command processor (CCP) loads a `.COM` file at `0100h` and starts its first instruction there.
 The file contains code and literal data with no executable header. `ORG $0100`
 gives labels the addresses they will have after loading.
 
-The CCP starts the program after processing your command. For console and file
-work the program calls the BDOS. The BIOS supplies the device operations
-beneath it. This division lets your program exchange text without handling
+For console and file operations, call the Basic Disk Operating System
+(BDOS). In turn, the BDOS uses the Basic Input/Output System (BIOS) to
+read keys, display characters and transfer data to and from the card. This division lets your program exchange text without handling
 device ports. Chapter 11 explains direct BIOS calls and their different stack
 and input rules. The examples here use the BDOS for both directions.
 
@@ -44,8 +44,9 @@ call moves it down by two bytes and the matching return moves it up by two.
 
 Program entry has a return address too. Before jumping to `0100h` the CCP
 pushes `0000h` onto the inherited stack. A final `RET` reaches the warm-boot
-jump at that address and ends the program. Every earlier call must have
-returned so the final `RET` reaches the CCP's word.
+jump at that address and ends the program. Before that final `RET`, balance every `PUSH` with a `POP` and
+return from every earlier call. Otherwise the next word on the stack
+may be a saved register value or another return address.
 
 Save a value before calling the BDOS if you still need it afterwards. CP/M 2.2
 guarantees no register across every BDOS call. Only the result documented for
@@ -101,9 +102,8 @@ The call writes the entered count into the second byte and the characters
 after it. A 20-character maximum therefore needs 22 bytes. The count gives the
 returned text's length. It does not have function 9's string terminator.
 
-The following program reads an answer and prints a fixed acknowledgement
-before returning to the prompt. Saving it as `B:LINE.ASM` supplies the source
-for the build below:
+Type `ted b:line.asm` and enter this program. It reads one line and
+prints `GOT` whatever you type. Save with `Ctrl+S` and leave with `F10`.
 
 ```asm
 BDOS equ $0005
@@ -135,8 +135,8 @@ need not survive. `GOT` supplies a fixed acknowledgement. The input remains in
 `BUF` and is not printed again. The final `RET` uses the CCP's inherited
 return word.
 
-Type `B:` and `TAS LINE` to build LINE.COM. Then run `LINE` and enter `HELLO`
-followed by Return:
+Type `b:` and `tas line` to build LINE.COM. Type `line` and press Enter.
+The program waits without printing a prompt. Type `HELLO` and press Enter.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
 ```text
@@ -155,7 +155,8 @@ B:STORE>
 ```
 
 The displayed `HELLO` is function 10's input echo. Its buffer receives count 5
-and the five letters. Function 9 then prints `GOT` and the final `RET` reaches
+and the five letters. In memory the first byte is still 20, the
+second is now 5 and the third holds `H`. Function 9 then prints `GOT` and the final `RET` reaches
 warm boot through `0000h`.
 
 Return, line feed or a full buffer ends function 10's input. Left and Right
@@ -209,7 +210,7 @@ function.
 
 ## Returning to the prompt
 
-An ordinary exit normally restores the starting drive for the next prompt,
+An ordinary exit restores the starting drive for the next prompt,
 in user area 0. An unavailable drive falls back to A.
 
 With the inherited stack balanced, a top-level `RET` ends the program through

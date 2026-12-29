@@ -9,8 +9,8 @@ nav_group: "Writing programs"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Before reserving a larger buffer or stack, a program needs its available
-memory limit. The program always begins at `0100h` but the upper boundary
+To find room for a larger buffer or stack, first find the top of
+program memory. The program always begins at `0100h` but the upper boundary
 varies with the card and installed services. Reading the word at `0006h` gives
 the first address beyond the space available for code, data and a private
 stack.
@@ -109,11 +109,17 @@ DIGIT1: LD      E,A
 CRLF:   DB      "h",13,10,"$"
 ```
 
-TOP prints the high byte first and appends `h`. `HEX` passes each nibble to
-`DIGIT`, which converts it to `0` through `F`. `DIGIT` ends with `JP BDOS`.
-After `CALL DIGIT` that output returns to HEX for the low digit. The low-digit
-fall-through instead returns to HEX's caller. Save the listings of TOP and AREA
-as `top.asm` and `area.asm`. These commands put both sources on a separate
+TOP prints the high byte first and appends `h`. Each half of a byte
+is a *nibble*, four bits that fit in one hexadecimal digit. The four
+`RRCA` instructions bring the high nibble into the low four bits.
+`DIGIT` masks off the other bits and prints the digit through `JP BDOS`.
+
+The first time, `CALL DIGIT` put the address of `POP AF` on the stack.
+Execution resumes there with the original byte restored by the pop.
+This time execution goes straight into `DIGIT` without another call,
+so the BDOS returns to the caller of `HEX`.
+
+Save TOP as `top.asm` and the AREA listing below as `area.asm`. These commands put both sources on a separate
 starter-card copy:
 
 ```sh
@@ -140,7 +146,8 @@ B8D6h
 B:STORE>
 ```
 
-`B8D6h` is the BDOS entry jump. The shell is not in memory while a program
+`B8D6h` is the address of the BDOS entry jump. Subtract `0100h`
+and you get `B7D6h`, the 47,062 bytes shown in the greeting. The shell is not in memory while a program
 runs, so it takes nothing. A board with both displays starts with `VDP.SVC`
 loaded. Adding `GLCD.SVC` lowers the limit again. This listing follows the
 output from one display to the other:
@@ -255,8 +262,10 @@ DLOOP:	INC	A		; the next digit
 BYTES:	DB	" bytes",13,10,"$"
 ```
 
-PUTDEC emits five decimal digits. DIGIT repeatedly adds a negative power of
-ten to HL until carry stops. It then uses SBC to reverse the last subtraction
+PUTDEC prints five decimal digits. For 47,062 the first four
+subtractions of 10,000 leave 7,062. The fifth would take the result
+below zero. DIGIT subtracts by adding a negative number, so that fifth
+addition clears the carry flag. It then uses SBC to reverse the last subtraction
 and leave the remainder. Saving HL across function 2 preserves that remainder
 for the next digit.
 
@@ -320,8 +329,8 @@ including the space after the command name. A read into the default DMA buffer
 overwrites it. Copy the text before file input if it is still needed. Chapter
 10 explains the parsed FCB names and their overlap.
 
-The load-drive byte at `0050h` records a different value from the current
-drive at `0004h`. It follows CP/M 3's convention: 0 for a plain command found
+The byte at `0050h` identifies where Tecos found the program. That
+drive can differ from the current drive at `0004h`. It follows CP/M 3's convention: 0 for a plain command found
 on the current drive, 1 for A, 2 for B and 3 for C. A program found on SYSTEM
 after a miss on the current drive therefore gets 3 on a starter card. An
 explicit drive prefix records that drive number. Thus `B:SHOW` from `A:WORK>`
@@ -515,7 +524,9 @@ B:STORE>KEY
 B:STORE>
 ```
 
-CONIN returns `^C` as `03` and KEY continues. Function-10 BDOS input would
+Read the codes in order. `61` is `a`, `5A` is `Z`, `03` is `^C`,
+`1B` is Esc and `0D` is Return. KEY continues past `^C` and stops
+only after printing `0D`. Function-10 BDOS input would
 instead end the program on that key at the start of a line.
 
 ## Input held at the BDOS level

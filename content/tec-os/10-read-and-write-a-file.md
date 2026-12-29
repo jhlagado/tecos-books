@@ -9,7 +9,7 @@ nav_group: "Writing programs"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-SHOW will print the text file named on its command line. To read it the
+Type `show hello.txt` once you’ve built SHOW and it prints `HELLO.TXT`. To read it the
 program needs a file name, a position within the file and memory for the
 incoming bytes. The BDOS keeps the name and position in a file control block.
 It transfers the data separately in fixed-size records. Writing uses the same
@@ -47,8 +47,8 @@ area on that drive. These drive codes cover CP/M's range but selecting an
 unmounted drive produces a selection error.
 
 The CCP also parses the second name at `006Ch`. For the example its first
-sixteen bytes begin with 0 and a space-padded `X`. This default overlaps the
-first FCB. It is not another independent 36-byte buffer. File operations on
+sixteen bytes begin with 0 and a space-padded `X`. The second name starts 16 bytes into the first FCB, in the space
+that will hold the first file’s allocation map. File operations on
 the first FCB change some of those bytes. A program using both names must copy
 the second default's first sixteen bytes into its own cleared 36-byte FCB
 before opening the first. That copy also survives reuse of the command tail.
@@ -73,9 +73,9 @@ describe allocated storage:
 | 32 | `CR`, the current sequential record |
 | 33–35 | `R0`, `R1` and `R2`, the random-record field |
 
-Sequential position combines an *extent* of 128 records, identified by `EX`
-and `S2`, with a record within it. `CR` selects the next record within it,
-normally 0 to 127. The BDOS advances to another extent at the boundary.
+For sequential access, think of the file as groups of 128 records.
+Each group is an *extent*. `EX` and `S2` identify the extent and `CR`
+selects the next record in it, normally 0 to 127. The BDOS advances to another extent at the boundary.
 Retaining the full FCB between calls preserves this position and the
 allocation map. Appendix A explains the fields and random-record operations.
 
@@ -84,8 +84,7 @@ and SHOW clears it again before reading. A newly constructed FCB needs zeroed
 state after its drive/name/type fields and `CR = 0`. Open leaves `CR`
 unchanged. Clearing that byte rewinds the current extent only. To reread from
 the start after crossing extents, clear `EX`, `S2` and `CR` before reopening.
-The FCB field is the current record. The abbreviation for a text carriage
-return has a different meaning.
+Here `CR` means current record. In a text file, CR means carriage return.
 
 ## A record buffer
 
@@ -111,7 +110,7 @@ SHOW uses these calls:
 
 | Function | Name | Takes | Returns |
 | --- | --- | --- | --- |
-| 15 | Open file | `DE`: the file's FCB | `A`: FFh if there is no such file |
+| 15 | Open file | `DE`: the file's FCB | `A`: 0 to 3 for success, FFh if there is no matching extent |
 | 20 | Read sequential | `DE`: the file's FCB | `A`: 0 for a record read, 1 at the end of the file |
 
 Only a successful read supplies valid buffer data. Any other result can leave
@@ -178,9 +177,8 @@ call. A zero result starts `PUT` with `HL` pointing to DMA and `B` counting
 128 bytes.
 
 For each byte `PUT` calls function 2 with the character in `E`. Its `PUSH` and
-`POP` pairs preserve `HL` and `BC` as explained in Chapter 9. The pointer and
-count therefore remain available after output changes registers. After all 128
-bytes the program reads another record.
+`POP` pairs preserve `HL` and `BC` as explained in Chapter 9. `INC HL` moves to the next byte and `DJNZ PUT` reduces the count in
+`B` by one. When it reaches zero, `JR NEXT` starts another read.
 
 CP/M files contain whole records but text can finish partway through the last.
 The conventional marker is `^Z`, byte `1Ah`, which SHOW tests before printing.
@@ -234,7 +232,8 @@ its next prompt.
 
 ## Making and writing a file
 
-A writer must finish the file's directory state as well as transfer its data.
+After writing the last record, close the file so the directory records
+its size and which blocks it occupies.
 For a new file prepare all 36 FCB bytes with the drive, space-padded name/type
 and zeroed state. Choose an unused name. Function 22 creates an entry for a
 new file and does not replace an existing file.
@@ -246,9 +245,9 @@ and type bytes have this layout in memory:
 NOTE    TXT
 ```
 
-The source-derived sequence below assumes a complete FCB and a separate
-128-byte buffer already allocated in the program. Each call reloads its inputs
-and checks its result before proceeding:
+Reserve a complete FCB and a separate 128-byte buffer. Fill the buffer
+before the write. Reload the inputs for each call and check the result
+before going on.
 
 | Step | Call and required result |
 | --- | --- |
