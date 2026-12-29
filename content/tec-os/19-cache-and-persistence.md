@@ -11,8 +11,8 @@ nav_group: "Inside Tecos"
 
 A save operation can return while the newest file bytes still exist only
 in RAM. The cache collects 128-byte records into 512-byte card blocks before
-writing them. Persistence therefore depends on the flush boundary after the
-write as well as the write's own result.
+writing them. A *flush* writes those changed blocks to the card. Until it succeeds,
+a power cut can still lose the changes.
 
 Retaining those blocks avoids repeated slow card transfers. A host-model
 block read takes about 55 milliseconds because the driver transfers bits
@@ -20,9 +20,8 @@ individually, as Chapter 18 explains. Directory scans revisit the same
 blocks, so a cached copy in EXPAND 1 replaces later card reads with memory
 copies. Writes use those same lines. Data on the logged drive accumulates
 in several lines. Other drives share a pending block until a flush point.
-Ordinary calls also give finished blocks an earlier opportunity: one is written
-before the call's normal work. A successful record call can still leave its
-newest bytes only in RAM. No timer writes them while the program owns the CPU.
+An ordinary system call can write one completed block before it
+starts its usual work. No timer writes them while the program owns the CPU.
 
 The timings in this chapter were measured on early Tecos builds and have not
 been repeated on starter 135. They show relative cost. The behaviour described
@@ -82,11 +81,12 @@ Filling a line needs no intermediate block buffer. `CFILL` sets `SDXB` to
 bytes directly in the line.
 Read failure leaves the line empty.
 
-Replacement still favours clean lines. `CTAKE` searches cyclically from
-`CNEXT`, skipping dirty lines and wrapping after line 29. It allocates a clean
-line and advances the cursor; this is not a least-recently-used policy.
-When all lines are dirty, it instead tries one bounded first-dirty pass.
-Any clean slot freed can serve the allocation even if another line refused.
+`CTAKE` starts at `CNEXT`, skips dirty lines and wraps from line 29
+to line 0. It takes the first clean line and advances `CNEXT`. How
+recently a line was read makes no difference.
+
+If all lines are dirty, `CTAKE` tries to write each one once, starting
+with the first one changed. Any successful write frees a slot.
 If none is freed, the operation fails without discarding acknowledged data.
 
 The write queue is separate from that clean-line replacement policy. A dirty
@@ -138,8 +138,10 @@ reaches it.
 
 ## Two kinds of drive
 
-Write policy follows the *logged drive*, stored in CCP `BOOTDRV`. This is
-the drive selected at the prompt. Prompt drive changes set it, as does warm
+The *logged drive* is the drive selected at the prompt. The CCP
+stores its number in `BOOTDRV`. For example, at `A:WORK>` a write to
+`B:NOTES.TXT` goes to a different drive even if the program selects
+B with function 14. Prompt drive changes set it, as does warm
 boot using the drive left at 0004h. A program's function 14 leaves it
 unchanged. That drive can retain several dirty blocks. All other volumes
 share one pending-block boundary in `CPEND`, and changing blocks flushes it.
@@ -162,7 +164,8 @@ Both policies use the same directory and console boundaries:
    every drive, before they read, subject to errors. BIOS `CONST` and the raw
    reader give only the ordinary entry opportunity.
 
-The table gives the latest point at which each write reaches the card. Ordinary
+The table shows when Tecos must try each write. A failed attempt can
+leave data in memory. Ordinary
 entry service may write it sooner. Neither cold reset nor power loss preserves
 dirty RAM.
 
@@ -299,7 +302,7 @@ block each. These opportunities depend on the program making calls.
 
 <a id="a-failed-flush"></a>
 
-![Queued data can combine multiple writes to a block. Directory publication follows its data prerequisites and failed acknowledged data remains pending.](/images/tec-os/cache-order.svg)
+![Several records can share one card write. Tecos writes the data before the directory and keeps failed data blocks for another attempt.](/images/tec-os/cache-order.svg)
 
 ## A failed write
 
@@ -325,7 +328,7 @@ Reinserting a card neither starts it again nor identifies it. Warm boot and
 waiting blocks. Failed blocks make each retry slow and occupy cache lines until
 they are written.
 
-### Current retained-data observation
+### A readable directory with no room for data
 
 This card puts SYSTEM first, copied from the starter, and ends 32 card blocks
 into STORE. STORE's directory is whole and readable, while its first data block
@@ -363,8 +366,8 @@ reports that the block is still queued. DIR has to log in B, which first writes
 everything that is waiting. The card refuses the same block again and DIR stops
 at the error. Without the COPY, `DIR B:` on this card lists an empty volume.
 
-The error names the drive being logged in and not the owner of the waiting
-block. While the card keeps refusing it, a command that reads another drive
+The drive in the error message is the one Tecos was trying to log
+in. The waiting block may belong to a different drive. While the card keeps refusing it, a command that reads another drive
 fails in the same way, including the one that loads the shell from C. Put the
 right card back or reset the machine. A reset discards the waiting data.
 

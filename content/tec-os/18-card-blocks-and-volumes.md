@@ -38,9 +38,9 @@ gives the byte layout and compares host and ROM validation. Mounting must
 read this metadata afresh so a previous mount's cached bytes cannot determine
 the new assignment.
 
-`MNBLK` enforces freshness while obtaining a cache line for a table block.
-`MNTCB` records the last table block read in the current operation. Changing
-blocks forces a card read even after a cache hit. Cold `MOUNT` and service
+`MNBLK` reads each new table block from the card, even if the cache
+already holds a copy.
+`MNTCB` records the last table block read in the current operation. It can reuse the same block for the next descriptor. Cold `MOUNT` and service
 entry `VSIN` initialise `MNTCB` to `FFh` so the first block is read too.
 
 A fresh read may first need to evict a dirty cache line. `CWRITE`
@@ -75,7 +75,8 @@ block 0. `MOUNT` sums every byte of each whole 512-byte block modulo
 65,536, including unused descriptor bytes. An unreadable block returns
 `20h` and a sum mismatch returns `25h`.
 
-With fifteen or fewer descriptors, the zero-block branch skips comparison.
+Up to fifteen descriptors fit in block 0. With no extra blocks to
+read, the ROM skips the extra checksum comparison.
 The ROM therefore accepts a nonzero stored `tableSum` if the other checks
 pass. The host parser calculates an empty sum of zero and rejects that
 value. For block
@@ -130,8 +131,9 @@ ending exactly at `800000h` mounts. The straddling volume also mounts in
 high-capacity mode. Beyond-image cases assert error 5 with no image changes.
 These describe source test cases, not newly executed results.
 
-The short-image capture demonstrates the later read failure. Its card puts
-SYSTEM first, copied from `dist/starter.img`, then ends partway through STORE:
+To see a card mount successfully and fail on a later read, make a
+practice image with SYSTEM first. Copy SYSTEM from `dist/starter.img`
+and cut the image short partway through STORE.
 
 ```sh
 node tools/tecvol.mjs create build/short.img --drives 3 \
@@ -143,7 +145,8 @@ truncate -s 11542528 build/short.img
 
 STORE starts at block 22,528 and the image holds 22,544, so only sixteen of B's
 thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
-block and reports an error. SYSTEM's directory is still accessible afterwards:
+block and reports an error. Press a key to return to the prompt, then
+type `dir c:*.cmd` to check that you can still read SYSTEM.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
@@ -251,8 +254,9 @@ within the volume. That offset must be below the `DRVTAB` length. The
 `SDLBA` unchanged, although intermediate `BLKSLOT` or `BLKOFF` stores may
 have occurred.
 
-For example, track 2 and sector 5 identify record 133. That is block offset
-33 with slot 1. A volume starting at card block 2,048 maps the record to
+For track 2 and sector 5, multiply 2 by 64 and add 5 to get record
+133. Divide by four. The quotient, 33, is the block offset and the
+remainder, 1, selects the second 128-byte slot. A volume starting at card block 2,048 maps the record to
 block 2,081, bytes 128–255.
 
 `READ` uses this mapping to transfer the selected record. It masks
@@ -487,9 +491,8 @@ or failed reselection reloads the card defaults through boot mounting.
 
 The starter card reserves room for runtime changes. Its format 1.1 header has
 drives = 3. A and B each receive a 64-byte slot, which fits every 2 MiB volume on
-the card, and C receives 256 for the 8 MiB SYSTEM. In this capture, service 11
-supplies the descriptor list for `CD ?`. Service 9 mounts ASM on A for
-`CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
+the card, and C receives 256 for the 8 MiB SYSTEM. Type `cd` to list volumes. In the capture, `CD ?` shows the command
+syntax instead. Service 9 mounts ASM on A for `CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text

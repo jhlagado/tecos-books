@@ -9,8 +9,8 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Writing records and publishing a file's directory state are separate
-operations. Make creates the directory entry. Later writes update the
+A file can have more records in memory than its directory entry
+shows. Make creates the directory entry. Later writes update the
 program's file control block, or FCB, and close copies that state back to
 the directory. Until close, the FCB can describe records absent from the directory.
 
@@ -24,8 +24,8 @@ transfers use Chapter 18's BIOS and Chapter 19's cache.
 
 ## The file in memory and on disk
 
-The persistent description starts in the directory, a table of 32-byte
-entries at the front of the volume. Each entry identifies a file and user
+On the card, look first at the directory, a table of 32-byte entries
+at the front of the volume. Each entry identifies a file and user
 area and maps allocation blocks containing its 128-byte records. Here,
 *block* means an allocation block. A *card block* remains a 512-byte SD
 block, following Chapter 18.
@@ -210,14 +210,19 @@ BIOS `MAPREC` recombines them and extracts
 `BLKOFF` and `BLKSLOT`, the card-block offset and quarter-block position
 from Chapter 18.
 
-The address calculation can be followed for record 37 of extent 0. The file is on
-a G2M volume and its second map cell contains block 300. `FCBADDR` gives 0 × 128 +
-37 = 37 and 37 shifted right by 5 is 1, the second cell. `POSREC` shifts 300 left
-by 5 to get 9,600 and adds 37 AND 31, which is 5. The record is 9,605 of the
-volume and 9,605 divided by 64 is track 150, sector 5. `MAPREC` makes 150 × 64 + 5
-= 9,605 again. `BLKOFF` is 9,605 divided by 4, card block 2,401 of the volume,
-and `BLKSLOT` is the remainder, 1. The card block is the volume's start block
-plus 2,401.
+Take record 37 of extent 0 on a G2M volume. Suppose the second cell
+in the file’s allocation map contains block 300.
+
+1. `FCBADDR` starts with 0 × 128 + 37. Shifting 37 right by five bits
+   gives 1, the index of the second cell.
+2. `POSREC` shifts 300 left by five bits to get the block’s first
+   record, 9,600. The low five bits of 37 give the offset, 5, so the
+   record number on the volume is 9,605.
+3. Divide 9,605 by 64 to get track 150 and sector 5. These are the
+   coordinates the BDOS passes to the BIOS.
+4. `MAPREC` reconstructs 9,605 from 150 × 64 + 5. Dividing by four
+   gives `BLKOFF` = 2,401 and `BLKSLOT` = 1. Add 2,401 to the volume’s
+   start block and take the second quarter of that card block.
 
 Address calculation rejects a damaged map before transfer. `POSREC`
 calls `CHKBLK` to compare the block number with `DSM`. A number beyond
@@ -274,9 +279,9 @@ and FCBs. Appendix A gives their individual return codes.
 
 ## Free space and drive login
 
-Allocation cannot afford a full directory scan for every new block.
-Each drive therefore retains an allocation vector with a set bit for
-each occupied block. Chapter 15 explains cold-boot placement. The DPH
+To find a free block without scanning the whole directory each time,
+the BDOS keeps an allocation vector for each drive. Each set bit
+marks an occupied block. Chapter 15 explains cold-boot placement. The DPH
 supplies its address and `LOGIN` copies it into `ALVPTR`.
 
 `ALLOCBLK` searches from block 0 for the first clear vector bit, sets it
@@ -340,13 +345,13 @@ pointers without reading. The DPH state then determines reuse or rescan:
 
 - If the changed flag is set, the drive is taken out of `LOGINV` and put in
   `WARMV`, the vector of drives to rebuild to their mark.
-At its next selection `LOGIN` builds the vector again
+  At its next selection `LOGIN` builds the vector again
   but reads the directory only up to the mark.
   The mark covers every entry recorded as used so the scan can omit the
   remaining empty entries.
 - If the flag is clear, `ALVSUM` adds up the vector's bytes with `SUMDE`,
   the routine that also sums the container's table.
-If the sum is what `LOGDONE` stored, the drive
+  If the sum is what `LOGDONE` stored, the drive
   stays logged in with its vector as it is. A different sum indicates a
   change that neither an allocation nor a directory write recorded, such as
   a stray write by a program. That drive is taken out of `LOGINV` and
@@ -462,6 +467,5 @@ from Chapter 11 rather than patched BDOS instructions.
 Appendix A lists the CP/M 3 extensions, unsupported returns and console
 differences. Chapter 17 explains console mechanisms. Both disk geometries
 have `CKS` = 0, so no directory check vector detects a card changed during
-use. Before changing a
-card on the PC, it must be preserved and removed through Chapter 6's
-procedure.
+use. Before changing a card on the PC, follow Chapter 6’s instructions
+to save your work, remove the card and make a backup.
