@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Using LIVE
 
-In LIVE you can pause a Z80 program and change an instruction in the Editor while the loop counter stays in memory, then compare resuming that run with starting afresh.
+In LIVE you can pause a running Z80 program and edit an instruction while the loop counter stays in memory. From there, you can resume the stopped run or start again from the beginning and compare the two results.
 
 LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
 

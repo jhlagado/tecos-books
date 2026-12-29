@@ -7,8 +7,8 @@ nav_group: "Using the machine"
 
 # 3. Build a BASIC program
 
-BASIC keeps the listing you’re editing in memory, saving updates the
-`.BAS` file on the card and typing the command at the prompt runs the
+BASIC keeps the listing you’re editing in memory. Saving updates the
+`.BAS` file on the card. Typing the command at the prompt runs the
 `.COM` file from the last successful build.
 
 ## A copy of TIMES
