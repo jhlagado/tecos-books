@@ -62,7 +62,7 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | Message | Meaning |
 | --- | --- |
 | `*` before the title | The listing in memory differs from the file on the card |
-| `New NAME.BAS` | A new file was opened and the banner stays on the top row until the next key |
+| `New NAME.BAS` | A new listing was opened in memory (no file is created on the card until you save) and the banner stays on the top row until the next key |
 | `Saved NAME.BAS` | `Ctrl+S` wrote the listing to the card |
 | `Build NAME.BAS` | `F9` is invoking `BASC` to compile the saved `.BAS` file |
 | `[Edit]` | The run has ended. Press a key (other than `Ctrl+C`) to return to the editor |
