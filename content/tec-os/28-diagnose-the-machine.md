@@ -9,12 +9,10 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A machine stopped before its command prompt needs a recovery path that
-works without files or loaded drivers. Tecos supplies an error code and
-`R retry>` for card initialisation and mount failures. Checking the board
-itself requires a separate diagnostics program under its monitor. That
-program prints a serial result for each check. Model results and physical
-board observations remain separate kinds of evidence.
+If Tecos stops at `R retry>`, note the two digits after `error`.
+You can retry the card without loading anything from it. To test the
+board itself, use the separate diagnostics program under MON-3 and
+record its results on the serial terminal.
 
 ## The diagnostic prompt
 
@@ -24,8 +22,8 @@ Container validation reports `20h`–`2Ah`.
 
 The retry prompt accepts a key at a time. It echoes original case and
 ends the line. `R` or `r` restarts card operations. Other keys produce
-another prompt. Masking for comparison therefore does not alter a digit's
-echo.
+another prompt. The comparison changes only the value being tested,
+so a digit still appears as you typed it.
 
 The reply must use a console that is available before mounting. The VDP and
 GLCD drivers are files on the card and cannot be loaded yet. With the Matrix
@@ -43,14 +41,16 @@ R retry> H
 R retry>
 ```
 
-Retry reruns the card path without resetting the board. `R` enters
+Read the first two rows together as `No volume mounted, error 01`.
+The 20-column display splits `error` across the rows. Insert the card
+and press `R` to retry without resetting the board. `R` enters
 `COLDRT` and resets the BDOS stack. It then calls `SDINIT` and `MOUNT`.
 The waiting prompt permits card insertion or correction. Mount rereads
 the container table rather than using earlier cached metadata.
 [Appendix D](appendix-d-error-messages.md) gives causes and remedies.
 
-The banner locates failure after earlier checks. RAM validation and
-console initialisation precede it.
+If you saw the banner, Tecos had already checked RAM and started
+the console.
 Missing required RAM instead prints `Tecos needs 64K RAM` on serial,
 as
 [Chapter 16](16-reset-and-boot.md#ram-before-the-workspace) explains.
@@ -128,10 +128,10 @@ MON-3 loads `DIAG.HEX` by either of two routes:
   mode). The card-selection prompt precedes all SD access, so you
   can then swap the FAT32 card for the Tecos card.
 
-Execution starts at `4000h` with GO in MON-3 data-entry mode. The program
-waits at LCD `Log on? GO=send` before any serial output, providing time
-to enable terminal logging. GO then prints the header and requests the
-test card. Another GO begins checks and AD returns to MON-3.
+In MON-3 data-entry mode, use GO to start at `4000h`. When the LCD
+shows `Log on? GO=send`, turn on logging in your serial terminal.
+Press GO to print the header. At the card prompt, fit the test card
+and press GO to start the checks, or press AD to return to MON-3.
 
 The initial SHAD check requires a short keypad-free interval. Keep off
 the keypad until LCD row 2 changes from `Latch bit 0` to `SD1 MISO idle`,
@@ -186,9 +186,11 @@ responses.
 
 ## The SD write test
 
-The write test must exercise SDWRITE without deliberately addressing
-stored volumes. SD8 uses the region SD7 established as
-free. This starts immediately beyond the container and ends before the
+**Use a spare card or back up the entire card before the write test.**
+A faulty card can redirect a write into a volume even when the test
+uses a free block.
+
+SD8 tests SDWRITE in the region SD7 identified as free. This starts immediately beyond the container and ends before the
 card's last block. Blocks 0–7 and every volume block are excluded.
 
 SD8 first checks the earlier results. SD2, SD5 and SD7 must pass, SD3
@@ -209,11 +211,9 @@ read twice and saved before receiving the pattern. After pattern readback,
 the saved bytes are restored with Tecos SDWRITE and checked, with up
 to three attempts.
 
-The address restriction cannot control a faulty card's internal mapping.
-Undetected wrapping or remapping can send a free-region write to used
-storage. Detected aliases are reported and the affected block restored.
-A safe
-card procedure is therefore required even with those checks:
+If two addresses refer to the same storage, they are *aliases*.
+SD8 reports aliases it detects and restores the affected block. It can
+miss some cases of wrapping or remapping, so take these precautions.
 
 1. Use a card you can lose, or save an image of the whole card first.
 2. Write the Tecos starter image to it.

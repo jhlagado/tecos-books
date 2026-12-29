@@ -9,11 +9,11 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A result needs an observation that can establish its claim. Console
-bytes can demonstrate printed output but cannot by themselves establish
-pixels, persisted files or physical-board behaviour. Tecos's host model
-also exposes serial bytes, display state, memory-write reports and card
-bytes. Choosing among these observations is part of checking the operation.
+A capture of `HELLO.COM written` shows what TAS printed. To check
+that the program reached the card, read it back from the card image.
+To check where the message appeared, inspect the display or the serial
+output. The host model records these separately. A physical board
+needs its own test.
 
 ## A shared machine
 
@@ -31,8 +31,8 @@ lookup cannot validate an unrelated map.
 [Chapter 27](27-build-the-rom-and-media.md) explains paired artifact
 preparation.
 
-Board assumptions also enter as constructor options rather than being
-implicit in a transcript:
+Record the options you pass to the machine constructor. The transcript
+alone won’t identify all the hardware you selected.
 
 | Option | Meaning |
 | --- | --- |
@@ -52,7 +52,8 @@ ROM at `C000h–FFFFh` and entry zero, then loads the 16 KiB ROM. Optional
 `ram96` uses a separate MAIN/EXPAND mapping. A result must identify its
 mapping to make that assumption reproducible.
 
-Display observations avoid a host-update-timer dependency. The runtime
+To inspect the digits and LEDs, read the display state before the next
+timed update clears it. The runtime
 normally clears queued LED and digit scans during timed updates. Machine
 sets `updateMs` to Infinity and callers read display state directly.
 Other model-versus-board timing differences
@@ -112,14 +113,14 @@ CON: GLCD
 A:WORK>
 ```
 
-The serial port receives none of it, because neither display is the serial
-console:
+The empty capture below is intentional. Neither display uses the serial
+port, so `--serial` records no bytes.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
 ```text
 ```
 
-The decoded GLCD screen shows what the reader of the display sees:
+With `--screen`, the same run gives these rows of text on the GLCD.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
@@ -215,9 +216,8 @@ registers, CPU registers or pending input.
 
 ## A complete pagination fixture
 
-A complete pagination fixture connects these observations to an operation.
-Its ten-line file fills more than one GLCD screen. This
-preparation requires Chapter 6 host setup and prepared media:
+To check where `TYPE` pauses, use a file with two lines wider than
+the screen. You’ll need the host tools and starter image from Chapter 6.
 
 ```sh
 printf 'The graphics LCD has 8 rows of 21 characters.\nA line wider than that goes on in the next row.\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\n' > lines.txt
@@ -242,7 +242,7 @@ Four
 
 Each of the first two file lines wraps across three rows. Counting starts at
 the listing's first row, so the command has scrolled away before the pause.
-The next capture sends x to continue:
+Press `x` to continue. The next page should start with `Five`.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -258,8 +258,8 @@ A:WORK>
 
 At the pause, Ctrl-C, Esc or case-insensitive Q stops output. Ctrl-C
 also cancels later command pieces. Esc and Q preserve them, following
-Chapter 13. Here q stops at the first pause, leaving the remaining file text
-unprinted:
+Chapter 13. Run `type lines.txt` again and press `q` at the first pause.
+This time the prompt follows `Four`.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -312,8 +312,7 @@ selected file remains authoritative even if broken or stale. `npm run inputs`
 prepares the missing file as described in Chapter 27. A hash mismatch is a
 failure and not a reason to try another candidate.
 
-Browser execution requires another run surface. Repository tests do not
-drive a browser. The public [Workbench](https://workbench.tec-os.org/) has its
+The Tecos repository tests run outside the browser. The public [Workbench](https://workbench.tec-os.org/) has its
 own browser tests in its own repository.
 
 ## The browser as another caller
@@ -339,9 +338,10 @@ serial even from a video focus. The page's serial display strips escape
 sequences and handles backspace. Its text presents the serial bytes through
 those rules rather than implementing a complete terminal.
 
-Browser storage adds a persistence boundary after ROM card writes.
-Changed card bytes mark the in-memory image dirty. A two-second timer
-attempts IndexedDB database tecos, store cards, key current. Failure
+Saving in the browser takes two steps. First Tecos writes to the
+card image in memory. The browser marks that image as changed. Every
+two seconds it tries to save the changed image in IndexedDB, in the
+`tecos` database under the key `current` in the `cards` store. Failure
 retains dirty state and displays an unsaved notice. Even a successfully
 stored image excludes bytes still held in the ROM cache.
 
