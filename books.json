@@ -11,11 +11,6 @@
         "parent": "Using Tecos"
       },
       {
-        "id": "workbench",
-        "title": "Workbench and the SD card",
-        "parent": "Workbench"
-      },
-      {
         "id": "help",
         "title": "Finding help on the machine",
         "parent": "Help"
@@ -88,5 +83,12 @@
     "parent": "Tecos",
     "description": "Follow a system call from a Z80 program into the ROM, trace a file write to the card and build the operating system.",
     "accent": "tec-os"
+  },
+  {
+    "id": "workbench",
+    "title": "Workbench",
+    "label": "Workbench",
+    "parent": "Workbench",
+    "description": "Run a TEC-1G in your browser, try the starter card and transfer files between the emulator and your computer."
   }
 ]

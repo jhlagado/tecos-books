@@ -7,13 +7,11 @@ nav_group: First session
 
 # 1. The starter card
 
-Tecos runs the programs on your TEC-1G and looks after the files on its SD card. The starter card comes with an editor, a file manager, games and programming tools. It also has room for your own work.
-
-The card is divided into twelve areas called **volumes**. Each has a name. You start on an empty volume called WORK. To find the programs that came with the machine, you’ll need to look at the other volumes.
+The starter card has twelve volumes. Three are available as soon as you switch on. You’ll start on WORK, look through the examples on BASIC and find the programs on SYSTEM.
 
 ## The prompt
 
-Start the TEC-1G with a [new starter card](index.md#the-machine-for-these-lessons). The program that reads your commands is called the **shell**. On a machine with just the four-line LCD you’ll see this greeting.
+Start the TEC-1G with a [new starter card](index.md#the-machine-for-these-lessons). If the four-line LCD is your only display, the shell opens with this greeting.
 
 ```text
 Tecos 0.1 HELP
@@ -22,13 +20,13 @@ B:STORE C:SYSTEM
 A:WORK>
 ```
 
-The amount of free memory depends on the display and other devices in use. The last line is the **prompt**. Read `A:WORK>` as “drive A holds the volume called WORK”. The shell uses this drive unless you specify another one. Type `dir` and press `Enter`. Leave out the prompt.
+The amount of free memory depends on the display and other devices in use. The last line is the **prompt**. Tecos uses drive letters as short names for the volumes you’re working with. At `A:WORK>`, drive A refers to the volume called WORK. The shell uses this drive unless you specify another one. Type `dir` and press `Enter`. Leave out the prompt.
 
 <a id="an-empty-work-area"></a>
 
 ![The WORK prompt before and after DIR on the four-line LCD.](/images/sessions/work-dir.svg)
 
-A **directory** lists the files on a volume. The line `0 files, 0 B` tells you that WORK contains no files. The free space below it is room for files on WORK. The figure you saw at startup was the space in memory for running a program.
+The line `0 files, 0 B` tells you that WORK contains no files. The free space below it is room for files on WORK. The figure you saw at startup was the space in memory for running a program.
 
 ## Three drives
 
@@ -40,11 +38,11 @@ You can use three volumes at once, one on each drive. Giving a volume a drive le
 | `B:` | STORE | A second empty volume for copies or another project |
 | `C:` | SYSTEM | The shell, editors and other programs |
 
-Type `b:`. The prompt changes to `B:STORE>`. Type `a:` to return to WORK. You’ve changed the current drive twice. Each drive still holds the same volume.
+Type `b:`. The prompt changes to `B:STORE>`. Type `a:` to return to WORK. Changing the current drive leaves all three volumes in place.
 
 ## The other volumes
 
-Type `cd` on its own. On the LCD, press `Space` at each pause until the prompt returns.
+Type `cd` on its own. On the four-line LCD the list fills three screens. Press `Space` to see the second screen and press it again to see the last one.
 
 ![Three screens from the CD command on the four-line LCD.](/images/sessions/using-cd.svg)
 
@@ -88,7 +86,7 @@ Look for `6 files` at the end of the listing. Here are the six programs in alpha
 | `SEAM.BAS` | Dig for gems before your air runs out |
 | `TIMES.BAS` | Print a multiplication table |
 
-Try `type b:hello.bas` to read the short listing. The [BASIC book](../basic/index.md) explains how to run and change these programs. If you have fewer files, check the volume with `cd b:`. An older saved card keeps its original examples. You can make a new starter card in Workbench and keep both.
+Try `type b:hello.bas` to read the short listing. The [BASIC book](../basic/index.md) explains how to run and change these programs. If you have fewer files, check the volume with `cd b:`. Older editions of the starter card have different examples.
 
 Now try `cd b:asm` and `dir b:*.asm`. When you’ve looked through the assembly examples, type `cd b:store` to put STORE back on B.
 

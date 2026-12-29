@@ -13,7 +13,7 @@
     "preparedSha256": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "b319c418d233842ad2fa710bd922b98251dd131d6096c3d97b79bad066b86c02"
+    "recipe": "3d2126308c89c29e39d35bc3257213d4e30f0147328b5c0ec44c14a7d543ba4d"
   },
   "frames": [
     {
@@ -37,7 +37,7 @@
       "glyphs": {}
     },
     {
-      "label": "After Space",
+      "label": "Second page",
       "display": "lcd",
       "cycles": 36775234,
       "cols": 20,
@@ -57,7 +57,7 @@
       "glyphs": {}
     },
     {
-      "label": "After Space again",
+      "label": "Third page",
       "display": "lcd",
       "cycles": 40783204,
       "cols": 20,

@@ -13,11 +13,13 @@ sidebar: false
 
 ## Your first session with Tecos 0.1
 
-Tecos is the operating system for the TEC-1G. You can run it on the machine or in [Workbench](https://workbench.tec-os.org/) in your browser.
+Tecos is a disk operating system for the Z80-based TEC-1G. You can write, run and save programs on the machine itself.
 
 Start with [Using Tecos](using/index.md). Take a tour of the starter card, try the commands at the prompt and make a text file in TED. You’ll use Commander to keep a spare copy and write a short script to read the file each time you sit down to work.
 
-On a physical TEC-1G, [install Tecos](workbench/04-install-tecos.md) before the first lesson. The instructions cover programming a spare ROM and writing the starter image to an SD card.
+The [installation guide](using/install.md) covers programming a spare ROM and writing the starter image to an SD card.
+
+To run Tecos on a PC, see the [Workbench guide](workbench/index.md).
 
 ## Guides and reference books
 

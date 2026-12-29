@@ -117,9 +117,7 @@ When you switch on, the shell runs a script of its own. Read it:
 type c:startup.cmd
 ```
 
-In Workbench you’ll see `WELCOME` alone after a start on the LCD. After a start on the 40-column VDP you’ll see `CON VDP 40` first. [Workbench sets up the console](../workbench/03-what-survives-power-on.md) and removes the two display driver commands from the starter script.
-
-On a board with the original starter image, `VDP.SVC` and `GLCD.SVC` load the optional display drivers. A board without one of those displays passes over its line. In both versions `WELCOME` prints the startup message. Tecos runs the script at a cold start and after a reset. Returning from a program doesn’t run it.
+On the starter card, `VDP.SVC` and `GLCD.SVC` load the optional display drivers. A board without one of those displays passes over its line. The command `WELCOME` prints the startup message. Tecos runs the script at a cold start and after a reset. Returning from a program doesn’t run it.
 
 ## Displays and loaded services
 
@@ -169,7 +167,7 @@ Tecos also starts at the ROM prompt if you hold a key on the hex keypad through 
 
 If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, you’ll see `Repair SYSTEM from B` and a repair command split across two rows. Type the command as one line at the ROM prompt, as shown below.
 
-You can practise the repair. Make a [practice copy of the starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) and open the copy. Choose **Run in emulator** and check the card name in **Emulator**. First type `copy c:shell.com b:`. Check the copy with `dir b:shell.com` and compare the size with `dir c:shell.com`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
+Practise this repair only on a spare starter card. Switch off, put your usual card aside and start the machine with the spare. First type `copy c:shell.com b:`. Check the copy with `dir b:shell.com` and compare the size with `dir c:shell.com`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
 
 ```text
 del c:shell.com

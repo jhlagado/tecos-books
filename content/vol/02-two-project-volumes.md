@@ -7,11 +7,11 @@ nav_group: On the machine
 
 # 2. Two project volumes
 
-The starter image is full. Make a larger copy so you can add 2 MiB for NOTES and 8 MiB for BIGWORK. Adding those 10 MiB to the 31 MiB starter gives a 41 MiB practice image. Workbench reads the length from the header at the start of the image. The program below updates that length and recalculates the checksum, the number used to check the header.
+The twelve volumes on the starter card occupy all the space available to them in the 31 MiB disk image. A larger SD card still has the same layout when you write that image to it. To make room for two more volumes, you’ll prepare a 41 MiB image on your computer and write it to a spare card.
 
-## A practice card for Workbench
+## A spare SD card
 
-In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. Export the fresh card before making any changes. Put the exported file in a new folder and name it `starter.img`.
+Put a fresh copy of `starter.img` from the [installation guide](../using/install.md) in a new folder. The first 512 bytes of the image contain a header that records the size of the disk. The following program changes that size and recalculates the checksum Tecos uses to check the header.
 
 Save the following program as `practice.mjs` in that folder. It checks for a 31 MiB image with 12 volumes, the layout of the starter card, and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
 
@@ -34,7 +34,7 @@ card.writeUInt16LE(sum & 65535, 20)
 writeFileSync('vol-practice.img', card, { flag: 'wx' })
 ```
 
-Open a terminal in that folder. With [Node.js](https://nodejs.org/) installed, run `node practice.mjs`. Look for `vol-practice.img`, exactly 42,991,616 bytes. In Workbench choose **Cards**, import that file and run the imported card. Keep using this copy for the rest of the lessons.
+Open a terminal in that folder. With [Node.js](https://nodejs.org/) installed, run `node practice.mjs`. Look for `vol-practice.img`, exactly 42,991,616 bytes. [Write the image to a spare SD card](../using/install.md#writing-the-starter-card), choosing `vol-practice.img` in place of `starter.img`. This erases the contents of the spare. With the TEC-1G switched off, insert the spare card and switch on.
 
 ## Creating the volumes
 

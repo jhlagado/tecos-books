@@ -77,9 +77,7 @@ A new file appears on the card when you first save it.
 | `Ctrl+F5` | `Shift+F5` | Copy the selected file to the other panel under the name you give |
 | `Ctrl+F6` | `Shift+F6` | Move the selected file under that name, or rename it if both panels show the same volume |
 
-These commands ignore marks. If a keyboard shortcut fails to reach
-Workbench, expand **Commander keys** beside the LCD and click **View by
-name**, **Edit by name**, **Copy as** or **Move as**.
+These commands apply only to the file you name.
 
 ## Viewer and editor keys
 
@@ -203,4 +201,4 @@ After a failed quick save, Commander names the error and stage (such as `write` 
 
 If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe.
 
-Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Before removing any files, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) on a board or [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) in Workbench. Follow [After an interruption](03-a-safe-way-back.md#after-an-interruption) to verify a complete copy on a working card before deleting anything.
+Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Before removing any files, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). Follow [After an interruption](03-a-safe-way-back.md#after-an-interruption) to verify a complete copy on a working card before deleting anything.

@@ -7,9 +7,9 @@
       {"text":"cd\r","cycles":6000000},
       {"frame":"First page","expect":{"0":"WORK        A: 2 MiB","2":"SYSTEM      C: 8 MiB"}},
       {"text":" ","cycles":4000000},
-      {"frame":"After Space","expect":{"0":"BASIC"}},
+      {"frame":"Second page","expect":{"0":"BASIC"}},
       {"text":" ","cycles":4000000},
-      {"frame":"After Space again","expect":{"0":"UTIL-SRC    2 MiB","3":"A:WORK>"}}
+      {"frame":"Third page","expect":{"0":"UTIL-SRC    2 MiB","3":"A:WORK>"}}
     ] }
   ]
 }

@@ -103,16 +103,17 @@ test('a grouped book exposes one ordered sidebar across all constituent routes',
   assert.throws(() => catalogue(root), /Invalid or duplicate part id/);
 }));
 
-test('the five-book library groups all twelve guides with coherent traversal and excludes unpublished directories', () => {
+test('the six-book library groups all twelve guides with coherent traversal and excludes unpublished directories', () => {
   const books = catalogue();
   assert.deepEqual(
     books.map(book => ({ id: book.id, title: book.title, parts: book.parts.map(part => part.id) })),
     [
-      { id: 'using', title: 'Using Tecos', parts: ['using', 'workbench', 'help', 'shell', 'commander', 'vol'] },
+      { id: 'using', title: 'Using Tecos', parts: ['using', 'help', 'shell', 'commander', 'vol'] },
       { id: 'basic', title: 'Tecos BASIC', parts: ['basic', 'basc'] },
       { id: 'ted', title: 'Assembly language programming', parts: ['ted', 'tas'] },
       { id: 'live', title: 'Using LIVE', parts: ['live'] },
-      { id: 'tec-os', title: 'Inside Tecos', parts: ['tec-os'] }
+      { id: 'tec-os', title: 'Inside Tecos', parts: ['tec-os'] },
+      { id: 'workbench', title: 'Workbench', parts: ['workbench'] }
     ]
   );
   for (const book of books) {

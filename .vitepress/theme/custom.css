@@ -989,6 +989,7 @@ html {
 }
 
 .workbench-link {
+  margin-inline: clamp(8px, 2vw, 24px) 8px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;

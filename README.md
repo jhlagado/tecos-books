@@ -46,7 +46,7 @@ repository is not needed to install or build this site.
 bookmarks to the corresponding topics. Keep their fallback links and
 refresh destinations together when moving a chapter.
 
-The five books in `books.json` share twelve existing directories under
+The six books in `books.json` share twelve existing directories under
 `content/`. Each directory holds an introduction and the chapters for
 one part. A book with several parts lists them in reading order under
 `parts`. The first part shares the book’s ID. For example, Tecos BASIC

@@ -11,7 +11,7 @@ You now have `NOTES.TXT` on WORK and a spare copy on STORE. Both volumes are on 
 
 ## A cold start
 
-Save any open files and quit to the shell. In Workbench, wait for **Saved** and choose **Power cycle** in **Emulator**. This clears the machine’s memory and starts it again with the same card. On a physical TEC-1G, leave the card in place and switch the power off and on again.
+Save your files and return to the shell. Leave the SD card in place. Switch the TEC-1G off and on again.
 
 Look for `A:WORK>`. Type `start`. If you see the note and the pause, you’ve just read two files from the card. The shell read the commands from `START.CMD` and the first command displayed `NOTES.TXT`. Press `Space` for the directory.
 
@@ -56,6 +56,4 @@ Look for `Seam` and `Life` above the pause and press `Space`. The directory shou
 
 ## Keeping a copy of the card {#your-next-book}
 
-In Workbench, wait for **Saved**. Open **Cards**, select the card you’ve been using and choose **Export image**. The downloaded file contains every volume, including WORK and STORE. Keep it somewhere you can find again.
-
-The [card exercises](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) show how to bring that image back as another card and check its contents. On a physical machine, switch off before removing the SD card. Use a disk imaging program on your computer to read the whole card into an image file.
+Once you’ve saved your work and returned to the prompt, switch off before removing the SD card. You can [back up the whole card](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) on another computer. The resulting file, called a disk image, contains all the volumes, including WORK and STORE.

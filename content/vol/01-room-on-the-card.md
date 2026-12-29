@@ -17,6 +17,6 @@ Even an empty `WORK` takes up 2 MiB on the card. You can put files in that space
 
 The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image at that exact length, try `vol /n notes`. You’ll see `Card is too small` before any confirmation question. Run `vol` again and check that NOTES is absent.
 
-In [the next lesson](02-two-project-volumes.md) you’ll make a larger practice card for Workbench.
+In [the next lesson](02-two-project-volumes.md) you’ll make a practice card with space for two more volumes.
 
 <!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

@@ -14,7 +14,7 @@ of your card. For the first session see [Using Tecos](../using/index.md).
 The [Workbench section](../workbench/index.md) covers the card library,
 keyboard, displays and file transfers.
 
-For a physical board, [install Tecos on a TEC-1G](../workbench/04-install-tecos.md) using **Tecos ROM (.bin)** and **Starter card (.img)** on **Cards**. You can also choose **Card → Download Tecos ROM** for the supplied ROM as
+For a physical board, [install Tecos on a TEC-1G](../using/install.md) using **Tecos ROM (.bin)** and **Starter card (.img)** on **Cards**. You can also choose **Card → Download Tecos ROM** for the supplied ROM as
 `tecos.bin`. You can do this with no card open. The starter card has
 the assembly source on [TECOS-SRC](27-build-the-rom-and-media.md).
 To [try your own build](27-build-the-rom-and-media.md#try-the-change-in-workbench),

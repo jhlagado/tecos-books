@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="264" height="411" viewBox="0 0 264 411" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="393" viewBox="0 0 264 393" role="img" aria-labelledby="title description">
 <title id="title">The three pages of CD on the LCD</title>
 <desc id="description">Tecos emulator.
 First page · 20 × 4 LCD. WORK        A: 2 MiB
@@ -6,12 +6,12 @@ STORE       B: 2 MiB
 SYSTEM      C: 8 MiB
 ASM         2 MiB
 Cursor at row 4, column 20.
-After Space · 20 × 4 LCD. BASIC       2 MiB
+Second page · 20 × 4 LCD. BASIC       2 MiB
 CMDR-SRC    2 MiB
 TED-SRC     2 MiB
 TAS-SRC     2 MiB
 Cursor at row 4, column 20.
-After Space again · 20 × 4 LCD. UTIL-SRC    2 MiB
+Third page · 20 × 4 LCD. UTIL-SRC    2 MiB
 LIVE-SRC    2 MiB
 TECOS-SRC   2 MiB
 A:WORK&gt;
@@ -31,7 +31,7 @@ Cursor at row 4, column 8.</desc>
     .inverted { fill: #222f26; }
   }
 </style>
-<rect class="paper" x="0" y="0" width="264" height="411"/>
+<rect class="paper" x="0" y="0" width="264" height="393"/>
 <text class="label" x="12" y="21">First page · 20 × 4 LCD</text>
 <rect class="panel" x="12" y="29" width="204" height="88"/>
 <text class="cell" x="24" y="53">W</text>
@@ -75,7 +75,7 @@ Cursor at row 4, column 8.</desc>
 <text class="cell" x="159" y="101">i</text>
 <text class="cell" x="168" y="101">B</text>
 <rect class="reverse" x="195" y="89" width="9" height="16"/>
-<text class="label" x="12" y="150">After Space · 20 × 4 LCD</text>
+<text class="label" x="12" y="150">Second page · 20 × 4 LCD</text>
 <rect class="panel" x="12" y="158" width="204" height="88"/>
 <text class="cell" x="24" y="182">B</text>
 <text class="cell" x="33" y="182">A</text>
@@ -121,52 +121,51 @@ Cursor at row 4, column 8.</desc>
 <text class="cell" x="159" y="230">i</text>
 <text class="cell" x="168" y="230">B</text>
 <rect class="reverse" x="195" y="218" width="9" height="16"/>
-<text class="label" x="12" y="279">After Space again · 20 × 4</text>
-<text class="label" x="12" y="297">LCD</text>
-<rect class="panel" x="12" y="305" width="204" height="88"/>
-<text class="cell" x="24" y="329">U</text>
-<text class="cell" x="33" y="329">T</text>
-<text class="cell" x="42" y="329">I</text>
-<text class="cell" x="51" y="329">L</text>
-<text class="cell" x="60" y="329">-</text>
-<text class="cell" x="69" y="329">S</text>
-<text class="cell" x="78" y="329">R</text>
-<text class="cell" x="87" y="329">C</text>
-<text class="cell" x="132" y="329">2</text>
-<text class="cell" x="150" y="329">M</text>
-<text class="cell" x="159" y="329">i</text>
-<text class="cell" x="168" y="329">B</text>
-<text class="cell" x="24" y="345">L</text>
-<text class="cell" x="33" y="345">I</text>
-<text class="cell" x="42" y="345">V</text>
-<text class="cell" x="51" y="345">E</text>
-<text class="cell" x="60" y="345">-</text>
-<text class="cell" x="69" y="345">S</text>
-<text class="cell" x="78" y="345">R</text>
-<text class="cell" x="87" y="345">C</text>
-<text class="cell" x="132" y="345">2</text>
-<text class="cell" x="150" y="345">M</text>
-<text class="cell" x="159" y="345">i</text>
-<text class="cell" x="168" y="345">B</text>
-<text class="cell" x="24" y="361">T</text>
-<text class="cell" x="33" y="361">E</text>
-<text class="cell" x="42" y="361">C</text>
-<text class="cell" x="51" y="361">O</text>
-<text class="cell" x="60" y="361">S</text>
-<text class="cell" x="69" y="361">-</text>
-<text class="cell" x="78" y="361">S</text>
-<text class="cell" x="87" y="361">R</text>
-<text class="cell" x="96" y="361">C</text>
-<text class="cell" x="132" y="361">2</text>
-<text class="cell" x="150" y="361">M</text>
-<text class="cell" x="159" y="361">i</text>
-<text class="cell" x="168" y="361">B</text>
-<text class="cell" x="24" y="377">A</text>
-<text class="cell" x="33" y="377">:</text>
-<text class="cell" x="42" y="377">W</text>
-<text class="cell" x="51" y="377">O</text>
-<text class="cell" x="60" y="377">R</text>
-<text class="cell" x="69" y="377">K</text>
-<text class="cell" x="78" y="377">&gt;</text>
-<rect class="pixel" x="87" y="379" width="9" height="2"/>
+<text class="label" x="12" y="279">Third page · 20 × 4 LCD</text>
+<rect class="panel" x="12" y="287" width="204" height="88"/>
+<text class="cell" x="24" y="311">U</text>
+<text class="cell" x="33" y="311">T</text>
+<text class="cell" x="42" y="311">I</text>
+<text class="cell" x="51" y="311">L</text>
+<text class="cell" x="60" y="311">-</text>
+<text class="cell" x="69" y="311">S</text>
+<text class="cell" x="78" y="311">R</text>
+<text class="cell" x="87" y="311">C</text>
+<text class="cell" x="132" y="311">2</text>
+<text class="cell" x="150" y="311">M</text>
+<text class="cell" x="159" y="311">i</text>
+<text class="cell" x="168" y="311">B</text>
+<text class="cell" x="24" y="327">L</text>
+<text class="cell" x="33" y="327">I</text>
+<text class="cell" x="42" y="327">V</text>
+<text class="cell" x="51" y="327">E</text>
+<text class="cell" x="60" y="327">-</text>
+<text class="cell" x="69" y="327">S</text>
+<text class="cell" x="78" y="327">R</text>
+<text class="cell" x="87" y="327">C</text>
+<text class="cell" x="132" y="327">2</text>
+<text class="cell" x="150" y="327">M</text>
+<text class="cell" x="159" y="327">i</text>
+<text class="cell" x="168" y="327">B</text>
+<text class="cell" x="24" y="343">T</text>
+<text class="cell" x="33" y="343">E</text>
+<text class="cell" x="42" y="343">C</text>
+<text class="cell" x="51" y="343">O</text>
+<text class="cell" x="60" y="343">S</text>
+<text class="cell" x="69" y="343">-</text>
+<text class="cell" x="78" y="343">S</text>
+<text class="cell" x="87" y="343">R</text>
+<text class="cell" x="96" y="343">C</text>
+<text class="cell" x="132" y="343">2</text>
+<text class="cell" x="150" y="343">M</text>
+<text class="cell" x="159" y="343">i</text>
+<text class="cell" x="168" y="343">B</text>
+<text class="cell" x="24" y="359">A</text>
+<text class="cell" x="33" y="359">:</text>
+<text class="cell" x="42" y="359">W</text>
+<text class="cell" x="51" y="359">O</text>
+<text class="cell" x="60" y="359">R</text>
+<text class="cell" x="69" y="359">K</text>
+<text class="cell" x="78" y="359">&gt;</text>
+<rect class="pixel" x="87" y="361" width="9" height="2"/>
 </svg>

@@ -100,9 +100,7 @@ Leave the card in place while the busy mark is flashing. If the power fails duri
 
 Keep the file until you know what it contains.
 
-On a board, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Keep any earlier backup separate. Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Use `check.img` in place of `backup.img` for both the write and the comparison. If they match, put the spare in the board and reset it. Use the spare as your working card.
-
-In Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Save it as `check.img` in a new folder and keep it unchanged. Choose **Cards → Import image…**, select the download and choose **Run in emulator** on the new entry.
+Switch off the TEC-1G and [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Keep any earlier backup separate. Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Use `check.img` in place of `backup.img` for both the write and the comparison. If they match, put the spare in the board and reset it. Use the spare as your working card.
 
 1. Type `cmdr` at the prompt. Look on both volumes for the original, the destination and any temporary files.
 2. For text, press `F3` and read through to the end. Check the contents against a copy you trust. For a program, use the byte comparison below.
@@ -112,9 +110,9 @@ In Workbench, [export the card image](../workbench/02-what-travels-in-an-image.m
 
 ### Comparing programs
 
-On a board, leave Commander and wait for the prompt. Save and compare a fresh image of the working card under a different name each time you check a program. In Workbench, import that image. Workbench reads only the Tecos container described in the header. It rejects a truncated container. If you can’t import it or don’t have enough browser storage, keep every version and stop.
+Leave Commander, wait for the prompt and switch off. Make a fresh image of the working card. On your computer use [tecvol get](../tec-os/appendix-f-tecvol.md) to extract the program from the image as `trial.com`. Extract the original from a backup you trust as `good.com`. Leave out `--text` so you keep every byte.
 
-In **Cards**, select the program on its volume and choose **Download**. For comparison, use the original program or a known good copy from a backup made before the interruption. Save them in a new folder as `trial.com` and `good.com`. In that folder run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. A match gives no output from `cmp` or a report of no differences from `fc.exe`. On a board, return the working card to the board and reset it. Type `cmdr` to continue.
+In the folder with both files, run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. If the files match, `cmp` prints nothing and `fc.exe` reports no differences. If they differ, keep both files.
 
 The [recovery table](04-reference.md#recovery) explains the words Commander shows when it reports a failure itself.
 
