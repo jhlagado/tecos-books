@@ -15,7 +15,9 @@ Start with `A:ASM` active and `B:STORE` in the other panel.
 
 `SAMPLE.ASM` uses a second file, `DIGTONE.INC`, when it is built. Both have to go to `STORE`.
 
-Move to `SAMPLE.ASM` and press `Space`. A mark appears beside `SAMPLE.ASM` and the cursor moves down to `DIGTONE.INC`. Press `Space` again to mark `DIGTONE.INC` as well. When the cursor rests on a marked file its hollow triangle fills in. Pressing `F5`, `F6` or `F8` now acts on both marked files, wherever the cursor is in this panel.
+From `DEMO.ASM`, press `Down` eight times to reach `SAMPLE.ASM`. Press `Space`. The mark stays beside `SAMPLE.ASM` as the cursor moves to `SNAKE9.ASM`.
+
+`DIGTONE.INC` comes earlier in the list. Press `Ctrl+Left` to return to `DEMO.ASM`, then `Down` once to reach `DIGTONE.INC`. Press `Space` to mark it. The cursor now points to `HELLO.COM`, but `F5` will copy the two marked files.
 
 `Space` on a marked file clears its mark, and `Esc` clears all the marks in the active panel. For files next to each other, hold `Shift` and press `Up` or `Down`.
 
@@ -37,7 +39,7 @@ Commander compares each copy with its original before giving it its final name. 
 
 ## A name already in use
 
-Make `SAMPLE.ASM` current and press `F5` once more. This time `STORE` already has a file of that name. Read the first two rows together. They tell you which file you would overwrite, `SAMPLE.ASM` on `B:STORE`. Press `Enter` to replace it or `Esc` to stop.
+Press `Ctrl+Left`, then `Down` eight times to reach `SAMPLE.ASM`. Press `F5` once more. This time `STORE` already has a file of that name. Read the first two rows together. They tell you which file you would overwrite, `SAMPLE.ASM` on `B:STORE`. `Enter` would replace it.
 
 When you copy or move several marked files, the third row offers two more choices. `N` skips this file and leaves it marked. `A` replaces this file and any later clashes in the batch.
 
@@ -68,7 +70,7 @@ Press `Tab`. `STORE` now holds `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM` and `SPA
 
 ## A small edit
 
-Make `SAMP2.ASM` current on `B:STORE`. On starter 134 press `F4` to open the quick editor. On starter 144 and later press `F3` to open the viewer first. Both let you copy whole lines.
+Press `Down` once from `DIGTONE.INC` to select `SAMP2.ASM` on `B:STORE`. Press `F3` to open the read-only viewer. You can copy lines here without changing the file.
 
 The program ends by printing `Back to the prompt.` You will change that message and keep a note of the old one.
 
@@ -83,45 +85,34 @@ DONE:     DB    "Back to the prompt."
 
 Hold `Shift` and press `Down`. Both lines show `*` in the last column. Press `Ctrl+C`. The bottom row says `Copied`, and the two lines are on the clipboard.
 
-If you’re in the quick editor, stay there and follow **Quick editor on starter 134** below.
+<a id="ted-on-starter-144-and-later"></a>
 
-### TED on starter 144 and later
+### Changing the message in TED
 
-Press `Esc` to leave the viewer. If the marks clear and the text stays on screen, press `Esc` again. At the panel press `F4` to open `SAMP2.ASM` in TED.
+Press `Esc` to return to the panel. The bottom row says `Unchanged`. Press `F4` to open `SAMP2.ASM` in TED.
 
-Press `Ctrl+F`, type `Back to the prompt.` and press `Enter`. With the cursor on the match, press `Ctrl+R`. At `Replace: ` type `Built in Commander.` and press `Enter`. Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. Continue at **The clipboard and a new file**.
+Press `Ctrl+F`, type `Back to the prompt.` and press `Enter`. When TED shows `Found`, press `Ctrl+R`. At `Replace:` type `Built in Commander.` and press `Enter`.
 
-### Quick editor on starter 134
+Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. You’ll see TED’s session file, `TED.SES`, on `STORE`. Leave it there.
 
-1. Press `Up` twice. The first press takes you to `DONE:` and the second to the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
-2. Press `Ctrl+R`. The search text is still there from last time, so press `Enter`.
-3. At `Replace with`, type `Built in Commander.` and press `Enter`.
-4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
-
-If the search finds nothing, you see `No match` straight away. If you enter the same text in both fields, the cursor stays where it was and the editor makes no change.
-
-After each replacement, Commander searches forwards from the end of the new text. `Replaced` means there are no more matches after the new text. Earlier matches, including any you skipped with `N`, can still be there.
-
-Press `Ctrl+S` to save the change. The editor shows `Saved` and stays open.
-
-## Leaving without a mistake
-
-Type a stray `X` and press `Esc`. Because the text has changed since you saved it, Commander opens a four-row prompt naming `SAMP2.ASM` on the top row, `Esc Back` on the third row and `Enter Save N Discard` on the fourth.
-
-`Esc` would take you back to the text. Press `N` to throw away the `X`. The version you saved is still on the card. To check, press `F3`, then `Ctrl+F`, type `Built` and press `Enter`. Press `Esc` twice to return to the panel.
+<a id="quick-editor-on-starter-134"></a>
 
 ## The clipboard and a new file
 
 Press `Ctrl+N` in the `STORE` panel. Commander opens the `Edit/New` prompt for `B:STORE` with an empty `name` field. Type `notes.txt` and press `Enter`.
 
-The editor opens empty. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines you copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` to save and `Esc` to leave.
+For this new file Commander opens its own quick editor. The bottom row shows `Esc Back` and `F1 Help`. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines you copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` and wait for `Saved`. Press `Esc` to leave the quick editor.
 
 The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use the same one, and it is still there after a restart. Commander always copies and pastes whole lines.
 
+<a id="leaving-without-a-mistake"></a>
+
 ## Exercise
 
-Open `NOTES.TXT` with `F4`. Remove `Old message:` from the first line without saving. In TED press `Ctrl+Q`, then `N`. In the quick editor press `Esc`, then `N`. View the file with `F3`.
+Now that `NOTES.TXT` exists, `F4` opens it in TED. Try discarding a change. Press `F4` on `NOTES.TXT` and type `X` before `Old message:`. Press `Ctrl+Q`. At `Save? Enter/N/Esc`, press `N`.
 
-The heading should still be there, followed by the two old lines. Press `Esc` to return to the panel. Check `STORE` for `SAMPLE.ASM` and its include file `DIGTONE.INC`. You should also have the edited copy, the spare and the note. Look for `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
+Press `F3` to check the saved note. You should see `Old message:` without the `X`, followed by the two original lines. Press `Esc` to return to the panel.
 
-_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
+`STORE` now holds six files. In order they are `DIGTONE.INC`, `NOTES.TXT`, `SAMP2.ASM`, `SAMPLE.ASM`, `SPARE.ASM` and `TED.SES`. Leave `NOTES.TXT` current.
+
+_Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD._

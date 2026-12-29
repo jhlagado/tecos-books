@@ -21,6 +21,8 @@ If one of the drives you name has no volume, Commander starts as if you had type
 
 ## Panel keys
 
+Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing `samp2` and pressing `Enter`. Both ways leave the output on screen. Press `Space` at `[key]` to return to the panel.
+
 | Keys | Action |
 | --- | --- |
 | `Up`, `Down` | Move one file |
@@ -34,11 +36,11 @@ If one of the drives you name has no volume, Commander starts as if you had type
 | `Enter` | Run a `.COM`, `.SVC`, `.MN3` or `.CMD` file, or open another file |
 | Any printable character (other than `Space`) | Start a command on the active drive |
 | `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `CMDR.EXT` command |
-| `Ctrl+N` | Edit a file by name, starting empty |
+| `Ctrl+N` | Start with a blank name. A new text file opens in the quick editor |
 | `Ctrl+O` | Edit a file by name, starting with the current one |
 | `F1` | Help |
 | `F2` | Rename one file |
-| `F3`, `F4` | View, edit |
+| `F3`, `F4` | View read-only, edit the current file |
 | `F5`, `F6` | Copy, move to the other panel |
 | `F7` | Choose a volume. Press `Enter` once to switch or `Esc` or `F7` to close the list without changing volumes |
 | `F8` | Delete |
@@ -58,7 +60,7 @@ With the same volume in both panels, `F5` asks for a new name and plain `F6` is 
 
 ### Choosing a filename
 
-With `SAMPLE.ASM` selected, `F4` opens the editor straight away.
+With `SAMPLE.ASM` selected, `F4` opens TED straight away.
 `Ctrl+F4` first shows `Edit/New` with `SAMPLE.ASM` in the name field.
 Press `Enter` to edit it, use `Backspace` to change the name or press
 `Esc` to cancel. To type a new name from scratch, press `Shift+F4`.
@@ -77,6 +79,8 @@ name**, **Edit by name**, **Copy as** or **Move as**.
 
 ## Viewer and editor keys
 
+These keys apply to Commander’s text viewer and quick editor. For an existing `.ASM` or `.TXT` file, `F4` opens [TED](../ted/index.md). In TED, use `Ctrl+S` to save and `Ctrl+Q` to return to Commander.
+
 | Keys | Action |
 | --- | --- |
 | Arrows | Move the cursor |
@@ -88,7 +92,7 @@ name**, **Edit by name**, **Copy as** or **Move as**.
 | `F1` | Help |
 | `Esc` | Drop the selection, or return to the panel |
 
-These work in the editor only:
+The quick editor also has these keys.
 
 | Keys | Action |
 | --- | --- |
@@ -109,11 +113,11 @@ panels. If the save fails, you return to the editor with your text intact.
 Press `F10` at the panels to leave Commander. In the viewer and editor,
 `F10` and `Ctrl+Q` leave the cursor and selection where they are.
 
-The editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
+The quick editor takes plain text with tabs and consistent line endings, up to about 17,000 bytes (a little over 18,000 on the LCD). Programs that stay in memory reduce that. Files of type `$$$`, `$$0`, `BAK` and `BA0` open to view only, as do the clipboard files on `SYSTEM` (`CLIP.TXT`, `CLIP_NEW.TMP` and `CLIP_OLD.TMP`). Copy one under another name to edit it.
 
 ## A program for each type of file
 
-`Enter` on an associated file runs its configured program, and `F4` opens `.BAS` files in BASIC and other text files in TED on starter 144 and newer, returning to Commander when you quit. File associations live in `CMDR.EXT` on `SYSTEM`, where each line pairs a file type with a command and `$` stands for the file with its drive:
+`Enter` on an associated file runs its configured program. `F4` opens existing `.BAS` files in BASIC and other text files in TED. Quit the editor to return to Commander. File associations live in `CMDR.EXT` on `SYSTEM`, where each line pairs a file type with a command and `$` stands for the file with its drive:
 
 ```text
 ASM=TED $
@@ -121,7 +125,7 @@ BAS=BASIC $
 TXT=TED $
 ```
 
-A line starting with `*=` covers every type not listed above it. Unassociated binary or oversized files open in read-only `HEX.COM` (`Ctrl+Up` and `Ctrl+Down` page through hex, and `F10` leaves). `F3` opens Commander's own viewer for plain text.
+A line starting with `*=` covers every type not listed above it. Unassociated binary or oversized files open in read-only `HEX.COM` (`Ctrl+Up` and `Ctrl+Down` page through hex, and `Esc` leaves). `F3` opens Commander's own viewer for plain text that fits in memory. It opens binary files and oversized text files in read-only HEX.
 
 ## Messages
 
@@ -130,7 +134,7 @@ A line starting with `*=` covers every type not listed above it. Unassociated bi
 | `No files` | The volume has no files to show |
 | `Reading` | Commander is reading the volume. Wait before pressing a key |
 | `Read error` | The volume couldn't be read. Select the panel again to retry |
-| `Not text` | The file isn't plain text and can't be viewed or edited |
+| `Not text` | The file isn't plain text and can't be opened as text |
 | `File too large` | The text won't fit in memory. Use TED |
 | `Low memory` | Programs in memory have left too little room |
 | `View only` | The file is open in the viewer, or is one the editor protects |

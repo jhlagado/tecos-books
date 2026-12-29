@@ -51,11 +51,9 @@ The supplied assembly programs are on a volume called `ASM`. With `A:WORK` activ
 
 Commander opens the full list of volumes on the card. On the LCD the first four rows show `A:WORK` tagged `Left` with the selection arrow beside it, `B:STORE` tagged `Right`, `C:SYSTEM` and unmounted `ASM`. A volume on a drive shows its letter, and `Left`, `Right` or `Both` shows which panel has it. The selection arrow marks the volume that `Enter` will choose.
 
-The list is longer than the LCD (the starter card carries twelve volumes). Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
+The list is longer than the LCD. Press `Down` until rows begin to scroll, then `Esc`. You’re back at `No files` with the bottom row blank. Press `Left` to check that `A:WORK` is still active and `B:STORE` is on the right.
 
-Press `F7` again, move down to `ASM` and press `Enter` once. Commander switches `A:` from `WORK` to `ASM`. The files on `WORK` stay intact. The panel fills with the first three files on `ASM`: `HELLO.COM` at `128`, `HELLO.TBG` at `384` and `SAMPLE.ASM` at `4480`, with a hollow triangle beside `HELLO.COM`. The bottom row shows the arrow beside `A:ASM` with `B:STORE` on the right.
-
-`B:STORE` is still on the other side. `C:` always holds `SYSTEM`, so it stays on that drive.
+Press `F7` again, press `Down` three times to reach `ASM` and press `Enter` once. Commander switches `A:` from `WORK` to `ASM`. The files on `WORK` stay intact. The first three files in alphabetical order are `DEMO.ASM` (15,232 bytes), `DIGTONE.INC` (1,024 bytes) and `HELLO.COM` (128 bytes). The hollow triangle is beside `DEMO.ASM`. The bottom row shows `A:ASM` active and `B:STORE` on the right.
 
 ## The current file
 
@@ -63,7 +61,7 @@ Each row gives a file's name and its size in bytes, rounded up to a multiple of 
 
 `F5` copies, `F6` moves and `F8` deletes the marked files in the active panel. If you haven’t marked any files there, each of these keys acts on the current file.
 
-Try these keys on `ASM`, which has 19 files:
+Use these keys to move through the list.
 
 | Keys | Move |
 | --- | --- |
@@ -71,13 +69,13 @@ Try these keys on `ASM`, which has 19 files:
 | `Ctrl+Up`, `Ctrl+Down` | One page, which is four files on the LCD |
 | `Ctrl+Left`, `Ctrl+Right` | First and last file |
 
-Finish on `SAMPLE.ASM`. Before any action that writes to the card, check three things in the same order:
+Press `Ctrl+Left` to return to `DEMO.ASM`, then `Down` eight times to reach `SAMPLE.ASM` (4,480 bytes). Before any action that writes to the card, check three things in the same order:
 
 1. The active panel
 2. The current file, or the marked ones
 3. The volume in the other panel
 
-`Left` answers the first and third here, because it shows the volume row and keeps the current file where it was.
+Press `Left` to check both volumes. The volume row covers the last file on the LCD. `SAMPLE.ASM` is still current.
 
 ## Reading a file
 
@@ -89,11 +87,13 @@ Look for the message that reports the screen size. Press `Ctrl+F`, type `Screen`
 
 Press `Esc` to end the search and `Esc` again to return to the panel.
 
-## Files the viewer refuses
+<a id="files-the-viewer-refuses"></a>
 
-Move to `HELLO.COM` and press `F3`. The file contains machine code. On starter 134 you see `Not text` and stay in the panel. On current cards you see the bytes as hexadecimal numbers in the read-only HEX viewer. Press `Esc` to return.
+## Reading bytes in HEX
 
-A text file can also be too long. The viewer and editor hold the whole file in memory, with room for about 17,000 bytes (a little over 18,000 on the LCD). The exercise has an example.
+Press `Ctrl+Left`, then `Down` twice to reach `HELLO.COM`. Press `F3`. The heading `HEX RO A:HELLO.COM` tells you that you’re looking at the program’s bytes in hexadecimal and that the file is read-only. Press `Esc` to return.
+
+Commander also uses HEX when a file is too large for its text viewer. The viewer needs room for the whole file, a little over 18,000 bytes on the LCD.
 
 ## Other displays
 
@@ -110,8 +110,10 @@ their own Help lists.
 
 ## Exercise
 
-Put `BASIC` in the left panel and try to view `CAVERNS.BAS`. Predict the answer from its size in the panel. Then restore `ASM` to the left panel.
+Press `F7`, then `Down` once and `Enter` to choose `BASIC`. From `BOUNCE.BAS`, press `Down` five times to reach `CAVERNS.BAS`. The size is 30,720 bytes. Which viewer will open?
 
-The file is 28,288 bytes. On starter 134 Commander reports `File too large`. On current cards press `Esc` to leave HEX before restoring `ASM`. Use [TED](../ted/index.md) to read the file as text. Finish with `Left` showing `A:ASM` on the left and `B:STORE` on the right.
+Press `F3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. To read the source as text, see [TED](../ted/index.md).
 
-_Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
+Press `F7`. The list starts at `BASIC`, with `ASM` just above the visible rows. Press `Up` once, then `Enter`. Press `Left` to check that `A:ASM` is active and `B:STORE` is on the right.
+
+_Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD._

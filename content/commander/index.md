@@ -14,11 +14,11 @@ Over three chapters you take a supplied assembly program from the `ASM` volume, 
 
 ## The machine for these lessons
 
-Begin with a fresh Tecos starter card at `A:WORK>`. The chapters follow one another, and each expects the files the last one left.
+Begin with a fresh Tecos starter 164 card at `A:WORK>`. The chapters follow one another, and each expects the files the last one left.
 
 The lessons use the TEC-1G's 20 × 4 LCD and matrix keyboard. The same keys work on the GLCD and the VDP, which show more files at once. Commander needs one of these displays. On a serial terminal use [the shell](../shell/index.md).
 
-I checked the three lessons on the four-line LCD in the emulator with starter 134. On starter 144 and later, `F4` opens existing text files in TED or BASIC. Chapter 2 gives separate steps for TED.
+In Chapter 2 you’ll use `F3` to read and copy text. Then you’ll press `F4` to edit an existing assembly file in TED and `Ctrl+N` to start a note in Commander’s quick editor.
 
 ## The keys
 
