@@ -7,23 +7,23 @@ nav_group: First session
 
 # 3. Tomorrow's session
 
-You saved a program, quit and opened it again without switching off. In this chapter you remove the power, find the program still there and practise getting it back after losing it.
+In the previous chapter you saved a program, quit and reopened it without cutting power. Here you switch the machine off, verify that the program survived on the card and practise recovering it after losing the working copy.
 
 You need the six-row `TIMES.BAS` on `WORK`, with the pause at line 205.
 
 ## A cold start
 
-Return to `A:WORK>` before switching off. A program that is still open may hold changes that have not reached the card.
+Always return to `A:WORK>` before switching off, because an open editor may still hold unsaved changes in memory.
 
-Switch the TEC-1G off and on again with the same card in place. Tecos starts as it did the first time, with `WORK` on `A:` and `STORE` on `B:`. The machine's memory was cleared, so anything you see now has been read from the card.
+Switch the TEC-1G off and back on with the same card in place. Tecos boots with `WORK` on `A:` and `STORE` on `B:` just as before. Because cutting power cleared RAM, anything you open now comes straight from the card.
 
-Open the program and run it:
+Open the program and run it with `Fn+5`, entering your name and `3`:
 
 ```text
 basic times
 ```
 
-Press `Fn+5`, give your name and `3`. The program stops here:
+The run pauses here:
 
 ```text
 THEY ADD UP TO 63
@@ -32,11 +32,11 @@ AGE.
 MORE?
 ```
 
-Your change survived. Press `Enter`, press a key at `[Edit]` and quit with `Ctrl+Q`.
+Your six-row edit survived the power switch. Press `Enter` to finish, press any key at `[Edit]` and quit with `Ctrl+Q`.
 
 ## The original program
 
-You changed a copy, so the original should still have twelve rows. `type` shows a text file without opening an editor:
+Because you edited a copy on `WORK`, the original on `BASIC` should still have twelve rows. `type` displays a text file without opening an editor:
 
 ```text
 cd b:basic
@@ -46,12 +46,12 @@ type b:times.bas
 Press `Space` through the pages until line 140 appears:
 
 ```text
-140 FOR i = 1 TO 12
+140 FOR i=1 TO 12
 ```
 
-Press `Esc` to stop, then put `STORE` back with `cd b:store`.
+Press `Esc` to stop the listing, then mount `STORE` again with `cd b:store`.
 
-The two files share a name, and the volume tells them apart. One copy of the BASIC program on `C:` can open either of them.
+Both files share the same name and the volume keeps them distinct. One copy of `BASIC.COM` on `C:` can open either one.
 
 | File | Volume | Rows |
 | --- | --- | --- |
@@ -60,20 +60,20 @@ The two files share a name, and the volume tells them apart. One copy of the BAS
 
 ## A backup on STORE
 
-Your version exists in one place. The copy on `BASIC` can't replace it, because that one has none of your changes. Put a second copy on `STORE`:
+Right now your edited version exists in only one place, and the untouched original on `BASIC` cannot replace it. Copy your version to `STORE` as a backup:
 
 ```text
 copy times.bas b:
 dir b:
 ```
 
-The name `times.bas` has no drive letter, so Tecos takes it from the current drive, `A:`. Check the listing on `B:` for `TIMES.BAS`. Press `Space` if the listing pauses and wait for the prompt before continuing.
+Because `times.bas` has no drive prefix, Tecos reads it from the current drive, `A:`. Confirm that `TIMES.BAS` appears in the `B:` listing, pressing `Space` if the pager pauses and waiting for the prompt before continuing.
 
-A copy on `STORE` protects you from a bad edit or a deleted file. It is on the same card as the original, so it can't help if the card itself is lost or damaged. Keep an image of the whole card on a PC as well.
+A copy on `STORE` protects you against a bad edit or an accidental deletion. Because it lives on the same card as `WORK`, it cannot help if the card itself is lost or damaged, so keep a card image on a PC as well.
 
 ## A deliberate loss
 
-A backup is worth trusting once you have restored it. Delete the copy on `WORK`:
+A backup is only proven once you have restored from it. Delete the copy on `WORK`:
 
 ```text
 del times.bas
@@ -85,11 +85,11 @@ Enter delete
 Esc cancel
 ```
 
-`del` always asks. Read the first row, which gives the drive as well as the name. `A:` is the copy you mean to delete. If it said `B:`, this would be the moment to press `Esc`.
+`del` always asks before removing a file. Check the first row, which shows the drive as well as the name: `A:` is the copy you mean to delete, whereas `B:` would be the moment to press `Esc`.
 
-The question needs a fresh key press. If your finger is still on `Enter` from the command, release it and press `Enter` again. Tecos reports `1 deleted`. Check with `dir`, which reports `0 files, 0 B`.
+Confirmation requires a fresh key press, so if your finger is still on `Enter` from the command, release it and press `Enter` again. Tecos replies `1 deleted`, and `dir` confirms `0 files, 0 B`.
 
-Copy the backup into place:
+Now copy the backup back to `A:`:
 
 ```text
 copy b:times.bas a:
@@ -97,13 +97,13 @@ copy b:times.bas a:
 
 ![The delete question, the empty volume and the restored file.](/images/sessions/using-restore.svg)
 
-Check that the copy back reports `768 bytes`. The original on BASIC occupied 640 bytes. Open the restored file with `basic times`, run it with `3` and check for `63` and `10.5`. Press `Enter` at `MORE?`, press `Space` at `[Edit]` and quit with `Ctrl+Q`.
+Check that `copy` reports `768 bytes` rather than the original 640 bytes from `BASIC`. Open the restored file with `basic times`, run it with `3` and verify `63` and `10.5`. Press `Enter` at `MORE?`, `Space` at `[Edit]` and `Ctrl+Q` to quit.
 
 ## Exercise
 
-Spoil the program on purpose. Open `basic times`, change the loop limit on line 140 from 6 to 9 and save it with `Ctrl+S`. Quit, switch the machine off and on, then type `copy b:times.bas a:` to recover the six-row version from `STORE`.
+Spoil the working copy on purpose: open `basic times`, change the loop limit on line 140 from `6` to `9` and save with `Ctrl+S`. Quit, switch the machine off and on, then run `copy b:times.bas a:` to restore the six-row version from `STORE`.
 
-This time a file with that name is already on `WORK`, so `copy` asks a question:
+Because a file of that name already exists on `WORK`, `copy` pauses to ask before overwriting it:
 
 ```text
 A:TIMES.BAS
@@ -112,10 +112,10 @@ N skip  A all
 Esc cancel
 ```
 
-Press `Enter` to replace the spoiled file. Run the program with `3`. You have finished when it reports `63` and `10.5` again.
+Press `Enter` to replace the spoiled file, then run the program with `3`. You are done when it reports `63` and `10.5` again.
 
 ## Your next book
 
-[At the Tecos prompt](../shell/index.md) covers volumes, copying, moving and deleting in full, along with scripts and what to do when Tecos starts without its usual prompt. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) take the same path of copy, edit, save and run through Z80 assembly. [Using LIVE](../live/index.md) lets you stop an assembly program part-way and look inside it.
+[At the Tecos prompt](../shell/index.md) covers volumes, copying, moving, deleting, scripts and shell recovery in full. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) follow the same copy, edit, save and run rhythm in Z80 assembly, and [Using LIVE](../live/index.md) lets you stop an assembly program mid-run to inspect registers and memory.
 
-_Checked on the emulated TEC-1G with starter 134, 20 × 4 LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated 20 × 4 LCD and matrix keyboard), 29 December 2026._
