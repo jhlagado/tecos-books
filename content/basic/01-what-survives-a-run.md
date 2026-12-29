@@ -25,7 +25,9 @@ The top row of the LCD shows `Untitled F1 Help`. You have three rows below it fo
 
 The first line is wider than the LCD. As you type, the line scrolls to the left so you can see the end of it.
 
-BASIC runs the lines in numerical order. Line `10` defines a function called `FNH`. It takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `SQR` takes the square root of the sum to give the length of the longest side.
+Tecos BASIC runs the lines from top to bottom. Insert a missing line where it belongs. `F5` runs the listing without checking the order. `F9` refuses to build it if the numbers are out of order.
+
+Line `10` defines a function called `FNH`. It takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `SQR` takes the square root of the sum to give the length of the longest side.
 
 At the `SIDE?` prompt on line `20`, enter the length of the vertical side. BASIC takes this as the height and stores it in `A`. Line `30` uses `A` as the height in `FNH(A)` and prints the result.
 

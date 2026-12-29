@@ -98,7 +98,7 @@ basic times
 30 REM then type TI
 ```
 
-The top row names the open file and shows the help key, and the three rows beneath it show a window onto the listing. Each line starts with a number, and BASIC executes lines in numerical order. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
+The top row names the open file and shows the help key, and the three rows beneath it show a window onto the listing. Tecos BASIC runs the lines from top to bottom. Keep the numbers in ascending order. `F5` skips the order check, but `F9` won’t build a listing with a number out of place. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
 
 Press `F5` to run the program. Type `SAM` at the first prompt to match the screen below and press `Enter`, then type `3` and press `Enter`.
 

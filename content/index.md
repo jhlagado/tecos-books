@@ -11,6 +11,8 @@ sidebar: false
   <p class="library-hall__tagline">Books on using Tecos and programming the TEC-1G.</p>
 </div>
 
+[Install Tecos on a TEC-1G](workbench/04-install-tecos.md) to program a spare ROM, write the starter card and start the board.
+
 ## Your first session with Tecos 0.1
 
 Open [Workbench](https://workbench.tec-os.org/), choose **Cards** and
@@ -34,7 +36,7 @@ volumes, use a spare card and follow [Managing volumes with VOL](vol/index.md).
 
 ## Programming the TEC-1G
 
-Start with [BASIC](basic/index.md) to run a three-line program in the
+Start with [Tecos BASIC](basic/index.md) to run a three-line program in the
 editor. Then use [BASC](basc/index.md) to turn it into a command you can
 run from the Tecos prompt.
 

@@ -7,8 +7,6 @@ nav_group: "Reference"
 
 # Appendix J. Command reference
 
-<!-- Command reference checked against Tecos 414d3e41 and starter 135. -->
-
 Use the [Shell reference](../shell/05-reference.md) for command forms,
 keys and messages. This appendix explains how the shell parses a name,
 selects a program and handles a failure partway through a command.
@@ -75,8 +73,7 @@ whole command tail to upper case, including a command passed to
 ### Drives and program lookup
 
 Follow the [shell search order](../shell/05-reference.md#the-search-order)
-when two files share a name. A ready resident service can satisfy a
-service lookup without a file read.
+when two files share a name. If the service is already loaded, Tecos doesn’t need to read its file.
 
 A COM file on SYSTEM takes precedence over a script of the same name
 on WORK. Include `.cmd` to run the script on WORK.

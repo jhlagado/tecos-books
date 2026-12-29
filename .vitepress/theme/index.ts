@@ -13,6 +13,9 @@ const Layout = defineComponent({
     onMounted(enhancePage);
     onContentUpdated(enhancePage);
     return () => h(DefaultTheme.Layout, null, {
+      'nav-bar-content-before': () => h('a', {
+        class: 'workbench-link', href: 'https://workbench.tec-os.org/'
+      }, 'Workbench'),
       'doc-before': () => h(PageEyebrow),
       'nav-bar-title-before': () => h(Mark, { size: 20 })
     });

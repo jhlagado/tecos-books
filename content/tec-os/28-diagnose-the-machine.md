@@ -55,7 +55,7 @@ as
 `COLDRT` and `DIAG` use the BDOS stack before CCP entry. Both failure
 jumps follow completed calls, leaving `DIAG` at that stack's top.
 
-Recognised reset can preserve volume assignments through this retry.
+Your drive assignments can survive this retry if Tecos recognises the reset.
 `RSLCAP` saves the drive table in fixed-RAM `RSLBUF` at `0100h` before
 cold clearing.
 `MEMINIT` clears EXPAND 1 instead and mount reads metadata into its cache,
@@ -64,7 +64,7 @@ explains the recognition and reselection conditions.
 
 ## The board diagnostics
 
-Board diagnostics test assumptions that a card retry cannot establish.
+The board diagnostics check hardware that a card retry can’t check.
 MON-3, the TEC-1G monitor, remains in the ROM socket and loads them as
 a RAM program. The SD checks run first. The model card answers
 immediately. On the board you can measure how long your card takes

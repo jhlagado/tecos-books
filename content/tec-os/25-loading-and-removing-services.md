@@ -19,8 +19,7 @@ the pages to program memory.
 
 ## The resident entry and its pages
 
-The memory boundary must also support programs that place their stack
-at the top of available RAM. Word `0006h` is both the jump target from
+Some programs start their stack at the top of free memory. A service must sit above that point or the stack can overwrite it. Word `0006h` is both the jump target from
 `0005h` and the program-memory ceiling. The sequence at `0110h` in starter TAS is `2Ah`, `06h`, `00h`, `F9h`.
 These instructions load `HL` from `0006h` and copy `HL` to `SP`. Every resident
 byte must lie at or above the new ceiling so a downward-growing program

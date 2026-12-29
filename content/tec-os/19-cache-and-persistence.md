@@ -81,9 +81,9 @@ recently a line was read makes no difference.
 
 If all lines are dirty, `CTAKE` tries to write each one once, starting
 with the first one changed. Any successful write frees a slot.
-If none is freed, the operation fails without discarding acknowledged data.
+If no write succeeds, the operation fails and the unsaved changes stay in memory.
 
-The write queue is separate from that clean-line replacement policy. A dirty
+The order for writing changes is separate from the order for reusing lines. A dirty
 line keeps its place in the order in which lines first became dirty. Writing it
 again does not move it. A pass over the queue works from a fixed copy of that
 order, so a line that fails is passed and later lines still get their turn.

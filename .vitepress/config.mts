@@ -27,7 +27,7 @@ export default defineConfig({
   ],
   themeConfig: {
     siteTitle: 'Tecos',
-    nav: [{ text: 'Library', link: '/' }, ...books.map(book => ({ text: book.label, link: book.link })), { text: 'Tools', link: '/tools/' }],
+    nav: [{ text: 'Library', link: '/' }, { text: 'Books', items: books.map(book => ({ text: book.label, link: book.link })) }, { text: 'Tools', link: '/tools/' }],
     sidebar: Object.fromEntries(books.map(book => [book.link, book.sidebar])),
     search: { provider: 'local' },
     outline: { level: [2, 3] },

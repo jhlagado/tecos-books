@@ -987,3 +987,17 @@ html {
     overflow-x: auto;
   }
 }
+
+.workbench-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+.workbench-link:hover { text-decoration: underline; }
+@media (max-width: 380px) {
+  .VPNavBarTitle .mark { display: none; }
+  .workbench-link { font-size: 13px; }
+}

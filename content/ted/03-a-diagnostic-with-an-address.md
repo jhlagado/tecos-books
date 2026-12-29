@@ -25,7 +25,7 @@ Press `F9` (`Fn+9` on the matrix keyboard). For this first build the status row 
 
 The root is the file TAS starts with. Watch for `SAMP2.ASM:49:3: unknown instruction or directive`. The numbers mean line 49, column 3. Wait for TED to reopen the file. The cursor should be on the `l` of `ldx`.
 
-If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column instead, while still keeping `SAMP2.ASM` as the root file to build when you press `F9` again.
+If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column. `F9` still builds `SAMP2.ASM`.
 
 ## Repairing, building and running with F5
 

@@ -24,18 +24,21 @@ version bytes 6 and 14. The caller supplies the number in `C` and
 arguments in `B`, `DE` and `HL`. Since `A`
 carries no argument, dispatch can use it and flags immediately.
 
-`SVCDSP` first sends three numbers straight to their routines: `TN_GLYPH`,
+Most calls give Tecos a chance to write one waiting block to the card.
+`SVCDSP` sends three numbers straight to their routines: `TN_GLYPH`,
 17, to `FNTGLY`, `TN_PARSE`, 18, to `PARSEFCB` and `TN_ASCII`, 21, to the key
 translator. These three calls skip the queued card write described in
 [Chapter 19](19-cache-and-persistence.md#when-blocks-are-written).
 Every other call from outside the operating system marks an outer
 context and attempts one eligible line of queued writes on its private worker
-stack. Nested and busy calls inherit that context. An outer entry saves its
+stack. Nested and busy calls inherit that context.
+
+An outer entry saves its
 original return address in `APIRTPC` and substitutes `HKAPIRET` in the
 caller's return word, adding no live handler word. Return balances the
 context and stack and preserves the operation's results.
-A callback's
-physical worker stack does not make BDOS reentrant.
+
+A console callback mustn’t call the BDOS again, even on its own stack.
 
 The table has 35 entries, 0–34. `SVGO` compares `C` through `A` with the
 exclusive bound `TN_COUNT`, 35. Numbers 35 and above reach `HWBAD`, which

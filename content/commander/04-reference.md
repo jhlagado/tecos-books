@@ -199,7 +199,7 @@ After a failed copy, move, rename or save, the rows around the message can name 
 | `Split name` after `F2` | The file is divided between two names | Press `F2` on the old name and give the same new name, before doing anything else (the same applies after `Ctrl+F6` or `Shift+F6` on one volume) |
 | `Split name` after a replacement | The destination is incomplete. The source is whole | Verify the source, remove what is left at the destination and copy again |
 
-After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card, then returns to the editor with `Not saved: text kept` after you press a key. Your edited text remains in memory until you leave the editor.
+After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card. Press a key to return to the editor. You’ll see `Not saved: text kept`. Your edited text remains in memory until you leave the editor.
 
 If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe.
 

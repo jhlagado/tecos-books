@@ -7,8 +7,6 @@ nav_group: "Reference"
 
 # Appendix G. The TEC-1G as Tecos uses it
 
-<!-- Tecos 414d3e41, starter 135, Debug80 0.3.3 and TEC-1G documentation f67f3ca5. Source check, 28 December 2026. -->
-
 Before switching on, check for a 32 KiB RAM chip in U9 and select
 FAST with the 4 MHz oscillator. The hex-keypad non-maskable interrupt (NMI)
 jumper stays off. Enable the Matrix switch when using the matrix keyboard. Chapter 28

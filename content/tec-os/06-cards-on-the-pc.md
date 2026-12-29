@@ -163,12 +163,12 @@ the old image alone.
 node tools/tecvol.mjs info dist/starter.img
 ```
 
-<!-- Tecos 9657e636, starter 164: host-tool output of the command above. -->
+<!-- Starter 173, tecvol info. -->
 ```text
 container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
   A: WORK        id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
   B: STORE       id 2 G2M start 6144 rw 0 file(s), 2080768 bytes free
-  C: SYSTEM      id 3 G8M start 10240 rw 32 file(s), 8081408 bytes free
+  C: SYSTEM      id 3 G8M start 10240 rw 32 file(s), 8089600 bytes free
   -: ASM         id 4 G2M start 26624 rw 19 file(s), 1908736 bytes free
   -: BASIC       id 5 G2M start 30720 rw 9 file(s), 1990656 bytes free
   -: CMDR-SRC    id 6 G2M start 34816 rw 46 file(s), 1773568 bytes free

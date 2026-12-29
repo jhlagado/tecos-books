@@ -146,7 +146,7 @@ thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
 block and reports an error. Press a key to return to the prompt, then
 type `dir c:*.cmd` to check that you can still read SYSTEM.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -157,7 +157,7 @@ Bdos Err On B: Bad Sector
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8081408 free on C:SYSTEM
+8089600 free on C:SYSTEM
 A:WORK>
 ```
 

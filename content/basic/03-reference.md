@@ -84,10 +84,10 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?REDIM'D ARRAY` | The array already exists. Put `DIM` before the first use and outside any loop. |
 | `??` | `INPUT` still needs a value. For `INPUT A,B`, if you entered just `3`, enter the value for `B` now. |
 | `?EXTRA IGNORED` | You gave `INPUT` more values than it asked for. For `INPUT A,B`, enter two values separated by a comma. |
-| `Unfinished line` | BASIC could not convert the line to its internal form. Check for a missing line number |
+| `Unfinished line` | BASIC could not convert the line to its internal form. Check for a missing line number or an incomplete statement such as `RESUME` without a destination |
 | `No match` | Find or Replace found no occurrence of the search text |
 | `Duplicate line` / `DUPLICATE LINE` | A line number was repeated on the next row (reported on Run and Build respectively) |
-| `Line numbers must ascend` | A line number is lower than the line above it |
+| `Line numbers must ascend` | On Build, a line number is lower than the one above it. [Move the line into place](04-language.md#lines-names-and-values) |
 | `Line too long` | A typed, replaced or pasted line exceeded the 255-character limit |
 | `?FILE I/O NAME.BAS` | A disk open, read or write failed (naming the file when it cannot be opened). The listing in memory stays open |
 | `Clipboard error` | The shared clipboard on `SYSTEM` could not be read or written |

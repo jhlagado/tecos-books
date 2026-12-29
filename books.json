@@ -65,8 +65,8 @@
   },
   {
     "id": "basic",
-    "title": "BASIC on the TEC-1G",
-    "label": "BASIC",
+    "title": "Tecos BASIC",
+    "label": "Tecos BASIC",
     "parent": "BASIC",
     "description": "Run a program, save two versions, repair an error and reopen both copies after switching off."
   },

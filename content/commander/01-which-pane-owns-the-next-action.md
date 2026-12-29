@@ -112,7 +112,7 @@ their own Help lists.
 
 ## Exercise
 
-Press `F7`, then `Down` once and `Enter` to choose `BASIC`. From `BOUNCE.BAS`, press `Down` five times to reach `CAVERNS.BAS`. The size is 30,720 bytes. Which viewer will open?
+Press `F7`, then `Down` once and `Enter` to choose `BASIC`. Use `Down` to select `CAVERNS.BAS`. Check the size, 30,720 bytes, before opening the viewer.
 
 Press `F3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. To read the source as text, see [TED](../ted/index.md).
 

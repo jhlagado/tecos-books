@@ -135,7 +135,7 @@ Errors print as `FILE:line:col: message` (apart from usage).
 | `COM output selected. COM must start at 0100H.` | `.COM` output has an origin other than `0100h` |
 | `ORG goes backward` | `ORG` moves below the current assembly address |
 | `INIT and REMOVE required` | `.SVC` driver is missing an `INIT` or `REMOVE` label |
-| `operands are not valid` | Operand combination not accepted by the Z80 instruction |
+| `operands are not valid` | Check the operand combination and any known byte value. `ld a,300` and `ld a,-1` both fail. Use `$FF` for −1. An oversized byte from a later label gives `value out of range` |
 | `unbalanced %IF` | Missing `%ENDIF` or unmatched `%ELSE`/`%ENDIF` in a file |
 | `read-only` | Target output or `.TBG` file is marked read-only |
 | `source read failed` | Disk read error while reading a source file |

@@ -7,8 +7,6 @@ nav_group: "Reference"
 
 # Appendix F. `tecvol`
 
-<!-- Interface checked against Tecos 414d3e41 and starter 135 on 28 December 2026. -->
-
 A card image is a file you can prepare, inspect and copy on a PC before
 writing it to a physical card. `tecvol` creates its volumes, checks files
 and directories and transfers files in either direction. Its `install`
@@ -166,9 +164,9 @@ On a fresh card A:WORK and B:STORE are empty. List SYSTEM on C:.
 node tools/tecvol.mjs dir dist/starter.img C
 ```
 
-<!-- Tecos 9657e636, starter 164: host-tool output of the command above. -->
+<!-- Starter 173, tecvol dir on C. -->
 ```text
- 0 BASC.COM        24704
+ 0 BASC.COM        24576
  0 BASC.RTL        15744
  0 BASIC.COM       25344
  0 CMDR.COM        12544
@@ -178,7 +176,7 @@ node tools/tecvol.mjs dir dist/starter.img C
  0 GLCD.SVC         1024
  0 HELP.COM          768
  0 HELP.TXT         3840
- 0 HEX.COM          1152
+ 0 HEX.COM          1024
  0 LIVE_DBG.SVC    13696
  0 LIVE_DSK.SVC    10496
  0 LIVE_ED.SVC      8448
@@ -195,7 +193,7 @@ node tools/tecvol.mjs dir dist/starter.img C
  0 STARTUP.CMD       128
  0 TAS.COM         12032
  0 TED.COM         14464
- 0 UNZIP.COM        5120
+ 0 UNZIP.COM        3968
  0 VDP.SVC           896
  0 VOL.COM          2560
  0 XFER.COM         1408

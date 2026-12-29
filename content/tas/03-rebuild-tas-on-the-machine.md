@@ -60,7 +60,7 @@ Type `a:tas` without arguments. Its message should now contain `USAGE`. Type `c:
 
 `INSTALL.CMD` assembles the installation program, `SETUP.COM`. SETUP installs the existing `A:TAS.COM`. It skips an identical copy with `Nothing to change`, which is why you made the change first.
 
-1. Type `install`. Check the proposed replacement and press `Esc`. You’ll see `Cancelled` followed by `Line 2 failed`. That line of the script stopped because you declined the installation. Run `c:tas` again. You should still see `usage`.
+1. Type `install`. At `Install? (0 same)`, `0 same` means none of the installed files match the replacements. Check the proposed replacement and press `Esc`. You’ll see `Cancelled` followed by `Line 2 failed`. That line of the script stopped because you declined the installation. Run `c:tas` again. You should still see `usage`.
 2. Type `install` again. Check the filename, release the keys and press `Enter`. The previous assembler stays on `C:` as `TAS.OLD`.
 3. Reset the machine. Type `cd a:tas-src`, then `c:tas`. This time look for `USAGE`.
 4. Type `revert` and press `Enter`. Release the key and wait while TAS rebuilds SETUP. At `Swap with .OLD?`, press `Enter` again. Wait for `Swapped`. Run `c:tas` again and check for `usage`.

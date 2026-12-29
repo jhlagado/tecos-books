@@ -15,7 +15,7 @@ Start with `A:ASM` active and `B:STORE` in the other panel.
 
 `SAMPLE.ASM` uses a second file, `DIGTONE.INC`, when it is built. Both have to go to `STORE`.
 
-From `DEMO.ASM`, press `Down` eight times to reach `SAMPLE.ASM`. Press `Space`. The mark stays beside `SAMPLE.ASM` as the cursor moves to `SNAKE9.ASM`.
+Use `Down` to select `SAMPLE.ASM`. Press `Space`. The mark stays beside `SAMPLE.ASM` as the cursor moves to `SNAKE9.ASM`.
 
 `DIGTONE.INC` comes earlier in the list. Press `Ctrl+Left` to return to `DEMO.ASM`, then `Down` once to reach `DIGTONE.INC`. Press `Space` to mark it. The cursor now points to `HELLO.COM`, but `F5` will copy the two marked files.
 

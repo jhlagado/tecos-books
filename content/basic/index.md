@@ -1,12 +1,14 @@
 ---
-title: BASIC
+title: Tecos BASIC
 has_children: true
 nav_exclude: true
 ---
 
-# BASIC on the TEC-1G
+# Tecos BASIC
 
-BASIC on Tecos is an editor and interpreter in one program, `BASIC.COM` on `C:SYSTEM`. You type a numbered listing, press `F5` to run it (small programs run straight from memory) and save it to the storage card when it is worth keeping. When a finished program needs to run on its own at the prompt, [BASC](../basc/index.md) compiles the same `.BAS` file into a `.COM` program.
+Tecos BASIC shares much of the language of classic Microsoft BASIC. You can use familiar numbered lines, `FOR` and `NEXT`, `GOSUB` and `RETURN`. When adapting a listing, check its graphics, file operations and machine addresses against the [language reference](04-language.md).
+
+Tecos BASIC is an editor and interpreter in one program, `BASIC.COM` on `C:SYSTEM`. You type a numbered listing, press `F5` to run it (small programs run straight from memory) and save it to the storage card when it is worth keeping. When a finished program needs to run on its own at the prompt, [BASC](../basc/index.md) compiles the same `.BAS` file into a `.COM` program.
 
 This book is for anyone who can run commands at the Tecos prompt and switch between volumes. If drives and volumes are new to you, start with [Using Tecos](../using/index.md).
 
@@ -33,3 +35,4 @@ The matrix keyboard has no forward `Delete` key. To remove the character under t
 2. [Saving versions and recovering from errors](02-how-do-i-recover-my-work.md)
 3. [Keys, prompts and errors](03-reference.md)
 4. [BASIC language reference](04-language.md)
+5. [Two programs for the VDP](05-examples.md)

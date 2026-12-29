@@ -23,13 +23,17 @@ On a PC, search the ROM map from your build,
 `dist/tecos.d8.json`, for a label’s source file, line and address.
 
 ROM holds the CCP's command processing, BDOS file and console operations and
-BIOS device routines. RAM holds their changing state. In EXPAND 1, outside
+BIOS device routines. RAM holds their changing state.
+
+In EXPAND 1, outside
 the TPA, Tecos keeps copies of 512-byte card blocks. This
 [cache](19-cache-and-persistence.md) can hold changes until Tecos
-writes them to the card. `SHELL.COM` runs in the TPA itself. It leaves a small
+writes them to the card.
+
+`SHELL.COM` runs in the TPA itself. It leaves a small
 record of its position in the workspace so that the next copy can continue. The
 prompt's command history is in the CCP's workspace, below the span warm boot
-clears.
+clears. That’s why Up recalls your command after the program exits.
 
 ## Two banks at the same addresses
 

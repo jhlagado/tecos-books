@@ -34,6 +34,6 @@ The exported `Practice.img` on your computer still contains the note. You can im
 
 ## The ROM file
 
-The card image contains the files on the card. The program that starts the TEC-1G comes separately in a ROM file. Choose **Card → Download Tecos ROM** to save `tecos.bin` on your computer. You can do this without opening a card. The download always gives you the supplied ROM, even if you used **Load ROM…** to try your own build. A fresh starter card includes the matching assembly source on [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md).
+The card image contains the files on the card. The program that starts the TEC-1G comes separately in a ROM file. For a physical board, [install Tecos on a TEC-1G](../workbench/04-install-tecos.md) using **Tecos ROM (.bin)** and **Starter card (.img)** on **Cards**. You can also choose **Card → Download Tecos ROM** to save `tecos.bin` on your computer. You can do this without opening a card. The download always gives you the supplied ROM, even if you used **Load ROM…** to try your own build. A fresh starter card includes the matching assembly source on [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md).
 
 Next, [check what survives a power cycle](03-what-survives-power-on.md).

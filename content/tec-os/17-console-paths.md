@@ -7,7 +7,7 @@ nav_group: "Inside Tecos"
 
 # 17. Console paths
 
-Press a key while a program prints through BDOS function 2. The BIOS
+Press a key while a program prints through BDOS function 2. A program can ask the BDOS for input or go straight to the BIOS. The BIOS
 can receive the key and pass it to the BDOS before the program asks
 for input. A later BDOS read will find it there. A direct BIOS read
 can miss it. The same distinction affects which calls a console hook

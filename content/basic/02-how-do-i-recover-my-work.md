@@ -65,7 +65,7 @@ Press `Ctrl+Right`, then press `Backspace` twice to remove `/0`. Press `F5`, sup
 
 Now remove just the number from line `30`. Press `Ctrl+Left`, then `Right` twice and `Backspace` twice. Leave the space before `PRINT`.
 
-Press `F5`. The top row reads `Unfinished line`. The listing stays on the screen because BASIC checks the line numbers before it runs the program.
+Press `F5`. The top row reads `Unfinished line`. The listing stays on the screen because BASIC checks that each line has a number before it runs the program.
 
 Press `Space` to clear the message. Press `Ctrl+Left` and type `30` before the space. Press `F5` and enter `4`. You should see `7` again. Press `Space` at `[Edit]`.
 

@@ -157,13 +157,13 @@ the write. Find the instruction that contains that address in the listing.
 For example, a three-byte instruction at `0105h` can leave a recorded
 program counter of `0107h`.
 
-For example, a CPU write to `BF80h` with EXPAND 1 selected changes the
+A CPU write to `BF80h` with EXPAND 1 selected changes the
 byte and appears in the list. A setup call to `Machine.write` bypasses
 the watch.
 
 ## Commands and stopping conditions
 
-Execution control also limits what a capture demonstrates. `runUntil`
+A capture shows only what happened before the run stopped. `runUntil`
 stops on a predicate or fails at its cycle limit, including an early CPU
 halt. `expect` checks output only after it grows then permits bounded
 settling for the final display character.

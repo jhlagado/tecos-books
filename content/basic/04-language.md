@@ -25,7 +25,7 @@ Each listing below is a separate program. At the Tecos prompt type `basic`, ente
 
 ## Lines, names and values
 
-Number the lines from 0 to 63999 in increasing order. Leave gaps so you can insert lines. A line can hold up to 255 bytes. A colon separates statements on the same line. `REM` starts a comment that takes up the rest of the line.
+Number the lines from 0 to 63999 in increasing order. Leave gaps so you can insert lines. `F5` runs them from top to bottom. `F9` and `BASC` check the order and stop at a lower number. A line can hold up to 255 bytes. A colon separates statements on the same line. `REM` starts a comment that takes up the rest of the line. You can also use an apostrophe after the number or a statement, as in `10 PRINT 42 ' Answer`.
 
 ```basic
 10 LET A=3:REM BASE
@@ -165,6 +165,41 @@ The first `YIELD` calls line 50 and prints the initial value, `0`. The next one 
 
 `ON CHANGE X,A$,P(3) GOSUB 100` watches several values together. Dimension the array first. At each `YIELD` the routine runs once if any watched value has changed. BASIC checks again after the call, so a routine that keeps changing its own value can keep running. Hold `Ctrl+C` to interrupt it.
 
+### Holding a key
+
+Use the matrix keyboard and a 40-column display. On the 20-column LCD change `30` in line 40 to `18`. On serial, `KEY` always returns zero, so even Q won’t quit. Hold `Ctrl+C` to stop the program.
+
+Start a new listing and press `F5` after entering these lines.
+
+```basic
+10 ON CHANGE X GOSUB 100
+20 YIELD
+30 IF KEY("A") AND X > 0 THEN X = X - 1
+40 IF KEY("D") AND X < 30 THEN X = X + 1
+50 IF KEY("Q") THEN END
+60 GOTO 20
+100 CLS: PRINT TAB(X); "*"
+110 RETURN
+```
+
+Hold D to move the star right and A to move it back. Press Q to finish. Each time through the loop, `YIELD` gives the routine at line 100 a turn if X has changed. Release both keys and the star stays put.
+
+Try replacing `KEY("A")` and `KEY("D")` with `KEY(5)` and `KEY(6)`. These are Left and Right. Up and Down are positions 3 and 4.
+
+### One action per press
+
+Run this as a separate program. Hold A, let go and hold it again. You should see `PRESS` twice. Press Q to finish.
+
+```basic
+10 ON CHANGE F GOSUB 100
+20 F=KEY("A"):YIELD:IF KEY("Q")=0 THEN 20
+30 END
+100 IF F THEN PRINT "PRESS"
+110 RETURN
+```
+
+F changes both when you press A and when you release it. Line 100 prints only when the key is down. A quick tap can fall between checks. Use `INKEY$` to read typed characters one at a time, including on serial.
+
 ## Files and serial input
 
 Check `dir b:` first. To keep an existing `B:TRY.DAT`, use a free name in both `OPEN` statements. Running this listing replaces the file.
@@ -197,7 +232,7 @@ Use a channel number from 1 to 255. You can open one disk file and one serial co
 50 RESUME 30
 ```
 
-Line 40 prints `11` for division by zero and `20` for the line that caused it. `RESUME 30` continues at the numbered line. Always give a line number. Bare `RESUME` and `RESUME NEXT` give a syntax error.
+Line 40 prints `11` for division by zero and `20` for the line that caused it. `RESUME 30` continues at the numbered line. Always give a line number. For bare `RESUME` or `RESUME NEXT`, `F5` reports `Unfinished line`. With `F9` or `BASC` you get a syntax error.
 
 `ON ERROR GOTO line` sets a handler. A trapped error disables it, so set it again to catch another error. `ON ERROR GOTO 0` turns it off. A keyboard break bypasses the handler.
 

@@ -20,7 +20,7 @@ prompt and echoes each later command before running it. This is CP/M 3's
 command-chain form. The first captured line runs two commands and the second
 includes empty pieces:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
+<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -28,7 +28,7 @@ B:STORE C:SYSTEM
 A:WORK>DIR C:*.CMD!TYPE C:STARTUP.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8081408 free on C:SYSTEM
+8089600 free on C:SYSTEM
 A:WORK>TYPE C:STARTUP.CMD
 VDP.SVC
 GLCD.SVC
@@ -85,7 +85,7 @@ Failure skips that piece without echoing it. Skipping preserves the failure
 result so another `&` also skips. On a typed line a following `!` runs the next command even after
 failure. In a script, failure stops the script before the next piece.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
+<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -96,15 +96,15 @@ NOSUCH not found
 A:WORK>DIR C:*.RTL
 BASC.RTL       15744
 1 file, 15744 bytes
-8081408 free on C:SYSTEM
+8089600 free on C:SYSTEM
 A:WORK>DIR C:*.RTL &DIR C:*.CMD
 BASC.RTL       15744
 1 file, 15744 bytes
-8081408 free on C:SYSTEM
+8089600 free on C:SYSTEM
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8081408 free on C:SYSTEM
+8089600 free on C:SYSTEM
 A:WORK>NOSUCH &DIR C:*.CMD &DIR C:*.RTL
 NOSUCH not found
 

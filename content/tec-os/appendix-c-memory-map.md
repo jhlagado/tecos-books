@@ -225,10 +225,10 @@ warm clearing range.
 | `BF85h–BFA2h` | 30 | `HKROUND` | Copy of the queue for the current write pass | Cold boot |
 | `BFA3h` | 1 | `HKCNT` | Dirty queue count | Cold boot |
 | `BFA4h` | 1 | `HKRPOS` | Next round position | Cold boot; abandoned round reset at warm boot |
-| `BFA5h` | 1 | `HKRLEN` | Frozen round length | Cold boot; abandoned round reset at warm boot |
-| `BFA6h` | 1 | `HKDEP` | Logical outer/nested depth | Cold boot; abandoned context reset at warm boot |
+| `BFA5h` | 1 | `HKRLEN` | Number of lines in the current write pass | Cold boot; abandoned round reset at warm boot |
+| `BFA6h` | 1 | `HKDEP` | How many service calls are active inside one another | Cold boot; abandoned context reset at warm boot |
 | `BFA7h` | 1 | `HKBUSY` | Worker/report guard | Cold boot; abandoned context reset at warm boot |
-| `BFA8h` | 1 | `HKERR` | Deferred/reported write episode | Cold boot |
+| `BFA8h` | 1 | `HKERR` | Records a failed background write and whether Tecos has reported it | Cold boot |
 | `BFA9h–BFAAh` | 2 | `HKSP` | Saved caller SP and brief wrapper scratch | Cold boot |
 | `BFABh–BFACh` | 2 | `HKGRD` | Worker stack guard | Cold boot |
 | `BFADh–BFE4h` | 56 | `HKSTKB` | Worker stack, exclusive top BFE5h | Cold boot |
