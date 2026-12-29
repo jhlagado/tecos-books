@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 4. First-session reference
 
-This page gathers the commands, keys and messages from the three chapters.
+Check the drive letter in the prompt before copying or deleting a file. At `A:WORK>`, `times.bas` means `A:TIMES.BAS`. Use `b:times.bas` for the backup on `B:STORE`.
 
 ## Commands
 
@@ -20,7 +20,7 @@ This page gathers the commands, keys and messages from the three chapters.
 | `cd b:basic` | Put the volume `BASIC` on drive `B:` |
 | `copy b:times.bas a:` | Copy a file from `B:` to `A:` |
 | `type times.bas` | Show a text file |
-| `del times.bas` | Delete a file, after a question |
+| `del times.bas` | Check the drive and name, then press `Enter` to delete or `Esc` to cancel |
 | `basic times` | Open `TIMES.BAS` in BASIC |
 | `cmdr` | Start Commander |
 | `help` | Open the help topics |

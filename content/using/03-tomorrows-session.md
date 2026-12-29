@@ -73,7 +73,7 @@ A copy on `STORE` protects you against a bad edit or an accidental deletion. Bec
 
 ## A deliberate loss
 
-A backup is only proven once you have restored from it. Delete the copy on `WORK`:
+Check the backup before deleting anything. Open `basic b:times`, press `Fn+5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit. Continue only if the figures match and the prompt reads `A:WORK>`.
 
 ```text
 del times.bas
@@ -85,7 +85,7 @@ Enter delete
 Esc cancel
 ```
 
-`del` always asks before removing a file. Check the first row, which shows the drive as well as the name: `A:` is the copy you mean to delete, whereas `B:` would be the moment to press `Esc`.
+Read the first row before confirming. If it says `B:TIMES.BAS`, press `Esc` to protect your backup. Continue only with `A:TIMES.BAS`.
 
 Confirmation requires a fresh key press, so if your finger is still on `Enter` from the command, release it and press `Enter` again. Tecos replies `1 deleted`, and `dir` confirms `0 files, 0 B`.
 
@@ -112,7 +112,7 @@ N skip  A all
 Esc cancel
 ```
 
-Press `Enter` to replace the spoiled file, then run the program with `3`. You are done when it reports `63` and `10.5` again.
+Press `Enter` to replace the spoiled file. Type `basic times`, press `Fn+5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit.
 
 ## Your next book
 

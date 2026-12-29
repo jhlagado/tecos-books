@@ -17,9 +17,11 @@ Click the display with the prompt. Type `type a:note.txt` and press `Enter`. On 
 
 ## The next display
 
-At the prompt, type `con vdp 40`. Choose **Power cycle** and see where the new prompt appears. At that prompt, type `type c:startup.cmd` and look for `CON VDP 40` and `WELCOME`.
+Type `con vdp 40` and press `Enter` to use the 40-column display. Choose **Power cycle**. At the new prompt on the VDP, type `type c:startup.cmd` and press `Enter`. Tecos runs the commands in this file at startup. Look for `CON VDP 40` and `WELCOME`.
 
-Now type `con lcd` and power-cycle again. The new prompt should appear on the LCD. Type `con vdp 40` to give yourself more room to read and, before another power cycle, type `type c:startup.cmd` again. Look for `WELCOME` again and check that the VDP line has gone. Workbench removes the display command for an LCD start because the LCD is the default. Switching to the VDP at the prompt lets you read the file there. Workbench prepares the startup file for the new display on the next power cycle.
+Enter `con lcd` and choose **Power cycle** again. Check for the prompt on the LCD. Workbench leaves out the display command when you start on the LCD because that’s the default.
+
+To read the file on a wider screen, enter `con vdp 40`. Before another power cycle, enter `type c:startup.cmd`. You should see `WELCOME` without `CON VDP 40`. Changing displays moves the prompt immediately. Workbench updates the file at the next power cycle.
 
 If you have a disposable copy with `C:STARTUP.CMD` already marked read-only, repeat the display change and power cycle on that copy. Open the **Serial** panel to read the Workbench notice and check the file again. Workbench leaves the protected file as it was, so the startup commands already on the card still apply.
 

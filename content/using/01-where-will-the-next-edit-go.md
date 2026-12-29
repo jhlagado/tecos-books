@@ -7,7 +7,7 @@ nav_group: First session
 
 # 1. Drives, volumes and the prompt
 
-Under MON 3 a program lives at an address in memory. Under Tecos it lives in a named file on the storage card, so the first thing to settle is where a new file will land. In this chapter you read the prompt, inspect an empty work area and find the tools that came with the card.
+In MON 3 you use an address to find a program in memory. In Tecos you use a file name and a drive letter to find a program on the card. Start by reading the drive letter in the prompt.
 
 ## The prompt
 
@@ -33,7 +33,7 @@ dir
 
 `0 files, 0 B` confirms that `WORK` is empty. The third row reports 2,080,768 bytes free and a fresh prompt appears on the fourth.
 
-`WORK` has no files at all, yet `dir` still ran. `dir` is a **built-in command** inside the shell itself (`SHELL.COM`), and the shell lives on another drive alongside the rest of the system tools.
+The **shell** is the program that reads your commands. It runs `dir` itself, so you can list even an empty volume. You’ll find the shell, `SHELL.COM`, on drive `C:`.
 
 ## Three drives
 
@@ -72,7 +72,7 @@ When you type a command, the shell handles built-ins such as `dir`, `cd`, `copy`
 
 ## Commander
 
-`CMDR` is Commander, a file manager that displays two volumes side by side and lets you act on files with function keys instead of typed commands. Start it from `A:WORK>`:
+Commander lets you work with files using function keys. The LCD shows one file list at a time and names both volumes along the bottom. At `A:WORK>` enter this command.
 
 ```text
 cmdr
@@ -89,7 +89,7 @@ Commander opens on `WORK` and reports `No files`. The bottom row shows both work
 
 Press `Tab` to move the marker to `B:STORE`, then hold `Fn` and press `0` (`F10`) to leave Commander. You return to `A:WORK>`, where you started.
 
-Commander ran from `C:` but opened on `A:`. Separating the tools from your work is the pattern Tecos follows throughout.
+Tecos found `CMDR.COM` on `C:`. You started it on `A:`, so it opened the file list for `WORK`.
 
 ## Help at the prompt
 

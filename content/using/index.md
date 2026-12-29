@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Using Tecos
 
-Tecos turns the TEC-1G into a computer that keeps your work. You type commands at a prompt, your files live on the storage card and a program you change tonight is still there tomorrow.
+Save a program on the storage card and you can open it again after switching off the TEC-1G. The changes you leave in memory disappear when you switch off.
 
 This book is written for anyone who has entered a program under MON 3 and wants the next one to survive the power switch. You need no experience of CP/M or BASIC. Across three chapters you will copy a small BASIC program, run it, change it, save it, switch the machine off and recover it from a backup copy.
 
