@@ -7,19 +7,15 @@ nav_group: A program worth saving
 
 # 1. Running and saving a first program
 
-`F5` runs the program you’re editing. You can try a change before you save it. Press `Ctrl+S` to keep the change on the card.
+In BASIC you can run a program as often as you like before saving it. Press `F5` to run the version in memory. Press `Ctrl+S` to save it on the card.
 
-Start at `A:WORK>` on a fresh card and open a blank listing:
+## A triangle with sides of 3 and 4
 
-```text
-basic
-```
+Our first program works out the length of the longest side of a right-angled triangle. We’ll give it a base of 3 and enter the height at the keyboard. For a height of 4 we know the answer in advance. The three sides measure 3, 4 and 5.
 
-On the 20 × 4 LCD, the top row shows `Untitled` and the three rows below it are your editing window. (On wider displays the top row also fits `F1 Help`, `F5 Run` and `F9 Build`.)
+At `A:WORK>` on a fresh starter card, type `basic` and press `Enter`.
 
-## A first result
-
-Type this three-line program, pressing `Enter` after the first two lines:
+The top row of the LCD shows `Untitled`. You have three rows below it for your program. Type these lines, pressing `Enter` after the first two.
 
 ```text
 10 DEF FNH(X)=SQR(X^2+9)
@@ -27,62 +23,64 @@ Type this three-line program, pressing `Enter` after the first two lines:
 30 PRINT FNH(A)
 ```
 
-Each line starts with a number, and BASIC runs them in ascending order. On the 20-column LCD, line `10` is wider than the screen, so the row scrolls sideways as you type while keeping the whole line intact in memory.
+The first line is wider than the LCD. As you type, the line scrolls to the left so you can see the end of it.
 
-Line `10` defines a function called `FNH(X)`. In the expression `SQR(X^2+9)`, `X^2` squares `X`, `+9` adds 9 (3 squared) and `SQR` takes the square root, giving the hypotenuse of a right triangle with sides `X` and 3. Line `20` prints `SIDE?` and reads a number into `A`. Line `30` passes `A` to `FNH` and prints the result.
+BASIC runs the lines in numerical order. Line `10` defines a function called `FNH`. It takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `SQR` takes the square root of the sum to give the length of the longest side.
 
-Work out what the program should print when you enter `4`, then press `F5` (`Fn+5` on the matrix keyboard). The screen clears to `SIDE?`. Type `4` and press `Enter`.
+Line `20` asks for the height and stores your answer in `A`. Line `30` uses `A` as the height in `FNH(A)` and prints the result.
 
-Because 4 squared plus 9 is 25, you should see `5` above `[Edit]`. `[Edit]` means the run has finished and BASIC is waiting for you to read the output. Press `Space` to return to the listing.
+Press `F5` (`Fn+5` on the matrix keyboard). At `SIDE?`, type `4` and press `Enter`. You should see `5` above `[Edit]`. The program has finished. Press `Space` to return to the listing.
 
-## An experiment in memory
+## Trying a change
 
-Look at the top row now: `*Untitled`. The leading `*` marks unsaved changes in memory.
+On the four-line LCD the listing now starts at line `20`. Press `Up` until the cursor reaches line `10`. The listing scrolls down to bring the first line back into view.
 
-Change `9` to `20` on line `10` so you can tell the edited version apart:
+The top row reads `*Untitled`. The star means you have changes you haven’t saved.
 
-1. Move the cursor to line `10` and press `Ctrl+Right` to jump to the end of the line.
-2. Press `Left` once to step inside the closing bracket `)`.
+Let’s widen the base until the longest side measures 6. We need the number inside `SQR` to be 36, since the square root of 36 is 6. The height is still 4, so `X^2` gives us 16. That leaves 20 to add in place of 9.
+
+1. On line `10`, press `Ctrl+Right` to see the end of the line.
+2. Press `Left` once to put the cursor just before `)`.
 3. Press `Backspace` to remove `9` and type `20`.
 
-The listing now reads:
+Here’s the whole line.
 
 ```text
 10 DEF FNH(X)=SQR(X^2+20)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)
 ```
 
-Work out the new result for `4`, then press `F5`, enter `4` and check the screen. With 16 plus 20 equal to 36, `6` prints above `[Edit]`. Press any key to return to the listing. The top row still reads `*Untitled`, because the edit lives only in memory. Switching off now would lose it.
+Run the program again with `F5`. Enter `4` as before. This time the program takes the square root of 36 and prints `6`.
 
-## A file on the card
+Press `Space`. The star beside `Untitled` is still there. You’ve run the new version, but the only copy is in memory.
 
-Whenever you want to check a shortcut on the LCD, press `F1` (`Fn+1`) to open the scrollable key list (`Up` and `Down` scroll, `Esc` returns to the listing).
+## Saving and reopening the program
 
-Press `Ctrl+S` to save. Because the listing has no name yet, the top row asks `File:`. Type `tri.bas` and press `Enter`. Inside BASIC's `File:` and `Open:` prompts you include the `.BAS` extension.
+Press `Ctrl+S`. At the `File:` prompt, type `tri.bas` and press `Enter`. Include the `.bas` when you name the file in the editor.
 
-BASIC converts the name to upper case, writes the listing as a plain text file on `A:WORK` and briefly displays `Saved TRI.BAS` on the top row. On the next key press, the temporary message clears and the top row shows `TRI.BAS` with no `*`.
+The top row shows `Saved TRI.BAS`. Press `Left` to move the cursor. The message clears and you can see the file name `TRI.BAS` without the star.
 
-Press `Ctrl+Q` or `F10` (`Fn+0`) to quit. With no unsaved changes, BASIC returns straight to `A:WORK>`. Check the card with `dir`:
+Press `Ctrl+Q` to quit. At `A:WORK>`, type `dir` and press `Enter`. You’ll see `TRI.BAS` listed at 128 bytes. Tecos counts space in whole 128-byte records, so even this short text file takes up one record.
 
-```text
-dir
-```
-
-`TRI.BAS` appears at `128` bytes because Tecos counts file sizes in whole 128-byte records. Now reopen it from the prompt:
+Open the file again.
 
 ```text
 basic tri
 ```
 
-At the Tecos prompt `basic` adds `.BAS` automatically when you omit the extension. Line `10` still holds `20`, read back from the card. Press `F5`, enter `4` and confirm `6` above `[Edit]`, then press a key to return to the listing.
+At the Tecos prompt you can leave off the `.bas`. BASIC adds it for you.
+
+On the LCD you can see only the start of line `10`. Press `Ctrl+Right` to see the `+20)` at the end. Run the program with `4` once more. The result should be `6`, just as it was before you quit. Press `Space` to return to the listing.
 
 ## Exercise
 
-Change `20` in line `10` to `48` without saving. Predict the result for `4`, then press `F5` and enter `4`. With 16 plus 48 equal to 64, you should see `8` above `[Edit]`. Return to the listing and notice the `*` beside `TRI.BAS`.
+Try a third version. On line `10`, replace `20` with `48`. Run the program with `4` and make a note of the result. Press `Space` and check for the star beside `TRI.BAS`.
 
-Now test leaving with an unsaved edit: press `F10` (`Fn+0`). BASIC asks `Save? Enter/N/Esc` on the bottom row. Press `Esc` first to see that it keeps you in the editor with `*TRI.BAS` intact. Press `F10` again and press `N` to discard the edit and return to `A:WORK>`.
+Press `F10` (`Fn+0`) to quit. This time BASIC asks `Save? Enter/N/Esc`. Press `Esc` to cancel. You’re back in the editor with your change still in place.
 
-Reopen `basic tri` and run it with `4`. You should see `6` again, because the card kept your saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays ready on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
+Press `F10` again. This time press `N` to discard the change. Predict which number you’ll find at the end of line `10` when you reopen the file.
+
+At `A:WORK>`, enter `basic tri`. Check the end of line `10` with `Ctrl+Right`, then run the program with `4`.
+
+The version you discarded printed `8`. The file on the card still has `20` in the formula, so it prints `6`. Press `Space` and quit with `Ctrl+Q`. You’ll use this copy of `TRI.BAS` in [Chapter 2](02-how-do-i-recover-my-work.md).
 
 _Checked against Tecos starter 164 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
