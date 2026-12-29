@@ -22,7 +22,7 @@ dir c:
 
 `WORK` is empty. `C:` holds the `SYSTEM` volume with the tools, and its listing fills several screens. Press `Space` at each pause to see the next screen. Each row is a file name and a size in bytes. The end of a full listing gives the number of files, their total size and the free space.
 
-`dir /w c:` packs the names together and leaves out the sizes and the summary. On the four-line LCD you’ll see five screens. Here’s the first.
+`dir /w c:` packs the names together and leaves out the sizes and the summary, filling several screens on the four-line LCD:
 
 ```text
 STARTUP.CMD
@@ -31,7 +31,7 @@ HELP.TXT VOL.COM
 XFER.COM UNZIP.COM
 ```
 
-Use it when you only need to know whether a file is there. For one particular file, name it:
+Use `dir /w` when you only need to check whether a file is present. To check one particular file, name it directly:
 
 ```text
 dir c:ted.com

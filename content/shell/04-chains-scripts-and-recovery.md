@@ -82,7 +82,7 @@ Tecos shows each command as if you had typed it. The program runs, then the scri
 Read, then press a key
 ```
 
-Press `Space`. `Finished` appears and the prompt returns. Run it again and press `Ctrl+C` at the pause. You’ll see `Line 3 failed`. The shell counts the comment as line 1, so line 3 is the pause you cancelled. The script ends there and `Finished` never appears.
+Press `Space` to continue, and `Finished` appears before the prompt returns. Run the script again and press `Ctrl+C` at the pause. You’ll see `Line 3 failed`, because the shell counts the comment as line 1 and line 3 is the pause you cancelled. The script stops there and `Finished` never appears.
 
 ## Scripts and the current drive
 

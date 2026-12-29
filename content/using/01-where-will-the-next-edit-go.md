@@ -17,7 +17,7 @@ Insert the starter card and switch on. The startup screen names the Tecos versio
 A:WORK>
 ```
 
-That prompt carries two pieces of information. `A:` is a **drive**, a slot where Tecos looks for files, and `WORK` is a **volume**, a named collection of files on the card. Together they tell you that drive `A:` currently holds the volume called `WORK`.
+`A:` is a **drive**, a slot where Tecos looks for files, and `WORK` is a **volume**, a named collection of files on the card. Together they tell you that drive `A:` currently holds the volume called `WORK`.
 
 The `>` shows that Tecos is ready for a command. Unless you name another drive, any new file goes to the drive in the prompt, so your next edit will land on `WORK`.
 
@@ -33,7 +33,7 @@ dir
 
 `0 files, 0 B` confirms that `WORK` is empty. The third row reports 2,080,768 bytes free and a fresh prompt appears on the fourth.
 
-`WORK` has no files at all, yet Tecos ran a command that listed it. The programs you type at the prompt must live somewhere else.
+`WORK` has no files at all, yet `dir` still ran. `dir` is a **built-in command** inside the shell itself (`SHELL.COM`), and the shell lives on another drive alongside the rest of the system tools.
 
 ## Three drives
 
@@ -68,7 +68,7 @@ A blinking block appears in the bottom-right corner of the LCD. That block is th
 
 Every file name has two parts separated by a dot. In `TED.COM`, `TED` is the name and `COM` is the type. A `COM` file is a runnable program, started by typing its name alone.
 
-When you enter a command, Tecos searches the current drive first and then `C:`. Keeping `SYSTEM` on `C:` means every tool stays within reach whether you are working on `WORK`, `STORE` or any other volume.
+When you type a command, the shell handles built-ins such as `dir`, `cd`, `copy`, `type` and `del` itself. For anything else, Tecos looks for a `.COM` program of that name on the current drive first and then on `C:`. Keeping `SYSTEM` on `C:` means both the shell and every tool stay within reach whether you are working on `WORK`, `STORE` or any other volume.
 
 ## Commander
 

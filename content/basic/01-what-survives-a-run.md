@@ -19,7 +19,7 @@ Start BASIC with no file name to open a blank listing.
 basic
 ```
 
-On the 20 × 4 LCD, the top row shows `Untitled` with a leading space and the lower three rows hold the editing window. On a 32-column or wider display, the top row also shows `F5 Run F9 Build ^Q` beside the name. Whenever you want to check the main shortcuts on the LCD, press `F1` (`Fn+1`) to open the four-row key summary and `Esc` to return to the listing.
+On the 20 × 4 LCD, the top row shows `Untitled` with a leading space and the lower three rows hold the editing window. On wider displays the top row also shows as many key hints (`F1`, `F5`, `F9`, `^Q`) as fit the width. Whenever you want to check any shortcut on the LCD, press `F1` (`Fn+1`) to open the scrollable key list (`Up` and `Down` scroll, `Esc` returns to the listing).
 
 Type this three-line program, pressing `Enter` after the first two lines.
 
@@ -57,7 +57,7 @@ Press `F5`, type `4` and press `Enter`. Check that `6` prints above `[Edit]`, th
 
 Press `Ctrl+S` to save the program. Because the listing has no name yet, the top row asks `File:`. Type `tri.bas` and press `Enter`.
 
-Inside BASIC's `File:` and `Open:` prompts, include the `.BAS` type. BASIC converts the name to upper case, saves the listing as a plain text file on `A:WORK` and removes the `*`. The top row now reads `TRI.BAS`.
+Inside BASIC's `File:` and `Open:` prompts, include the `.BAS` type. BASIC converts the name to upper case, saves the listing as a plain text file on `A:WORK`, reports `Saved` and removes the `*`. The top row now reads `TRI.BAS`.
 
 Press `Ctrl+Q` (or `F10`, which is `Fn+0`) to quit to the prompt. Because the listing has no unsaved changes, BASIC exits straight to `A:WORK>`. Check the volume with `dir`.
 
@@ -85,4 +85,4 @@ Now press `F10` (`Fn+0`). Because there are unsaved changes, the bottom row asks
 
 Open `basic tri` once more and run it with `4`. You should see `6`, because the card kept the saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays saved on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
 
-_Checked on the emulated TEC-1G with starter 134, the four-line LCD and matrix keyboard, 28 December 2026._
+_Checked against Tecos starter 162 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

@@ -85,7 +85,7 @@ del samp*.asm
 
 ![The question for two files on A, cancelled with Esc.](/images/sessions/shell-delete.svg)
 
-The count and the drive are your last check, but they don't show the names. Press `Esc`. Nothing has been deleted.
+The count and the drive are your last check, though they do not list the individual names. Press `Esc` to cancel without deleting anything.
 
 Use `dir` with the same pattern to see the names first. Suppose you want to clear `B:` of everything to do with `SAMPLE` and `SAMP2`:
 

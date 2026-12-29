@@ -62,6 +62,8 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | Message | Meaning |
 | --- | --- |
 | `*` before the title | The listing in memory differs from the file on the card |
+| `Saved` | `Ctrl+S` wrote the listing to the card |
+| `Building` | `F9` is invoking `BASC` to compile the saved `.BAS` file |
 | `[Edit]` | The run has ended. Press a key (other than `Ctrl+C`) to return to the editor |
 | `Break in <line>` | `Ctrl+C` interrupted the run at `<line>`. Returning places the cursor on that line |
 | `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
