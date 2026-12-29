@@ -57,7 +57,7 @@ dir
 samp2
 ```
 
-`dir` lists `SAMP2.ASM`, `SAMP2.COM`, `SAMP2.TBG` and `TED.SES`, with `TED.ERR` removed by the clean build. Running `samp2` from the prompt prints the same `Hello from WORK.` greeting, proving that the file on disk matches what ran from `F5`.
+`dir` lists `SAMP2.ASM`, `SAMP2.COM`, `SAMP2.TBG` and `TED.SES`, with `TED.ERR` removed by the clean build. Running `samp2` from the prompt prints the same `Hello from WORK.` greeting, showing that the program on disk produces the same output as `F5`.
 
 ## Selection, indenting and replace
 

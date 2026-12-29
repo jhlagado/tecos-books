@@ -7,7 +7,7 @@ nav_group: A program worth saving
 
 # 1. Running and saving a first program
 
-When you press `F5` in BASIC, your program runs straight from memory without touching the storage card. A clean run therefore proves your code works, not that it is safely saved.
+`F5` runs the program you’re editing. You can try a change before you save it. Press `Ctrl+S` to keep the change on the card.
 
 Start at `A:WORK>` on a fresh card and open a blank listing:
 
@@ -37,7 +37,7 @@ Press `F5` (`Fn+5` on the matrix keyboard). The screen clears to `SIDE?`. Type `
 
 ## An experiment in memory
 
-Look at the top row now: `*Untitled`. The leading `*` marks unsaved changes in memory, confirming that `F5` ran your listing without writing to the card.
+Look at the top row now: `*Untitled`. The leading `*` marks unsaved changes in memory, showing that `F5` ran this short listing from memory without writing to the card.
 
 Change one number so you can tell the old and new versions apart. Move to line `10`, press `Ctrl+Right` to reach the end, press `Left` once to step inside the closing bracket, press `Backspace` to remove `9` and type `20`:
 
@@ -75,6 +75,6 @@ Change `20` in line `10` to `48` without saving. Predict the result for `4` (16 
 
 Now test leaving with an unsaved edit: press `F10` (`Fn+0`). BASIC asks `Save? Enter/N/Esc` on the bottom row. Press `Esc` first to see that it keeps you in the editor with `*TRI.BAS` intact. Press `F10` again and press `N` to discard the edit and return to `A:WORK>`.
 
-Reopen `basic tri` and run it with `4`. You should see `6` again, proving the card kept your saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays ready on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
+Reopen `basic tri` and run it with `4`. You should see `6` again, because the card kept your saved version. Press `Space` at `[Edit]` and quit with `F10` or `Ctrl+Q` so `TRI.BAS` stays ready on `WORK` for [Chapter 2](02-how-do-i-recover-my-work.md).
 
 _Checked against Tecos starter 163 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
