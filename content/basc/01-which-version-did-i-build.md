@@ -7,7 +7,7 @@ nav_group: A command of your own
 
 # 1. Compiling a listing into a command
 
-If you edit a `.BAS` listing and save it with `Ctrl+S`, which version runs when you type the command name at the Tecos prompt? To see the difference between saved source and a compiled command, you will build a short program, change the source without recompiling and check both outputs.
+Saving a `.BAS` listing with `Ctrl+S` updates the source file on the card without rebuilding the `.COM` command. In this lesson you build a short program, change the source without recompiling and compare both outputs.
 
 Start with a new starter card in [Workbench](https://workbench.tec-os.org/) on the VDP console, with `STORE` on `B:` and `SYSTEM` on `C:`. Run `dir b:` to confirm that `TRIAL.BAS` and `TRIAL.COM` are not already in use (pick another unused name if they are).
 

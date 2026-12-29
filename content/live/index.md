@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Using LIVE
 
-How many times will a loop run if you change its starting count halfway through? In LIVE you can pause a Z80 program and change an instruction in the Editor. When you return to the Debugger, the counter is still in memory. You can then compare the rest of that run with a fresh start.
+In LIVE you can pause a Z80 program and change an instruction in the Editor while the loop counter stays in memory, then compare resuming that run with starting afresh.
 
 LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
 

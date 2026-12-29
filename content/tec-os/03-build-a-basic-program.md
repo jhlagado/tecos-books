@@ -7,9 +7,8 @@ nav_group: "Using the machine"
 
 # 3. Build a BASIC program
 
-Which version runs when you type a program’s name at the Tecos prompt?
-BASIC keeps the listing you’re editing in memory. Saving it updates
-the `.BAS` file on the card. The command at the prompt runs the
+BASIC keeps the listing you’re editing in memory, saving updates the
+`.BAS` file on the card and typing the command at the prompt runs the
 `.COM` file from the last successful build.
 
 ## A copy of TIMES

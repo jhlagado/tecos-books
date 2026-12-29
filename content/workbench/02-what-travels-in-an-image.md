@@ -25,7 +25,7 @@ Return to **Cards**, choose **Import image…** and select the downloaded image.
 
 ## Two independent copies
 
-Which cards will still have the note if you remove it from the import?
+Deleting the note from the imported copy leaves **Practice** and `Practice.img` untouched:
 
 1. Return to **Cards** and check that **Practice** still holds `NOTE.TXT` on **A: WORK**.
 2. Open the imported card. Check the name at the top of the page before you continue. In this example it’s **Practice 2**.
