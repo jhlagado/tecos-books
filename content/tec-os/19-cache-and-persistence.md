@@ -328,6 +328,8 @@ Reinserting a card neither starts it again nor identifies it. Warm boot and
 waiting blocks. Failed blocks make each retry slow and occupy cache lines until
 they are written.
 
+<a id="current-retained-data-observation"></a>
+
 ### A readable directory with no room for data
 
 This card puts SYSTEM first, copied from the starter, and ends 32 card blocks

@@ -272,6 +272,8 @@ handle but it does not set the shell result for you. A returned disk error
 permits the program and line to continue. Default-mode errors instead
 terminate the program and cancel the remaining pieces.
 
+<a id="ends-that-drop-the-line"></a>
+
 ## Cancellation of the remaining commands
 
 An ordinary `RET`, `JP 0000h` or BDOS function 0 preserves later pieces across

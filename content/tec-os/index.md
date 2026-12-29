@@ -45,10 +45,10 @@ there.
 
 ## Starting with a prepared machine
 
-For the board’s own displays, use the matrix keyboard with the
-Matrix switch on. For a serial terminal, switch Matrix off. Tecos uses the board’s 20 × 4 character LCD first with Matrix on.
-The starter card then selects the video display processor (VDP) or
-graphics LCD if fitted. The board needs a 32,768-byte RAM chip in U9,
+For a serial terminal, switch Matrix off. For the board’s own displays,
+use the matrix keyboard with Matrix on. Tecos starts on the 20 × 4
+character LCD. The starter card then selects the video display processor
+(VDP) or graphics LCD if fitted. The board needs a 32,768-byte RAM chip in U9,
 the 4 MHz FAST setting, the Tecos ROM and a prepared starter card. The keypad
 non-maskable interrupt (NMI) jumper is off. [Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
 
