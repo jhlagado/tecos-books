@@ -84,10 +84,7 @@ chip for everyday use.
 Tecos is free software under the GNU General Public License, version 3 or
 later. You can change it and give it away. Give your sources with it.
 
-The card's build has the same two passes as the PC's, described
-[below](#two-passes-to-place-the-workspace). `PROBE.ASM` measures the
-workspace, `MAKEROM` writes its address and `TECOS.ASM` takes in `ROM.ASM`.
-`MAKEROM` then cuts out the ROM and fills the rest with `FFh`.
+On starter 136 and newer, TAS assembles the ROM directly in one pass: `TAS TECOS.ASM TECOS.BIN` (or `TECOS.HEX` for Intel HEX) emits the raw ROM from `C000h` to the last byte of code. `WSBASE.ASM` sets the start of RAM, `RAM.ASM` reserves addresses with `BSS` without emitting bytes, and `ORG $C000` in `RESET.ASM` begins the output image. `BUILD` runs `C:TAS MAKEROM MAKEROM.COM &MAKEROM /D &C:TAS PACK PACK.BIN &MAKEROM /P` to pad the image with `FFh` to 16 KiB as `TECOS.ROM` and compare it with the ROM in use. If you add workspace bytes before `ShBlk`, lower `WSBASE` by the same amount, and TAS reports `BSS overlap` if the layout crosses a fixed address.
 
 ## Prepared tools and selected assembler
 
