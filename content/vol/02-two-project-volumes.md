@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 2. Two project volumes
 
-NOTES needs 2 MiB and BIGWORK needs 8 MiB. We’ll make a separate 41 MiB practice image from the 31 MiB starter. Workbench reads the length from the card header when it imports a file. We need to change that length and its checksum as well as add the space.
+Allow 2 MiB for NOTES and 8 MiB for BIGWORK. Adding those 10 MiB to the 31 MiB starter gives a 41 MiB practice image. Workbench reads the length from the header at the start of the image. The program below updates that length and recalculates the checksum, the number used to check the header.
 
 ## A practice card for Workbench
 
@@ -45,7 +45,9 @@ vol /n notes
 vol /n bigwork 8
 ```
 
-Read the name and size in each question. Release the key you used to submit the command, then press `Enter` again to confirm. `Esc` cancels. VOL restarts Tecos after each change. The prompt returns on the display your card starts with. If you had moved the console with `con lcd`, look for the prompt there and type `con lcd` again. The first command creates a 2 MiB volume and the second an 8 MiB one. Check both with `vol notes` and `vol bigwork`. Both start empty and without drive letters. The card now has 14 volumes. On this format, VOL can create up to 15.
+For `vol /n notes`, look for NOTES and the default size of 2 MiB. Release `Enter` and press it again to confirm, or press `Esc` to cancel. VOL restarts Tecos after each change. Look for the prompt on the startup display. To work on the LCD again, enter `con lcd` there.
+
+Wait for the prompt before you enter `vol /n bigwork 8`. Check for BIGWORK and 8 MiB before confirming. Use `vol notes` and `vol bigwork` to check that both volumes are empty and have no drive letters. You now have 14 of the 15 volumes this format allows.
 
 ## A file to reopen
 

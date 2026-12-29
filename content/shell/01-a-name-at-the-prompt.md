@@ -9,7 +9,7 @@ nav_group: Files and volumes
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
-A command such as `ted sample.asm` contains two names, and Tecos looks for them in different places. This chapter shows where. You list drives and volumes, change what a drive holds and bring a working copy of `SAMPLE.ASM` to `WORK`.
+In `ted sample.asm`, `ted` names the program and `sample.asm` names the file to edit. You’ll put the file on `A:` and run the editor from `C:` without typing either drive letter.
 
 ## Files on a drive
 
@@ -60,7 +60,7 @@ cd c:asm
 C: SYSTEM is fixed
 ```
 
-The tools always come from `C:`, so Tecos keeps them there while you change the other two drives.
+The starter card keeps a copy of the system tools on `C:`. You can still run them after changing the volumes on `A:` and `B:`.
 
 ## A change of volume and a change of drive
 
@@ -74,7 +74,7 @@ b:
 a:
 ```
 
-Before you typed `a:`, you could have expected either `A:WORK>` or `A:ASM>`. The answer is `A:ASM>`. Your visit to `B:` had no effect on the volume you put on `A:`.
+The prompts are `A:ASM>`, `B:STORE>` and `A:ASM>`. Switching to `B:` left `ASM` on `A:`.
 
 Now ask for `ASM` on `B:` too:
 
@@ -145,4 +145,4 @@ The first names `NOSUCH` as the command it could not find. The second prints `B:
 
 Read the first line of `TIMES.BAS` on the `BASIC` volume without leaving `A:WORK>`. Then put the drives back as they were.
 
-The line is `10 REM TIMES.BAS, a first BASIC program`. Check your drives with `cd`. The first three rows should again show `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.
+To check your method, use `cd b:basic` followed by `type b:times.bas`. The first line is `10 REM TIMES.BAS, a first BASIC program`. Press `Esc` at the pause and enter `cd b:store`. Type `cd` and check the first three rows for `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.

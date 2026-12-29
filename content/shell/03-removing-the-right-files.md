@@ -9,7 +9,7 @@ nav_group: Files and volumes
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. The serial question comes from the same card after CON TTY. -->
 
-A deleted file can't be brought back, so the time to catch a mistake is before the key press that confirms it. In this chapter you delete one file, check a pattern before using it and clear the leftovers from `STORE`.
+You can cancel `del` until you confirm the deletion. For several files, one confirmation covers the whole group. Use `dir` first to check every name.
 
 Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
 
@@ -63,7 +63,7 @@ Enter confirms
 
 Wait for that `>`, then press `Enter` to delete the file. `Esc` cancels at either `>`. Keys sent before a `>` appears are discarded, so pause briefly before each answer. `Enter` at the first `>` does nothing, and a different key at the second returns you to the first.
 
-You can test this safely. Type `del samp1.txt` on the terminal and keep `Enter` held down. The question stays on the screen and the file stays on the card. Release the key and press `Esc`.
+To try the serial confirmation after the earlier deletion, first recreate the scratch file with `copy sample.asm samp1.txt` on `A:WORK`. Type `del samp1.txt` on the terminal and keep `Enter` held down. The question stays on the screen and the file stays on the card. Release the key and press `Esc`. Repeat the command and confirm with `Y` and then `Enter` at the two prompts. Enter `con lcd` to return to the LCD.
 
 ## A pattern that matches nothing
 
@@ -104,7 +104,7 @@ SAMPLE.ASM      4480
 2031616 free
 ```
 
-The `.COM` file is the program `TAS` built and the `.TBG` file holds its symbols for a debugger. These four are the files you mean to delete. Bring the line back with `Up`, or type the new one:
+The `.COM` file is the program `TAS` built and the `.TBG` file holds its symbols for a debugger. These four are the files you mean to delete. Keep the drive and pattern exactly as they were. Change only `dir` to `del`.
 
 ```text
 del b:samp*.*

@@ -6,7 +6,7 @@ nav_exclude: true
 
 # At the Tecos prompt
 
-The shell is the program that prints `A:WORK>` and carries out what you type there. It lists files, puts volumes on drives, copies, moves and deletes, and starts every other program.
+The shell prints the prompt `A:WORK>` and reads the commands you type. Some commands, such as `dir`, run inside the shell. Others start a program from the card.
 
 This manual is for someone who can start a program and wants to know, before pressing `Enter`, which file a command will touch. If the prompt itself is new to you, begin with [Using Tecos](../using/index.md).
 

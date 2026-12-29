@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 1. Finding a command
 
-You want to see which files are on the current drive. Type `help` and press `Enter`. On the four-line LCD you’ll see
+To find the command for listing files, type `help` at `A:WORK>` and press `Enter`. The first four topics fill the LCD.
 
 <!-- Tecos 42b5396d | starter 134 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
 ```text
@@ -27,7 +27,7 @@ DIR /W names only.
 Esc ends a listing.
 ```
 
-Use `Ctrl+Up` to go back a page, or `Up` and `Down` on their own to move a line at a time.
+In `DIR *.ASM`, the star matches any name with the type `ASM`. Use `DIR /W` for a shorter list without file sizes. To reread the first page press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
 
 Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` or `F10` (`Fn+0`) to leave Help, then type `dir` at the prompt. On a fresh card `WORK` reports `0 files, 0 B`, while the supplied files sit on other volumes.
 

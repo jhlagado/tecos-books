@@ -9,7 +9,7 @@ nav_group: Commands together
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
-Building and running a program takes two commands, and you will type them many times. In this chapter you put them on one line, save them in a file and look at how Tecos starts and what it does when the shell is missing.
+Use `&` to run a program only when its build succeeds. Once you’ve tried the pair of commands at the prompt, you can save them in a script and run it by name.
 
 Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC`.
 
@@ -35,7 +35,7 @@ tas nosuch &sample
 
 `TAS` prints `cannot read file` and the prompt returns. `SAMPLE.COM` was there and would have run, but the build failed, so Tecos skipped it. This is how you avoid running an old program after a failed build.
 
-At the prompt, `!` lets you run the next command even if the previous one failed. `echo` prints the rest of its piece, which makes the difference visible:
+At the prompt, `!` lets you run the next command even if the previous one failed. Here `echo` prints `Finished` even after a failed build.
 
 ```text
 tas nosuch &sample !echo Finished
@@ -181,6 +181,6 @@ Check that the destination is `C:SHELL.COM` and the byte count matches the copy 
 
 ## Exercise
 
-Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the two greetings and their order before you run it.
+Return to the card you used in Chapter 2 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
 
 You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot read file` before it reaches the pause. Give the file its old name back when you have finished.

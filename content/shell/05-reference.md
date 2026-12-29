@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 5. Commands, keys and messages
 
-This page gathers the shell's commands, the rules for names and lines, and the messages you may see.
+Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir` for the whole directory or `dir *.asm` for assembly files. Leave the brackets out.
 
 ## Files
 

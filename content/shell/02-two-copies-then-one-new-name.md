@@ -68,7 +68,7 @@ This one says `Hello from Tecos.` The current drive decided which source `TAS` r
 
 ## A new name
 
-Two different files called `SAMPLE.ASM` will cause trouble sooner or later. `move` gives a file a new name:
+Give the edited source its own name before you bring it back to `A:`. Use `move` to rename it on `B:` first.
 
 ```text
 b:
@@ -96,7 +96,7 @@ a:
 dir samp*.asm
 ```
 
-`B:` reports `0 files, 0 B`. `A:` lists both names. Build and run `samp2` from `A:` and it says `Hello again from Tecos.` The edit survived a change of name and a change of volume.
+`B:` reports `0 files, 0 B`. `A:` lists both names. At `A:WORK>`, enter `tas samp2`. When the build finishes, enter `samp2` and look for `Hello again from Tecos.` The edit survived a change of name and a change of volume.
 
 ## A move that can't finish
 
@@ -169,4 +169,4 @@ Tecos writes the replacement completely before removing the old file. Until then
 
 Put a copy of the edited program on `B:` under the name `GREET.ASM`, using one command from `A:WORK>`. Then build and run it on `B:`.
 
-It should print `Hello again from Tecos.` If it prints `Hello from Tecos.`, you copied `SAMPLE.ASM` instead of `SAMP2.ASM`. Copy the right one over it and answer the question. Return to `A:WORK>` when you have finished.
+It should print `Hello again from Tecos.` If it prints `Hello from Tecos.`, you copied `SAMPLE.ASM` instead of `SAMP2.ASM`. Go back to `A:` and type `copy samp2.asm b:greet.asm`. Check for `B:GREET.ASM` before confirming. Switch to `B:`, run `tas greet` and try `greet` again. Return to `A:WORK>` when you have finished.

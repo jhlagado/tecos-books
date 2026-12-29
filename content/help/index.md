@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Finding help on the machine
 
-At the prompt, type `help` and press `Enter`. In Commander, TED, BASIC or LIVE, press `F1`. The difference matters when you’re halfway through an edit. You can look up a key and carry on from the same place.
+At the prompt, type `help` and press `Enter`. In Commander, TED, BASIC or LIVE, press `F1`. During an edit, use `F1` to check a key without closing your file.
 
 Use a fresh starter card and the 20 × 4 LCD for these exercises. In [Workbench](https://workbench.tec-os.org/), choose **Cards** then **New starter card**. Start at `A:WORK>`.
 

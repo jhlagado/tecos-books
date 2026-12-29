@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 3. Removing a scratch volume
 
-DRAFT is on `A:` and holds the copy of SAMPLE.ASM. Before you empty it, try the following commands on the disposable card.
+Use the disposable card from Chapter 2. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Stop with `Esc` if you see a deletion prompt. You should see three refusals.
 
 ```
 vol /d system
@@ -27,7 +27,7 @@ cd draft
 del sample.asm
 ```
 
-Confirm the file deletion with a fresh `Enter`. Check with `dir` that DRAFT is empty, then enter `cd work` and `vol /d draft`. Press `Esc` at the question and check with `vol draft` that DRAFT is still on the card.
+Check for `A:DRAFT>` before typing `del sample.asm`. Confirm only `A:SAMPLE.ASM` with a fresh `Enter`. Use `dir` to check that DRAFT is empty. Enter `cd work` and then `vol /d draft`. This time VOL can remove the volume. Press `Esc` and use `vol draft` to check that it’s still on the card.
 
 Type `vol /d draft` again. Hold the `Enter` you use to submit it. When you release the key, check that the deletion still awaits confirmation. Read the name, then press `Enter` afresh. After Tecos restarts, use `vol draft` to check that DRAFT has gone and `cd b:` to check that BIGWORK is still on `B:`.
 

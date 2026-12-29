@@ -13,7 +13,7 @@ Try `vol asm`. You can see how many files ASM holds and how much room it has wit
 
 ## Space for a new volume
 
-Creating a volume takes a contiguous stretch of space outside the existing volumes. Bare `vol` lists the volumes and their sizes. To check space for another volume, you also need the layout and the size of the backing card or image.
+Even an empty `WORK` takes up 2 MiB on the card. You can put files in that space. For a new volume you need a single stretch of unused space outside all the volumes. Run `vol` to see their sizes and check where they sit in the card or image before counting the space left over.
 
 The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image at that exact length, try `vol /n notes`. You’ll see `Card is too small` before any confirmation question. Run `vol` again and check that NOTES is absent.
 
