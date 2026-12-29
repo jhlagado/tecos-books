@@ -42,12 +42,14 @@ removable card and its capacity with the PC's disk tools and unmount its
 filesystems before you read or write it. A raw write goes to the device
 you name, even if that is the PC's own disk.
 
-The starter container occupies 63,488 blocks, 31 MiB. This copies it into
-a file and checks the result.
+The starter card image occupies 63,488 blocks (31 MiB). Choose a new
+file name for your backup. The commands below assume that `backup.img`
+does not already exist. The first copies the image from the card and
+the second checks it.
 
 ```sh
-dd if=/dev/rdiskN of=card.img bs=512 count=63488
-node tools/tecvol.mjs verify card.img
+dd if=/dev/rdiskN of=backup.img bs=512 count=63488
+node tools/tecvol.mjs verify backup.img
 ```
 
 A custom card may be larger. `info` prints its size in blocks. Keep the
@@ -55,9 +57,9 @@ first copy untouched and work on another.
 
 ## Files in and out
 
-**Move your backup to a safe place before you continue.** The first
-command below overwrites `card.img`. Run this example in a separate
-copy of the Tecos checkout or rename your backup first.
+Keep `backup.img` somewhere safe. For this exercise use a separate file
+called `card.img`. If you already have a file by that name, move it
+before you begin. The first command will overwrite it.
 
 You’ll put a text file on STORE in a copy of the starter card, list
 the volume and read the file back.
@@ -202,7 +204,7 @@ STARTUP.CMD      128
 A:WORK>
 ```
 
-On the machine, [VOL](../vol/index.md) adds, resizes and removes volumes
+On the machine, [VOL](../vol/index.md) creates, renames and removes volumes
 without a PC.
 
 A recipe is the repeatable form of the same job. It lists the volumes and

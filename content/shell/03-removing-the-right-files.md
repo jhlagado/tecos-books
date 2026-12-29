@@ -44,7 +44,9 @@ On the matrix keyboard, the press that sends the command can’t also confirm it
 
 ## The serial question
 
-After `con tty` the screen and keyboard are on a serial terminal. A terminal repeats a held key and sends nothing when you release it, so `Enter` alone can't confirm there. `del samp1.txt` asks for `Y` first:
+Skip this section unless you have a serial terminal connected. The command `con tty` sends the display output to the terminal and takes keyboard input from it too. To switch back, type `con lcd` on the terminal.
+
+A terminal repeats a held key and sends nothing when you release it, so `Enter` alone can't confirm there. `del samp1.txt` asks for `Y` first:
 
 ```text
 A:SAMP1.TXT
@@ -63,7 +65,7 @@ Enter confirms
 
 Wait for that `>`, then press `Enter` to delete the file. `Esc` cancels at either `>`. Keys sent before a `>` appears are discarded, so pause briefly before each answer. `Enter` at the first `>` does nothing, and a different key at the second returns you to the first.
 
-To try the serial confirmation after the earlier deletion, first recreate the scratch file with `copy sample.asm samp1.txt` on `A:WORK`. Type `del samp1.txt` on the terminal and keep `Enter` held down. The question stays on the screen and the file stays on the card. Release the key and press `Esc`. Repeat the command and confirm with `Y` and then `Enter` at the two prompts. Enter `con lcd` to return to the LCD.
+To try the serial confirmation after the earlier deletion, first recreate the scratch file with `copy sample.asm samp1.txt` on `A:WORK`. Type `con tty` to switch to the terminal. There, type `del samp1.txt` and keep `Enter` held down. The question stays on the screen and the file stays on the card. Release the key and press `Esc`. Repeat the command and confirm with `Y` and then `Enter` at the two prompts. Enter `con lcd` to return to the LCD.
 
 ## A pattern that matches nothing
 

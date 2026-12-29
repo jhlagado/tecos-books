@@ -22,7 +22,7 @@ copy sample.asm b:
 copy digtone.inc b:
 ```
 
-The two copies of `SAMPLE.ASM` are now identical. Change the one on `B:`. TED works on the current drive, so move there first:
+The two copies of `SAMPLE.ASM` are now identical. Switch to `B:` and open the copy there in TED.
 
 ```text
 b:
@@ -88,7 +88,7 @@ Give `move` another drive and the file goes there:
 move samp2.asm a:
 ```
 
-Look for it on both drives. The `*` in a name stands for any run of characters, so `samp*.asm` finds `SAMPLE.ASM` and `SAMP2.ASM`:
+Look for it on both drives. Use `samp*.asm` to find files whose names start with `SAMP` and end in `.ASM`. You should see both `SAMPLE.ASM` and `SAMP2.ASM`.
 
 ```text
 dir samp*.asm
