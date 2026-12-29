@@ -30,15 +30,15 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def listing(chapter, marker=None):
-    text = open(os.path.join(ROOT, 'content', chapter)).read()
-    if marker:
-        m = re.search(re.escape(marker) + r'\s*-->\n```asm\n(.*?)```', text, re.S)
-    else:
-        m = re.search(r'```asm\n(.*?)```', text, re.S)
-    if not m:
-        raise SystemExit(f'no listing in {chapter}')
-    return m.group(1)
+def listing(chapter, filename):
+    with open(os.path.join(ROOT, 'content', chapter)) as source:
+        blocks = source.read().split('```')
+    name = re.compile(r'\b' + re.escape(filename) + r'\b', re.I)
+    matches = [block[4:] for intro, block in zip(blocks[::2], blocks[1::2])
+               if block.startswith('asm\n') and name.search(intro)]
+    if len(matches) != 1:
+        raise SystemExit(f'expected one {filename} listing in {chapter}, found {len(matches)}')
+    return matches[0]
 
 
 def build(tecos, out, name, files, user=0):
@@ -77,7 +77,7 @@ def main():
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    banner = listing('tec-os/02-make-a-small-program.md', 'The source the captures below assemble, put on B with tecvol put --text.')
+    banner = listing('tec-os/02-make-a-small-program.md', 'BANNER.ASM')
     build(a.tecos, a.out, 'banner-plain.img', {'BANNER.ASM': banner})
     build(a.tecos, a.out, 'banner-broken.img', {'BANNER.ASM': banner + 'BROKEN\n'})
     build(a.tecos, a.out, 'banner-edited.img', {'BANNER.ASM': banner.replace('"Hello from Tecos"', '"Hello from Tecos!"')})
@@ -86,9 +86,8 @@ def main():
     rows.insert(9, '95 PRINT (')
     build(a.tecos, a.out, 'times-broken.img', {'TIMES.BAS': '\n'.join(rows)})
     build(a.tecos, a.out, 'area.img', {'NOTES.TXT': 'A note in user area 3.\n'}, user=3)
-    text = open(os.path.join(ROOT, 'content', 'tec-os/09-call-tec-os.md')).read()
-    after = text[text.index('Saving it as `B:LINE.ASM`'):]
-    build(a.tecos, a.out, 'line.img', {'LINE.ASM': re.search(r'```asm\n(.*?)```', after, re.S).group(1)})
+    line = listing('tec-os/09-call-tec-os.md', 'LINE.ASM')
+    build(a.tecos, a.out, 'line.img', {'LINE.ASM': line})
     saved(a.tecos, a.out)
 
 
