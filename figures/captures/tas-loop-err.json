@@ -3,14 +3,14 @@
   "title": "Conditional builds and a skipped & chain on error",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
-    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "starterRevision": "135",
-    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "preparedSha256": "6b29984c42b7c0bfaa1b2b35fd6e2930f314baa7a0621ef54d05dba954b78baf",
+    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
+    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "starterRevision": "152",
+    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "preparedSha256": "19bbd1fbbbd1671385e09a51b2561efa710e339e6f2a1c673f16b724eb18ecc9",
     "files": [
       {
         "volume": "WORK",
@@ -35,20 +35,20 @@
       }
     ],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "a1e973a49829c491c9123d2c8dbb16b01ea5b34ebfab2b73e82c4faa78a611d8"
+    "recipe": "ffb97cd96016e89b5d6bfb6507ec21d3f01c19a5b7dd4b3602a176b45d51ec20"
   },
   "frames": [
     {
       "label": "LOOP1, LOOP0 and LOOPBAD",
       "note": "A failed build exits with FF00h so &loopbad does not run.",
       "display": "vdp40",
-      "cycles": 102375875,
+      "cycles": 103041458,
       "cols": 40,
       "rows": 24,
       "chars": [
-        "Tecos 0.1 HELP CMDR                     ",
+        "Tecos 0.1 HELP                          ",
         "B:STORE C:SYSTEM                        ",
-        "46080 bytes free  CD                    ",
+        "46080 bytes free                        ",
         "A:WORK>tas loop1 &loop1                 ",
         "LOOP1.COM written                       ",
         "                                        ",

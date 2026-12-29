@@ -3,24 +3,24 @@
   "title": "Commander on the GLCD",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
-    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "starterRevision": "135",
-    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "preparedSha256": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
+    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "starterRevision": "152",
+    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "preparedSha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "e311c760fdc0d1c4230510fa279fe3c38ddf6dee8fae299139ee417953b90de7"
+    "recipe": "38b264ae176a20baed8655408a74a771ae00a51ac5c7c86060813b708bf398eb"
   },
   "frames": [
     {
       "label": "Commander",
       "note": "Inverse video marks the active volume.",
       "display": "glcd",
-      "cycles": 58273791,
+      "cycles": 58824869,
       "cols": 21,
       "rows": 8,
       "cursor": {
@@ -30,12 +30,12 @@
       },
       "chars": [
         "  A:BASIC    B:STORE ",
-        " > TIMES.BAS      640",
-        "   LIFE.BAS      3584",
-        "   BOUNCE.BAS    5376",
-        "   CAVERNS.BAS  28288",
-        "   CAVERNS.TXT   4864",
-        "   CAVERND.BAS  18560",
+        "  >BOUNCE.BAS    4992",
+        "   CAVERND.BAS  20224",
+        "   CAVERND1.TXT  2816",
+        "   CAVERND2.TXT  3200",
+        "   CAVERND3.TXT  3072",
+        "   CAVERNS.BAS  30720",
         "A:>                  "
       ],
       "inverse": [

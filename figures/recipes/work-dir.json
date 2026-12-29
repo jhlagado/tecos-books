@@ -1,7 +1,7 @@
 {
   "title": "The WORK prompt before and after DIR",
-  "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-  "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+  "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+  "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
   "sessions": [
     { "display": "lcd", "steps": [
       {"frame":"Before DIR","expect":{"3":"A:WORK>"}},

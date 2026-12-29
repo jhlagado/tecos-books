@@ -3,14 +3,14 @@
   "title": "Intel HEX output for ONE.ASM and ONEB.ASM",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
-    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "starterRevision": "135",
-    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "preparedSha256": "7a124b5ceb7883598bdf35b67f99c3c74bfb95413fc6fd090455f9798914de05",
+    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
+    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "starterRevision": "152",
+    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "preparedSha256": "a925f9e2e3e6f34021679d6a94204494c98fa93d25a0f8d19dabff581d3547da",
     "files": [
       {
         "volume": "WORK",
@@ -28,20 +28,20 @@
       }
     ],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "d96768630db421765437d92a48b4215fe675b31f993292f23fc8b68e4419224b"
+    "recipe": "bb223cdcd921d42d240eaffcc3834c4ecfdb8048c82cc52cf8a1a0c6533d0c09"
   },
   "frames": [
     {
       "label": "ONE.HEX and ONEB.HEX",
       "note": "Byte 0101h changes from 41 to 42 and the checksum drops from ED to EC.",
       "display": "vdp40",
-      "cycles": 83433331,
+      "cycles": 84100978,
       "cols": 40,
       "rows": 24,
       "chars": [
-        "Tecos 0.1 HELP CMDR                     ",
+        "Tecos 0.1 HELP                          ",
         "B:STORE C:SYSTEM                        ",
-        "46080 bytes free  CD                    ",
+        "46080 bytes free                        ",
         "A:WORK>tas one one.hex                  ",
         "ONE.HEX written                         ",
         "                                        ",

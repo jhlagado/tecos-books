@@ -167,7 +167,7 @@ dir
 basic times
 ```
 
-`TIMES.BAS` now takes 768 bytes, because adding line 205 pushed it into the next 128-byte record. Once BASIC opens, find line 140 and verify that it ends in `6`. That line was read back from the card after quitting cleared memory. Quit with `Ctrl+Q`.
+`TIMES.BAS` still takes 640 bytes, because adding line 205 kept the file within the same 128-byte record count. Once BASIC opens, find line 140 and verify that it ends in `6`. That line was read back from the card after quitting cleared memory. Quit with `Ctrl+Q`.
 
 ## Exercise
 

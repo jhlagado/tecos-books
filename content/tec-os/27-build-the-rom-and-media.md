@@ -93,15 +93,16 @@ On starter 136 and newer, you can assemble the raw ROM on the card in a single
 TAS TECOS.ASM TECOS.BIN
 ```
 
-For Intel HEX output, give `TECOS.HEX` as the second name instead. The output
-runs from `C000h` to the last byte of code, rounded up on disk to whole
-128-byte records.
+For Intel HEX output, give `TECOS.HEX` as the second name instead. The binary
+`.BIN` image runs from `C000h` to the last byte of code and is stored on the
+card in whole 128-byte CP/M records, whereas `.HEX` writes ASCII Intel HEX
+records representing the same bytes.
 
-`WSBASE.ASM` sets the starting address of RAM, `RAM.ASM` reserves workspace
-addresses with `BSS` without emitting bytes and `ORG $C000` in `RESET.ASM`
-starts the ROM image. If you add workspace bytes before `ShBlk`, lower
-`WSBASE` by the same amount first. TAS stops with `BSS overlap` if the layout
-crosses a fixed address.
+`WSBASE.ASM` sets the starting address of the resident workspace in RAM,
+`RAM.ASM` reserves workspace addresses with `BSS` without emitting bytes and
+`ORG $C000` in `RESET.ASM` starts the ROM image. If you add workspace bytes
+before `ShBlk`, lower `WSBASE` by the same amount first. TAS stops with
+`BSS overlap` if the layout crosses a fixed address.
 
 When you want the full 16 KiB Workbench image padded with `FFh`, run `BUILD`.
 `BUILD.CMD` invokes `MAKEROM` and `PACK` to produce `TECOS.ROM` and compare it

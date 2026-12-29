@@ -97,7 +97,7 @@ copy b:times.bas a:
 
 ![The delete question, the empty volume and the restored file.](/images/sessions/using-restore.svg)
 
-Check that `copy` reports `768 bytes` rather than the original 640 bytes from `BASIC`. Open the restored file with `basic times`, run it with `3` and verify `63` and `10.5`. Press `Enter` at `MORE?`, `Space` at `[Edit]` and `Ctrl+Q` to quit.
+Check that `copy` reports `640 bytes`. Open the restored file with `basic times`, run it with `3` and verify `63` and `10.5`. Press `Enter` at `MORE?`, `Space` at `[Edit]` and `Ctrl+Q` to quit.
 
 ## Exercise
 

@@ -3,29 +3,29 @@
   "title": "The WORK prompt before and after DIR",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
-    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "starterRevision": "135",
-    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "preparedSha256": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
+    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "starterRevision": "152",
+    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "preparedSha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "50b66577b0406d06a100b67c1335e73df0f286f9102fd08a0409f183e39a1c37"
+    "recipe": "e7d896e889114612246eb71b5feaa8fdcb56a364feb1145d6a32247f7025391e"
   },
   "frames": [
     {
       "label": "Before DIR",
       "display": "lcd",
-      "cycles": 25996676,
+      "cycles": 26657778,
       "cols": 20,
       "rows": 4,
       "chars": [
-        "Tecos 0.1 HELP CMDR ",
+        "Tecos 0.1 HELP      ",
         "B:STORE C:SYSTEM    ",
-        "47062 bytes free  CD",
+        "47062 bytes free    ",
         "A:WORK>             "
       ],
       "cursor": {
@@ -39,7 +39,7 @@
     {
       "label": "After DIR",
       "display": "lcd",
-      "cycles": 30038699,
+      "cycles": 30699999,
       "cols": 20,
       "rows": 4,
       "chars": [

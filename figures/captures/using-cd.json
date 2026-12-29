@@ -3,23 +3,23 @@
   "title": "The three pages of CD on the LCD",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582",
-    "symbols": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850",
-    "starter": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "starterRevision": "135",
-    "card": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
-    "preparedSha256": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534",
+    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
+    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
+    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "starterRevision": "152",
+    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "preparedSha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "7a884fa23055972aa678b9ead94c4ead91a7179eead9d403fa5803f1805e881f"
+    "recipe": "25a730d01867b67316a1e082f468823bd75aa5c785f45487ae4e750efbf7a5ab"
   },
   "frames": [
     {
       "label": "First page",
       "display": "lcd",
-      "cycles": 32026817,
+      "cycles": 32688064,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -39,7 +39,7 @@
     {
       "label": "After Space",
       "display": "lcd",
-      "cycles": 36035576,
+      "cycles": 36696824,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -59,7 +59,7 @@
     {
       "label": "After Space again",
       "display": "lcd",
-      "cycles": 40045779,
+      "cycles": 40705296,
       "cols": 20,
       "rows": 4,
       "chars": [

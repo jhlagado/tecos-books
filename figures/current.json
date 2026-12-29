@@ -1,16 +1,16 @@
 {
-  "build": "414d3e4139f2b0d2616207cfd4c906bf22f3ab85",
+  "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
   "rom": {
     "path": "dist/tecos.rom",
-    "sha256": "abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582"
+    "sha256": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0"
   },
   "symbols": {
     "path": "dist/tecos.d8.json",
-    "sha256": "1d9009d3202d09ab75841ef4ebab4b1829655a9819899e7be6695d1e0598a850"
+    "sha256": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3"
   },
   "starter": {
-    "revision": "135",
+    "revision": "152",
     "path": "dist/starter.img",
-    "sha256": "f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534"
+    "sha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3"
   }
 }

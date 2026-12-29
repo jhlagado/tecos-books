@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="493" viewBox="0 0 408 493" role="img" aria-labelledby="title description">
 <title id="title">Conditional builds and a skipped &amp; chain on error</title>
 <desc id="description">Tecos emulator.
-LOOP1, LOOP0 and LOOPBAD · 40-column VDP. Tecos 0.1 HELP CMDR
+LOOP1, LOOP0 and LOOPBAD · 40-column VDP. Tecos 0.1 HELP
 B:STORE C:SYSTEM
-46080 bytes free  CD
+46080 bytes free
 A:WORK&gt;tas loop1 &amp;loop1
 LOOP1.COM written
 A:WORK&gt;loop1
@@ -48,10 +48,6 @@ A failed build exits with FF00h so &amp;loopbad does not run.</desc>
 <text class="cell" x="123" y="53">E</text>
 <text class="cell" x="132" y="53">L</text>
 <text class="cell" x="141" y="53">P</text>
-<text class="cell" x="159" y="53">C</text>
-<text class="cell" x="168" y="53">M</text>
-<text class="cell" x="177" y="53">D</text>
-<text class="cell" x="186" y="53">R</text>
 <text class="cell" x="24" y="69">B</text>
 <text class="cell" x="33" y="69">:</text>
 <text class="cell" x="42" y="69">S</text>
@@ -81,8 +77,6 @@ A failed build exits with FF00h so &amp;loopbad does not run.</desc>
 <text class="cell" x="141" y="85">r</text>
 <text class="cell" x="150" y="85">e</text>
 <text class="cell" x="159" y="85">e</text>
-<text class="cell" x="186" y="85">C</text>
-<text class="cell" x="195" y="85">D</text>
 <text class="cell" x="24" y="101">A</text>
 <text class="cell" x="33" y="101">:</text>
 <text class="cell" x="42" y="101">W</text>

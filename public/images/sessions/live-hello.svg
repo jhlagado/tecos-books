@@ -2,7 +2,7 @@
 <title id="title">Opening HELLO in LIVE</title>
 <desc id="description">Tecos emulator.
 Before Return · 20 × 4 LCD. B:STORE C:SYSTEM
-47062 bytes free  CD
+47062 bytes free
 A:WORK&gt;cd asm
 A:ASM&gt;live hello
 Cursor at row 4, column 17.
@@ -58,8 +58,6 @@ The arrow marks the program counter at 0100h.</desc>
 <text class="cell" x="141" y="69">r</text>
 <text class="cell" x="150" y="69">e</text>
 <text class="cell" x="159" y="69">e</text>
-<text class="cell" x="186" y="69">C</text>
-<text class="cell" x="195" y="69">D</text>
 <text class="cell" x="24" y="85">A</text>
 <text class="cell" x="33" y="85">:</text>
 <text class="cell" x="42" y="85">W</text>

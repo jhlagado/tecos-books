@@ -13,7 +13,7 @@ A:WORK&gt;
 Cursor at row 4, column 8.
 The copy back · 20 × 4 LCD. bas a:
 A:TIMES.BAS
-768 bytes
+640 bytes
 A:WORK&gt;
 Cursor at row 4, column 8.</desc>
 <style>
@@ -143,9 +143,9 @@ Cursor at row 4, column 8.</desc>
 <text class="cell" x="96" y="327">B</text>
 <text class="cell" x="105" y="327">A</text>
 <text class="cell" x="114" y="327">S</text>
-<text class="cell" x="24" y="343">7</text>
-<text class="cell" x="33" y="343">6</text>
-<text class="cell" x="42" y="343">8</text>
+<text class="cell" x="24" y="343">6</text>
+<text class="cell" x="33" y="343">4</text>
+<text class="cell" x="42" y="343">0</text>
 <text class="cell" x="60" y="343">b</text>
 <text class="cell" x="69" y="343">y</text>
 <text class="cell" x="78" y="343">t</text>
