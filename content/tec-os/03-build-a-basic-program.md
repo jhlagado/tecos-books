@@ -8,8 +8,9 @@ nav_group: "Using the machine"
 # 3. Build a BASIC program
 
 BASIC keeps the listing you’re editing in memory. Saving updates the
-`.BAS` file on the card. Typing the command at the prompt runs the
-`.COM` file from the last successful build.
+`.BAS` file on the card. To run the program from the Tecos prompt, you also need to
+compile it. For example, typing `times` runs `TIMES.COM` from the
+last successful build, even if you’ve since changed `TIMES.BAS`.
 
 ## A copy of TIMES
 

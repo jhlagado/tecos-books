@@ -10,13 +10,12 @@ nav_group: "Using the machine"
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
 BANNER prints one line. It's small enough to type in a few minutes and
-it has every part a Tecos program needs. The later chapters build on the
-same shape.
+shows how to print a message and return to the prompt.
 
 ## The source
 
 Start on a drive with room for your own files. This chapter uses STORE
-on B:, so type `B:` and then `TED BANNER.ASM`. Press Enter if TED asks
+on B:, so type `b:` and then `ted banner.asm`. Press Enter if TED asks
 whether to create the file. Enter these lines. The instruction lines
 begin with two spaces.
 
@@ -39,7 +38,8 @@ MSG: db "Hello from Tecos",13,10,"$"
 
 A program loads at `0100h`, so `org $0100` tells TAS where its addresses
 start. `call 5` enters the BDOS, the part of Tecos that handles files and
-the console. C selects the operation and DE carries its argument. BDOS
+the console. The two `ld` instructions put the address of the text labelled
+`MSG` in register pair DE and the function number in register C. BDOS
 function 9 prints text up to a dollar sign. Bytes 13 and 10 end the line.
 The final `ret` goes back to Tecos through the return address the ROM
 placed on the stack. The ROM then warm boots and the prompt returns.
@@ -49,8 +49,9 @@ placed on the stack. The ROM then warm boots and the prompt returns.
 
 ## Build and run
 
-Save with `Ctrl+S` and leave with `F10`. At the prompt, build the program
-and run it.
+Save with `Ctrl+S` and leave with `F10`. At `B:STORE>` type `tas banner`. Once TAS reports
+`BANNER.COM written`, type `banner` to run it. Type `dir` to see
+which files you now have.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
@@ -79,7 +80,8 @@ builds and runs. Both save the file first.
 
 ## A rejected build
 
-A mistake stops the build. Here `BROKEN` has been added as line 14.
+This separate run starts with only the source file on STORE. It has
+one extra line, `BROKEN`, at line 14.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
 ```text
@@ -103,8 +105,9 @@ the reported position.
 
 ## A changed greeting
 
-Put the source right, change the text to `Hello from Tecos!` and build
-again. The old program stays in use until a build succeeds, so check that
+Open `ted banner.asm` again. Remove `BROKEN` if you added it.
+Change the greeting inside the quotes to `Hello from Tecos!`, save
+with `Ctrl+S` and leave with `F10`. Type `tas banner !banner`. The old program stays in use until a build succeeds, so check that
 the new text appears when you run it.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->

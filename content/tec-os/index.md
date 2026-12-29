@@ -9,17 +9,13 @@ nav_exclude: true
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Tecos is a CP/M-compatible disk operating system for the TEC-1G. It provides
-a working environment for developing and running software on the machine
-itself, with an SD card for storing programs and data.
+Tecos is a CP/M-compatible disk operating system for the TEC-1G. You can
+write and run programs on the board and keep your work on an SD card.
 
-The TEC-1G follows the tradition of microprocessor trainer boards. Its hex
+The TEC-1G is a microprocessor trainer. Its hex
 keypad and ROM monitor give direct access to the processor and memory. You can
 enter machine code, run programs held in ROM or transfer software from a PC
-through the serial port. Developing new software involves repeatedly editing
-source, building a program and testing the result. Keeping that work on the
-machine requires storage that survives power-off and a way to organise and
-retrieve it.
+through the serial port.
 
 Tecos uses the SD card as a disk containing source files, executable programs
 and data. From its command prompt you can find and run a program or open a
@@ -70,9 +66,9 @@ card-saving rules are in [Appendix I](appendix-i-web-page.md).
 
 | Chapter | Use |
 | --- | --- |
-| [1. First session](01-first-session.md) | Power on, find files, run supplied SAMPLE and the card's other programs and preserve work |
+| [1. First session](01-first-session.md) | Find and run SAMPLE and switch off safely |
 | [2. Make a small program](02-make-a-small-program.md) | Enter, save, build, change and run a banner |
-| 3. Build a BASIC program | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
+| [3. Build a BASIC program](03-build-a-basic-program.md) | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
 | [4. Work with files](04-work-with-files.md) | Read, copy, rename and erase files and control long listings |
 | [5. Drives and user areas](05-drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
 | [6. Cards on the PC](06-cards-on-the-pc.md) | Copy, check, recover and prepare card images |

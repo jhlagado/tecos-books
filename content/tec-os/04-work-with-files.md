@@ -13,9 +13,9 @@ it to STORE and give the copy a new name. At the end you’ll delete
 just the copy and check that the original is still there.
 
 Use a fresh starter 135 card. At `A:WORK>` type `cd`. A: holds WORK,
-B: holds STORE and C: holds SYSTEM. If you use an existing card, check
-that `TRIAL.ASM` and `TEST.ASM` are both absent from STORE before
-continuing. If either name is in use, switch to a fresh practice card.
+B: holds STORE and C: holds SYSTEM. If you use an existing card, first check that B: holds STORE.
+Use `dir b:trial.asm` and `dir b:test.asm` to check that neither
+name is in use. If either name is in use, switch to a fresh practice card.
 
 ## Read a text file
 
@@ -109,9 +109,10 @@ Wait for each `>` before you type, because anything sent earlier is
 discarded. On the matrix keyboard the question is `Enter replace` and
 a single Enter answers it.
 
-In a batch, `N` skips the current file and `A` accepts this replacement
-and all later ones. Esc stops the batch. Any earlier copies remain. Use a drive alone as the destination of a
-pattern, as in `copy *.asm b:`, to keep the names.
+When you copy several files with one command, `N` skips the current file and `A` accepts this replacement
+and all later ones. Esc stops the batch. Any earlier copies remain.
+To keep the original names, give just the destination drive, as in
+`copy *.asm b:`. For this exercise leave the other files on ASM.
 
 Now rename just the copy. Both names need `B:` because you’re still
 on A. Type `move b:trial.asm b:test.asm`.

@@ -9,10 +9,9 @@ nav_group: "Using the machine"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-[Using Tecos](../using/index.md) is the first lesson on the machine. It
-starts at the prompt and ends with a program you can switch off and find
-again tomorrow. This chapter gives the facts underneath that lesson that
-the rest of this book relies on.
+[Using Tecos](../using/index.md) is the first lesson on the machine. There
+you’ll save a program and find it again after switching off. Here you’ll
+use the prompt to find and run a program already on the card.
 
 ## The first prompt
 
@@ -30,13 +29,13 @@ B:STORE C:SYSTEM
 A:WORK>
 ```
 
-A *volume* is a disk's worth of files. A: holds WORK and B: holds STORE.
+A *volume* is a part of the card you can use as a separate disk. A: holds WORK and B: holds STORE.
 Both are empty on a new card. C: always holds SYSTEM, with the shell and
 the programs. The prompt `A:WORK>` names the *current drive* and its
 volume. A file name without a drive letter means the current drive.
 
 Nine more volumes hold the examples and the source of the programs.
-`CD` lists them all. `CD ASM` puts the assembly examples on the current
+Type `cd` to list them all. `cd asm` puts the assembly examples on the current
 drive. [Drives and user areas](05-drives-and-user-areas.md) explains the
 rules.
 
@@ -44,12 +43,14 @@ rules.
 
 The commands `DIR`, `COPY`, `DEL` and the others in
 [Appendix J](appendix-j-command-reference.md) are part of the shell.
-Anything else you type is a file. Tecos looks for it on the current drive
-and then on SYSTEM, so `TED`, `TAS`, `BASIC`, `LIVE` and `CMDR` work from
+For other command names the shell searches for a file. It looks for a
+`.COM` program on the current drive and then on SYSTEM, so `TED`, `TAS`, `BASIC`, `LIVE` and `CMDR` work from
 any volume.
 
-This run assembles the supplied SAMPLE program and starts it. It uses the
-serial terminal so that the whole exchange stays visible.
+At `A:WORK>` type `cd asm`. Once the prompt reads `A:ASM>`, type
+`tas sample` to assemble the program. Wait for `SAMPLE.COM written`,
+then type `sample` to run it and `dir sample.*` to list the files.
+The serial terminal keeps the whole exchange visible.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
@@ -74,6 +75,8 @@ SAMPLE.COM       384
 A:ASM>
 ```
 
+`Screen: 0 by 0` is SAMPLE’s report for this serial session. The
+numbers describe the local screen, not the size of your terminal.
 TAS wrote `SAMPLE.COM`, the program, and `SAMPLE.TBG`, the symbol file
 that LIVE reads. `TAS` was found on SYSTEM and `SAMPLE` on the current
 drive.

@@ -7,8 +7,8 @@ nav_group: "Using the machine"
 
 # 5. Drives and user areas
 
-At `A:WORK>`, how can you read a file on ASM and keep working on
-WORK? Give ASM a drive letter and use that letter in the file name.
+You can keep WORK on A: and use B: to read files on ASM. You’ll
+change which volume B: refers to, then put STORE back on B:.
 
 ## Drive letters and volumes
 
@@ -39,7 +39,7 @@ dir b:sample.asm
 cd b:store
 ```
 
-The first `cd b:` tells you the name and size of STORE. The second
+The first `cd b:` tells you the name and size of STORE. `cd b:asm` assigns ASM to B: and the next `cd b:`
 reports ASM. The prompt stays at `A:WORK>` throughout. The directory
 listing shows the entry for SAMPLE.ASM on ASM. The last command
 gives you access to STORE again. Its files stay on the card while
@@ -69,8 +69,8 @@ how the shell reads STARTUP.CMD on SYSTEM.
 
 ## User areas
 
-For compatibility with CP/M, a program can select a user area with
-BDOS function 32. The prompt always uses area 0. There’s no `USER`
+A CP/M user area groups files on a volume. A program can select
+which group it works with by calling BDOS function 32. The prompt always uses area 0. There’s no `USER`
 command. If a program leaves a file in another area, the next
 command at the prompt won’t find it there.
 
@@ -84,8 +84,8 @@ name in the same user area.
 
 ## Program lookup
 
-Why does `tas` work when WORK is empty? After checking its built-in
-commands, the shell can find TAS.COM on SYSTEM. On a fresh card,
+Even with WORK empty, you can type `tas` at `A:WORK>`. The shell
+checks its built-in commands first, then finds TAS.COM on SYSTEM. On a fresh card,
 `C:TAS` selects that copy explicitly. `B:TAS` restricts the search
 to the empty STORE volume.
 
