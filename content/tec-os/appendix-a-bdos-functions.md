@@ -9,9 +9,10 @@ nav_group: "Reference"
 
 _Tecos 0.1, ABI 6.14, starter 135._
 
-BDOS calls give a program a common interface to files and the console.
-The table identifies the registers for each function number. The numbered
-entries then give its effects and failure results. Tecos implements the
+Put the function number in `C`, load the input registers shown in the
+table and call `0005h`. An arrow means the register pair holds the
+address of the item. Look up the same number below for the effects
+and error results. Tecos implements the
 CP/M 2.2 interface with selected additions numbered 44 to 48, 99 and 108.
 Those additions do not establish general CP/M 3 compatibility.
 [Chapter 20](20-a-file-through-the-bdos.md) explains the file machinery and
@@ -100,10 +101,9 @@ A directory code identifies the entry within a 128-byte directory record.
 File functions that return a directory code use `A`, as in CP/M 2.2.
 Values 0 to 3 identify the entry found. `FFh` means there is none.
 
-Each admitted outer BDOS call first has an ordinary housekeeping opportunity.
-Descriptions below of no update or unsupported work concern the requested
-function. The call can still first write previously acknowledged data. That
-maintenance does not replace the function's documented result.
+On entry to an outer BDOS call, Tecos can write one queued block
+before running the requested function. This can happen even for an
+unsupported function. The function still returns its documented result.
 
 ## The errors
 
@@ -166,8 +166,8 @@ Returns it in `A`.
 **8 Set IOBYTE.** Writes `E` to `0003h`. Returns
 nothing. Tecos acts only on the IOBYTE's console field.
 
-**9 Print string.** Prints the characters from `DE` up to a `$`, which is not
-printed, as function 2 prints each. Returns
+**9 Print string.** `DE` points to the first character. Prints each
+character as function 2 does and stops before the first `$`. Returns
 nothing.
 
 **10 Read console buffer.** Set `DE` to the buffer and put its capacity
@@ -219,8 +219,8 @@ directory code or `FFh` if there is no such file. The FCB's `CR` is not
 changed: a program sets it to 0 before reading from the start.
 
 **16 Close file.** Writes the FCB's extent, record count and allocation map
-back to the file's directory entry. An FCB on an earlier extent than its
-entry's writes back only the allocation map.
+back to the file's directory entry. If the FCB refers to an earlier extent than the directory entry
+records, only the allocation map changes.
 Returns the directory code or `FFh` if the entry is not found. Returns 0
 and writes nothing when S2's bit 7 marks the FCB unmodified since open or
 make. On a read-only drive it writes nothing and returns 0 even for an FCB
@@ -271,12 +271,12 @@ write, once an entry has been freed, makes the extent the FCB needs.
 A block taken for a write that then fails
 stays in the FCB's map. A later successful close publishes it in the entry.
 An FCB with the read-only attribute set gives
-the `File R/O` error. On any drive, a successful data
-return can mean acceptance into cache. Off the logged drive there remains one
-pending boundary, but ordinary outer calls also attempt an eligible line first.
-Functions 21, 34 and 40 no longer promise cross-call batching. Their received
-updates still preserve neighbouring records. Required directory/input/flush
-paths keep their obligations.
+the `File R/O` error. On any drive, success can mean the record is still in the cache.
+Drives other than the one selected at the prompt share one pending
+block. An outer call can write a completed block on entry. Functions
+21, 34 and 40 preserve neighbouring records, but you can’t assume that
+successive calls will share one card write. Directory writes, console
+reads and explicit flushes still trigger the usual write attempts.
 [Chapter 19](19-cache-and-persistence.md) explains the queue.
 
 **22 Make file.** Creates an empty entry for the FCB's name in the current
@@ -357,9 +357,9 @@ described by its record count and allocation map, as after function 33's 4.
 A later write can make the requested extent once a directory entry is free.
 An FCB with the read-only attribute set gives the `File R/O` error.
 
-**35 Compute file size.** Sets `R0` to `R2` to the file's size in records,
-from whichever of its entries ends highest or to 0 if there is no such file.
-Returns `FFh` in `A`.
+**35 Compute file size.** Read the size in records from `R0` through
+`R2`. The BDOS uses the highest end position in the file’s directory
+entries. A missing file gives size 0. `A` returns `FFh` in either case.
 
 **36 Set random record.** Sets `R0` to `R2` from the FCB's extent and `CR`,
 the record the next sequential call would read or write.
@@ -422,7 +422,7 @@ drive is among the lines attempted. Earlier
 or partial card writes are not undone. This explicit call reports failure
 through its own return value. Queue notices preserve that functional result.
 
-**99 Truncate file.** Performs no truncation. Returns `FFh` in `A`. Tecos has no truncate.
+**99 Truncate file.** Unsupported. Returns `FFh` in `A` and leaves the file unchanged.
 
 **108 Get or set program return code.** With `DE` = `FFFFh`, reads the code.
 With any other `DE`, sets the code to `DE`. All
@@ -464,5 +464,5 @@ encounter the following differences.
   Raw character input preserves the individual bytes of arrow keys.
 - Neither geometry uses the check vector: both set CKS to 0. This mechanism
   therefore does not detect a card exchanged while Tecos is running.
-Follow the card-change procedure in
+  Follow the card-change procedure in
   [Chapter 6](06-cards-on-the-pc.md#writing-the-physical-card).

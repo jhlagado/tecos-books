@@ -17,7 +17,8 @@ the required offset.
 
 ## The BIOS jump table
 
-Cold boot copies 17 three-byte jumps to classic RAM. Warm boot leaves
+Cold boot copies 17 three-byte jumps to the RAM table at `BF00h`
+in EXPAND 0. Warm boot leaves
 the jumps and any installed hooks in place. The word at `0001h` points
 to `WBOOT`. Subtract three to find the start of the table.
 
@@ -59,8 +60,8 @@ reached the card. Use BDOS 48 to flush pending writes.
 
 Check all three signature bytes, require major version 6 and check that
 the minor version covers the operation you need. For example, the
-following routine returns the console size in L and H on ABI 6.14 or
-later in the same major version. Carry means the interface is unavailable
+following routine requires ABI 6.14 or a later 6.x version. It returns
+the column count in L and the row count in H. Both are zero on serial. Carry means the interface is unavailable
 or the call failed. The addresses and selector come from `ABI.INC`.
 
 ```asm
@@ -114,8 +115,8 @@ bound here. A transient starts with 54 bytes free below its warm boot
 return address. Allow two bytes for each CALL and space for any hooks
 and drivers. Set up a private stack before using more space.
 
-An outer call can run housekeeping on a separate worker stack. Nested
-calls share the outer context. GLYPH, PARSE and ASCII bypass housekeeping.
+An outer call can write a queued card block on a separate worker
+stack. A nested call doesn’t start a second pass. GLYPH, PARSE and ASCII bypass housekeeping.
 Use these calls in foreground code. Keep MOUNT, PAGE, PRMPT, RES, LINE
 and BLOCK outside BDOS. Never print from an interrupt handler.
 
@@ -172,7 +173,9 @@ The following selectors and all numbers from 35 to 255 return
 
 ## Displays and input
 
-Read B after INFO to distinguish a fitted display from the one in use.
+Read B after INFO. Bit 1 tells you whether a VDP answered at boot.
+Bit 6 tells you whether it’s the console now. Bit 2 reports only
+whether the graphics LCD is in use.
 
 | Bit | Meaning when set |
 | ---: | --- |
@@ -217,9 +220,9 @@ the panel unshifted with incrementing writes, display on and cursor off.
 Restoring uses the entry mode, display control and shift last set through
 the ROM. A mode other than 0 or 1 gives `TN_EBAD`.
 
-When the LCD is the console, saving lends the panel to the caller.
-Console output continues to update the text in memory. Returning the
-panel redraws that live text in place of the saved screen. Warm boot
+When the LCD is the console, `LSAV` with B = 0 gives the caller
+temporary use of the panel.
+Console output continues to update the text in memory. Restoring with B = 1 redraws that updated text on the panel. Warm boot
 also ends the loan.
 
 ## Files and volumes

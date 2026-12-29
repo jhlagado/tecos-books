@@ -11,8 +11,10 @@ _Tecos 0.1, starter 135, ABI 6.14._
 
 Read the word at `0006h` to find the first byte above the transient
 program area (TPA). Subtract `0100h` to get its size. On the starter
-card with the character LCD, the word is `B8D6h`. The last byte a
-program can use is therefore `B8D5h`, giving 47,062 bytes.
+card with the character LCD, the word is `B8D6h`. The last usable byte is `B8D5h`, giving 47,062 bytes. The `.COM`
+loader stops at the previous page boundary, `B800h`, so only 46,848
+bytes can come from the file. You can use the remaining 214 bytes
+once the program starts.
 
 ## The CPU's address space
 
@@ -80,9 +82,9 @@ The ROM uses 15,007 of 16,384 bytes. Its SHA-256 is
 
 Cold boot clears page zero. `PZINIT` writes the entry jumps and stub at cold
 boot's end and on each warm boot. It leaves `0003h` and `0004h` unchanged.
-At `0038h` the restart sweep preserves the three bytes of
-a qualifying jump and clears its remaining five bytes. A target equal to `PZTOP`
-does not qualify. The default `EI`, `RETI` sequence at `0038h` is written only
+At `0038h` the restart sweep keeps a `JP` only if its target is
+strictly above `PZTOP`. It keeps the three instruction bytes and
+clears the other five bytes in the slot. The default `EI`, `RETI` sequence at `0038h` is written only
 when no qualifying jump remains there.
 
 A service may claim only restart 7. Service-page release clears the first
@@ -92,8 +94,8 @@ hook still targets them so failure alone does not imply slot release.
 
 The CCP records the drive byte for its command prompt. Before program
 launch it writes both FCBs, then the command tail and default DMA address, then
-the load-drive byte. The
-second FCB reaches `008Fh` so tail publication follows FCB parsing.
+the load-drive byte. The second FCB reaches `008Fh`. Writing the tail first would let
+the second FCB overwrite its length and the start of its text.
 
 CP/M reserves `0040h–004Fh` for BIOS scratch. Tecos uses only `0040h`
 there. It is the resident state byte read while EXPAND 1 hides the upper
@@ -219,8 +221,8 @@ warm clearing range.
 | `BF60h–BF61h` | 2 | | Reserved | Cold boot |
 | `BF62h–BF63h` | 2 | `CVSLOT` | The armed COM launch, published as `COMVEC` | Cold boot |
 | `BF64h–BF66h` | 3 | `PGLINE`, `PGCOL`, `HISTPOS` | Pager row, column and history position | Cold boot |
-| `BF67h–BF84h` | 30 | `HKQ` | First-dirty line queue | Cold boot |
-| `BF85h–BFA2h` | 30 | `HKROUND` | Frozen eligibility round | Cold boot |
+| `BF67h–BF84h` | 30 | `HKQ` | Cache lines in the order they first changed | Cold boot |
+| `BF85h–BFA2h` | 30 | `HKROUND` | Copy of the queue for the current write pass | Cold boot |
 | `BFA3h` | 1 | `HKCNT` | Dirty queue count | Cold boot |
 | `BFA4h` | 1 | `HKRPOS` | Next round position | Cold boot; abandoned round reset at warm boot |
 | `BFA5h` | 1 | `HKRLEN` | Frozen round length | Cold boot; abandoned round reset at warm boot |
@@ -294,7 +296,7 @@ In the emulator, the display, write-behind and remount tests reached
 36 bytes on the BDOS stack, 18 on the BIOS stack, 16 on the CCP stack
 and 22 on the worker stack. These measurements cover those paths only.
 
-A resident service can use up to eight additional bytes on the BDOS
+All resident services together can add up to eight bytes on the BDOS
 stack, 12 on the BIOS stack and 12 on the CCP stack. The housekeeping
 worker switches stacks temporarily. BDOS still cannot be re-entered.
 
