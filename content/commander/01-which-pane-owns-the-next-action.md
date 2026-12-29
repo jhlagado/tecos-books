@@ -30,9 +30,9 @@ The volume row gives way to a file as soon as you press another key. To show the
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
 Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive, as in the first row of the table below: if you choose `STORE` on the left, both panels view the same `B:STORE` volume.
 
-Starting from `A:WORK>` on a fresh card, here’s what happens if you
-open `F7` on the left, choose one volume and press `Enter` once.
-Each example starts from the same setup.
+With the left panel active, press `F7` to see the available volumes.
+The table shows three alternatives. Each starts with `A:WORK` on the
+left and `B:STORE` on the right.
 
 | Choose | Left panel | Right panel | Shell after `F10` |
 | --- | --- | --- | --- |
