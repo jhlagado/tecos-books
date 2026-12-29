@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 23. Command history
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Press Up at the prompt to recall the last command. The ROM keeps up
 to 95 bytes of history. When a new line would push part of an old one
 out of that space, the ROM drops the whole old line. BDOS function 10 supplies
@@ -43,7 +41,7 @@ Type `con` and press Enter. Press Up and then Enter again. Both
 commands appear in lower case because function 10 saves the line
 before the shell converts it to capitals.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -86,7 +84,7 @@ Return. The stored copy does not change.
 
 After two typed commands, two presses of Up and Return select CON in this capture:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -111,7 +109,7 @@ the bytes of the Up key.
 Warm boot keeps the history. A normal exit, function 0 and `^C` at an empty prompt all
 use it. Here Up after `^C` still recalls CON:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -127,7 +125,7 @@ A:WORK>
 Reset clears the workspace, history included. A recognised reset keeps only the drive
 assignments. In this capture Up and Return after reset give an empty line:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

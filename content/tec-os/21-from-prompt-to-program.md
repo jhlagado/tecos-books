@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 21. From prompt to program
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 At `B:STORE>` you can run TAS from SYSTEM and return to B: when it
 finishes. Two programs share that work. `SHELL.COM` reads command lines and runs built-in
 commands. The console command processor in ROM, or CCP, loads the shell and every
@@ -125,7 +123,7 @@ drive byte for that second attempt. The file needs no system attribute.
 An explicit drive suppresses the second attempt. In this starter-card capture,
 plain TAS finds SYSTEM's tool and prints its usage line. `B:TAS` searches B alone:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -169,51 +167,56 @@ blocks (FCBs), then the command tail between brackets. Save it as
 ; ARGS: prints the two FCBs and the command tail that the CCP leaves in
 ; page zero: each FCB's drive byte as a digit and its eleven name bytes,
 ; then the tail between brackets.
-BDOS    EQU     $0005
+BDOS      equ   $0005
 
-        ORG     $0100
-        LD      HL,$005C        ; the first FCB
-        CALL    SHOWFCB
-        LD      HL,$006C        ; the second
-        CALL    SHOWFCB
-        LD      A,'['
-        CALL    PUT
-        LD      HL,$0080        ; the tail's length, then its characters
-        LD      B,(HL)
-TAIL:   LD      A,B
-        OR      A
-        JR      Z,TEND
-        INC     HL
-        LD      A,(HL)
-        CALL    PUT
-        DEC     B
-        JR      TAIL
-TEND:   LD      A,']'
-        JP      PUT
+  org $0100
+  ld hl,$005C    ; the first FCB
+  call SHOWFCB
+  ld hl,$006C    ; the second
+  call SHOWFCB
+  ld a,'['
+  call PUT
+  ld hl,$0080    ; the tail's length, then its characters
+  ld b,(hl)
+TAIL:
+  ld a,b
+  or a
+  jr z,TEND
+  inc hl
+  ld a,(hl)
+  call PUT
+  dec b
+  jr TAIL
+TEND:
+  ld a,']'
+  jp PUT
 
-SHOWFCB:LD      A,(HL)          ; the drive: 0 for the current one
-        ADD     A,'0'
-        CALL    PUT
-        LD      A,' '
-        CALL    PUT
-        LD      B,11            ; the name and type, as stored
-NAME:   INC     HL
-        LD      A,(HL)
-        CALL    PUT
-        DJNZ    NAME
-        LD      A,13
-        CALL    PUT
-        LD      A,10
+SHOWFCB:
+  ld a,(hl)      ; the drive: 0 for the current one
+  add a,'0'
+  call PUT
+  ld a,' '
+  call PUT
+  ld b,11        ; the name and type, as stored
+NAME:
+  inc hl
+  ld a,(hl)
+  call PUT
+  djnz NAME
+  ld a,13
+  call PUT
+  ld a,10
 
 ; Print A by function 2, keeping B and HL.
-PUT:    PUSH    HL
-        PUSH    BC
-        LD      E,A
-        LD      C,2
-        CALL    BDOS
-        POP     BC
-        POP     HL
-        RET
+PUT:
+  push hl
+  push bc
+  ld e,a
+  ld c,2
+  call BDOS
+  pop bc
+  pop hl
+  ret
 ```
 
 These commands assemble ARGS with TAS on the PC as in Chapter 27. They also
@@ -239,7 +242,7 @@ node tools/tecvol.mjs put build/ccp.img B build/big.com
 
 FITS returned to the prompt and BIG was refused:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -271,7 +274,7 @@ The output routine preserves the registers needed to traverse those buffers.
 `PUT` saves BC and HL around function 2. `SHOWFCB` prints eleven name and type
 bytes and `TAIL` follows the length at `0080h`:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -353,7 +356,7 @@ selected. `CON VDP` and `CON GLCD` load the driver from SYSTEM if it is absent. 
 width after VDP goes to the driver's own width routine, found through its registry
 record. This capture shows accepted and refused forms:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

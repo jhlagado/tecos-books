@@ -201,7 +201,12 @@ the interpreter `BASIC.COM`, the compiler `BASC.COM` and its runtime
 
 Enter, Ctrl+J or filling the 127-byte line ends input. Ctrl+C on an empty
 line warm boots. Once you have typed text the line editor ignores Ctrl+C.
-For the separator rules see [Lines and scripts](../shell/05-reference.md#lines-and-scripts).
+`!` separates commands anywhere. Put a space or tab before a
+conditional `&`. Inside a word, `&` is text. A group of adjacent
+separators counts as one. Any `!` in the group makes the next command
+unconditional. A leading `&` gives `command &command`.
+[Chapter 22](22-chains-across-warm-boot.md#finding-and-taking-a-piece)
+shows how the shell splits the line.
 
 The shell tests the result returned through BDOS function 108.
 `FF00h` through `FFFEh` indicate failure. A skipped command leaves the
@@ -213,7 +218,22 @@ See [Results and command chains](13-results-and-command-chains.md).
 
 Type `C:STARTUP.CMD` to run the starter's startup file as an ordinary
 script. At `A:WORK>`, typing `STARTUP.CMD` alone looks on WORK.
-For the file format, execution order and error handling, see
-[Lines and scripts](../shell/05-reference.md#lines-and-scripts).
+The shell ignores arguments after a script name and finishes the
+calling line before it reads the script. For example,
+`DEMO.CMD ARG !ECHO Ready` prints `Ready` before the first command
+in `DEMO.CMD`.
+
+The shell reads 128-byte records until Ctrl+Z, a zero byte or the end
+of the file. CR, LF and CR LF each end a line. Only the first 127
+characters count. A semicolon in column one marks a comment. The shell
+skips blank lines and lines containing only blanks and `!`. Outside
+cold startup it echoes each command it runs.
+
+A failed command stops the script, even before a `!` on the same line.
+`Line n failed` counts from one, including comments and blank lines.
+Esc at a replacement or deletion question stops the script too.
+Starting a second script gives `Script already open`. Changing the
+volume holding the running script gives `Script drive in use`.
+
 [Chapter 22](22-chains-across-warm-boot.md) explains how the shell
 finds its place again after a program ends.

@@ -88,7 +88,7 @@ node tools/capture.mjs --board serial --card startup-practice/practice.img tas
 
 Look for this part of the startup output.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | failure from First marker -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | failure from First marker -->
 ```text
 First marker
 

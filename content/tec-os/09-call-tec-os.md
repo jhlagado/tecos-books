@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 9. Call Tecos
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A program that prints a prompt and reads an answer needs console input and
 output. The BDOS supplies both through the selected console. Your program can
 use the same calls whether text goes to a serial terminal or a board display.
@@ -141,7 +139,7 @@ return word.
 Type `b:` and `tas line` to build LINE.COM. Type `line` and press Enter.
 The program waits without printing a prompt. Type `HELLO` and press Enter.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

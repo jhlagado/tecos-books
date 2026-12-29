@@ -23,7 +23,7 @@ Try `type c:startup.cmd`. Here and below the first line is the command
 you type. The final line is the prompt for your next command. These
 examples use the serial terminal.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | short -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | short -->
 ```text
 type c:startup.cmd
 VDP.SVC
@@ -42,7 +42,7 @@ commands. Workbench may have changed the display lines on your card.
 Type `cd asm`. The prompt changes to `A:ASM>`. Now look up the example
 program with `dir a:sample.asm`.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | list -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | list -->
 ```text
 dir a:sample.asm
 SAMPLE.ASM      4480
@@ -80,7 +80,7 @@ choose from several matches.
 Type `copy a:sample.asm b:trial.asm`. Check the drive and name on the
 second line. The number underneath is the size of the copy in bytes.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | copy -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | copy -->
 ```text
 copy a:sample.asm b:trial.asm
 B:TRIAL.ASM
@@ -91,7 +91,7 @@ A:ASM>
 Repeat the same command. This time the destination exists. Press Esc
 when the question appears.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | cancelCopy -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | cancelCopy -->
 ```text
 copy a:sample.asm b:trial.asm
 B:TRIAL.ASM
@@ -117,7 +117,7 @@ To keep the original names, give just the destination drive, as in
 Now rename just the copy. Both names need `B:` because you’re still
 on A. Type `move b:trial.asm b:test.asm`.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | rename -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | rename -->
 ```text
 move b:trial.asm b:test.asm
 B:TEST.ASM
@@ -131,7 +131,7 @@ last step fails, check both drives for a copy.
 
 Type `del b:test.asm` and press Esc at the question.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | cancelDel -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | cancelDel -->
 ```text
 del b:test.asm
 B:TEST.ASM
@@ -148,7 +148,7 @@ Check with `dir b:test.asm`. The file is still there. Repeat
 at the first `>` and Enter at the second. On the matrix keyboard press
 Enter alone.
 
-<!-- Tecos 414d3e41, starter 135, serial. From Tecos run node ../origo/studies/p11-books/evidence/files-startup-135/replay.mjs | del -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | del -->
 ```text
 del b:test.asm
 B:TEST.ASM

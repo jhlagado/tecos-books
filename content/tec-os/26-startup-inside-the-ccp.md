@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 26. Startup and displays
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A program in `STARTUP.CMD` can return through warm boot. The next copy
 of the shell must continue where the previous one left off. Cold boot
 selects the shell and sets one event bit to start the file. `SHELL.COM` then reads `STARTUP.CMD` from the SYSTEM volume with
@@ -51,7 +49,7 @@ cp dist/starter.img stop.img
 node tools/tecvol.mjs put stop.img C startup.cmd --text --force
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card stop.img. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card stop.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: WORK

@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 28. Diagnose the machine
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 If Tecos stops at `R retry>`, note the two digits after `error`.
 You can retry the card without loading anything from it. To test the
 board itself, use the separate diagnostics program under MON-3 and
@@ -33,7 +31,7 @@ other display is fitted. With it off, the prompt uses the serial port.
 The following empty-socket model capture uses the matrix keyboard and the LCD.
 H repeats the prompt. The banner has scrolled off the four rows:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card none --board lcd --screen H. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card none --board lcd --screen H. Full screen; trailing empty rows omitted. -->
 ```text
 No volume mounted, e
 rror 01

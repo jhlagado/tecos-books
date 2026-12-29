@@ -7,8 +7,6 @@ nav_group: "Using the machine"
 
 # 1. First session
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 [Using Tecos](../using/index.md) is the first lesson on the machine. There
 you’ll save a program and find it again after switching off. Here you’ll
 use the prompt to find and run a program already on the card.
@@ -21,7 +19,7 @@ The ROM starts its own console, mounts the card's volumes and loads
 and waits for a command. With a video display processor (VDP) and the Matrix switch on,
 the screen looks like this.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -52,7 +50,7 @@ At `A:WORK>` type `cd asm`. Once the prompt reads `A:ASM>`, type
 then type `sample` to run it and `dir sample.*` to list the files.
 The serial terminal keeps the whole exchange visible.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

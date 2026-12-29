@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 14. Write a resident service
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Counting output across several program runs requires code that remains in
 memory after installation. `COUNT.SVC` reserves memory for that code and
 publishes a routine another program can locate.
@@ -57,7 +55,7 @@ routine that reads it:
 ; the count in a record. REMOVE puts CONOUT back.
 %INCLUDE "ABI.INC"
 
-  org $0100
+  ORG $0100
 HDR: db 'D',SVCFMT,0,1 ; magic, format, no dependencies, removable
   dw 0,0,0,0     ; REMOVE, size, extra memory, relocation
   db 2,2,2       ; bytes added to the BDOS, BIOS, CCP stacks
@@ -269,7 +267,7 @@ node tools/tecvol.mjs put svc.img B chars.asm --text
 The run builds AREA and CHARS, writes COUNT.SVC, then measures installation,
 use and removal:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card svc.img B: 'TAS AREA' 'TAS CHARS' 'TAS COUNT COUNT.SVC' AREA COUNT.SVC SERVICES AREA CHARS CHARS UNLOAD SERVICES AREA CHARS. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card svc.img B: 'TAS AREA' 'TAS CHARS' 'TAS COUNT COUNT.SVC' AREA COUNT.SVC SERVICES AREA CHARS CHARS UNLOAD SERVICES AREA CHARS. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -328,8 +326,9 @@ counts output from CHARS itself and stays active across warm boots.
 
 The PC makeSvc writer in `tools/lib/svc.mjs` assembles at `0100h` and `0200h`
 with TAS to derive relocation, as for a CP/M PRL file.
-It requires an indented
-`ORG $0100` line without a trailing comment. Includes resolve relative to the
+Indent `ORG $0100` and leave the rest of the line blank. TAS accepts
+either case, but the PC writer looks for `ORG` in capitals when it
+changes the origin for the second assembly. Includes resolve relative to the
 source with case-insensitive path components. Copying abi.inc to the current
 directory is sufficient only with count.asm there too. Temporary copies under
 `build/svc` retain this source-relative include base.
@@ -423,7 +422,7 @@ node tools/tecvol.mjs put svc2.img B area.asm --text
 node tools/tecvol.mjs put svc2.img B fail.asm --text
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --card svc2.img B: 'TAS AREA' 'TAS FAIL FAIL.SVC' AREA SERVICES FAIL.SVC AREA. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --card svc2.img B: 'TAS AREA' 'TAS FAIL FAIL.SVC' AREA SERVICES FAIL.SVC AREA. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -536,7 +535,7 @@ node tools/tecvol.mjs put svc.img B cheat.asm --text
 
 The capture includes the build and rejected load:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card svc.img B: 'TAS CHEAT CHEAT.SVC' CHEAT.SVC SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card svc.img B: 'TAS CHEAT CHEAT.SVC' CHEAT.SVC SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -669,7 +668,7 @@ node tools/tecvol.mjs put svc.img B finds.asm --text
 
 This run has a VDP. Startup installed its driver, which leaves room for COUNT:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card svc.img --board vdp B: 'TAS COUNT COUNT.SVC' 'TAS FINDS' FINDS COUNT.SVC FINDS SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card svc.img --board vdp B: 'TAS COUNT COUNT.SVC' 'TAS FINDS' FINDS COUNT.SVC FINDS SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -782,7 +781,7 @@ and version for its declaration and FIND call so the record is already
 available at entry. Without COUNT the loader rejects it before INIT. The run
 shows that failure followed by valid installation and removal order:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card svc.img B: 'TAS COUNT COUNT.SVC' 'TAS NEEDS NEEDS.SVC' NEEDS.SVC COUNT.SVC NEEDS.SVC SERVICES UNLOAD UNLOAD SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card svc.img B: 'TAS COUNT COUNT.SVC' 'TAS NEEDS NEEDS.SVC' NEEDS.SVC COUNT.SVC NEEDS.SVC SERVICES UNLOAD UNLOAD SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

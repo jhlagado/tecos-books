@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 10. Read and write a file
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 The command `show hello.txt` prints the contents of `HELLO.TXT`.
 To read the file, SHOW needs a file name, a position within the file and memory for the
 incoming bytes. The BDOS keeps the name and position in a file control block.
@@ -197,7 +195,9 @@ that return-code convention.
 ### The card and output
 
 On a fresh starter card, type `b:` and then `ted show.asm`. Enter the
-listing, save with `Ctrl+S` and leave with `F10`. Type `ted hello.txt`.
+listing. Enter keeps the indent. Once you’ve typed two spaces, start
+the next instruction straight away. Press Backspace twice before a
+label. Save with `Ctrl+S` and leave with `F10`. Type `ted hello.txt`.
 Enter `First line.` and press Enter, then enter `Second line.` and press
 Enter again. Save and leave as before. At `B:STORE>` type `tas show`.
 When you see `SHOW.COM written`, type `show hello.txt`. You should see
@@ -216,7 +216,7 @@ node tools/tecvol.mjs put show.img B hello.txt --text
 TAS on the card produces a 72-byte program. Build SHOW with `tas show`, then try `show hello.txt` and
 `show nosuch.txt` to compare a successful read with a missing file.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

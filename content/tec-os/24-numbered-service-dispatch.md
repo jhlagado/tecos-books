@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 24. Numbered-service dispatch
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 To write a row on the LCD, put 2 in `C`, the row number in `B` and
 the text address in `HL`, then call `TEC_SVC`. You can use the same
 call even if the LCD routine moves in a later ROM. The *dispatcher*
@@ -154,7 +152,8 @@ Packing saves 376 ROM bytes over the 768-byte table, less the routine that
 unpacks it.
 
 The direct jump to `FNTGLY` lets a driver draw a glyph without starting
-a queued card write. Even at depth 0, the driver can finish drawing
+a queued card write. Even when called directly by a program,
+the driver can finish drawing
 without a write error sending a message back through the same driver.
 The font comes from `format/font5x7.txt`.
 

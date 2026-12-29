@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 20. A file through the BDOS
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A file can have more records in memory than its directory entry
 shows. Make creates the directory entry. Later writes update the
 program's file control block, or FCB, and close copies that state back to

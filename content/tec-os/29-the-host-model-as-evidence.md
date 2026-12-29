@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 29. The host model as evidence
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Use the emulator to find out where a program pauses, which display
 receives its output and what it writes to memory. Start with the
 [TYPE exercise](#a-complete-pagination-fixture) to see how two long
@@ -95,7 +93,7 @@ file then moves the console to the graphics display. Console bytes include
 output for both. The greeting clears the screen, so this transcript starts
 there:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -108,13 +106,13 @@ A:WORK>
 The empty capture below is intentional. Neither display uses the serial
 port, so `--serial` records no bytes.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
 ```text
 ```
 
 With `--screen`, the same run gives these rows of text on the GLCD.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -153,9 +151,10 @@ the clear's end from MEMINIT's first LDIR. Symbols identify permitted
 writers: SD block loops, cold-boot cache initialisation and MVCOPY called
 from the cache.
 
-Inspect `expand1Writes` on the machine that ran your program. Each
-unexpected write tells you where to look for the instruction that
-changed the bank.
+Inspect `expand1Writes` on the machine that ran your program. Each entry
+gives the address written to and the program counter at the time of
+the write. Look up that program counter in the listing to find the
+instruction that wrote the byte.
 
 For example, a CPU write to `BF80h` with EXPAND 1 selected changes the
 byte and appears in the list. A setup call to `Machine.write` bypasses
@@ -194,7 +193,7 @@ registers, CPU registers or pending input.
 
 <a id="a-complete-pagination-fixture"></a>
 
-## Where TYPE pauses
+## Page breaks in TYPE
 
 To check where `TYPE` pauses, use a file with two lines wider than
 the screen. You’ll need the host tools and starter image from Chapter 6.
@@ -215,7 +214,7 @@ Replace `--screen` with `--serial` and repeat the command. With the GLCD
 selected you’ll see no listing on the serial line. On screen, look for
 the pause after `Four`.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
 ```text
 The graphics LCD has
 8 rows of 21 characte
@@ -232,7 +231,7 @@ the listing's first row, so the command has scrolled away before the pause.
 Press `x` to continue. The next page should start with `Five`.
 Append `'@key x'` to the capture command to send that key at the pause.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
 ```text
 Five
 Six
@@ -249,7 +248,7 @@ also cancels later command pieces. Esc and Q preserve them, following
 Chapter 13. Run `type lines.txt` again and press `q` at the first pause.
 This time the prompt follows `Four`.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
 ```text
 8 rows of 21 characte
 rs.
@@ -288,26 +287,20 @@ card contents. The local web page builds its initial card from the
 recipe for `starter.img`. A saved browser card can already contain
 changes from a previous session.
 
-Each animation frame targets 4 MHz for the elapsed wall time, capped at 100 ms.
-Every 1,024 instructions it checks a 30 ms execution budget and can stop the
-frame early. Rendering reads the runtime's display state and shows the VDP
-screen, digits, LEDs, LCD, GLCD, latch, window bank and Caps state. A
-once-per-second display reports achieved MHz, not an unconditional 4 MHz
-execution rate. The page supplies no fixed clock so
-its DS1302 follows host time.
+Check the speed shown in the browser before comparing times. The
+target is 4 MHz, but a busy PC can run the model more slowly. The
+clock chip follows the PC’s clock.
 
-Focused video displays route ordinary keys to the matrix queue. The serial
-terminal routes them to serial. Unsupported multi-character sequences can use
-serial even from a video focus. The page's serial display strips escape
-sequences and handles backspace. Its text presents the serial bytes through
-those rules rather than implementing a complete terminal.
+Click the video display to type on the matrix keyboard or the serial
+terminal to send serial input. For an exact comparison of control
+characters, use the serial bytes from the PC run. The browser hides
+escape sequences and applies backspaces.
 
-Saving in the browser takes two steps. First Tecos writes to the
-card image in memory. The browser marks that image as changed. Every
-two seconds it tries to save the changed image in IndexedDB, in the
-`tecos` database under the key `current` in the `cards` store. Failure
-retains dirty state and displays an unsaved notice. Even a successfully
-stored image excludes bytes still held in the ROM cache.
+Wait for the Tecos prompt and check for `Write pending` before exporting.
+The browser tries to save a changed image every two seconds. If you
+see an unsaved notice, keep the page open and export a copy before
+you leave. A browser save can only include blocks Tecos has already
+written to the image.
 
 Power-on prepares a staged copy of STARTUP.CMD for the selected display and
 width, publishing the change only after successful preparation. A VDP gets a

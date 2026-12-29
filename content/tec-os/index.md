@@ -7,8 +7,6 @@ nav_exclude: true
 
 # Tecos on the TEC-1G
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Tecos is a CP/M-compatible disk operating system for the TEC-1G. You can
 write and run programs on the board and keep your work on an SD card.
 

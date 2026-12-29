@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 18. Card blocks and volumes
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A file read must reach the right volume and the right bytes within that
 volume. The BIOS starts with CP/M's 128-byte records and maps each to a
 quarter of a 512-byte SD block. It then adds the volume's start block.
@@ -148,7 +146,7 @@ thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
 block and reports an error. Press a key to return to the prompt, then
 type `dir c:*.cmd` to check that you can still read SYSTEM.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -175,7 +173,7 @@ printf X | dd of=build/bad.img bs=1 seek=0 conv=notrunc
 
 The `H` key produced another diagnostic prompt:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 No volume mounted, error 21
@@ -486,7 +484,7 @@ drives = 3. A and B each receive a 64-byte slot, which fits every 2 MiB volume o
 the card, and C receives 256 for the 8 MiB SYSTEM. Type `cd` to list volumes. In the capture, `CD ?` shows the command
 syntax instead. Service 9 mounts ASM on A for `CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

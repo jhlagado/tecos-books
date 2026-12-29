@@ -7,14 +7,13 @@ nav_group: "Using the machine"
 
 # 6. Cards on the PC
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures and host-tool output are rerun with scripts/recapture.py. -->
-
 A card image is a file on the PC holding the card's 512-byte blocks in
 order. Workbench imports and exports images and also copies single files
 to and from a volume. [Workbench and the SD card](../workbench/index.md)
 is the quickest way to do either.
 
-This chapter uses `tecvol`, the command-line tool in the Tecos source. It
+You can [back up a physical card](#a-copy-before-a-change) with the
+PC’s own tools. The later exercises use `tecvol`, the command-line tool in the Tecos source. It
 suits scripts, custom cards and recovery. [Appendix F](appendix-f-tecvol.md)
 gives its full syntax.
 
@@ -42,23 +41,54 @@ removable card and its capacity with the PC's disk tools and unmount its
 filesystems before you read or write it. A raw write goes to the device
 you name, even if that is the PC’s own disk.
 
-You may need administrator rights both to read the device with `dd`
-and to write it with `tecvol install`. If you see `Permission denied`,
-check the device name again and ask the administrator for access to
-that card reader before retrying.
+On a Mac, run `diskutil list external physical` before and after
+inserting the card. On Linux, use `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`.
+Check the model and capacity of the new device. Choose the
+whole card, not a partition. Stop if you can’t identify it.
 
-The starter card image occupies 63,488 blocks (31 MiB). Choose a new
-file name for your backup. The commands below assume that `backup.img`
-does not already exist. The first copies the image from the card and
-the second checks it.
+For a complete backup you need free space for the card’s full capacity,
+even if the starter image uses only 31 MiB. Open a terminal in a folder
+you can write to. Choose a new name for the backup. The shell will
+overwrite an existing file of that name.
+
+On a Mac, replace `N` in both names with the disk number you just
+checked. On Linux, unmount each mounted partition with the disk utility,
+skip the first command and substitute the whole device, such as
+`/dev/sdX`, for `/dev/rdiskN`.
 
 ```sh
-dd if=/dev/rdiskN of=backup.img bs=512 count=63488
-node tools/tecvol.mjs verify backup.img
+diskutil unmountDisk /dev/diskN
+sudo dd if=/dev/rdiskN bs=1048576 > backup.img
+wc -c < backup.img
 ```
 
-A custom card may be larger. `info` prints its size in blocks. Keep the
-first copy untouched and work on another.
+`sudo` gives `dd` permission to read the device. Your shell creates
+the backup under your own account. On a managed PC you may need the
+administrator’s help. Check that `dd` finished without an error and
+that the byte count matches the whole device. For an exact size use
+`diskutil info /dev/diskN` on a Mac or `lsblk -b` on Linux.
+
+Keep the card unmounted and compare every byte before you change it.
+
+```sh
+sudo cmp /dev/rdiskN backup.img
+```
+
+A successful comparison prints nothing. If either command reports
+an error, keep the card intact. Save the verified backup somewhere
+safe and work on a copy.
+
+For the `tecvol` exercises, use a container image small enough to fit
+in memory. If you backed up a standard starter card, you can extract
+its 63,488 blocks from the verified file. Choose a new output name.
+
+```sh
+dd if=backup.img of=starter-copy.img bs=512 count=63488
+node tools/tecvol.mjs verify starter-copy.img
+```
+
+For a custom image, use the block count from its
+[container header](appendix-e-container-format.md#the-header).
 
 ## Files in and out
 
@@ -78,7 +108,7 @@ node tools/tecvol.mjs get card.img B NOTE.TXT back.txt --text
 cmp note.txt back.txt
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: host-tool output of the command above. -->
 ```text
  0 NOTE.TXT          128
 ```
@@ -96,7 +126,7 @@ volume that has no drive. `put`, `get` and `era` use area 0 unless you add `--us
 Start Tecos with the edited image and type `type b:note.txt`. Check
 that both lines appear.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -122,24 +152,6 @@ the old image alone.
 node tools/tecvol.mjs info dist/starter.img
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
-<!-- Earlier output
-```text
-container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
-  A: WORK        id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
-  B: STORE       id 2 G2M start 6144 rw 0 file(s), 2080768 bytes free
-  C: SYSTEM      id 3 G8M start 10240 rw 32 file(s), 8081408 bytes free
-  -: ASM         id 4 G2M start 26624 rw 19 file(s), 1908736 bytes free
-  -: BASIC       id 5 G2M start 30720 rw 9 file(s), 1990656 bytes free
-  -: CMDR-SRC    id 6 G2M start 34816 rw 46 file(s), 1773568 bytes free
-  -: TED-SRC     id 7 G2M start 38912 rw 44 file(s), 1683456 bytes free
-  -: TAS-SRC     id 8 G2M start 43008 rw 37 file(s), 1708032 bytes free
-  -: BASIC-SRC   id 9 G2M start 47104 rw 217 file(s), 520192 bytes free
-  -: UTIL-SRC    id 10 G2M start 51200 rw 52 file(s), 1679360 bytes free
-  -: LIVE-SRC    id 11 G2M start 55296 rw 108 file(s), 1163264 bytes free
-  -: TECOS-SRC   id 12 G2M start 59392 rw 53 file(s), 1622016 bytes free
-```
--->
 <!-- Tecos 9657e636, starter 164: host-tool output of the command above. -->
 ```text
 container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
@@ -192,7 +204,7 @@ node tools/tecvol.mjs put my.img C startup.cmd --text
 node tools/tecvol.mjs info my.img
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: host-tool output of the command above. -->
 ```text
 container: format 1.1, 43008 blocks (22020096 bytes), 4 volume(s), 3 drive(s) wanted
   A: WORK        id 1 G8M start 2048 rw 0 file(s), 8372224 bytes free
@@ -207,7 +219,7 @@ volume costs 384 bytes of program space, even while it has no drive.
 Compare the serial greetings. With the larger WORK volume you have
 46,678 bytes free instead of 47,062.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -242,18 +254,40 @@ cmp mystarter.img dist/starter.img
 
 ## Writing the physical card
 
-`install` copies an image to a device from block 0. It overwrites whatever
-is there. Check the device name and your write access before running
-`install`. The `--yes` option gives no extra device permissions.
+**Writing starts at block zero and destroys the old contents.** Back up
+the destination first. Repeat the [device checks](#a-copy-before-a-change)
+and unmount its filesystems. Check the number again after every
+reconnection. Use a card at least as large as the image.
+
+To restore the complete backup without Tecos tools, replace the device
+name as for the read. Check that `of=` names the removable card before
+you press Enter. This time `sudo` gives `dd` permission to write.
+
+```sh
+sudo dd if=backup.img of=/dev/rdiskN bs=1048576
+sync
+```
+
+For a same-size card, repeat the byte comparison above. A larger card
+has bytes beyond the end of the backup, so a whole-device comparison
+will report the end of the file.
+
+To write the smaller `my.img` from the exercise instead, `tecvol install`
+checks the container before writing it. Use this command if your
+account has write access to the device.
 
 ```sh
 node tools/tecvol.mjs install my.img /dev/rdiskN --yes
 ```
 
-Check the device name again before you press Enter. `--yes` confirms the
-overwrite but can't tell the right card from the wrong one. An
-interrupted write leaves a partial card, so keep the image. Reset the
-board after you fit the card.
+`--yes` confirms the overwrite. It grants no permissions and cannot
+check your choice of device. If access is denied, check the device
+again. You can use the elevated write above with `if=my.img` after
+checking the image with `node tools/tecvol.mjs verify my.img`.
+
+If a write fails, keep the original image and repeat the whole write
+after correcting the fault. Eject the card with the PC’s disk utility
+and reset the board after you fit it.
 
 The card needs room for the whole container. Tecos does not check its
 capacity. On a card that is too small, reads and writes past the end fail

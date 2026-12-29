@@ -7,8 +7,6 @@ nav_group: "Using the machine"
 
 # 2. Make a small program
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 BANNER prints one line. It's small enough to type in a few minutes and
 shows how to print a message and return to the prompt.
 
@@ -17,7 +15,8 @@ shows how to print a message and return to the prompt.
 Start on a drive with room for your own files. This chapter uses STORE
 on B:, so type `b:` and then `ted banner.asm`. TED opens an empty buffer
 for a new name. Enter these lines. The instruction lines
-begin with two spaces. A label names an address. Here `START:` marks
+begin with two spaces. Enter keeps the indent, so type those spaces
+only once. Press Backspace twice before a label. A label names an address. Here `START:` marks
 the first instruction and `MSG:` marks the first byte of the greeting.
 When you use the address, write the name without the colon.
 
@@ -60,7 +59,7 @@ Save with `Ctrl+S` and leave with `F10`. At `B:STORE>` type `tas banner`. Once T
 `BANNER.COM written`, type `banner` to run it. Type `dir` to see
 which files you now have.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -90,7 +89,7 @@ builds and runs. Both save the file first.
 This separate run starts with only the source file on STORE. It has
 one extra line, `BROKEN`, at line 14.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -118,22 +117,6 @@ with `Ctrl+S` and leave with `F10`. Type `tas banner &banner`.
 The `&` runs BANNER only if TAS succeeds. If you left a mistake in
 the source, you’ll see the error instead of the old greeting.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card banner-edited.img B: 'TAS BANNER !BANNER'. Complete captured console transcript. -->
-<!-- Earlier unconditional run
-```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
-47062 bytes free
-A:WORK>B:
-B:STORE>TAS BANNER !BANNER
-BANNER.COM written
-
-B:STORE>BANNER
-Hello from Tecos!
-
-B:STORE>
-```
--->
 
 Look for `Hello from Tecos!` with the new exclamation mark.
 [Results and command chains](13-results-and-command-chains.md) shows how

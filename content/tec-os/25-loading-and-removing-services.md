@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 25. Loading and removing services
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A program can load a service without overwriting its own code. The
 loader reads the header, works out how many 256-byte pages the service
 needs and loads the image directly into those pages above the program.
@@ -23,7 +21,7 @@ the pages to program memory.
 
 The memory boundary must also support programs that place their stack
 at the top of available RAM. Word `0006h` is both the jump target from
-`0005h` and the program-memory ceiling. The sequence at `010Dh` in starter TAS is `2Ah`, `06h`, `00h`, `F9h`.
+`0005h` and the program-memory ceiling. The sequence at `0110h` in starter TAS is `2Ah`, `06h`, `00h`, `F9h`.
 These instructions load `HL` from `0006h` and copy `HL` to `SP`. Every resident
 byte must lie at or above the new ceiling so a downward-growing program
 stack moves away from service storage.
@@ -84,8 +82,9 @@ high byte. A fixup therefore marks only the high byte to adjust. Every
 marked byte receives the same delta.
 
 The PC helper `makeSvc` assembles with TAS at `0100h` and `0200h`, as a CP/M
-PRL file is made. `assembleAt` rewrites an indented `ORG $0100` line that has
-nothing after it for the second assembly. Missing INIT or REMOVE labels
+PRL file is made. For the second assembly, `assembleAt` rewrites the
+origin. Indent `ORG $0100`, use capitals for `ORG` and leave the rest
+of the line blank. Missing INIT or REMOVE labels
 produce `INIT and REMOVE required`. Different assembly lengths also fail. The
 file holds the image for page zero with its 25-byte header: each fixup's byte
 one less than at `0100h`.
@@ -200,7 +199,7 @@ VDP and a GLCD, `VDP.SVC` installs first and takes the console. DRVR then reject
 the table from GLCD's INIT with `TN_ENODV`. The failed load returns `SVCRC` 1,
 frees its pages and passes quietly. SERVICES lists only the VDP driver:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board both SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

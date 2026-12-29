@@ -7,8 +7,6 @@ nav_group: "Reference"
 
 # Appendix H. The service file format
 
-<!-- Checked against Tecos 414d3e41 and starter 135. The od commands below use the files from npm run media. -->
-
 Use the tables below when inspecting a `.SVC` file on the card.
 The loader replaces some header fields as it installs the service.
 For a dump of memory after installation, use the resident header in
@@ -167,7 +165,7 @@ od -A x -t x1 -N 48 dist/files/GLCD.SVC
 od -A x -t x1 -j 918 dist/files/GLCD.SVC
 ```
 
-<!-- Tecos 414d3e41, starter 135. Run both od commands above and collapse repeated spaces. -->
+<!-- Tecos 9657e636, starter 164. Run both od commands above and collapse repeated spaces. -->
 ```text
 0000000 44 04 00 01 67 00 96 03 00 00 55 00 02 00 06 38
 0000010 00 47 4c 43 44 20 20 20 20 31 01 56 01 5b 01 fd

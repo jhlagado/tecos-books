@@ -7,8 +7,6 @@ nav_group: "Reference"
 
 # Appendix E. The container format
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Starter image SHA-256 f1fc0027df9dbfc39ce959ede5015ebebe3959f4b3e6b407d53602461056a534. -->
-
 Start at block 0 to locate a volume in a card image. Read the volume
 count from the header, then find the volume’s descriptor. It gives
 the starting block, length and geometry. For a rejected card, look up
@@ -32,6 +30,7 @@ descriptors for the three drives mounted at cold boot.
 od -A x -t x1 -N 128 dist/starter.img
 ```
 
+<!-- Tecos 9657e636, starter 164. Header dump with six-digit offsets. -->
 ```text
 000000 54 45 43 4f 53 56 4f 4c 01 01 00 02 20 00 0c 00
 000010 00 f8 00 00 8b 31 03 00 00 00 00 00 00 00 00 00

@@ -7,8 +7,6 @@ nav_group: "Using the machine"
 
 # 7. Choose a console
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 The console is the display that shows command output together with the
 keyboard that supplies input. Tecos uses one console at a time. Type `con`
 to see which one you’re using. When you change consoles, look for the
@@ -24,7 +22,7 @@ in the browser.
 | LCD | Matrix keyboard | 20 × 4 | In the ROM |
 | VDP | Matrix keyboard | 40, 80 or 32 × 24 | `C:VDP.SVC` |
 | GLCD | Matrix keyboard | 21 × 8 | `C:GLCD.SVC` |
-| Serial | Serial terminal | The pager assumes 80 × 24. INFO reports 0 × 0. | In the ROM |
+| Serial | Serial terminal | 80 × 24 for paging | In the ROM |
 
 With the Matrix switch on, the ROM starts on the character LCD. The shell
 runs `VDP.SVC` and then `GLCD.SVC` during startup. If a VDP answers,
@@ -56,7 +54,7 @@ The shell loads `VDP.SVC` or `GLCD.SVC` from SYSTEM when you first ask
 for one. This run starts on the VDP, moves to the graphics LCD and back,
 and lists the services.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -89,7 +87,7 @@ names are stored.
 On a serial-only board both drivers refuse to load. `CON` says so and the
 console stays where it was.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -119,7 +117,7 @@ After `con bat`, the console is silent. On the serial terminal, type
 `con tty` and press Enter even though you can’t see the command.
 Here `dir` produces no visible output between the two console changes.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

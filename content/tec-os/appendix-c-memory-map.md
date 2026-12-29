@@ -120,7 +120,7 @@ are debugging. The internal workspace can move between builds.
 | BDBEh–BE4Bh | 142 | BDOS state and stack |
 | BE4Ch–BEFFh | 180 | Shell handoff and command line |
 | BF00h–BF32h | 51 | RAM BIOS table |
-| BF33h–BFFFh | 205 | SD, services, housekeeping and console state |
+| BF33h–BFFFh | 205 | SD, services, queued writes and console state |
 
 Cold boot clears `BA59h–BFFFh`. Warm boot clears `BCF3h–BE4Bh`,
 saving and restoring `PENDING` and `PENDCHR`. It also clears `BUFOK`
@@ -247,7 +247,8 @@ warm clearing range.
 | `BFF1h` | 1 | `VCURV` | 1 while the cursor cell is drawn reversed | Cold boot |
 | `BFF2h–BFFFh` | 14 | `MNTBLK` to `MNTLN` | Remaining mount/volume-service scratch | Cold boot |
 
-Housekeeping uses 126 bytes, including the two queues, eight bytes of
+Tecos reserves 126 bytes of RAM for queued writes and notices. This
+includes the two queues, eight bytes of
 context, a two-byte guard and the 56-byte worker stack. Warm entry
 resets abandoned API context and round positions. The dirty queue
 survives so that failed writes can be retried.
@@ -290,11 +291,11 @@ leaves 54 bytes for the program and its calls.
 | BIOS | BC1Bh–BC4Ah | 48 |
 | CCP | BD86h–BDBDh | 56 |
 | BDOS | BE0Ch–BE4Bh | 64 |
-| Housekeeping | BFADh–BFE4h | 56 |
+| Queued writes and notices | BFADh–BFE4h | 56 |
 
 All resident services together can add up to eight bytes on the BDOS
-stack, 12 on the BIOS stack and 12 on the CCP stack. The housekeeping
-worker switches stacks temporarily. BDOS still cannot be re-entered.
+stack, 12 on the BIOS stack and 12 on the CCP stack. Tecos switches stacks
+temporarily to write queued blocks and print notices. BDOS still cannot be re-entered.
 
 ## Reproducing the figures
 

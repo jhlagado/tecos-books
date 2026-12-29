@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 22. Chains across a warm boot
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 In `tas banner &banner`, TAS overwrites the shell in memory. When TAS
 finishes, a fresh copy of the shell must find `banner` and check the
 build result. The shell saves the line and its position in resident
@@ -94,7 +92,7 @@ cp dist/starter.img start.img
 node tools/tecvol.mjs put start.img C startup.cmd --text --force
 ```
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card start.img. Complete captured console transcript. -->
 ```text
 Tecos 0.1 for TEC-1G
 A: WORK

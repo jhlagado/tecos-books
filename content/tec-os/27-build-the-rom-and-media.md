@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 27. Build the ROM and media
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 You can build the Tecos ROM in two places. The starter card carries the ROM's
 sources and TAS builds them on the TEC-1G itself. The Tecos repository on a PC
 builds the same ROM and also makes the starter card. Unchanged sources give the
@@ -318,12 +316,6 @@ The final build line reports the reference TPA as well as ROM use. The
 reference card has two G2M drives and no G8M SYSTEM, so its figure is larger
 than the starter's:
 
-<!-- Tecos 414d3e41, starter 135: the last line printed by npm run -s build. -->
-<!-- Previous build
-```text
-tecos: ROM 15007/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 abf6d656ab3a6e81
-```
--->
 <!-- Tecos 9657e636, starter 164: npm run -s build, final line. -->
 ```text
 tecos: ROM 15142/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 b5edbc11b35ac204
@@ -369,7 +361,7 @@ node tools/tecvol.mjs put work.img A hello.asm --text
 
 TAS on the card builds and names the program:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

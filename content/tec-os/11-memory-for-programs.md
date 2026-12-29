@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 11. Memory for programs
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 To find room for a larger buffer or stack, first find the top of
 program memory. The program always begins at `0100h` but the upper boundary
 varies with the card and installed services. Reading the word at `0006h` gives
@@ -134,7 +132,7 @@ node tools/tecvol.mjs put mem.img B area.asm --text
 On the serial-only host model no driver loads and TOP prints the starter
 card's bare limit:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -155,7 +153,7 @@ runs, so it takes nothing. A board with both displays starts with `VDP.SVC`
 loaded. Adding `GLCD.SVC` lowers the limit again. This listing follows the
 output from one display to the other:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -275,7 +273,7 @@ addition clears the carry flag. It then uses SBC to reverse the last subtraction
 and leave the remainder. Saving HL across function 2 preserves that remainder
 for the next digit.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -296,7 +294,8 @@ The COM loader has a stricter limit than runtime storage. It reads from
 `0100h` in 128-byte records and stops at the start of the 256-byte page
 containing the TPA boundary. At that limit the loader tries one more read
 into `LOADBUF`, a 128-byte buffer in the CCP workspace. On the starter
-card, type `cd a:tecos-src` and open `ted a:ram.asm`. Look for `LOADBUF:`.
+card, type `cd a:tecos-src` and open `ted a:ram.asm`. Press `Ctrl+F`, type
+`LOADBUF:` and press Enter. Leave with `F10` and type `cd a:work`.
 `CCPLOAD.ASM` uses it to check for another record without writing across
 the ceiling. An oversized file fails
 with `Cannot run` and its name.
@@ -480,7 +479,7 @@ node tools/tecvol.mjs put con.img B key.asm --text
 
 The serial capture builds KEY, then supplies `a`, `Z`, `^C`, Esc and Return:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

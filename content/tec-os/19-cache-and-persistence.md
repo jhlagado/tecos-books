@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 19. Cache and persistence
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A save operation can return while the newest file bytes still exist only
 in RAM. The cache collects 128-byte records into 512-byte card blocks before
 writing them. A *flush* writes those changed blocks to the card. Until it succeeds,
@@ -18,8 +16,10 @@ A card read transfers 4,096 bits one at a time. Directory scans revisit the same
 blocks, so a cached copy in EXPAND 1 replaces later card reads with memory
 copies. Writes use those same lines. Data on the logged drive accumulates
 in several lines. Other drives share a pending block until a flush point.
-An ordinary system call can write one completed block before it
-starts its usual work. No timer writes them while the program owns the CPU.
+On entry to a BDOS, returning BIOS or ROM service call, Tecos can
+write one completed block. The exceptions are the ROM services
+[`TN_GLYPH`, `TN_PARSE` and `TN_ASCII`](24-numbered-service-dispatch.md#from-a-number-to-a-routine).
+No timer writes queued blocks while the program owns the CPU.
 
 ## Thirty lines and their table
 
@@ -120,7 +120,8 @@ NEXT:
 ```
 
 On a second pass, a 12,288-byte file can still occupy 24 of the 30 lines,
-so there’s room for the program and directory blocks too. At 15,360
+leaving room for the program and directory blocks too. If all 24 lines
+are still there, READ needs no card reads for the file data. At 15,360
 bytes the data alone fills the cache. Reloading READ can evict the
 first block you need, and fetching it can evict the next one.
 
@@ -135,8 +136,8 @@ unchanged. That drive can retain several dirty blocks. All other volumes
 share one pending-block boundary in `CPEND`, and changing blocks flushes it.
 Read-only volumes reject writes.
 
-On entry to an ordinary BDOS, BIOS or ROM service call, Tecos can write
-one queued block to the card. It passes over the
+When Tecos checks for a queued write on entry to a system call, it
+can write one block to the card. It passes over the
 logged drive's block until its fourth record arrives, and passes over the other
 drives' pending block. Four records written in order to one block therefore cost
 one card write. While an earlier write has failed and is waiting to be retried,
@@ -308,7 +309,7 @@ truncate -s 11550720 nodata.img
 
 The capture copies a file to B and then lists B. No further key is supplied:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card nodata.img 'COPY C:STARTUP.CMD B:X.CMD' '@start DIR B:' '@run 300'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card nodata.img 'COPY C:STARTUP.CMD B:X.CMD' '@start DIR B:' '@run 300'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -363,12 +364,13 @@ or a program's `RST 38h`. `DI` cannot block NMI.
 The NMI conditions from Chapter 15 still apply.
 
 Programs that enable interrupts must schedule disk operations around
-required response times. A cache miss can keep interrupts off for a
-whole block read. For a directory write, one of the 30 lines holds the
+required response times. If all 30 lines are dirty, a cache miss can keep
+interrupts off while Tecos writes up to 30 blocks before reading the
+requested block. For a directory write, one of the 30 lines holds the
 directory block. `CFLUSH` skips that line, leaving at most 29 data writes
 followed by the directory write with interrupts off.
 
-Avoiding disk calls is not enough for a short interrupt response. Any BDOS, ROM
-service or returning BIOS call may first write one waiting block with interrupts
-masked. Printing does too. Finish and close files, or call function 48, before a
+Avoiding disk calls is not enough for a short interrupt response. Even a console
+call may first write one waiting block with interrupts
+masked. Finish and close files, or call function 48, before a
 section of code that depends on timing.

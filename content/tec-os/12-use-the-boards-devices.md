@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 12. Use the board's devices
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 A program may need to show a number on the digits, sound a note or draw
 graphics while its console remains usable. The BDOS covers text and files.
 Tecos adds numbered ROM calls for the devices the operating system shares
@@ -294,19 +292,18 @@ MSGNC: db ", carry clear",13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
-For the full set of examples, save the listings in the Tecos directory
-as `hwlib.asm`, `board.asm`, `lcdmsg.asm`, `digclk.asm`, `now.asm`,
-`rows.asm` and `place.asm`. For BOARD alone, save the first two and
-use only `hwlib board` in the loop below. The commands copy the sources
-and include files to B: on a practice image.
-
-On the machine, you can collect the includes on B: before entering the
+On the machine, collect the include files on B: before entering the
 listings in TED. From `A:WORK>` type `cd a:tecos-src` and `copy abi.inc b:`.
 Then type `cd a:asm`, `copy digtone.inc b:` and `copy rtc.inc b:`.
-`FILEREC.INC` is a separate file in the repository at
-`programs/FILEREC.INC`. These examples don’t need it.
+Type `b:` so TED saves your files beside the includes. For BOARD, enter
+`hwlib.asm` and `board.asm`. The examples here don’t need `FILEREC.INC`,
+which is a separate file at `programs/FILEREC.INC` in the repository.
 
-On the PC, use these commands instead:
+On the PC, save the listings in the Tecos directory as `hwlib.asm`,
+`board.asm`, `lcdmsg.asm`, `digclk.asm`, `now.asm`, `rows.asm` and
+`place.asm`. For BOARD alone, save the first two and use only
+`hwlib board` in the loop below. These commands copy the sources
+and include files to B: on a practice image.
 
 ```sh
 cp dist/starter.img hw.img
@@ -322,7 +319,7 @@ On B, `TAS BOARD` writes BOARD.COM beside BOARD.ASM. Chapter 5's search finds
 TAS.COM on C. In this serial-model run INFO reported no devices and zero
 console dimensions:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -347,7 +344,7 @@ loaded `VDP.SVC` and selected it at 40 columns. INFO reported device byte
 `40h` (VDP console) plus `02h` (VDP present) plus `01h` (matrix
 keyboard enabled).
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -410,7 +407,7 @@ DONE: db "Written and beeped",13,10,"$"
 
 The capture's `--lcd` option includes the character-LCD rows:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -430,8 +427,6 @@ Hello on the LCD
 
 The message appears on the second row. The other rows stay blank
 because the serial terminal is the console on this board.
-
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. LCD rows only; trailing empty rows omitted. -->
 
 The LCD text survives program exit. On another ABI major the check instead
 branches to NOTHW, prints `not Tecos with ABI 6` and leaves the LCD
@@ -612,7 +607,7 @@ PLAN pairs each buffer offset with an output separator. NOW selects the BCD
 byte at that offset, prints it through HEX and prints the separator. The
 captured build and run produced:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -713,7 +708,7 @@ STICK: ds 1      ; the joystick's byte
 
 In the `--board vdp` model the `@key` operation held `x`, located in row 7:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -735,7 +730,7 @@ The joystick and matrix share inputs. The joystick read uses port `FEh` with
 address line 11 low, the same selection as KEYS row 3. The same run with `5`
 held therefore ends differently:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -818,7 +813,7 @@ TEXT: db ESC,"[11;31H" ; row 11, column 31, counted from 1
 The text decoder used for this VDP capture omits attributes so both copies
 appear alike:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --board vdp --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -859,7 +854,7 @@ volume as source rather than DEMO.COM, with `DIGTONE.INC` and `RTC.INC`.
 `CD ASM` puts that volume on A, `TAS DEMO` builds the executable there and
 `DEMO` runs it. `TED DEMO.ASM` opens the source. This capture builds and runs it there:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM

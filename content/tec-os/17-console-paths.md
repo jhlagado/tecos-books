@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 17. Console paths
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Press a key while a program prints through BDOS function 2. The BIOS
 can receive the key and pass it to the BDOS before the program asks
 for input. A later BDOS read will find it there. A direct BIOS read
@@ -103,7 +101,7 @@ the reply. In this VDP run
 the banner, startup, first CON reply and typed `CON TTY` went to the display. The
 serial capture begins with the changed console's reply and contains later input:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --serial CON 'CON TTY' CON. Complete serial transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --serial CON 'CON TTY' CON. Complete serial transcript. -->
 ```text
 CON: TTY
 A:WORK>CON
@@ -412,7 +410,7 @@ Run `b:term` at `A:WORK>`. Look for `AB` on the first row and `XR`
 on the fifth. The text capture omits the reverse-video attribute,
 so `R` looks ordinary here.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: after TAS TERM on B: and a return to A: run node tools/capture.mjs --board vdp --screen --card con.img B:TERM. Full screen; trailing empty rows omitted. -->
 ```text
 AB
 

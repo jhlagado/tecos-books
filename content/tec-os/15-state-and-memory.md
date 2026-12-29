@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 15. State and memory inside Tecos
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Run a program, then press Up at the prompt. You can recall the command
 because warm boot preserves the history. The next program starts with
 a fresh file buffer address, even if the first program changed it.
@@ -17,13 +15,18 @@ A label names a place in the source. For example, `CWBOOT` in
 `src/cache.asm` marks the routine that writes queued blocks at warm boot.
 `CHPOS` in `src/ram.asm` names a byte that tells the shell why it started.
 On the starter card, type `cd a:tecos-src`, then `ted a:cache.asm`.
-Look for `CWBOOT:`. Leave with `F10` and open `ted a:ram.asm` to find
-`CHPOS:` and `LOADBUF:`. On a PC, search the ROM map from your build,
+Press `Ctrl+F`, type `CWBOOT:` and press Enter. Leave with `F10` and
+open `ted a:ram.asm`. Use `Ctrl+F` again for each of `CHPOS:` and
+`LOADBUF:`. Leave with `F10` and type `cd a:work`.
+
+On a PC, search the ROM map from your build,
 `dist/tecos.d8.json`, for a label’s source file, line and address.
 
 ROM holds the CCP's command processing, BDOS file and console operations and
-BIOS device routines. RAM holds their changing state. EXPAND 1 stores cache
-buffers outside the TPA. `SHELL.COM` runs in the TPA itself. It leaves a small
+BIOS device routines. RAM holds their changing state. In EXPAND 1, outside
+the TPA, Tecos keeps copies of 512-byte card blocks. This
+[cache](19-cache-and-persistence.md) can hold changes until Tecos
+writes them to the card. `SHELL.COM` runs in the TPA itself. It leaves a small
 record of its position in the workspace so that the next copy can continue. The
 prompt's command history is in the CCP's workspace, below the span warm boot
 clears.
@@ -89,9 +92,6 @@ value (`LATCHV`), releases a VDP claim and clears the loader busy flag. It resto
 DMA at `0080h`, command maximum 127 and the `A5h` stack guard. It also saves
 and restores the BDOS's one pending key, so a key typed as a program ends
 reaches the prompt.
-
-Tecos keeps copies of 512-byte card blocks in RAM. This [cache](19-cache-and-persistence.md)
-can hold changes until Tecos writes them to the card.
 
 CPMINIT also clears BUFOK. The next write can no longer rely on a
 previous write to skip reading the block first. Newly allocated blocks may still qualify for a clear

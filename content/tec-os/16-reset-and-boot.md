@@ -7,8 +7,6 @@ nav_group: "Inside Tecos"
 
 # 16. Reset and boot
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 When a program returns to the prompt, Tecos performs a warm boot.
 It prepares memory for the next command and keeps the drives,
 services and command history. Reset or BIOS entry 0 instead starts
@@ -182,7 +180,7 @@ empty even if the card assigns it a volume by default.
 Here `cd asm` at `A:WORK>` puts ASM on drive A in place of WORK. After reset the
 descriptors still match, so the greeting returns with ASM on A:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -241,7 +239,7 @@ before cancellation.
 The shell and the ROM's own prompt both read a line with function 10. Press `Ctrl+C` before typing anything. The second prompt below
 appears after warm boot. The startup greeting doesn’t run again.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '^C'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -267,9 +265,10 @@ Warm boot reconstructs the environment in this sequence:
 5. `CPMINIT` clears `CCPCLR` through the byte before `BDOSRME`, including
    the BDOS state and error mode. One key waiting for the BDOS is saved
    across the clear. It keeps the command text above that span, restores DMA to `0080h`, sets the command maximum to 127 and
-   fills the CCP stack guard with `A5h`. Clearing `BUFOK` tells the BIOS
-   to forget which [512-byte card block](18-card-blocks-and-volumes.md)
-   it was filling before warm boot.
+   fills the CCP stack guard with `A5h`. Clearing `BUFOK` ends the run of
+   writes to the same [card block](18-card-blocks-and-volumes.md).
+   The next write needs the old contents unless the BIOS can start
+   with a cleared block for a new allocation.
 6. `VREST` restores the display mode for a video console. `VTREGR` resets
    the scroll region to the whole screen.
 7. `CWBOOT` tries once to write every queued block. Blocks that fail stay

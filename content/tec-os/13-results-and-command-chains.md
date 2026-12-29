@@ -7,8 +7,6 @@ nav_group: "Writing programs"
 
 # 13. Results and command chains
 
-<!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
-
 Use `tas banner &banner` to run BANNER only after a successful build.
 Use `tas banner !ted banner.asm` to reopen the source even if the
 build fails. `SHELL.COM` interprets both separators. The
@@ -22,7 +20,7 @@ prompt and echoes each later command before running it. This is CP/M 3's
 command-chain form. The first captured line runs two commands and the second
 includes empty pieces:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -54,7 +52,7 @@ before capitalising them. The displayed `dir b:` therefore executes as
 Each piece executes as a complete command. A drive change carries
 into later pieces. Here `B:` makes B current before COPY creates `NOTES.TXT`:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -87,7 +85,7 @@ Failure skips that piece without echoing it. Skipping preserves the failure
 result so another `&` also skips. On a typed line a following `!` runs the next command even after
 failure. In a script, failure stops the script before the next piece.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -129,7 +127,7 @@ A new line starts independently of the preceding result. It cannot begin with
 line in full and prints the form it expects. Tecos also omits CP/M 3's `:` conditional prefix and rejects a first
 piece beginning with `:`:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -176,18 +174,18 @@ FCB at `005Ch` using Chapter 10's file calls:
 ```asm
 ; EXISTS: a failure, return code FF00h, when the file named on the command
 ; line isn't there.
-BDOS    EQU     $0005
+BDOS      equ   $0005
 
-        ORG     $0100
-        LD      DE,$005C        ; the FCB the CCP filled from the tail
-        LD      C,15            ; BDOS function 15: open the file
-        CALL    BDOS
-        INC     A               ; A = FFh: no such file
-        RET     NZ              ; it is there: the code stays 0
-        LD      DE,$FF00        ; a failure
-        LD      C,108           ; BDOS function 108: set the return code
-        CALL    BDOS
-        RET
+  org $0100
+  ld de,$005C    ; the FCB the CCP filled from the tail
+  ld c,15        ; BDOS function 15: open the file
+  call BDOS
+  inc a          ; A = FFh: no such file
+  ret nz         ; it is there: the code stays 0
+  ld de,$FF00    ; a failure
+  ld c,108       ; BDOS function 108: set the return code
+  call BDOS
+  ret
 ```
 
 Open returns `FFh` for a missing file. `INC A` turns that into zero. `RET NZ`
@@ -210,7 +208,7 @@ At `B:STORE>`, `TAS EXISTS` and `TAS RUN` create `EXISTS.COM` and
 and lists only when the file exists. The capture repeats it before and after
 COPY creates the file:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -293,7 +291,7 @@ success. Otherwise the script stops, and the shell waits for typed input.
 Tecos has no drive D. TAS cannot open a file there. The key `x` ends the default
 BDOS error and the following CD is cancelled:
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
@@ -330,19 +328,19 @@ RUN uses its own command tail as the replacement:
 
 ```asm
 ; RUN: end by running the rest of the command line as a command.
-BDOS    EQU     $0005
+BDOS      equ   $0005
 
-        ORG     $0100
-        LD      DE,$0081        ; the command tail, ended by a 0
-        LD      C,26            ; BDOS function 26: set the DMA address
-        CALL    BDOS
-        LD      C,47            ; BDOS function 47: chain to the command
-        CALL    BDOS
-        LD      DE,NOTRUN       ; back here only if it was rejected
-        LD      C,9
-        CALL    BDOS
-        RET
-NOTRUN: DB      "Not run",13,10,"$"
+  org $0100
+  ld de,$0081    ; the command tail, ended by a 0
+  ld c,26        ; BDOS function 26: set the DMA address
+  call BDOS
+  ld c,47        ; BDOS function 47: chain to the command
+  call BDOS
+  ld de,NOTRUN   ; back here only if it was rejected
+  ld c,9
+  call BDOS
+  ret
+NOTRUN:   db    "Not run",13,10,"$"
 ```
 
 The tail's text begins at `0081h` and the command processor has appended a
@@ -357,7 +355,7 @@ Here RUN.COM is the only program on B:. Your listing includes any other
 COM files you’ve built there. Watch which commands run after `CD B:`
 and `NOSUCH`. Neither should produce a second listing.
 
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
 ```text
 Tecos 0.1 HELP
 B:STORE C:SYSTEM
