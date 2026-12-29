@@ -36,7 +36,7 @@
 
 - **One persistent score** — reserve a fresh name on STORE → run the complete SCORE.DAT example from the guide → check FRED and 12500 → separate writer and reader → restart and repeat the read.
 - **The cost of replacement** — change the score → close the write channel → inspect the next read. Cover W, R, channel numbers and interrupted output here.
-- **An adventure in two forms** — inspect CAVERNS and CAVERND on the card → locate the latter's companion text files → copy the complete set together → compare the same opening action. Verify exact names and action before drafting.
+- **A move in Caverns** — open CAVERNS.BAS → take the compass → go north → trace the move to the clearing in CAVERND1.TXT.
 - **Figure** — one directory per version, arrows from actual OPEN statements to the corresponding entries.
 - **Continue** — Shell, copying a group of files. BASC, files needed at run time.
 
@@ -58,6 +58,6 @@
 
 ## Reference and verification
 
-- Language index by task — expressions and two-character names, strings, arrays, control flow, functions, DATA, channels, errors and CALL. Each entry points to a complete listing and a checkable result.
+- Language index by task — expressions and names of up to 16 characters, strings, arrays, control flow, functions, DATA, channels, errors and CALL. Each entry points to a complete listing and a checkable result.
 - Evidence — apps/basec/docs/guide.md, docs/call.md, src/token, examples/LIFE.BAS and programs/TIMES.BAS in Tecos.
 - Pending — F10 exit, common confirmation prompts and SYSTEM clipboard exchange require release checks. Current clipboard holds text in RAM. Keep serial transfer as a roadmap item.

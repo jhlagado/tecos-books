@@ -7,7 +7,7 @@ nav_group: A program worth saving
 
 # 1. Running and saving a first program
 
-In BASIC you can run a program as often as you like before saving it. Press `F5` to run the version in memory. Press `Ctrl+S` to save it on the card.
+You can run the short program in this lesson as often as you like before saving it. Press `F5` to run the version in memory. Press `Ctrl+S` to save it on the card.
 
 ## A triangle with sides of 3 and 4
 
@@ -18,18 +18,20 @@ At `A:WORK>` on a fresh starter card, type `basic` and press `Enter`.
 The top row of the LCD shows `Untitled F1 Help`. You have three rows below it for your program. Type these lines, pressing `Enter` after the first two.
 
 ```text
-10 DEF FNH(X)=SQR(X^2+9)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)
+10 def fn H(X)=sqr(X^2+9)
+20 input "SIDE";A
+30 print fn H(A)
 ```
 
 The first line is wider than the LCD. As you type, the line scrolls to the left so you can see the end of it.
 
-Tecos BASIC runs the lines from top to bottom. Insert a missing line where it belongs. `F5` runs the listing without checking the order. `F9` refuses to build it if the numbers are out of order.
+The numbers `10`, `20` and `30` give us a way to refer to each line as we edit it. You can leave them out in your own programs. `F5` runs the lines from top to bottom. When you build a program with `F9`, any numbers you use must be in increasing order.
 
-Line `10` defines a function called `FNH`. It takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `SQR` takes the square root of the sum to give the length of the longest side.
+Line `10` defines a function called `H`. Leave a space between `fn` and `H` on lines `10` and `30`. You can type keywords in either case. The editor shows them in lower case.
 
-At the `SIDE?` prompt on line `20`, enter the length of the vertical side. BASIC takes this as the height and stores it in `A`. Line `30` uses `A` as the height in `FNH(A)` and prints the result.
+The function takes the height `X`, squares it (`X^2`) and adds the square of the base (`9`). `sqr` takes the square root of the sum to give the length of the longest side.
+
+Line `20` asks for the height and stores your answer in `A`. On line `30`, `fn H(A)` calls `H` with that value. The function uses it as `X` and `print` displays the result.
 
 Press `F5` (`Fn+5` on the matrix keyboard). At `SIDE?`, type `4` and press `Enter`. You should see `5` above `[Edit]`. The program has finished. Press `Space` to return to the listing.
 
@@ -39,7 +41,7 @@ On the four-line LCD the listing now starts at line `20`. The cursor is on line 
 
 The top row reads `*Untitled F1 Help`. The star means you have changes you haven’t saved.
 
-Let’s widen the base until the longest side measures 6. We need the number inside `SQR` to be 36, since the square root of 36 is 6. The height is still 4, so `X^2` gives us 16. That leaves 20 to add in place of 9.
+Let’s widen the base until the longest side measures 6. We need the number inside `sqr` to be 36, since the square root of 36 is 6. The height is still 4, so `X^2` gives us 16. That leaves 20 to add in place of 9.
 
 1. On line `10`, press `Ctrl+Right` to see the end of the line.
 2. Press `Left` once to put the cursor just before `)`.
@@ -48,7 +50,7 @@ Let’s widen the base until the longest side measures 6. We need the number ins
 Here’s the whole line.
 
 ```text
-10 DEF FNH(X)=SQR(X^2+20)
+10 def fn H(X)=sqr(X^2+20)
 ```
 
 Run the program again with `F5`. Enter `4` as before. This time the program takes the square root of 36 and prints `6`.
@@ -87,4 +89,4 @@ At `A:WORK>`, enter `basic tri`. Check the end of line `10` with `Ctrl+Right`, t
 
 The version you discarded printed `8`. The file on the card still has `20` in the formula, so it prints `6`. Press `Space` and quit with `Ctrl+Q`. You’ll use this copy of `TRI.BAS` in [Chapter 2](02-how-do-i-recover-my-work.md).
 
-<!-- Checked against Tecos starter 164 (source and emulated four-line LCD and matrix keyboard), 29 December 2026. -->
+<!-- Earlier listing, before separating FN from H. Checked against Tecos starter 164 (source and emulated four-line LCD and matrix keyboard), 29 December 2026. -->

@@ -112,10 +112,10 @@ their own Help lists.
 
 ## Exercise
 
-Press `F7`, then `Down` once and `Enter` to choose `BASIC`. Use `Down` to select `CAVERNS.BAS`. Check the size, 30,720 bytes, before opening the viewer.
+Press `F7`, then `Down` once and `Enter` to choose `BASIC`. Use `Down` to select `CAVERNS.BAS`. Check the size, 25,728 bytes, before opening the viewer.
 
-Press `F3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. To read the source as text, see [TED](../ted/index.md).
+Press `F3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. Press `F4` to read the [game in BASIC](../basic/04-language.md#caverns). Press `Ctrl+Q` to return to Commander.
 
 Press `F7`. The list starts at `BASIC`, with `ASM` just above the visible rows. Press `Up` once, then `Enter`. Press `Left` to check that `A:ASM` is active and `B:STORE` is on the right.
 
-<!-- Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD. -->
+<!-- Earlier exercise checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD. -->

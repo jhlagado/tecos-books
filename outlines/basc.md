@@ -17,17 +17,17 @@
 
 ### 2 · Why did F5 work and F9 fail?
 
-- **A branch that never runs** — complete fixture with 10 PRINT 42, 20 END and 30 GOTO 999 → F5 → verify 42 → F9 under a fresh name → check the undefined target report and absence of a new COM.
-- **A useful repair** — return to line 30 → remove the unused jump → rebuild → verify 42 from the shell. Repeat with the shell compiler to show where each diagnostic appears.
+- **A line the program never reaches** — enter `10 print 42`, `20 end` and `30 print (` → F5 → verify 42 → F9 under a fresh name → check for `?SYNTAX ERROR IN 30` and no new COM.
+- **A useful repair** — return to line 30 → cut the incomplete statement → rebuild → verify 42 from the shell. Repeat with the shell compiler to show where each diagnostic appears.
 - **An error that needs input** — build a reciprocal calculator → test 2 and 0 → identify the failure during execution → guard the denominator → rerun both cases.
-- **Figure** — two traces through one listing. Shade executed lines on the left and mark compiler target checks on the right.
+- **Figure** — two traces through one listing. Shade executed lines on the left and mark the syntax error on line 30 on the right.
 - **Reference link** — error index by stage, including malformed expressions, type mismatch, literal overflow and unresolved targets.
 
 ### 3 · What must travel with the command?
 
 - **A standalone calculation** — copy only TRIAL.COM to a clean working volume → launch there → compare the answer with the source volume's copy.
 - **An external file** — compile the separate score reader from BASIC chapter 4 with an unqualified data filename → run on the source volume → move a copy of the command alone → record the missing-file result → supply the data and repeat.
-- **A larger program** — inspect CAVERND file references → assemble a distribution checklist from those references → verify a fresh launch and a data-dependent action on a second volume.
+- **A larger program** — inspect the room files used by CAVERNS.BAS → assemble a distribution checklist from those references → verify a fresh launch and a data-dependent action on a second volume.
 - **Figure** — separate build inputs and launch inputs. Show the compiler library during construction and the score file during execution.
 - **Continue** — Commander, copying related files and checking the destination.
 

@@ -20,9 +20,9 @@ Enter the triangle program from [BASIC Chapter 1](../basic/01-what-survives-a-ru
 At the Tecos prompt type `basic` and press `Enter`. Type these lines, pressing `Enter` after the first two.
 
 ```basic
-10 DEF FNH(X)=SQR(X^2+9)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)
+10 def fn H(X)=sqr(X^2+9)
+20 input "SIDE";A
+30 print fn H(A)
 ```
 
 Press `F5` (`Fn+5` on the TEC-1G matrix keyboard) to run it in the editor. At `SIDE?` type `4` and press `Enter`. With 16 plus 9 equal to 25, BASIC prints `5` above `[Edit]`. Press `Space` to return to the listing.
@@ -52,4 +52,4 @@ Enter `4`. This time `b:trial` prints `6`, because `BASC` read the updated `TRIA
 
 On the starter card, `BASIC.COM`, `BASC.COM` and `BASC.RTL` are on `SYSTEM`. `BASC.RTL` is a collection of routines for compiled programs. `BASC` reads this library from the drive it was loaded from and includes the routines the program needs in `TRIAL.COM`. Running `TRIAL.COM` requires neither `TRIAL.BAS` nor `BASC.RTL`.
 
-<!-- Checked on the emulated TEC-1G with starter 164, VDP and matrix keyboard, 29 December 2026. -->
+<!-- Earlier listing, before separating FN from H. Checked on the emulated TEC-1G with starter 164, VDP and matrix keyboard, 29 December 2026. -->

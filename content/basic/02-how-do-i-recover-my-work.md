@@ -34,9 +34,9 @@ If you see `Replace? Enter/Esc`, the name on the top row already belongs to a fi
 On line `10`, press `Ctrl+Right` to see `+20)`. Press `Left` once, then `Backspace` twice. Type `33`. Leave the closing bracket in place.
 
 ```text
-10 DEF FNH(X)=SQR(X^2+33)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)
+10 def fn H(X)=sqr(X^2+33)
+20 input "SIDE";A
+30 print fn H(A)
 ```
 
 Press `F5`. At `SIDE?`, type `4` and press `Enter`. You should see `7` because 16 plus 33 is 49 and the square root of 49 is 7. Press `Space` at `[Edit]`, then `Ctrl+S`. After the save message appears, press `Left` to check that the star beside `B:TEST.BAS` has gone.
@@ -50,9 +50,9 @@ Press `Space` at `[Edit]`. Press `Ctrl+O` again, type `b:test.bas` and press `En
 Move to line `30`, press `Ctrl+Right` to reach its end and type `/0`.
 
 ```text
-10 DEF FNH(X)=SQR(X^2+33)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)/0
+10 def fn H(X)=sqr(X^2+33)
+20 input "SIDE";A
+30 print fn H(A)/0
 ```
 
 Press `Up` twice so the cursor rests on line `10`. That makes it easy to see where BASIC puts the cursor after an error.
@@ -61,32 +61,30 @@ Press `F5`, type `4` and press `Enter`. Instead of an answer, BASIC prints `?DIV
 
 Press `Ctrl+Right`, then press `Backspace` twice to remove `/0`. Press `F5`, supply `4` and confirm `7` prints again. Return to the listing.
 
-<!-- Starter 164 LCD matrix replay, Tecos 9657e636. F5 with the number removed from row 3, Space, Ctrl+Left, 30, F5 and 4. -->
+Now remove just the number from line `30`. Press `Ctrl+Left`, then `Right` twice and `Backspace` twice. Leave the space before `print`. Press `F5` and enter `4`. You still get `7`. BASIC runs the rows in the order you see them, with or without numbers.
 
-Now remove just the number from line `30`. Press `Ctrl+Left`, then `Right` twice and `Backspace` twice. Leave the space before `PRINT`.
+Press `Space`, move to the end of the third row and add `/0` again. Run it with `4`. This time the message ends in `ERROR IN ROW 3`. Count from the top of the file, including blank rows and comments.
 
-Press `F5`. The top row reads `Unfinished line`. The listing stays on the screen because BASIC checks that each line has a number before it runs the program.
-
-Press `Space` to clear the message. Press `Ctrl+Left` and type `30` before the space. Press `F5` and enter `4`. You should see `7` again. Press `Space` at `[Edit]`.
+Press `Space`. At the end of the third row, remove `/0` with two presses of `Backspace`. Press `Ctrl+Left` and type `30` before the space. Run it with `4` to check that you get `7` again. Press `Space` at `[Edit]`.
 
 ## A program that keeps running
 
-A program can also run without error and never finish. Move to the end of line `30`, press `Enter` to open a new line and type `40 GOTO 20`.
+A program can also run without error and never finish. Move to the end of line `30`, press `Enter` to open a new line and type `40 goto 20`.
 
 ```text
-10 DEF FNH(X)=SQR(X^2+33)
-20 INPUT "SIDE";A
-30 PRINT FNH(A)
-40 GOTO 20
+10 def fn H(X)=sqr(X^2+33)
+20 input "SIDE";A
+30 print fn H(A)
+40 goto 20
 ```
 
-Press `F5`. Type `4` and press `Enter`. `7` prints and `SIDE?` returns at once. Type `0` and press `Enter` to see `5.744563`, the square root of 33 to seven digits, and `SIDE?` appears again. Each time line `30` prints an answer, `GOTO 20` sends the program back for another height.
+Press `F5`. Type `4` and press `Enter`. `7` prints and `SIDE?` returns at once. Type `0` and press `Enter` to see `5.744563`, the square root of 33 to seven digits, and `SIDE?` appears again. Each time line `30` prints an answer, `goto 20` sends the program back for another height.
 
 At the `SIDE?` prompt, hold `Ctrl+C`. BASIC stops the program and prints `Break in 20` above `[Edit]`. Release `Ctrl+C` and press another key such as `Space` or `Enter`. Holding `Ctrl+C` does not dismiss `[Edit]`, so you have time to read the line number before the listing returns. The cursor lands on line `20`.
 
 Check whether you can see the listing before pressing `Ctrl+C`.
 
-- **During a run**, `Ctrl+C` interrupts a loop, `WAIT` or console `INPUT` and prints `Break in` with the current line number.
+- **During a run**, `Ctrl+C` interrupts a loop, `WAIT` or console `INPUT` and prints `Break in` with the current line number or `ROW` and its position in the file.
 - **In the editor**, `Ctrl+C` copies the selected lines, or the current line if none is selected, to the shared clipboard `CLIP.TXT` on `SYSTEM`.
 
 On the four-line LCD selected lines look the same as the others. Press `Esc` to clear any selection before cutting a single line.
@@ -117,7 +115,7 @@ Open the `STORE` copy straight from the prompt.
 basic b:test
 ```
 
-Change line `30` to `30 PRINT SQR(-A)`, without saving. Predict what happens when you supply `4`, since `-4` has no real square root. Press `F5` and enter `4`.
+Change line `30` to `30 print sqr(-A)`, without saving. Predict what happens when you supply `4`, since `-4` has no real square root. Press `F5` and enter `4`.
 
 BASIC should report `?ILLEGAL QUANTITY ERROR IN 30` above `[Edit]`. Press a key and check that the cursor returns to line `30`. Now quit without saving (`F10`, then `N`), reopen `basic b:test` and run it with `4`. You should see `7` again, because the saved file on `STORE` was untouched. Press `Space` at `[Edit]` and quit with `F10`.
 
@@ -127,4 +125,4 @@ In [BASC](../basc/index.md) you’ll build the triangle program as a command and
 
 To inspect `TRI.BAS` on `A:WORK` and `TEST.BAS` on `B:STORE` side by side without typing commands, continue to [Working in Commander](../commander/index.md). For a quick summary of the keys, prompts and messages from these two chapters, see [Keys, prompts and errors](03-reference.md).
 
-<!-- Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026. -->
+<!-- Earlier listing, before separating FN from H. Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026. -->

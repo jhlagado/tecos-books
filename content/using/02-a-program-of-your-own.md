@@ -52,7 +52,7 @@ CAVERND2.TXT    3200
 CAVERND3.TXT    3072
 ```
 
-Press `Space`. Look for `TIMES.BAS` on the third row of the second screen. Press `Space` again to reach the prompt.
+Press `Space`. Look for `TIMES.BAS` after `LIFE.BAS` on the second screen. Press `Space` again to reach the prompt.
 
 Copy `TIMES.BAS` to `A:`, naming the source file first and the destination drive second:
 
@@ -90,15 +90,15 @@ The prompt returns on the fourth row. You now have your own copy of `TIMES.BAS` 
 basic times
 ```
 
-<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, basic times -->
+<!-- Tecos f076d2b4, starter 179, 20 × 4 LCD and matrix keyboard. From WORK run cd b:basic, copy b:times.bas a:, basic times. Read lcdRows after F1 Help and trim trailing spaces. -->
 ```text
  TIMES.BAS F1 Help
-10 REM TIMES.BAS, a
-20 REM Build it wit
-30 REM then type TI
+10 rem TIMES.BAS, a
+20 rem Build it wit
+30 rem then type TI
 ```
 
-The top row names the open file and shows the help key, and the three rows beneath it show a window onto the listing. Tecos BASIC runs the lines from top to bottom. Keep the numbers in ascending order. `F5` skips the order check, but `F9` won’t build a listing with a number out of place. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
+The top row names the open file and shows the help key, and the three rows beneath it show a window onto the listing. Tecos BASIC runs the lines from top to bottom. Keep the numbers in ascending order. `F5` checks for repeated numbers and runs the rows in the order shown, but `F9` won’t build a listing with a number out of place. Use the arrow keys to move around, and any line wider than 20 columns scrolls sideways as the cursor reaches the edge.
 
 Press `F5` to run the program. Type `SAM` at the first prompt to match the screen below and press `Enter`, then type `3` and press `Enter`.
 
@@ -115,12 +115,12 @@ Twelve multiplication rows, a total and an average were printed, far more than f
 
 ## A pause before the end
 
-Stopping the output while the total and average are still on screen is a useful first change. Line 200 prints the average and line 210 prints the goodbye message, so a pause belongs between them. BASIC programs are usually numbered in tens to leave room for insertions like this.
+Stopping the output while the total and average are still on screen is a useful first change. Line 200 prints the average and line 210 prints the goodbye message, so a pause belongs between them. The author of `TIMES.BAS` left a gap of ten between numbers. You can use any spare number in that gap or leave the new row unnumbered.
 
 1. Press `Ctrl+F`, type `200` and press `Enter` to jump straight to line 200.
 2. Press `Ctrl+Right` to move to the end of the line.
 3. Press `Enter` to open a blank line beneath it.
-4. Type `205 INPUT "MORE"; a$`
+4. Type `205 input "MORE"; a$`
 
 `INPUT` prints a prompt and waits for you to press `Enter`, storing whatever you type in `a$`. The program never reads `a$`, because the statement is there purely to hold the screen.
 
@@ -133,13 +133,13 @@ Before running the program, work out what it should print for `3`. Multiplying 3
 Next, shorten the table from twelve rows to six. Two lines depend on the row count. Line 140 controls the loop:
 
 ```text
-140 FOR i=1 TO 12
+140 for i=1 to 12
 ```
 
 Line 200 divides the total by 12 to compute the average:
 
 ```text
-200 PRINT "THAT IS"; t/12; "ON AVERAGE."
+200 print "THAT IS"; t/12; "ON AVERAGE."
 ```
 
 Both numbers have to change together. Changing only line 140 would add six products and still divide by twelve.
