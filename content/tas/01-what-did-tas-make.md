@@ -9,7 +9,7 @@ nav_group: Building programs
 
 <!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix keyboard. Text exercises only. The VDP figures have separate capture records. -->
 
-When you type `tas sample` at the Tecos prompt, the assembler reads your text file and writes machine code to disk. In this chapter you check which files TAS creates, trace a single character from source to one exact byte offset in the output and build non-`.COM` outputs including Intel HEX and a MON-3 binary.
+Start with a supplied program, then write one that prints a single letter. You’ll change `A` to `B` and find the byte that changed in the program.
 
 ## From SAMPLE.ASM to SAMPLE.COM and SAMPLE.TBG
 
@@ -74,7 +74,7 @@ At the same time it writes `Hello from SAMPLE` to row 2 of the LCD, scans `12345
 
 ## Predicting one changed byte
 
-To see how source text maps directly to machine-code bytes, use TED to write `ONE.ASM` on `A:WORK`. The first line sets the origin. The four instructions that follow produce eight bytes.
+At `A:WORK>` open `ted one.asm`. Type the following lines, save with `Ctrl+S` and quit with `Ctrl+Q`. The origin, `$0100`, is the address of the first instruction. With `2` in `C`, `call 5` prints the character in `E`.
 
 ```asm
   ORG $0100
@@ -107,18 +107,18 @@ type one.hex
 :00000001FF
 ```
 
-Read the first record left to right: `:08` is the byte count (8), `0100` is the load address, `00` is the data-record type, `1E410E02CD0500C9` are the eight instruction bytes you predicted and `ED` is the record checksum. `:00000001FF` marks the end of the file.
+Read the first record in groups. After the colon, `08` counts the eight data bytes. `0100` gives their starting address and `00` identifies a data record. The next sixteen digits, `1E410E02CD0500C9`, give the eight bytes in order. The last pair, `ED`, is a checksum. Adding it to the other bytes of the record gives a sum whose low byte is zero. `:00000001FF` marks the end of the file.
 
-Now predict what changes if you replace `'A'` with `'B'` (`$42`). Byte `0101h` should move from `41` to `42`, the checksum should drop by one from `ED` to `EC` and every other byte should stay identical.
+Find `41` just after `1E`. Changing `A` to `B` adds one to that byte. Work out how the checksum must change to keep the low byte of the sum at zero.
 
-Copy `ONE.ASM` to `ONEB.ASM` (or edit `ONE.ASM`), change `'A'` to `'B'`, assemble to Intel HEX and inspect it:
+Enter `copy one.asm oneb.asm`, then `ted oneb.asm`. Change `'A'` to `'B'`, save and quit. Assemble the copy and read the two records.
 
 ```text
 tas oneb oneb.hex
 type oneb.hex
 ```
 
-The output confirms the prediction:
+At `0101h`, `41` has become `42`. The checksum has fallen by one from `ED` to `EC`.
 
 ```text
 :080100001E420E02CD0500C9EC
@@ -161,4 +161,4 @@ dir sample.tbg
 
 Compare the size with the first listing. The comments and blank lines in `SAMPLE.ASM` bring `SAMPLE.TBG` from 2,048 to 5,504 bytes. The program in `SAMPLE.COM` stays byte for byte the same.
 
-With one output byte verified and multiple output formats working, continue to [Chapter 2](02-where-does-a-label-point.md) to trace how TAS resolves labels, relative branches and build-time conditions in a single pass.
+In [Chapter 2](02-where-does-a-label-point.md) you’ll use the same HEX records to measure how far a branch jumps.

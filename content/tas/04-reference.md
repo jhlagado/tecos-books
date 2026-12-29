@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 4. Directives, operators, limits and errors
 
-This page collects TAS's command-line syntax, switches, literals, operators, directives, conditional rules, limits and error messages in one place.
+To choose an output format, give the output file a type such as `.HEX`. For an error like `SAMPLE.ASM:49:3: unknown instruction or directive`, open line 49 at column 3 and look up the words after the last colon under **Error messages**.
 
 ## Command line and switches
 
@@ -44,7 +44,7 @@ Names start with a letter or `_`, continue with letters, digits or `_` up to 8 c
 | Location counter | `$` | Current assembly address |
 | Byte extraction | `LOW(X)`, `HIGH(X)` | Low or high byte of `X` |
 
-Expressions evaluate in signed 24-bit arithmetic and results must lie in `-32768` to `65535`. Operators from loosest to tightest binding (left-associative at equal level):
+Expressions evaluate in signed 24-bit arithmetic and results must lie in `-32768` to `65535`. Read the table from the bottom up for the order of calculation. Multiplication comes before addition. At the same level, work from left to right.
 
 | Level | Operators |
 | --- | --- |

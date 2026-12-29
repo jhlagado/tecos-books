@@ -7,7 +7,7 @@ nav_group: Self-hosting
 
 # 3. Rebuild TAS on the machine
 
-The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. You can use one to build the other. How do you know which assembler you’re running? You’ll change one word in the local copy, install it and then put the original back.
+The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. Build a second assembler from that source. You’ll change one word in its message so you can tell which copy is running before and after installation.
 
 <!-- Tecos 42b5396d, starter 134, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
 
@@ -41,7 +41,7 @@ Look for `Hello from Tecos.` and the screen dimensions. On the 40-column VDP the
 
 ## Comparing the programs
 
-Can the new assembler reproduce itself? At `A:TAS-SRC>` run `a:tas tas tas2.com`. This time the assembler you just built reads the same source and writes a second program, `TAS2.COM`.
+At `A:TAS-SRC>` run `a:tas tas tas2.com`. This time the assembler you just built reads the same source and writes a second program, `TAS2.COM`.
 
 Before editing anything, export the practice card as `practice.img`. On a computer with [Node.js](https://nodejs.org/) and the [Tecos tools](../tec-os/appendix-f-tecvol.md), put the image and the following program, `compare.mjs`, in the Tecos checkout beside the `tools` folder.
 
@@ -64,7 +64,7 @@ assert.deepEqual(program('TAS-SRC', 'TAS2.COM'), original)
 console.log(createHash('sha256').update(original).digest('hex'))
 ```
 
-Run `node compare.mjs`. If either comparison fails, stop here. Otherwise compare the printed hash with the two halves in `BUILD.CMD`, read together. You’ve checked the program bytes of all three copies.
+Run `node compare.mjs` from the folder containing `practice.img`. It checks each file’s length, then compares the first 11,960 bytes and leaves out the padding. If either comparison fails, stop here. Otherwise compare the printed hash with the two halves in `BUILD.CMD`, read together. You’ve checked the program bytes of all three copies.
 
 ## A change you can see
 
