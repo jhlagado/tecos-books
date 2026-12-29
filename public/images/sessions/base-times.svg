@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="584" viewBox="0 0 408 584" role="img" aria-labelledby="title description">
 <title id="title">TIMES.BAS in BASIC on LCD and VDP</title>
 <desc id="description">Tecos emulator.
-BASIC on the LCD · 20 × 4 LCD.  TIMES.BAS
+BASIC on the LCD · 20 × 4 LCD.  TIMES.BAS F1 Help
 10 REM TIMES.BAS, a
 20 REM Build it wit
 30 REM then type TI
 Cursor at row 2, column 1.
-BASIC on the VDP · 40-column VDP.  TIMES.BAS F5 Run F9 Build ^Q
+BASIC on the VDP · 40-column VDP.  TIMES.BAS F1 Help F5 Run F9 Build
 10 REM TIMES.BAS, a first BASIC program
 20 REM Build it with BASC TIMES,
 30 REM then type TIMES to run it.
@@ -57,6 +57,12 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="87" y="53">B</text>
 <text class="cell" x="96" y="53">A</text>
 <text class="cell" x="105" y="53">S</text>
+<text class="cell" x="123" y="53">F</text>
+<text class="cell" x="132" y="53">1</text>
+<text class="cell" x="150" y="53">H</text>
+<text class="cell" x="159" y="53">e</text>
+<text class="cell" x="168" y="53">l</text>
+<text class="cell" x="177" y="53">p</text>
 <text class="cell" x="24" y="69">1</text>
 <rect class="pixel" x="24" y="71" width="9" height="2"/>
 <text class="cell" x="33" y="69">0</text>
@@ -116,19 +122,23 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="96" y="182">A</text>
 <text class="cell" x="105" y="182">S</text>
 <text class="cell" x="123" y="182">F</text>
-<text class="cell" x="132" y="182">5</text>
-<text class="cell" x="150" y="182">R</text>
-<text class="cell" x="159" y="182">u</text>
-<text class="cell" x="168" y="182">n</text>
-<text class="cell" x="186" y="182">F</text>
-<text class="cell" x="195" y="182">9</text>
-<text class="cell" x="213" y="182">B</text>
-<text class="cell" x="222" y="182">u</text>
-<text class="cell" x="231" y="182">i</text>
-<text class="cell" x="240" y="182">l</text>
-<text class="cell" x="249" y="182">d</text>
-<text class="cell" x="267" y="182">^</text>
-<text class="cell" x="276" y="182">Q</text>
+<text class="cell" x="132" y="182">1</text>
+<text class="cell" x="150" y="182">H</text>
+<text class="cell" x="159" y="182">e</text>
+<text class="cell" x="168" y="182">l</text>
+<text class="cell" x="177" y="182">p</text>
+<text class="cell" x="195" y="182">F</text>
+<text class="cell" x="204" y="182">5</text>
+<text class="cell" x="222" y="182">R</text>
+<text class="cell" x="231" y="182">u</text>
+<text class="cell" x="240" y="182">n</text>
+<text class="cell" x="258" y="182">F</text>
+<text class="cell" x="267" y="182">9</text>
+<text class="cell" x="285" y="182">B</text>
+<text class="cell" x="294" y="182">u</text>
+<text class="cell" x="303" y="182">i</text>
+<text class="cell" x="312" y="182">l</text>
+<text class="cell" x="321" y="182">d</text>
 <rect class="reverse" x="24" y="186" width="9" height="16"/>
 <text class="cell inverted" x="24" y="198">1</text>
 <text class="cell" x="33" y="198">0</text>

@@ -5,21 +5,21 @@
     "source": "Tecos emulator",
     "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
-    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
-    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
-    "starterRevision": "152",
-    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
-    "preparedSha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "rom": "b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be",
+    "symbols": "9c631d6558e9d6a1615ee08634a83fd23c44f79e61088ec03c039755f2cec443",
+    "starter": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+    "starterRevision": "163",
+    "card": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+    "preparedSha256": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "3d9a05e8999f8d0f466d513b6afaa192ea28dea4ef1672288711d05d5eca0d93"
+    "recipe": "491d2d5426db4824f6b4b9d02df809d325575f8f15be5a8e08a18eff1de4edd7"
   },
   "frames": [
     {
       "label": "A: still holds ASM",
       "display": "lcd",
-      "cycles": 77776469,
+      "cycles": 77867567,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -39,7 +39,7 @@
     {
       "label": "ASM refused on B:",
       "display": "lcd",
-      "cycles": 85879427,
+      "cycles": 85969913,
       "cols": 20,
       "rows": 4,
       "chars": [

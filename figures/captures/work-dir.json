@@ -5,21 +5,21 @@
     "source": "Tecos emulator",
     "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "e206b48e7a39ba0df6b9b4fed683604dc076dbfb4a8fbf6b9a887b8f459540e0",
-    "symbols": "773577f03a23a9988937ef860b195de7b93b6d31ffa243e8af97ff4b89dd14c3",
-    "starter": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
-    "starterRevision": "152",
-    "card": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
-    "preparedSha256": "33476ede02147b51728e4d38a1ea2be2fed8a36899d514ba6d919ea7028a61f3",
+    "rom": "b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be",
+    "symbols": "9c631d6558e9d6a1615ee08634a83fd23c44f79e61088ec03c039755f2cec443",
+    "starter": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+    "starterRevision": "163",
+    "card": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+    "preparedSha256": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "e7d896e889114612246eb71b5feaa8fdcb56a364feb1145d6a32247f7025391e"
+    "recipe": "fdf10c81c80b466f8561e69a4f186ef57bfb83a688afff7a93dc9bcb0994a0e1"
   },
   "frames": [
     {
       "label": "Before DIR",
       "display": "lcd",
-      "cycles": 26657778,
+      "cycles": 26736228,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -39,7 +39,7 @@
     {
       "label": "After DIR",
       "display": "lcd",
-      "cycles": 30699999,
+      "cycles": 30778578,
       "cols": 20,
       "rows": 4,
       "chars": [
