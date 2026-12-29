@@ -54,8 +54,6 @@ SAMPLE.COM       384
 
 `SAMPLE.COM` is the executable program starting at `0100h` (384 bytes on disk in 128-byte CP/M records). `SAMPLE.TBG` is the version-4 symbol and statement file read by `LIVE`.
 
-During assembly TAS stages output under temporary work files (`SAMPLE.$$O`, `SAMPLE.$$D` and `SAMPLE.$$S`) and renames or removes them automatically when assembly succeeds.
-
 Run `sample` from `A:WORK>`:
 
 ```text

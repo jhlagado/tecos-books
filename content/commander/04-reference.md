@@ -201,6 +201,8 @@ After a failed copy, move, rename or save, the rows around the message can name 
 
 After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card, then returns to the editor with `Not saved: text kept` after you press a key. Your edited text remains in memory until you leave the editor.
 
-If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe. Make an image of the card before trying a repair.
+If you have restarted since a `Split name` from `F2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe. Before trying a repair, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) or, in Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
 
-Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Keep an image of the whole card on a PC.
+Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Keep a backup on your PC. On a board, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). In Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
+
+The `dd` command in the board instructions makes the backup. Its block count is for the 31 MiB starter layout. For a larger layout use the full image size in 512-byte blocks. You can skip the separate verification command if you don’t have the Tecos source and its `tecvol` tool.

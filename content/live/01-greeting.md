@@ -7,7 +7,7 @@ nav_group: First session
 
 # 1. A greeting for Mark
 
-You’ll put a name in the greeting and print it three times. The example uses `Mark`. You can substitute another four-letter name inside the quotes and keep the same addresses as the listing.
+You’ll put a name in the greeting and print it three times.
 
 Use one byte of memory to count how many greetings are left to print. Start at three and subtract one after each greeting. When the count reaches zero the program stops.
 
@@ -57,25 +57,29 @@ The rejected line is still there. Press Backspace three times, type
 
 ## The listing
 
-You’ve entered the first line. Type from `LD (LEFT),A` through
-`JR AGAIN`, pressing Enter after each line. **Stop before `DONE: RET`.**
+You’ve entered the first line. The listing uses lower-case instructions
+as in TAS. LIVE accepts either case. Inside quotes, type the letters
+as you want them printed.
+
+Type from `ld (LEFT),a` through `jr AGAIN`, pressing Enter after each
+line. **Stop before `DONE: ret`.**
 You’ll use the return instruction already in the project. Type each
 label and its instruction together, even though LIVE displays them
 on separate rows. You can omit leading spaces.
 
 ```asm
-  LD A,03
-  LD (LEFT),A
-AGAIN: LD A,(LEFT)
-  OR A
-  JR Z,DONE
-  LD DE,MSG
-  LD C,09
-  CALL 0005
-  LD HL,LEFT
-  DEC (HL)
-  JR AGAIN
-DONE: RET
+  ld a,03
+  ld (LEFT),a
+AGAIN: ld a,(LEFT)
+  or a
+  jr z,DONE
+  ld de,MSG
+  ld c,09
+  call 0005
+  ld hl,LEFT
+  dec (hl)
+  jr AGAIN
+DONE: ret
 LEFT: DB 00
 MSG: DB "Hello, Mark!"
   DB 0D,0A,24
@@ -87,6 +91,8 @@ MSG: DB "Hello, Mark!"
    You should see `DONE:` and `RET` at the same address.
 3. Type the last three lines, starting with `LEFT: DB 00`. Press Enter
    after each one. The message extends past the right edge of the LCD.
+   You can replace `Mark` in `"Hello, Mark!"` with another four-letter
+   name such as `Jane`. The blank line after the data will still be at `012Ah`.
    Include the exclamation mark and closing quotation mark.
 4. Press Enter on the blank line at `012Ah` to finish inserting.
    Press Esc to return to the Debugger, then `Ctrl+S` to save.

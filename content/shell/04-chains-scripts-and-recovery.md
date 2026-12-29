@@ -169,7 +169,7 @@ Tecos also starts at the ROM prompt if you hold a key on the hex keypad through 
 
 If `SHELL.COM` is missing from `SYSTEM`, Tecos prints `Cannot run SHELL.COM` and starts Commander, so you can still reach your files. If Commander is missing too, you’ll see `Repair SYSTEM from B` and a repair command split across two rows. Type the command as one line at the ROM prompt, as shown below.
 
-You can practise the repair. Make a [practice copy of the starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) and open the copy. First type `copy c:shell.com b:`. Check the copy with `dir b:shell.com` and compare the size with `dir c:shell.com`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
+You can practise the repair. Make a [practice copy of the starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) and open the copy. Choose **Run in emulator** and check the card name in **Emulator**. First type `copy c:shell.com b:`. Check the copy with `dir b:shell.com` and compare the size with `dir c:shell.com`. Stop if the copy failed or the sizes differ. On the spare card only, delete the original.
 
 ```text
 del c:shell.com

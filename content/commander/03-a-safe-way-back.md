@@ -98,9 +98,13 @@ It should end with `Built in Commander.` again.
 
 Leave the card in place while the busy mark is flashing. If the power fails during a copy, a save or a move, you may find a file you didn't create, such as `SAMP2.$$$` or `SAMP2.BAK`. Commander writes new contents under a temporary name first, so the leftover may be a complete copy, part of one or the previous version.
 
-Don't delete it yet. Work through these steps:
+Keep the file until you know what it contains.
 
-1. In Workbench, [export the card image and import a copy](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Work on the copy. Keep the exported image unchanged.
+On a board, [copy the card to an image on your PC](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). The `dd` command makes the image. Its block count covers the 31 MiB starter layout only. For a larger layout use the full image size in 512-byte blocks. The separate `tecvol` check is optional and needs the Tecos source.
+
+If you’re already in Workbench, [export the card image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import).
+
+1. Keep the image unchanged. In Workbench choose **Cards → Import image…**, select the image and open the new entry. Choose **Run in emulator** and type `cmdr` at the prompt.
 2. Look at both volumes. An interrupted copy leaves its source whole.
 3. Inspect text files with `F3`. For a program, select the file on its volume in Workbench and choose **Download**. Download a known good copy from your backup too. Save them in a new folder as `trial.com` and `good.com`. In that folder run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. A match gives no output from `cmp` or a report of no differences from `fc.exe`. If the comparison fails or you have no trusted copy, leave the program alone.
 4. Copy the complete one to another volume and check it there.

@@ -9,7 +9,7 @@ design notes in `docs/` and its build are in jhlagado/tecos.
 ## Planning
 
 The library's plan, its decisions and the requests other sessions send for
-the books are kept in Origo, John's planning repository, as study P11, the
+the books are kept in Origo as study P11, the
 Tecos books (`studies/p11-books/`). The plan that was `library-plan.md` here
 is its `roadmap.md`.
 

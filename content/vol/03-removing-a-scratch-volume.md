@@ -7,7 +7,9 @@ nav_group: On the machine
 
 # 3. Removing a scratch volume
 
-Use the disposable card from Chapter 2. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Expect all three deletion attempts to fail. If you see a deletion prompt, press `Esc` to cancel.
+Before you remove anything, open the disposable card from Chapter 2 in **Cards** and choose **Export image**. Save the download as `before-delete.img`. Keep it separate from the original `vol-practice.img`, which has no DRAFT or BIGWORK yet.
+
+Return to **Emulator**. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Expect all three deletion attempts to fail. If you see a deletion prompt, press `Esc` to cancel.
 
 ```
 vol /d system
@@ -37,6 +39,6 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Keep your earlier backup separate.
 
-[Export the suspect image](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) and name it `check.img`. The [Tecos source](https://github.com/jhlagado/tecos) includes a card utility called `tecvol`. With Node.js installed, put the image in the top folder of the downloaded source. Open a terminal there and run `node tools/tecvol.mjs verify check.img`. It checks the volume table and file allocation and lists the volumes. If it reports damage, keep the image and recover from your backup. Even a successful check can’t tell you whether the contents of a file are correct.
+In Workbench, choose **Export image** on the suspect card and save it as `check.img`. Leave that card alone. In **Cards**, choose **Import image…** and select `before-delete.img`. Open the new entry and check that DRAFT holds `SAMPLE.ASM` and that BIGWORK is present. Choose **Run in emulator** on that entry. At the prompt, type `cd draft` and `cd b:bigwork` to restore the mounts for this exercise.
 
 <!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

@@ -63,4 +63,4 @@ instruction. Look for `COUNT EQU 0001` above `LD A,COUNT`.
 
 <!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->
 
-To build a command from an assembly file at the prompt, try [Assembling with TAS](../tas/index.md).
+If you haven’t tried TAS yet, you can build a command from an assembly file at the prompt in [Assembling with TAS](../tas/index.md).

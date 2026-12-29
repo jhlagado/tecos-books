@@ -11,7 +11,7 @@ The starter card has an assembler on `SYSTEM` and its source on `TAS-SRC`. Build
 
 <!-- Tecos 42b5396d, starter 134, 40-column VDP and matrix keyboard. From A:WORK> run the commands below in order on one disposable image. Export before editing. For the cancellation result, change MSG.ASM line 115, build, type install and press Esc at Install? after releasing Enter. -->
 
-Use a [practice copy of a fresh starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) for this chapter. The installation exercise changes the assembler on `C:`. Keep your working card separate.
+Use a [practice copy of a fresh starter card](../workbench/02-what-travels-in-an-image.md#a-practice-card) for this chapter. Open the copy in **Cards**, choose **Run in emulator** and check the card name in **Emulator**. The installation exercise changes the assembler on `C:`. Keep your working card separate.
 
 ## Building a second assembler
 

@@ -115,4 +115,4 @@ Press `Down` twice to highlight `CD Volumes`, then `Enter` to open it. Use `Down
 
 Switch to `B:` and start Commander from there, then leave it with `F10`. Before typing anything else, predict which volume a plain `dir` will list. Run `dir` and check the prompt when the listing finishes.
 
-You should see `B:STORE>`, because leaving a program returns you to the drive you launched it from. Type `a:` to return to `A:WORK>` for the next chapter.
+You should see `B:STORE>`. You started Commander on `B:` and left without running a command or changing drives. Type `a:` to return to `A:WORK>` for the next chapter.

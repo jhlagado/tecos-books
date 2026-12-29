@@ -9,7 +9,9 @@ nav_group: A command of your own
 
 A Tecos command can keep printing the old answer even after you save a change in BASIC. You’ll make two files and see which one changes each time you run, save or build.
 
-In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. You start on `A:WORK`. Both WORK and `B:STORE` are empty. The compiler and its library are on `C:SYSTEM`. Type `con vdp 40` so you can see the listing and the build messages on the wider screen.
+In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. On a TEC-1G with only the four-line LCD, start with a fresh starter card and skip the video command below.
+
+You start on `A:WORK`. Both WORK and `B:STORE` are empty. The compiler and its library are on `C:SYSTEM`. With the Workbench video display, type `con vdp 40` so you can see the listing and the build messages on the wider screen.
 
 ## The first build
 

@@ -76,6 +76,11 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?TYPE MISMATCH` | A number and a string have been mixed. Use `A=7` for a number or `A$="7"` for text. |
 | `?OUT OF DATA` | A `READ` ran past the last item. Add more `DATA` or use `RESTORE` to read it again. |
 | `?NEXT WITHOUT FOR` | Check the loop variable and make sure the program reaches `FOR` before `NEXT`. |
+| `?BAD SUBSCRIPT` | Check how many subscripts the array needs and whether each one is in range. For `DIM A(5)`, use one subscript from 0 to 5. |
+| `?RETURN WITHOUT GOSUB` | Check how you reached the subroutine. Call it with `GOSUB` and put `END` before it so the main program stops there. |
+| `?OVERFLOW` | A calculation exceeded the numeric range. Check the input and reduce the size of intermediate results. |
+| `?STRING TOO LONG` | Shorten the result to 255 characters or split it between strings. |
+| `?UNDEF'D FUNCTION` | Check the name and make sure the program reaches the matching `DEF FN` or `DEF CALL` before the call. |
 | `?REDIM'D ARRAY` | The array already exists. Put `DIM` before the first use and outside any loop. |
 | `??` | `INPUT` still needs a value. For `INPUT A,B`, if you entered just `3`, enter the value for `B` now. |
 | `?EXTRA IGNORED` | You gave `INPUT` more values than it asked for. For `INPUT A,B`, enter two values separated by a comma. |
