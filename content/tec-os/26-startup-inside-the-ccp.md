@@ -2,7 +2,7 @@
 title: Startup and displays
 parent: Tecos
 nav_order: 26
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 26. Startup and displays

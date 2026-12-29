@@ -9,15 +9,15 @@ nav_group: A command of your own
 
 A Tecos command can keep printing the old answer even after you save a change in BASIC. You’ll make two files and see which one changes each time you run, save or build.
 
-In [Workbench](https://workbench.tec-os.org/), choose **Cards** and **New starter card**. On a TEC-1G with only the four-line LCD, start with a fresh starter card and skip the video command below.
+Keep the card with your [triangle program](../basic/01-what-survives-a-run.md). If you’ve just run Bounce or Life, quit BASIC and type `cd work`. At `A:WORK>`, check that `B:` holds STORE. Type `dir b:trial.*` and check that neither `TRIAL.BAS` nor `TRIAL.COM` exists. If either name is in use, choose another name for both files throughout the lesson.
 
-You start on `A:WORK`. Both WORK and `B:STORE` are empty. The compiler and its library are on `C:SYSTEM`. With the Workbench video display, type `con vdp 40` so you can see the listing and the build messages on the wider screen.
+On a video display, type `con vdp 40` to see the build messages on a wider screen. You can also use the four-line LCD.
 
 ## The first build
 
-Enter the triangle program from [BASIC Chapter 1](../basic/01-what-survives-a-run.md) on this card. You’ll save the listing and build the command on `B:STORE` so you can see both files with `dir b:`.
+Type `basic tri`. Use `Ctrl+Shift+S` to save a copy as `b:trial.bas`. Check for `B:TRIAL.BAS` at the top of the editor before you change anything. In line 10 replace `+20` with `+9`. This restores the original triangle with a base of 3.
 
-At the Tecos prompt type `basic` and press `Enter`. Type these lines, pressing `Enter` after the first two.
+If you’re starting here without `TRI.BAS`, type `basic` at the prompt and enter the three lines below. Press `Ctrl+S` and save as `b:trial.bas`.
 
 ```basic
 10 def fn H(X)=sqr(X^2+9)
@@ -27,11 +27,11 @@ At the Tecos prompt type `basic` and press `Enter`. Type these lines, pressing `
 
 Press `F5` (`Fn+5` on the TEC-1G matrix keyboard) to run it in the editor. At `SIDE?` type `4` and press `Enter`. With 16 plus 9 equal to 25, BASIC prints `5` above `[Edit]`. Press `Space` to return to the listing.
 
-Press `F9` (`Fn+9`) and enter `b:trial.bas` at `File:`. Press `Enter`. BASIC saves the listing as `TRIAL.BAS`, displays `Build B:TRIAL.BAS` and compiles `TRIAL.COM` beside it.
+Press `F9` (`Fn+9`). BASIC saves the listing as `TRIAL.BAS`, displays `Build B:TRIAL.BAS` and compiles `TRIAL.COM` beside it.
 
 Wait for `COM WRITTEN`, then press `Space`. When the listing reappears, press `F10` (`Fn+0`) to exit. If the build reports an error, fix it and build again before running the command.
 
-At the Tecos prompt, type `dir b:`. Check for two files on `B:`. `TRIAL.BAS` holds your source listing and `TRIAL.COM` is the compiled command. Type `b:trial`, enter `4` and check for `5`.
+At the Tecos prompt, type `dir b:`. Look for the two files named `TRIAL`. `TRIAL.BAS` holds your source listing and `TRIAL.COM` is the compiled command. Type `b:trial`, enter `4` and check for `5`.
 
 ## Comparing the listing and the command
 

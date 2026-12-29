@@ -39,5 +39,7 @@ const search = readdirSync(chunks).find(name => name.startsWith('@localSearchInd
 assert.ok(search, 'Local search index generated');
 const index = await import(new URL('../.vitepress/dist/assets/chunks/' + search, import.meta.url));
 assert.ok(JSON.parse(index.default).documentCount >= sourcePages.length, 'Local search index contains the public pages');
-for (const book of catalogue()) assert.ok(sitemap.includes(SITE + book.link), 'Book missing from sitemap: ' + book.id);
+for (const book of catalogue()) {
+  for (const route of book.routes) assert.ok(sitemap.includes(SITE + route), 'Book route missing from sitemap: ' + route);
+}
 console.log(`Published output: ${result.pages} HTML pages, ${result.links} internal links/assets/fragments checked; canonical origin, search and publication boundaries valid.`);

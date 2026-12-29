@@ -42,29 +42,34 @@ import revision and hashes, not the identities of later authored text. The
 theme was adapted from the same publishing system as debug80.com. The reference
 repository is not needed to install or build this site.
 
-`content/live/` contains *Using LIVE*. Start with the fresh LIVE test card
-linked from its introduction. The pages in `content/tbug/` forward old
+`content/live/` contains *Using LIVE*. Start with a fresh Tecos starter card. The pages in `content/tbug/` forward old
 bookmarks to the corresponding topics. Keep their fallback links and
 refresh destinations together when moving a chapter.
 
-`books.json` is the book catalogue. Each entry names a directory under
-`content/`, its title, navigation label, description and front-matter parent.
-Chapters use the reference convention:
+The five books in `books.json` share twelve existing directories under
+`content/`. Each directory holds an introduction and the chapters for
+one part. A book with several parts lists them in reading order under
+`parts`. The first part shares the book’s ID. For example, Tecos BASIC
+starts in `basic/` and continues in `basc/`. Both directories use the
+same sidebar, so the next link at the end of the BASIC examples leads
+to the compiler introduction.
+
+Set each chapter’s `parent` to the value in its part’s catalogue entry.
+For a single-part book use the book’s own `parent` value.
 
 ```yaml
 ---
 title: Chapter title
-parent: Book title
+parent: Tecos
 nav_order: 1
 nav_group: Using the machine
 ---
 ```
 
-A new book needs an `index.md`, chapter files and a catalogue entry. Navigation
-is generated during configuration, ordered by `nav_order` and grouped by
-`nav_group`. It supplies a separate sidebar and previous/next sequence for
-each book. No theme changes are required. The Tools page, `content/tools/`, says
-where the library teaches each tool until books on them are available.
+Give each part an `index.md`. Set `nav_order` within each part. Books with
+a single part use `nav_group` to group chapters in the sidebar. Keep
+existing directory names when regrouping chapters so bookmarks still
+work. The [tools index](content/tools/index.md) links commands to lessons.
 
 The original-import check is intentionally separate from the build. Later
 authored revisions can change the book without falsifying the historical

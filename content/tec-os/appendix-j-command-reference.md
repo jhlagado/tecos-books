@@ -192,7 +192,7 @@ On ASM, `LIVE HELLO` opens the supplied `HELLO.COM` and `HELLO.TBG`
 project. On the BASIC volume, try `BASIC TIMES` and press F5 to run it. SYSTEM holds
 the interpreter `BASIC.COM`, the compiler `BASC.COM` and its runtime
 `BASC.RTL`. See the [BASIC](../basic/index.md) and
-[BASC](../basc/index.md) manuals.
+[BASC](../basc/index.md) sections.
 
 ## Several commands
 

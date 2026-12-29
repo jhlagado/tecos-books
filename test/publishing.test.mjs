@@ -59,3 +59,143 @@ test('rendered branding rejects misspellings in titles, metadata, marks and ordi
     ['Tecos library', 'tec-os library']
   ]) assert.ok(checkBranding(page.replace(from, to)).length, `${from}: the incorrect spelling must fail`);
 });
+
+function flattenSidebar(items) {
+  const links = [];
+  for (const item of items) {
+    if (item.link) links.push(item.link);
+    if (item.items) links.push(...flattenSidebar(item.items));
+  }
+  return links;
+}
+
+test('a grouped book exposes one ordered sidebar across all constituent routes', () => temporary(root => {
+  const books = [{
+    id: 'alpha',
+    title: 'Alpha Course',
+    label: 'Alpha Course',
+    description: 'Two-part course',
+    parts: [
+      { id: 'alpha', title: 'Part Alpha', parent: 'Alpha' },
+      { id: 'beta', title: 'Part Beta', parent: 'Beta' }
+    ]
+  }];
+  writeFileSync(join(root, 'books.json'), JSON.stringify(books));
+  for (const part of books[0].parts) {
+    const dir = join(root, 'content', part.id);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.md'), '# ' + part.title);
+    for (const n of [2, 1]) {
+      writeFileSync(join(dir, `${n}.md`), `---\ntitle: ${part.parent} ${n}\nparent: ${part.parent}\nnav_order: ${n}\n---\n# ${part.parent} ${n}`);
+    }
+  }
+  const [course] = catalogue(root);
+  assert.deepEqual(course.routes, ['/alpha/', '/beta/']);
+  assert.deepEqual(flattenSidebar(course.sidebar), [
+    '/alpha/', '/alpha/1.html', '/alpha/2.html',
+    '/beta/', '/beta/1.html', '/beta/2.html'
+  ]);
+  books[0].parts[1].id = '../private';
+  writeFileSync(join(root, 'books.json'), JSON.stringify(books));
+  assert.throws(() => catalogue(root), /Invalid or duplicate part id/);
+  books[0].parts[1].id = 'alpha';
+  writeFileSync(join(root, 'books.json'), JSON.stringify(books));
+  assert.throws(() => catalogue(root), /Invalid or duplicate part id/);
+}));
+
+test('the five-book library groups all twelve guides with coherent traversal and excludes unpublished directories', () => {
+  const books = catalogue();
+  assert.deepEqual(
+    books.map(book => ({ id: book.id, title: book.title, parts: book.parts.map(part => part.id) })),
+    [
+      { id: 'using', title: 'Using Tecos', parts: ['using', 'workbench', 'help', 'shell', 'commander', 'vol'] },
+      { id: 'basic', title: 'Tecos BASIC', parts: ['basic', 'basc'] },
+      { id: 'ted', title: 'Assembly language programming', parts: ['ted', 'tas'] },
+      { id: 'live', title: 'Using LIVE', parts: ['live'] },
+      { id: 'tec-os', title: 'Inside Tecos', parts: ['tec-os'] }
+    ]
+  );
+  for (const book of books) {
+    const flat = flattenSidebar(book.sidebar);
+    const labels = book.sidebar.map(item => item.text);
+    assert.equal(book.sidebar[0].text, book.title, 'First sidebar heading must be full book title: ' + book.id);
+    assert.equal(new Set(labels).size, labels.length, 'Duplicate sidebar group label in ' + book.id);
+    assert.equal(new Set(flat).size, flat.length, 'Duplicate sidebar link in ' + book.id);
+    for (const part of book.parts) {
+      assert.ok(book.routes.includes(part.link), 'Missing route ' + part.link);
+      assert.ok(flat.includes(part.link), 'Missing part intro in sidebar: ' + part.link);
+      for (const chapter of part.chapters) {
+        assert.ok(flat.includes(chapter.link), 'Missing chapter in sidebar: ' + chapter.link);
+      }
+    }
+    assert.ok(!flat.some(link => link.startsWith('/tbug/')), 'Unpublished redirect directory in sidebar: ' + book.id);
+  }
+  const basic = books.find(book => book.id === 'basic');
+  const basicFlat = flattenSidebar(basic.sidebar);
+  assert.deepEqual(basicFlat.slice(-4), [
+    '/basc/02-why-did-f5-work.html',
+    '/basic/03-reference.html',
+    '/basic/04-language.html',
+    '/basc/03-reference.html'
+  ]);
+  const ted = books.find(book => book.id === 'ted');
+  assert.equal(ted.sidebar.at(-1).text, 'Assembling with TAS');
+});
+
+test('multi-part BASIC defers Reference sections and supports fractional nav_order, while engineering starts at 09 without interleaving', () => temporary(root => {
+  const books = [
+    {
+      id: 'basic',
+      title: 'Tecos BASIC',
+      label: 'Tecos BASIC',
+      description: 'BASIC course',
+      deferReference: true,
+      parts: [
+        { id: 'basic', title: 'Tecos BASIC', parent: 'BASIC' },
+        { id: 'basc', title: 'From BASIC listing to Tecos command', parent: 'BASC' }
+      ]
+    },
+    {
+      id: 'tec-os',
+      title: 'Inside Tecos',
+      label: 'Inside Tecos',
+      parent: 'Tecos',
+      description: 'Internals'
+    }
+  ];
+  writeFileSync(join(root, 'books.json'), JSON.stringify(books));
+  for (const dir of ['basic', 'basc', 'tec-os']) {
+    mkdirSync(join(root, 'content', dir), { recursive: true });
+    writeFileSync(join(root, 'content', dir, 'index.md'), `# ${dir}`);
+  }
+  writeFileSync(join(root, 'content/basic/01-start.md'), '---\ntitle: Start\nparent: BASIC\nnav_order: 1\nnav_group: Lessons\n---\n');
+  writeFileSync(join(root, 'content/basic/02-save.md'), '---\ntitle: Save\nparent: BASIC\nnav_order: 2\nnav_group: Lessons\n---\n');
+  writeFileSync(join(root, 'content/basic/loops.md'), '---\ntitle: Loops\nparent: BASIC\nnav_order: 2.5\nnav_group: Lessons\n---\n');
+  writeFileSync(join(root, 'content/basic/03-ref.md'), '---\ntitle: Keys\nparent: BASIC\nnav_order: 3\nnav_group: Reference\n---\n');
+  writeFileSync(join(root, 'content/basic/04-lang.md'), '---\ntitle: Language\nparent: BASIC\nnav_order: 4\nnav_group: Reference\n---\n');
+  writeFileSync(join(root, 'content/basc/01-build.md'), '---\ntitle: Build\nparent: BASC\nnav_order: 1\nnav_group: BASC\n---\n');
+  writeFileSync(join(root, 'content/basc/02-errors.md'), '---\ntitle: Errors\nparent: BASC\nnav_order: 2\nnav_group: BASC\n---\n');
+  writeFileSync(join(root, 'content/basc/03-ref.md'), '---\ntitle: BASC ref\nparent: BASC\nnav_order: 3\nnav_group: Reference\n---\n');
+
+  writeFileSync(join(root, 'content/tec-os/01-setup.md'), '---\ntitle: Setup\nparent: Tecos\nnav_order: 101\nnav_group: Machine setup and exercises\n---\n');
+  writeFileSync(join(root, 'content/tec-os/02-banner.md'), '---\ntitle: Banner\nparent: Tecos\nnav_order: 102\nnav_group: Machine setup and exercises\n---\n');
+  writeFileSync(join(root, 'content/tec-os/09-call.md'), '---\ntitle: Call Tecos\nparent: Tecos\nnav_order: 9\nnav_group: Writing programs\n---\n');
+  writeFileSync(join(root, 'content/tec-os/15-state.md'), '---\ntitle: State\nparent: Tecos\nnav_order: 15\nnav_group: Operating system internals\n---\n');
+  writeFileSync(join(root, 'content/tec-os/appendix-a.md'), '---\ntitle: BDOS\nparent: Tecos\nnav_order: 101\nnav_group: Reference\n---\n');
+  writeFileSync(join(root, 'content/tec-os/appendix-b.md'), '---\ntitle: ROM\nparent: Tecos\nnav_order: 102\nnav_group: Reference\n---\n');
+
+  const [basic, tecos] = catalogue(root);
+  assert.deepEqual(flattenSidebar(basic.sidebar), [
+    '/basic/', '/basic/01-start.html', '/basic/02-save.html', '/basic/loops.html',
+    '/basc/', '/basc/01-build.html', '/basc/02-errors.html',
+    '/basic/03-ref.html', '/basic/04-lang.html', '/basc/03-ref.html'
+  ]);
+  assert.deepEqual(tecos.sidebar.map(item => item.text), [
+    'Inside Tecos', 'Writing programs', 'Operating system internals', 'Machine setup and exercises', 'Reference'
+  ]);
+  assert.deepEqual(flattenSidebar(tecos.sidebar), [
+    '/tec-os/', '/tec-os/09-call.html', '/tec-os/15-state.html',
+    '/tec-os/01-setup.html', '/tec-os/02-banner.html',
+    '/tec-os/appendix-a.html', '/tec-os/appendix-b.html'
+  ]);
+}));

@@ -23,7 +23,7 @@ When Tecos starts, it runs the commands in `C:STARTUP.CMD`. A `con` command move
 2. Enter `con lcd`. Wait for the prompt on the LCD and choose **Power cycle**. Check that Tecos starts on the LCD.
 3. Enter `con vdp 40` so you can read the file on the wider display. Leave the machine running. The last start was on the LCD, so you should still find `WELCOME` alone. Enter `type c:startup.cmd` to check.
 
-Return to the four-line display with `con lcd`. For [Using Tecos](../using/index.md), start with a fresh card so the note on **Power practice** stays separate from your programs.
+Return to the four-line display with `con lcd`. Keep **Power practice** for experiments. To return to your programs, open **Cards** and select the card you used for the first three lessons.
 
 ## Keyboard and display problems
 

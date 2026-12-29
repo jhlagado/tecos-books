@@ -11,7 +11,7 @@ nav_group: "Reference"
 
 Use [Workbench](https://workbench.tec-os.org/) to try a ROM on a copy
 of your card. For the first session see [Using Tecos](../using/index.md).
-The [Workbench manual](../workbench/index.md) covers the card library,
+The [Workbench section](../workbench/index.md) covers the card library,
 keyboard, displays and file transfers.
 
 For a physical board, [install Tecos on a TEC-1G](../workbench/04-install-tecos.md) using **Tecos ROM (.bin)** and **Starter card (.img)** on **Cards**. You can also choose **Card → Download Tecos ROM** for the supplied ROM as

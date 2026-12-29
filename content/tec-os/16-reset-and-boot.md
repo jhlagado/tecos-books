@@ -2,7 +2,7 @@
 title: Reset and boot
 parent: Tecos
 nav_order: 16
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 16. Reset and boot

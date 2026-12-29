@@ -2,7 +2,7 @@
 title: State and memory inside Tecos
 parent: Tecos
 nav_order: 15
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 15. State and memory inside Tecos

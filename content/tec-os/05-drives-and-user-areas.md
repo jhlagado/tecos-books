@@ -1,8 +1,8 @@
 ---
 title: Drives and user areas
 parent: Tecos
-nav_order: 5
-nav_group: "Using the machine"
+nav_order: 35
+nav_group: "Machine setup and exercises"
 ---
 
 # 5. Drives and user areas

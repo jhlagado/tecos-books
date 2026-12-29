@@ -2,7 +2,7 @@
 title: Command history
 parent: Tecos
 nav_order: 23
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 23. Command history

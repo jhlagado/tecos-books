@@ -3,85 +3,90 @@
     "id": "using",
     "title": "Using Tecos",
     "label": "Using Tecos",
-    "parent": "Using Tecos",
-    "description": "Copy, run, change and save a first program on the TEC-1G, then find it again after switching off."
-  },
-  {
-    "id": "workbench",
-    "title": "Workbench and the SD card",
-    "label": "Workbench",
-    "parent": "Workbench",
-    "description": "Keep a separate starter card, find its files and choose the display for the Tecos prompt."
-  },
-  {
-    "id": "shell",
-    "title": "At the Tecos prompt",
-    "label": "Shell book",
-    "parent": "Shell",
-    "description": "Put volumes on drives, copy, move and delete files safely, write scripts and recover the shell."
-  },
-  {
-    "id": "help",
-    "title": "Finding help on the machine",
-    "label": "Help",
-    "parent": "Help",
-    "description": "Look up a command, read the keys in an editor and track down a missing file."
-  },
-  {
-    "id": "commander",
-    "title": "Working in Commander",
-    "label": "Commander",
-    "parent": "Commander",
-    "description": "Use two file panels to copy, edit, assemble and run a program, then clear away the spare files."
-  },
-  {
-    "id": "vol",
-    "title": "Managing volumes with VOL",
-    "label": "VOL",
-    "parent": "VOL",
-    "description": "Inspect the starter card and practise creating, renaming and removing volumes on a separate copy."
-  },
-  {
-    "id": "tec-os",
-    "title": "Tecos on the TEC-1G",
-    "label": "Tecos book",
-    "parent": "Tecos",
-    "description": "Using the machine, writing programs and understanding the operating system.",
-    "accent": "tec-os"
-  },
-  {
-    "id": "ted",
-    "title": "Editing with TED",
-    "label": "TED book",
-    "parent": "TED",
-    "description": "Edit assembly and text files on the TEC-1G, keep versions safely and jump straight to TAS diagnostics."
-  },
-  {
-    "id": "tas",
-    "title": "Assembling with TAS",
-    "label": "TAS book",
-    "parent": "TAS",
-    "description": "Turn Z80 source into runnable programs, trace bytes and labels and rebuild TAS on the machine."
+    "description": "Start in Workbench or on a TEC-1G. Copy a program, change it and recover it from a backup. Manage files at the prompt and in Commander.",
+    "parts": [
+      {
+        "id": "using",
+        "title": "Using Tecos",
+        "parent": "Using Tecos"
+      },
+      {
+        "id": "workbench",
+        "title": "Workbench and the SD card",
+        "parent": "Workbench"
+      },
+      {
+        "id": "help",
+        "title": "Finding help on the machine",
+        "parent": "Help"
+      },
+      {
+        "id": "shell",
+        "title": "At the Tecos prompt",
+        "parent": "Shell"
+      },
+      {
+        "id": "commander",
+        "title": "Working in Commander",
+        "parent": "Commander"
+      },
+      {
+        "id": "vol",
+        "title": "Managing volumes with VOL",
+        "parent": "VOL"
+      }
+    ]
   },
   {
     "id": "basic",
     "title": "Tecos BASIC",
     "label": "Tecos BASIC",
-    "parent": "BASIC",
-    "description": "Run a program, save two versions, repair an error and reopen both copies after switching off."
+    "description": "Run and change BASIC programs on the TEC-1G, recover work safely and compile finished listings into Tecos commands with BASC.",
+    "deferReference": true,
+    "parts": [
+      {
+        "id": "basic",
+        "title": "Tecos BASIC",
+        "parent": "BASIC"
+      },
+      {
+        "id": "basc",
+        "title": "From BASIC listing to Tecos command",
+        "parent": "BASC"
+      }
+    ]
   },
   {
-    "id": "basc",
-    "title": "From BASIC listing to Tecos command",
-    "label": "BASC",
-    "parent": "BASC",
-    "description": "Build a command, change the source and check which version runs before and after recompiling."
+    "id": "ted",
+    "title": "Assembly language programming",
+    "label": "Assembly language programming",
+    "description": "Edit Z80 source in TED, assemble runnable programs with TAS, trace diagnostics and rebuild TAS on the machine.",
+    "parts": [
+      {
+        "id": "ted",
+        "title": "Editing with TED",
+        "parent": "TED"
+      },
+      {
+        "id": "tas",
+        "title": "Assembling with TAS",
+        "parent": "TAS"
+      }
+    ]
   },
   {
     "id": "live",
     "title": "Using LIVE",
-    "label": "LIVE book",
+    "label": "Using LIVE",
     "parent": "LIVE",
     "description": "Write a Z80 program in the Editor, step through it in the Debugger and change an instruction while the program is stopped."
+  },
+  {
+    "id": "tec-os",
+    "title": "Inside Tecos",
+    "label": "Inside Tecos",
+    "parent": "Tecos",
+    "description": "Follow a system call from a Z80 program into the ROM, trace a file write to the card and build the operating system.",
+    "accent": "tec-os"
   }
 ]

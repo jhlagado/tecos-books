@@ -2,7 +2,7 @@
 title: Loading and removing services
 parent: Tecos
 nav_order: 25
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 25. Loading and removing services

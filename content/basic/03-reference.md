@@ -2,10 +2,11 @@
 title: Keys, prompts and errors
 parent: BASIC
 nav_order: 3
+folio: false
 nav_group: Reference
 ---
 
-# 3. Keys, prompts and errors
+# Keys, prompts and errors {#_3-keys-prompts-and-errors}
 
 Look up statements and functions in the [BASIC language reference](04-language.md) and messages from the compiler and compiled programs in [BASC messages](../basc/03-reference.md).
 

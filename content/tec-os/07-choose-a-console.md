@@ -1,8 +1,8 @@
 ---
 title: Choose a console
 parent: Tecos
-nav_order: 7
-nav_group: "Using the machine"
+nav_order: 37
+nav_group: "Machine setup and exercises"
 ---
 
 # 7. Choose a console

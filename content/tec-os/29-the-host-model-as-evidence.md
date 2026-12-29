@@ -2,7 +2,7 @@
 title: The host model as evidence
 parent: Tecos
 nav_order: 29
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 29. The host model as evidence

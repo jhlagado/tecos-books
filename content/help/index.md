@@ -8,7 +8,7 @@ nav_exclude: true
 
 At the prompt, type `help` and press `Enter`. In Commander, TED, BASIC or LIVE, press `F1`. During an edit, use `F1` to check a key without closing your file.
 
-Use a fresh starter card and the 20 × 4 LCD for these exercises. In [Workbench](https://workbench.tec-os.org/), choose **Cards** then **New starter card**. Start at `A:WORK>`.
+Use the four-line LCD. You can keep your current starter card. If you’re on another volume, type `a:` and then `cd work` to return to `A:WORK>`.
 
 1. [Finding a command](01-finding-a-command.md) takes you from the list of topics to a directory listing.
 2. [Keys in a program](02-keys-in-a-program.md) shows how to read the abbreviations on a small screen.

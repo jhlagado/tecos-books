@@ -2,14 +2,15 @@
 title: BASIC language reference
 parent: BASIC
 nav_order: 4
+folio: false
 nav_group: Reference
 ---
 
-# 4. BASIC language reference
+# BASIC language reference {#_4-basic-language-reference}
 
 For the short programs, start each one in a fresh editor. At the Tecos prompt type `basic`, enter one listing and press `F5`. Press `Space` at `[Edit]` to return to the listing. Before starting the next example, press `F10`, answer `N` at the save prompt to discard the example and type `basic` again. Save first if you want to keep your changes.
 
-[Chapter 3](03-reference.md) lists the editor keys. To compile a saved program, use the [BASC command](../basc/03-reference.md).
+See [Keys, prompts and errors](03-reference.md) for the editor keys. To compile a saved program, use the [BASC command](../basc/03-reference.md).
 
 - [Lines, names and values](#lines-names-and-values)
 - [PRINT, INPUT and the keyboard](#print-input-and-the-keyboard)
@@ -17,6 +18,7 @@ For the short programs, start each one in a fresh editor. At the Tecos prompt ty
 - [Arithmetic and functions](#arithmetic-and-functions)
 - [FOR, NEXT, GOSUB and RETURN](#loops-and-subroutines)
 - [IF, GOTO and ON](#branches) and [named destinations](#named-destinations)
+- [Multiline IF, DO and LOOP](#multiline-if-do-and-loop)
 - [DIM, DATA and READ](#arrays-and-data)
 - [ON CHANGE and YIELD](#changes)
 - [Files and serial input](#files-and-serial-input)
@@ -58,7 +60,7 @@ Press `F5`. Three tickets at five dollars each give `15`. Change `Cost` to `6` a
 
 Look at the listing again. BASIC displays the keyword `print` in lower case and uses the first spelling `Count` for both occurrences. Case makes no difference when BASIC looks up a name. A name can have up to 16 characters. Every character counts, so `Count` and `Cost` hold different values even though both start with `Co`. Start with a letter and use letters, digits and underscores. A type suffix such as `%` or `$` comes after the name and is extra.
 
-BASIC recognises whole keywords. The `To` in `Total` is part of the name. Leave a space after `print` in `print Total`, since `PrintTotal` is a single name.
+BASIC recognises whole keywords. You can use `Total` even though it starts with `to`. A keyword on its own is reserved. For example, use `MainLoop` for a label or variable. The name `Loop` is reserved even if you add a type suffix. Leave a space after `print` in `print Total`, since `PrintTotal` is a single name.
 
 ## PRINT, INPUT and the keyboard
 
@@ -172,6 +174,14 @@ Enter `0`. BASIC jumps to `ZeroCase:` and prints `ZERO`. With `2` it prints `.5`
 
 For a label, use up to 16 letters, digits and underscores, starting with a letter. BASIC ignores case and keeps the first spelling. A label and a variable can share a name. Put the colon on the definition only. You can even write `40 ZeroCase:` and reach it with either `goto 40` or `goto ZeroCase`. Labels also work with `gosub`, `else`, `on error goto` and `resume`. An `on` list can mix names and numbers.
 
+## Multiline IF, DO and LOOP
+
+On starter 185 or later, end the opening line with `then` and put the statements below it. Use `elseif` for another test and `else` for all remaining cases. Only the first matching branch runs. Close the block with `end if`.
+
+A `do` loop repeats the statements down to `loop`. Use `while` to repeat while a condition is true or `until` to stop when it becomes true. Put the test on `do` to check before the first pass or on `loop` to run the body at least once. Use only one test per loop.
+
+`exit do` leaves the innermost loop. `continue do` skips the remaining statements in that loop and still checks its condition. See [Decisions and loops](loops.md) for a complete example.
+
 ## Arrays and data
 
 ```basic
@@ -257,7 +267,7 @@ Use a channel number from 1 to 255. You can open one disk file and one serial co
 
 ## Caverns
 
-On starter 179, use the VDP so you can read the description of each room. In [Workbench](../workbench/01-which-machine-am-i-using.md), open the VDP display. At the Tecos prompt, select the `BASIC` volume and set the display to 80 columns. Leave the three files `CAVERND1.TXT`, `CAVERND2.TXT` and `CAVERND3.TXT` beside `CAVERNS.BAS`. They contain the room descriptions.
+Use the VDP so you can read the description of each room. In [Workbench](../workbench/01-which-machine-am-i-using.md), open the VDP display. At the Tecos prompt, select the `BASIC` volume and set the display to 80 columns. Leave the three files `CAVERND1.TXT`, `CAVERND2.TXT` and `CAVERND3.TXT` beside `CAVERNS.BAS`. They contain the room descriptions.
 
 ```text
 cd basic

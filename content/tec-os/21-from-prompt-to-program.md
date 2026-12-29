@@ -2,7 +2,7 @@
 title: From prompt to program
 parent: Tecos
 nav_order: 21
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 21. From prompt to program

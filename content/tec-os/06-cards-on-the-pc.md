@@ -1,8 +1,8 @@
 ---
 title: Cards on the PC
 parent: Tecos
-nav_order: 6
-nav_group: "Using the machine"
+nav_order: 36
+nav_group: "Machine setup and exercises"
 ---
 
 # 6. Cards on the PC

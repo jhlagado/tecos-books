@@ -1,80 +1,21 @@
 ---
-title: Tecos
+title: Inside Tecos
 nav_order: 13
 has_children: true
 nav_exclude: true
 ---
 
-# Tecos on the TEC-1G
+# Inside Tecos {#tecos-on-the-tec-1g}
 
-Tecos is a CP/M-compatible disk operating system for the TEC-1G. You can
-write and run programs on the board and keep your work on an SD card.
+To print a character, a Z80 program calls Tecos. Tecos sends the character to the current display. The same program can then run on a four-line LCD or a serial terminal. [Chapter 9](09-call-tec-os.md) shows the instructions for making that call. Start there if you can already read a short Z80 program.
 
-The TEC-1G is a microprocessor trainer. Its hex
-keypad and ROM monitor give direct access to the processor and memory. You can
-enter machine code, run programs held in ROM or transfer software from a PC
-through the serial port.
+To follow the call through the operating system, keep the [memory map](appendix-c-memory-map.md) handy. [Chapter 15](15-state-and-memory.md) shows you how to find the routines in the source. [Chapter 27](27-build-the-rom-and-media.md) explains how to build the ROM from the files on the starter card.
 
-Tecos uses the SD card as a disk containing source files, executable programs
-and data. From its command prompt you can find and run a program or open a
-file for editing. Programs use operating-system calls to read and write files
-on the card. TED supplies the text editor, TAS the assembler and BASC the
-BASIC compiler. You can edit, build and test a program on the board without
-transferring each revision from a PC.
-
-CP/M was the standard disk operating system on many microcomputers in the late
-1970s and early 1980s. A large collection of applications, programming tools
-and utilities was written for it. Tecos implements the CP/M 2.2 interface so
-existing software can run alongside programs written specifically for the
-TEC-1G. Compatibility depends on the memory available and the operating-system
-calls, terminal features and hardware a program uses.
-
-Start with [Using Tecos](../using/index.md), then try [First session](01-first-session.md).
-The starter card has twelve volumes. A: starts on WORK, B: on STORE and
-C: on SYSTEM. For everyday commands see the [Shell reference](../shell/05-reference.md).
-[Appendix J](appendix-j-command-reference.md) explains how the shell runs them.
-
-The ROM's sources are on the card in TECOS-SRC and
-[Chapter 27](27-build-the-rom-and-media.md) shows how to change and build them
-there.
-
-## Starting with a prepared machine
-
-For a serial terminal, switch Matrix off. For the board’s own displays,
-use the matrix keyboard with Matrix on. Tecos starts on the 20 × 4
-character LCD. The starter card then selects the video display processor
-(VDP) or graphics LCD if fitted. The board needs a 32,768-byte RAM chip in U9,
-the Tecos ROM and a prepared starter card. Select FAST to run the CPU at
-4 MHz. Leave the keypad NMI jumper off so a keypad press can’t interrupt
-the running program with a non-maskable interrupt (NMI).
-[Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
-
-No previous experience of CP/M or BASIC is needed. You can copy and change
-the [greeting program](02-make-a-small-program.md) without prior assembly
-experience.
-The explanation beside the listing covers the instructions and data it uses.
-The later programming chapters assume you can read a short Z80 listing with
-labels, registers and branches. For the chapters on the ROM, keep the [memory map](appendix-c-memory-map.md)
-handy. [Chapter 15](15-state-and-memory.md) shows how to find a label in the source.
-
-Other displays and serial terminals have a separate configuration chapter.
-You can also use the software machine in a browser. For ROM files and
-startup changes see [Appendix I](appendix-i-web-page.md).
-
-## Using the machine
-
-| Chapter | Use |
-| --- | --- |
-| [1. First session](01-first-session.md) | Find and run SAMPLE and switch off safely |
-| [2. Make a small program](02-make-a-small-program.md) | Enter, save, build, change and run a banner |
-| [3. Build a BASIC program](03-build-a-basic-program.md) | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
-| [4. Work with files](04-work-with-files.md) | Read, copy, rename and erase files and control long listings |
-| [5. Drives and user areas](05-drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
-| [6. Cards on the PC](06-cards-on-the-pc.md) | Copy, check, recover and prepare card images |
-| [7. Choose a console](07-choose-a-console.md) | Select a display or serial terminal and its settings |
-| [8. Commands at startup](08-commands-at-startup.md) | Set up a startup file and bypass it when necessary |
+If you’re new to the machine, start with [Using Tecos](../using/index.md). For practice with the editor and assembler, see [Assembly language programming](../ted/index.md).
 
 ## Writing programs
+
+The first eight chapters cover [machine setup and exercises](#using-the-machine). You can refer to them as needed. The programming lessons begin here.
 
 | Chapter | Use |
 | --- | --- |
@@ -85,7 +26,7 @@ startup changes see [Appendix I](appendix-i-web-page.md).
 | [13. Results and command chains](13-results-and-command-chains.md) | Report a result and start the next command |
 | [14. Write a resident service](14-write-a-resident-service.md) | Install a hook, publish routines and remove the service |
 
-## Inside Tecos
+## Operating system internals {#inside-tecos}
 
 | Chapter | Mechanism |
 | --- | --- |
@@ -104,6 +45,34 @@ startup changes see [Appendix I](appendix-i-web-page.md).
 | [27. Build the ROM and media](27-build-the-rom-and-media.md) | Build the ROM on the card or on a PC |
 | [28. Diagnose the machine](28-diagnose-the-machine.md) | Card errors and the board diagnostics loaded by MON-3 |
 | [29. The host model as evidence](29-the-host-model-as-evidence.md) | Host machine, captures, tests and their limits |
+
+## Starting with a prepared machine
+
+For a serial terminal, switch Matrix off. For the board’s own displays,
+use the matrix keyboard with Matrix on. Tecos starts on the 20 × 4
+character LCD. The starter card then selects the video display processor
+(VDP) or graphics LCD if fitted. The board needs a 32,768-byte RAM chip in U9,
+the Tecos ROM and a prepared starter card. Select FAST to run the CPU at
+4 MHz. Leave the keypad NMI jumper off so a keypad press can’t interrupt
+the running program with a non-maskable interrupt (NMI).
+[Appendix G](appendix-g-tec-1g.md) describes the hardware preparation.
+
+Other displays and serial terminals have a separate configuration chapter.
+You can also use the software machine in a browser. For ROM files and
+startup changes see [Appendix I](appendix-i-web-page.md).
+
+## Machine setup and exercises {#using-the-machine}
+
+| Chapter | Use |
+| --- | --- |
+| [1. First session](01-first-session.md) | Find and run SAMPLE and switch off safely |
+| [2. Make a small program](02-make-a-small-program.md) | Enter, save, build, change and run a banner |
+| [3. Build a BASIC program](03-build-a-basic-program.md) | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
+| [4. Work with files](04-work-with-files.md) | Read, copy, rename and erase files and control long listings |
+| [5. Drives and user areas](05-drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
+| [6. Cards on the PC](06-cards-on-the-pc.md) | Copy, check, recover and prepare card images |
+| [7. Choose a console](07-choose-a-console.md) | Select a display or serial terminal and its settings |
+| [8. Commands at startup](08-commands-at-startup.md) | Set up a startup file and bypass it when necessary |
 
 ## Reference
 

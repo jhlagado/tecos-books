@@ -42,7 +42,7 @@ unzip b:lessons.zip a:
 dir
 ```
 
-On the board display, look for `Unzip complete`. On serial, wait for the prompt. Compare the nine filenames with the first listing.
+On the board display, look for `Unzip complete`. On serial, wait for the prompt. Check that every file in the first listing appears in the second.
 
 Repeat the UNZIP command. UNZIP checks all the names before extracting anything. If a file already exists, you’ll see `File already exists` on the board display. On serial, use `dir` again to check the files. Keep the originals and choose an empty destination for the next copy.
 

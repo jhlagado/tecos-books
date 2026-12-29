@@ -2,7 +2,7 @@
 title: Diagnose the machine
 parent: Tecos
 nav_order: 28
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 28. Diagnose the machine

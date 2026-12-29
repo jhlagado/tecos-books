@@ -13,7 +13,9 @@ Start with a supplied program, then write one that prints a single letter. Youâ€
 
 ## From SAMPLE.ASM to SAMPLE.COM and SAMPLE.TBG
 
-Start at `A:WORK>` with a fresh starter card. On the four-line LCD, `cd` fills three screens. Press `Space` at each pause until the prompt returns. Mount `ASM` on `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`:
+If you followed the TED lessons, keep your card. At `A:WORK>`, type `dir` and check for `SAMPLE.ASM` and `DIGTONE.INC`. Leave the other files in place and skip the copy commands below. Your directory totals will differ from the examples.
+
+If youâ€™re starting here, use a fresh starter card at `A:WORK>`. On the four-line LCD, `cd` fills three screens. Press `Space` at each pause until the prompt returns. Mount `ASM` on `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`:
 
 ```text
 cd
@@ -23,7 +25,7 @@ copy b:digtone.inc a:
 dir
 ```
 
-`dir` shows only the two source files:
+On the fresh card, `dir` shows only the two source files:
 
 ```text
 SAMPLE.ASM      4480

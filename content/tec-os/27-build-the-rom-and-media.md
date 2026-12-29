@@ -2,7 +2,7 @@
 title: Build the ROM and media
 parent: Tecos
 nav_order: 27
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 27. Build the ROM and media
@@ -384,7 +384,7 @@ A:WORK>
 `DIR` shows 128 bytes for `HELLO.COM` because the 33 program bytes
 fit in one CP/M record. `HELLO.TBG` is the separate symbol file.
 TED can also build and run the program with `F9` and `F5` and return to the
-line of an error, as [the TED book](../ted/03-a-diagnostic-with-an-address.md)
+line of an error, as [the TED lesson](../ted/03-a-diagnostic-with-an-address.md)
 shows.
 
 ## HELLO assembled on the PC

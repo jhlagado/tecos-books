@@ -1,8 +1,8 @@
 ---
 title: Build a BASIC program
 parent: Tecos
-nav_order: 3
-nav_group: "Using the machine"
+nav_order: 33
+nav_group: "Machine setup and exercises"
 ---
 
 # 3. Build a BASIC program
@@ -35,7 +35,3 @@ shows how to check the saved copy after switching off.
 the source before calling the compiler. If the compiler finds an
 error, the card can hold your new source alongside an older executable.
 Correct the error and build again.
-
-The [BASIC manual](../basic/index.md) covers editing and recovery.
-The [BASC manual](../basc/index.md) covers compilation from the editor
-and the Tecos prompt.

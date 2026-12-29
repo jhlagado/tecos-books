@@ -11,7 +11,7 @@ In the [first lesson](01-which-machine-am-i-using.md) you found a file on the st
 
 ## A practice card
 
-Open **Cards** and find the fresh starter card from the first lesson. Open the three-dot menu on its row and choose **Duplicate**. On the duplicate's row, choose **Rename…** and give it an unused name such as **Practice**. Choose **Save**. Leave the starter card in the library.
+Open **Cards** and find the card you used in the first lesson. Open the three-dot menu on its row and choose **Duplicate**. On the duplicate's row, choose **Rename…** and give it an unused name such as **Practice**. Choose **Save**. Leave the starter card in the library.
 
 In a text editor on your computer, save a plain text file named `NOTE.TXT` with the line `This note is saved on the practice card.` Open **Practice** by clicking its name, select **A: WORK** and leave **Text** set to **text or binary, by file**. Choose **Upload…**, pick `NOTE.TXT` and confirm that it appears in the **WORK** file list. You can complete this whole exercise from **Cards** and **Card** while the emulator stays on the starter card.
 

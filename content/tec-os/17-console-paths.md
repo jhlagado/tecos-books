@@ -2,7 +2,7 @@
 title: Console paths
 parent: Tecos
 nav_order: 17
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 17. Console paths

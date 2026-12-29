@@ -116,8 +116,6 @@ Esc cancel
 
 Press `Enter` to replace the spoiled file. Type `basic times`, press `F5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit.
 
-## Your next book
+## Keeping a copy of the card {#your-next-book}
 
-To write your own program, start with [BASIC](../basic/index.md). Then use [BASC](../basc/index.md) to turn a saved listing into a command you can run from the prompt.
-
-[At the Tecos prompt](../shell/index.md) covers volumes, copying, moving, deleting, scripts and shell recovery in full. [Editing with TED](../ted/index.md) and [Assembling with TAS](../tas/index.md) show how to edit and run a Z80 assembly program, and [Using LIVE](../live/index.md) lets you stop an assembly program mid-run to inspect registers and memory.
+You’ve recovered a file from a second volume on the same card. Both copies would be lost if the card failed. In the [Workbench lessons](../workbench/index.md) you’ll save a copy of the whole card on your computer. The [first-session reference](04-reference.md) lists the commands you’ve used so far.

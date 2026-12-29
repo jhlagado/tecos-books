@@ -2,7 +2,7 @@
 title: Cache and persistence
 parent: Tecos
 nav_order: 19
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 19. Cache and persistence

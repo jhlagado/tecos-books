@@ -2,10 +2,11 @@
 title: Commands and error messages
 parent: BASC
 nav_order: 3
+folio: false
 nav_group: Reference
 ---
 
-# 3. Commands and error messages
+# Commands and error messages {#_3-commands-and-error-messages}
 
 - [The BASC command](#the-basc-command)
 - [A missing destination](#a-missing-destination)

@@ -10,7 +10,7 @@ At the Tecos prompt, `tas sample` turns `SAMPLE.ASM` into a program you can run 
 
 You can also choose a flat binary for MON 3 or another starting address, a relocatable `.SVC` driver or an Intel `.HEX` file.
 
-This manual is written for a Z80 programmer who can edit and save text files with TED or Commander. The first two chapters trace a change in a program through to the bytes TAS writes. In Chapter 3 you rebuild TAS, compare it with the shipped assembler and try a change you can reverse. Chapter 4 collects the language rules and error messages.
+If you’ve just finished [editing with TED](../ted/index.md), you’ve already run TAS from the editor. Here you’ll run it from the prompt. The first two chapters trace a change in the source through to the bytes TAS writes. In Chapter 3 you’ll rebuild TAS and compare it with the copy on the starter card. Chapter 4 lists the language rules and error messages.
 
 ## Chapters
 

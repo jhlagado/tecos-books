@@ -1,23 +1,55 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useData } from 'vitepress';
+import books from '../../books.json';
 
-// The eyebrow is the running identification line at the top of every
-// chapter, the way a printed manual repeats its section and folio. Both
-// halves come from the Jekyll front matter the sidebar generator already
-// relies on: `parent` names the volume, `nav_order` gives the folio.
+type PartEntry = { id: string; title: string; parent: string };
+type BookEntry = { id: string; title: string; parent?: string; deferReference?: boolean; parts?: PartEntry[] };
+
+const partLookup = new Map<string, { book: BookEntry; part: PartEntry | null }>();
+for (const book of books as BookEntry[]) {
+  if (Array.isArray(book.parts) && book.parts.length > 0) {
+    for (const part of book.parts) partLookup.set(part.id, { book, part });
+  } else {
+    partLookup.set(book.id, { book, part: null });
+  }
+}
+
 const { frontmatter, page } = useData();
 
-const volume = computed(() => String(frontmatter.value.parent ?? '').trim());
-
-const folio = computed(() => {
-  const order = Number(frontmatter.value.nav_order);
-  if (!Number.isFinite(order) || order <= 0) return '';
-  return String(order).padStart(2, '0');
+const location = computed(() => {
+  const path = page.value.relativePath ?? '';
+  const dir = path.split('/')[0] ?? '';
+  return partLookup.get(dir) ?? null;
 });
 
-// Appendices and index pages have no folio, so they get the volume alone
-// rather than a dangling separator.
+const volume = computed(() => {
+  const parent = String(frontmatter.value.parent ?? '').trim();
+  if (!parent) return '';
+  const entry = location.value;
+  if (!entry) return parent;
+  const { book, part } = entry;
+  const group = String(frontmatter.value.nav_group ?? '').trim();
+  if (book.deferReference && group === 'Reference') return `${book.title} · Reference`;
+  const section = part && part.id !== book.id
+    ? part.title
+    : (group && group !== book.title ? group : '');
+  return section && section !== book.title ? `${book.title} · ${section}` : book.title;
+});
+
+const folio = computed(() => {
+  const explicit = frontmatter.value.folio;
+  if (explicit === false || explicit === '') return '';
+  if (explicit !== undefined && explicit !== null) {
+    const num = Number(explicit);
+    if (Number.isFinite(num) && num > 0) return String(num).padStart(2, '0');
+    return String(explicit).trim();
+  }
+  const file = (page.value.relativePath ?? '').split('/').pop() ?? '';
+  const match = file.match(/^(\d+)-/);
+  return match ? match[1].padStart(2, '0') : '';
+});
+
 const show = computed(() => volume.value !== '' && !page.value.frontmatter.layout?.includes('home'));
 </script>
 

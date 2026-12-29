@@ -13,7 +13,7 @@ In `ted sample.asm`, `ted` names the program and `sample.asm` names the file to 
 
 ## Files on a drive
 
-Start with a fresh card for this book. In Workbench, save your work and choose **Cards** then **New starter card**. Click the display with the prompt and enter `con lcd` if you’re on a larger display.
+Start with a fresh card for the shell lessons. In Workbench, save your work and choose **Cards** then **New starter card**. Click the display with the prompt and enter `con lcd` if you’re on a larger display.
 
 The prompt `A:WORK>` gives the current drive and the volume on it. `dir` lists that drive, or the one you name:
 

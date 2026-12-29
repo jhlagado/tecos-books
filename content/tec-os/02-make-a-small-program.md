@@ -1,8 +1,8 @@
 ---
 title: Make a small program
 parent: Tecos
-nav_order: 2
-nav_group: "Using the machine"
+nav_order: 32
+nav_group: "Machine setup and exercises"
 ---
 
 # 2. Make a small program

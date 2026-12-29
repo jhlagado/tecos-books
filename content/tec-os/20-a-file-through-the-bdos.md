@@ -2,7 +2,7 @@
 title: A file through the BDOS
 parent: Tecos
 nav_order: 20
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 20. A file through the BDOS

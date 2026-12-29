@@ -1,8 +1,8 @@
 ---
 title: First session
 parent: Tecos
-nav_order: 1
-nav_group: "Using the machine"
+nav_order: 31
+nav_group: "Machine setup and exercises"
 ---
 
 # 1. First session
@@ -90,9 +90,11 @@ off, reset or take the card out.
 [Chapter 19](19-cache-and-persistence.md) follows a write from the
 program to the card.
 
-## Next books
+<a id="next-books"></a>
 
-| Task | Book |
+## Related chapters
+
+| Task | Chapter or section |
 | --- | --- |
 | The first lesson on the machine | [Using Tecos](../using/index.md) |
 | Commands, patterns, chains and scripts | [At the Tecos prompt](../shell/index.md) |

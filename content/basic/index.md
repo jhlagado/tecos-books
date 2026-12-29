@@ -29,10 +29,24 @@ Commands appear in lower case. Tecos accepts upper and lower case alike and list
 
 The matrix keyboard has no forward `Delete` key. To remove the character under the cursor, press `Right` and then `Backspace`.
 
-## Chapters
+<a id="chapters"></a>
+
+## Editing and running programs
 
 1. [Running and saving a first program](01-what-survives-a-run.md)
 2. [Saving versions and recovering from errors](02-how-do-i-recover-my-work.md)
-3. [Keys, prompts and errors](03-reference.md)
-4. [BASIC language reference](04-language.md)
-5. [Two programs for the VDP](05-examples.md)
+3. [Decisions and loops](loops.md) on starter 185 or later
+4. [Two programs for the VDP](05-examples.md)
+
+## Compiling a program with BASC
+
+When you run a listing with `F5`, you can go straight back to the editor and change it. To run the program from the Tecos prompt, [build a command with BASC](../basc/index.md). The command keeps the version you built until you compile again.
+
+1. [Compiling a listing into a command](../basc/01-which-version-did-i-build.md)
+2. [Compiler errors and run-time errors](../basc/02-why-did-f5-work.md)
+
+## Reference
+
+- [Keys, prompts and errors](03-reference.md)
+- [BASIC language reference](04-language.md)
+- [Compiler commands and error messages](../basc/03-reference.md)

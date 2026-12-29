@@ -2,7 +2,7 @@
 title: Numbered-service dispatch
 parent: Tecos
 nav_order: 24
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 24. Numbered-service dispatch

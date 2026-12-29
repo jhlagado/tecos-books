@@ -2,7 +2,7 @@
 title: Chains across a warm boot
 parent: Tecos
 nav_order: 22
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 22. Chains across a warm boot

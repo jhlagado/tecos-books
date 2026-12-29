@@ -1,14 +1,18 @@
 ---
-title: TED
+title: Assembly language programming
 has_children: true
 nav_exclude: true
 ---
 
-# Editing with TED
+# Assembly language programming
 
-TED is the text and assembly editor for Tecos on the TEC-1G. It edits files up to 65,535 bytes directly on the storage card, remembers the source file you are building and starts `TAS` to assemble and run your program without losing your place.
+In this book you’ll change the greeting in a Z80 program and run your own version on the TEC-1G. You’ll use TED to edit the source file and TAS to assemble the instructions into machine code.
 
-You’ll need to be able to run a command at the Tecos prompt and switch volumes. Copy `SAMPLE.ASM` to `A:WORK`, find its greeting and save a second version. In Chapter 3 you’ll build that version with `TAS` and check the greeting on the screen.
+## Editing with TED
+
+Start with a copy of `SAMPLE.ASM` on `A:WORK`. You’ll find the two greetings in the file and save your changes under a new name. In the third lesson you’ll run TAS from TED. If TAS reports an error, you can go straight to the line in the editor.
+
+If you haven’t copied files between volumes before, start with [Using Tecos](../using/index.md).
 
 ## Keys on the TEC-1G
 
@@ -18,9 +22,20 @@ The matrix keyboard has no forward `Delete` key. Whenever a step asks you to del
 
 Every confirmation prompt discards queued input before reading your answer. On the matrix keyboard release `Enter` and press it again to confirm.
 
-## Chapters
+<a id="chapters"></a>
+
+## TED lessons and reference
 
 1. [Find the change](01-find-the-change.md)
 2. [Keep a second version](02-keep-a-second-version.md)
 3. [A diagnostic with an address](03-a-diagnostic-with-an-address.md)
 4. [Keys, limits and error codes](04-reference.md)
+
+## Assembling with TAS
+
+The [TAS lessons](../tas/index.md) start at the Tecos prompt. You’ll assemble the sample program there and trace a change in the source to the bytes in the program. You can then use the same tools to rebuild the assembler.
+
+1. [Program files, HEX output and bytes](../tas/01-what-did-tas-make.md)
+2. [Labels, branches and build switches](../tas/02-where-does-a-label-point.md)
+3. [Rebuild TAS on the machine](../tas/03-rebuild-tas-on-the-machine.md)
+4. [Directives, operators, limits and errors](../tas/04-reference.md)

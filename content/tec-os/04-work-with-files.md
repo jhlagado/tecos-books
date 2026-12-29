@@ -1,8 +1,8 @@
 ---
 title: Work with files
 parent: Tecos
-nav_order: 4
-nav_group: "Using the machine"
+nav_order: 34
+nav_group: "Machine setup and exercises"
 ---
 
 # 4. Work with files

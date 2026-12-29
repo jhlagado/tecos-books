@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Using LIVE
 
-You’ll write a Z80 program that prints a greeting three times. You’ll stop it just after it stores the count, change the first instruction and run it again. You’ll get a different number of greetings depending on where you start.
+Start with a Z80 program that prints a greeting three times. Once the program has stored the number 3 in memory, stop it and change the instruction that sets the count. Resume from the point where you stopped and count the greetings. Then restart the program from the beginning and compare the two counts.
 
 LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
 

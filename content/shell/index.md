@@ -8,11 +8,11 @@ nav_exclude: true
 
 The shell prints the prompt `A:WORK>` and reads the commands you type. Some commands, such as `dir`, run inside the shell. Others start a program from the card.
 
-This manual is for someone who can start a program and wants to know, before pressing `Enter`, which file a command will touch. If the prompt itself is new to you, begin with [Using Tecos](../using/index.md).
+Before you copy a file, check which volume is on each drive. The [first lesson](../using/01-where-will-the-next-edit-go.md) explains how to read the drive letter and volume name in the prompt.
 
 ## The machine for these lessons
 
-Begin with a fresh starter card at `A:WORK>`. The chapters follow one another, and each expects the files the last one left. The screens are from the emulated TEC-1G with its 20 × 4 LCD and matrix keyboard. On a wider display `dir` prints `bytes` in place of `B` and puts the free space and volume on one row.
+Use a separate practice card for these lessons. You’ll delete files and compare directory listings, so start with empty WORK and STORE volumes. Keep this card for the whole section. The screens are from the emulated TEC-1G with its 20 × 4 LCD and matrix keyboard. On a wider display `dir` prints `bytes` in place of `B` and puts the free space and volume on one row.
 
 Two habits from the LCD help throughout:
 

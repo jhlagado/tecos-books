@@ -1,8 +1,8 @@
 ---
 title: Commands at startup
 parent: Tecos
-nav_order: 8
-nav_group: "Using the machine"
+nav_order: 38
+nav_group: "Machine setup and exercises"
 ---
 
 # 8. Commands at startup

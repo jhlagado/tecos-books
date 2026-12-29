@@ -2,7 +2,7 @@
 title: Card blocks and volumes
 parent: Tecos
 nav_order: 18
-nav_group: "Inside Tecos"
+nav_group: "Operating system internals"
 ---
 
 # 18. Card blocks and volumes
