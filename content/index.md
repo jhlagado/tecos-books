@@ -11,28 +11,39 @@ sidebar: false
   <p class="library-hall__tagline">Books on using Tecos and programming the TEC-1G.</p>
 </div>
 
-## Start with Tecos 0.1
+## Your first session with Tecos 0.1
 
-Open [Workbench](https://workbench.tec-os.org/) and choose **Cards**,
-then **New starter card**. Keep your existing cards for the work you’ve
-already saved. [Using Tecos](using/index.md) takes you through your first
-session, from copying a program to finding it again after switching off.
+Open [Workbench](https://workbench.tec-os.org/), choose **Cards** and
+select **New starter card**. You can try the examples on this card
+without changing any files on your other cards.
 
-[Workbench and the SD card](workbench/index.md) shows how to find your card
-and move the prompt between displays. For everyday tasks, try [At the Tecos prompt](shell/index.md),
-[Working in Commander](commander/index.md) or [Finding help](help/index.md).
-[Managing volumes with VOL](vol/index.md) includes a practice card exercise.
-To change and build a program, start with [Editing with TED](ted/index.md)
-and [Assembling with TAS](tas/index.md). [BASIC on the TEC-1G](basic/index.md) starts with a three-line program. Then try
-[building a command with BASC](basc/index.md).
+Start with [Using Tecos](using/index.md). You’ll copy a short BASIC
+program, change it and save your own version. Then you’ll switch the
+machine off and open your program again.
 
-In [Using LIVE](live/index.md), follow chapters 1 to 6 to write a
-greeting, step through it, set breakpoints and patch instructions while
-stopped.
+## Guides and reference books
 
-[Tecos on the TEC-1G](tec-os/index.md) is the technical book and reference. It
-also shows how to [build the ROM on the machine](tec-os/27-build-the-rom-and-media.md#build-the-rom-on-the-tec-1g).
+For a quick reminder of a command, see [The tools](tools/index.md).
+For help with cards and displays, see [Workbench and the SD card](workbench/index.md).
+
+[At the Tecos prompt](shell/index.md) and [Working in Commander](commander/index.md)
+cover two ways to manage files. You can type commands at the prompt or
+select files in Commander’s panels. [Finding help](help/index.md) shows
+how to look up commands on the machine. To practise creating and removing
+volumes, use a spare card and follow [Managing volumes with VOL](vol/index.md).
+
+## Programming the TEC-1G
+
+Start with [BASIC](basic/index.md) to run a three-line program in the
+editor. Then use [BASC](basc/index.md) to turn it into a command you can
+run from the Tecos prompt.
+
+For Z80 assembly language, use [TED](ted/index.md) to edit the source
+and [TAS](tas/index.md) to assemble it. In [Using LIVE](live/index.md)
+you’ll step through a program one instruction at a time and change an
+instruction while the program is stopped.
+
+[Tecos on the TEC-1G](tec-os/index.md) explains how the operating system
+works. Chapter 27 shows how to [build the ROM on the machine](tec-os/27-build-the-rom-and-media.md#build-the-rom-on-the-tec-1g).
 
 <BookShelf />
-
-[The tools](tools/index.md) lists commands you can try on the starter card.
