@@ -18,10 +18,16 @@ You’ll find `TIMES.BAS` on the BASIC volume. The editor
 `BASIC.COM`, compiler `BASC.COM` and runtime library `BASC.RTL` are
 on drive C, the SYSTEM volume.
 
-Start with [A program of your own](../using/02-a-program-of-your-own.md).
-You’ll copy `TIMES.BAS` to WORK, run it and shorten the multiplication
-table from twelve rows to six. [Tomorrow’s session](../using/03-tomorrows-session.md)
-shows how to check the saved copy after switching off.
+At `A:WORK>`, put BASIC on B and copy the listing to WORK.
+
+```text
+cd b:basic
+copy b:times.bas a:
+cd b:store
+basic times
+```
+
+Press `F5`, enter your name and choose a number from 1 to 12. Press a key at `[Edit]` to return to the listing. The [multiplication table exercise](../basic/05-examples.md#times) shows how to shorten the table before you compile it.
 
 ## From a listing to a command
 

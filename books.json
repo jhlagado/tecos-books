@@ -3,7 +3,7 @@
     "id": "using",
     "title": "Using Tecos",
     "label": "Using Tecos",
-    "description": "Start in Workbench or on a TEC-1G. Copy a program, change it and recover it from a backup. Manage files at the prompt and in Commander.",
+    "description": "Tour the starter card, use the shell, write a note in TED and make a backup in Commander. Save commands in a script and recover a file after a restart.",
     "parts": [
       {
         "id": "using",

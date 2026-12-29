@@ -1,121 +1,61 @@
 ---
-title: Tomorrow's session
+title: Saving and recovering files
 parent: Using Tecos
-nav_order: 3
+nav_order: 5
 nav_group: First session
 ---
 
-# 3. Tomorrow's session
+# 5. Saving and recovering files
 
-In the previous chapter you saved a program, quit and reopened it without cutting power. Here you switch the machine off, verify that the program survived on the card and practise recovering it after losing the working copy.
-
-You need the six-row `TIMES.BAS` on `WORK`, with the pause at line 205.
+You now have `NOTES.TXT` on WORK and a spare copy on STORE. Both volumes are on the same card. The spare copy can save you a lot of typing if you make a mistake. To protect your work if you lose the card, you’ll also need a copy somewhere else.
 
 ## A cold start
 
-Always return to `A:WORK>` before switching off, because an open editor may still hold unsaved changes in memory.
+Save any open files and quit to the shell. In Workbench, wait for **Saved** and choose **Power cycle** in **Emulator**. This clears the machine’s memory and starts it again with the same card. On a physical TEC-1G, leave the card in place and switch the power off and on again.
 
-In Workbench, wait for **Saved** and choose **Power cycle** in **Emulator**. This clears the machine’s working memory (RAM) and keeps the same card. **Reset** keeps RAM as well as the card, so it won’t test whether your file survived a loss of power. On a physical TEC-1G, leave the card in place and switch off and on again.
-
-Look for `B:STORE` on the second row and `A:WORK>` on the last. In Workbench, click the LCD to type.
-
-Open the program and run it with `F5`, entering your name and `3`:
-
-```text
-basic times
-```
-
-The run pauses here:
-
-```text
-THEY ADD UP TO 63
-THAT IS 10.5 ON AVER
-AGE.
-MORE?
-```
-
-Your six-row edit survived the power switch. Press `Enter` to finish, press any key at `[Edit]` and quit with `Ctrl+Q`.
-
-## The original program
-
-Because you edited a copy on `WORK`, the original on `BASIC` should still have twelve rows. `type` displays a text file without opening an editor:
-
-```text
-cd b:basic
-type b:times.bas
-```
-
-Press `Space` through the pages until line 140 appears:
-
-```text
-140 FOR i=1 TO 12
-```
-
-Press `Esc` to stop the listing, then mount `STORE` again with `cd b:store`.
-
-Both files share the same name and the volume keeps them distinct. One copy of `BASIC.COM` on `C:` can open either one.
-
-| File | Volume | Rows |
-| --- | --- | --- |
-| `TIMES.BAS` | `WORK` | 6 |
-| `TIMES.BAS` | `BASIC` | 12 |
+Look for `A:WORK>`. Type `start`. If you see the note and the pause, you’ve just read two files from the card. The shell read the commands from `START.CMD` and the first command displayed `NOTES.TXT`. Press `Space` for the directory.
 
 ## A backup on STORE
 
-Right now your edited version exists in only one place, and the untouched original on `BASIC` cannot replace it. Copy your version to `STORE` as a backup:
+Before you change anything, check the drive assignments and read both copies.
 
 ```text
-copy times.bas b:
-dir b:
+cd b:
+type notes.txt
+type b:notes.txt
 ```
 
-Because `times.bas` has no drive prefix, Tecos reads it from the current drive, `A:`. Confirm that `TIMES.BAS` appears in the `B:` listing, pressing `Space` if the pager pauses and waiting for the prompt before continuing.
+Check that B holds STORE and that both notes list Bounce, Seam and Life. If the spare is missing, use `copy notes.txt b:` and read it back. If the contents differ, stop and decide which copy you want to keep.
 
-A copy on `STORE` protects you against a bad edit or an accidental deletion. Because it lives on the same card as `WORK`, it cannot help if the card itself is lost or damaged, so keep a copy on your computer too. In Workbench, wait for **Saved**, open **Cards**, select your card by name and choose [**Export image**](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import). Keep the downloaded file. Choose **Go to the emulator** and click the LCD to continue.
+## Recovering a file
 
-## A deliberate loss
-
-Check the backup before deleting anything. Open `basic b:times`, press `F5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit. Continue only if the figures match and the prompt reads `A:WORK>`.
+For this exercise, move the working note to a new name. You can recover it even if you make a mistake with the backup.
 
 ```text
-del times.bas
+move notes.txt old.txt
+start
 ```
+
+The first command in the script is still `type notes.txt`. The shell can’t find that file because you just renamed it.
 
 ```text
-A:TIMES.BAS
-Enter delete
-Esc cancel
+NOTES.TXT not found
+Line 1 failed
 ```
 
-Read the first row before confirming. If it says `B:TIMES.BAS`, press `Esc` to protect your backup. Continue only with `A:TIMES.BAS`.
+Line 1 is the first line of `START.CMD`. Use `dir *.txt` to check that `OLD.TXT` is there.
 
-Confirmation requires a fresh key press, so if your finger is still on `Enter` from the command, release it and press `Enter` again. Tecos replies `1 deleted`, and `dir` confirms `0 files, 0 B`.
-
-Now copy the backup back to `A:`:
+Restore the note from B. Put the name of the backup first and the destination drive second.
 
 ```text
-copy b:times.bas a:
+copy b:notes.txt a:
+start
 ```
 
-![The delete question, the empty volume and the restored file.](/images/sessions/using-restore.svg)
-
-Check that `copy` reports `640 bytes`. Open the restored file with `basic times`, run it with `3` and verify `63` and `10.5`. Press `Enter` at `MORE?`, `Space` at `[Edit]` and `Ctrl+Q` to quit.
-
-## Exercise
-
-Spoil the working copy on purpose: open `basic times`, change the loop limit on line 140 from `6` to `9` and save with `Ctrl+S`. Press `Left` to clear the save message and `Ctrl+Q` to quit. Repeat the [cold start](#a-cold-start), then run `copy b:times.bas a:` to restore the six-row version from `STORE`.
-
-Because a file of that name already exists on `WORK`, `copy` pauses to ask before overwriting it:
-
-```text
-A:TIMES.BAS
-Enter replace
-N skip  A all
-Esc cancel
-```
-
-Press `Enter` to replace the spoiled file. Type `basic times`, press `F5` and enter your name and `3`. Check for `63` and `10.5` at `MORE?`. Press `Enter`, then `Space` at `[Edit]` and `Ctrl+Q` to quit.
+Look for `Seam` and `Life` above the pause and press `Space`. The directory should contain both `NOTES.TXT` and `OLD.TXT`. After comparing them with `type`, you can remove the extra copy with `del old.txt`. Confirm only if the shell shows `A:OLD.TXT`.
 
 ## Keeping a copy of the card {#your-next-book}
 
-You’ve recovered a file from a second volume on the same card. Both copies would be lost if the card failed. In the [Workbench lessons](../workbench/index.md) you’ll save a copy of the whole card on your computer. The [first-session reference](04-reference.md) lists the commands you’ve used so far.
+In Workbench, wait for **Saved**. Open **Cards**, select the card you’ve been using and choose **Export image**. The downloaded file contains every volume, including WORK and STORE. Keep it somewhere you can find again.
+
+The [card exercises](../workbench/02-what-travels-in-an-image.md#an-export-and-an-import) show how to bring that image back as another card and check its contents. On a physical machine, switch off before removing the SD card. Use a disk imaging program on your computer to read the whole card into an image file.

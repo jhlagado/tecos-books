@@ -1,16 +1,49 @@
 ---
-title: Two programs for the VDP
+title: Programs on the BASIC volume
 parent: BASIC
 nav_order: 5
 folio: 4
 nav_group: Examples
 ---
 
-# 4. Two programs for the VDP {#_5-two-programs-for-the-vdp}
+# 4. Programs on the BASIC volume {#_5-two-programs-for-the-vdp}
 
-Both programs draw on the video display. In [Workbench](../workbench/01-which-machine-am-i-using.md), choose the VDP and enable the matrix keyboard. At the Tecos prompt type `cd basic` and press `Enter`.
+At `A:WORK>` type `cd basic` and then `dir *.bas`. The starter card has six listings. Open one with `basic` followed by its name. Press `F5` to run it and `Ctrl+Q` to leave the editor. If you’ve changed an example and want to keep the original, answer `N` when asked to save.
 
-Check the first line of each listing. If it begins with a line number, your card has the earlier version. The keys and the changes to the messages below work in both versions. The explanations of `do` and `loop` refer to the newer listings.
+## HELLO
+
+Type `basic hello` and press `F5`. The text between the quotation marks on line 10 appears on the screen. Return to the editor, change the greeting and run it again. Leave the quotation marks in place.
+
+## TIMES
+
+To keep your changes, start at `A:WORK>` on a fresh card and work on a copy.
+
+```text
+cd b:basic
+copy b:times.bas a:
+cd b:store
+basic times
+```
+
+Press `F5`, enter your name and choose `3`. The table runs from 3 to 36. On the LCD the total and average scroll off the screen as the program finishes. Press `Space` at `[Edit]`.
+
+Use `Ctrl+F` to find `200`. Press `Ctrl+Right` and then `Enter` to insert a line between the average and the farewell. Type `205 input "MORE"; a$`. Run the program again with 3. It now waits at `MORE?` with the total 234 and average 19.5 on screen. Press `Enter` to finish.
+
+To print six rows, change `12` to `6` in the loop on line 140. Change the divisor on line 200 to 6 as well. Otherwise the program will add six products and divide the sum by twelve. Run it again with 3 and check for 63 and 10.5.
+
+![The total and average for twelve rows and six rows.](/images/sessions/using-times.svg)
+
+Save with `Ctrl+S` and quit with `Ctrl+Q`. Type `cd basic` to return to the other examples.
+
+## CAVERNS
+
+Read [the guide to Caverns](04-language.md#caverns) before copying the game. Leave the room descriptions beside the program on the BASIC volume.
+
+## SEAM
+
+For Seam, Bounce and Life use the video display and matrix keyboard. In Workbench, type `con vdp 40` and click the video display. At `A:BASIC>` type `basic seam` and press `F5`. Press `Space` on the title screen to start.
+
+Dig out the gems to open the door before your air runs out. Move with the arrow keys or W, A, S and D. During play, `Space` lights a stick of dynamite. Press Q to quit.
 
 ## BOUNCE
 

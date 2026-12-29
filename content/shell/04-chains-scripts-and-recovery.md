@@ -33,7 +33,7 @@ tas sample &sample
 tas nosuch &sample
 ```
 
-`TAS` prints `cannot read file` and the prompt returns. `SAMPLE.COM` was there and would have run, but the build failed, so Tecos skipped it. This is how you avoid running an old program after a failed build.
+`TAS` prints `cannot open file NOSUCH.ASM` and the prompt returns. `SAMPLE.COM` was there and would have run, but the build failed, so Tecos skipped it. This is how you avoid running an old program after a failed build.
 
 At the prompt, `!` lets you run the next command even if the previous one failed. Here `echo` prints `Finished` even after a failed build.
 
@@ -42,7 +42,7 @@ tas nosuch &sample !echo Finished
 ```
 
 ```text
-cannot read file
+cannot open file NOSUCH.ASM
 A:WORK>echo Finished
 Finished
 ```
@@ -99,7 +99,7 @@ The shell reports `CHECK not found`. A script is read from the current drive onl
 a:check
 ```
 
-The script starts, but `TAS` prints `cannot read file`. The commands inside a script use the current drive just as typed ones do, and there is no `SAMPLE.ASM` on `B:`.
+The script starts, but `TAS` prints `cannot open file SAMPLE.ASM`. The commands inside a script use the current drive just as typed ones do, and there is no `SAMPLE.ASM` on `B:`.
 
 You’ll see `Line 2 failed`. The script stops before `pause` and `echo Finished`.
 
@@ -189,4 +189,4 @@ Check that the destination is `C:SHELL.COM` and the byte count matches the copy 
 
 Return to the card you used in Chapter 2 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
 
-You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot read file` before it reaches the pause. Give the file its old name back when you have finished.
+You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot open file SAMP2.ASM` before it reaches the pause. Give the file its old name back when you have finished.

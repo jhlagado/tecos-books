@@ -13,7 +13,7 @@ Open [Workbench](https://workbench.tec-os.org/). You'll use three views of the s
 
 On a first visit, Workbench makes a starter card for you. Go straight to the card selector in **Emulator**.
 
-If you’ve just recovered `TIMES.BAS`, keep that card open and go straight to the selector.
+If you’ve just recovered `NOTES.TXT`, keep that card open and go straight to the selector.
 
 If you want a separate practice card, save any work in the running program and return to the Tecos prompt. Open **Cards** and choose **New starter card**. Workbench adds a separate card with the current set of programs and opens it in **Emulator**. The earlier cards stay in **Cards** with their own files. If the emulator asks about unsaved changes on the previous card, choose **Keep it in** and finish saving before switching.
 
@@ -25,7 +25,7 @@ The **console** is the display where Tecos prints the prompt and your commands. 
 
 Click inside the display. On a wide screen, check for **Keys: TEC-1G**. If you see **Keys: page** after using a menu, click inside the display again before typing. On a phone, tap the display to bring up the keyboard. The touch keypad supplies extra keys, including arrows, function keys, **Ctrl** and **Shift**.
 
-Clicking a display sends keystrokes to the machine. To move the prompt, type `con lcd` and press `Enter`. Look for `A:WORK>` on the four-line LCD. Type `dir c:zip.com` and press `Enter` to check for `ZIP.COM` on the **SYSTEM** volume.
+Clicking a display sends keystrokes to the machine. To move the prompt, type `con lcd` and press `Enter`. Look for `A:WORK>` on the four-line LCD. Type `dir c:ted.com` and press `Enter` to check for `TED.COM` on the **SYSTEM** volume.
 
 Try `con vdp` to move the prompt to the video display, then `con glcd` to move it to the graphics screen. Finish with `con lcd`. Press `Enter` after each command.
 

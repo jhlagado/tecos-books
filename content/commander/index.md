@@ -10,7 +10,7 @@ Commander has two panels. You can keep the original files in one panel and work 
 
 You’ll copy a small program from the `ASM` volume to `STORE`, change its greeting and run it. Then you’ll remove the spare files and check the result at the prompt. You can make the change without knowing Z80 assembly language.
 
-If you’re unsure which volume is on each drive, start with [Drives, volumes and the prompt](../using/01-where-will-the-next-edit-go.md).
+If you’re unsure which volume is on each drive, start with [The starter card](../using/01-where-will-the-next-edit-go.md).
 
 ## The machine for these lessons
 

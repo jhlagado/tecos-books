@@ -9,7 +9,7 @@ nav_group: On the machine
 
 At `A:WORK>`, type `drr` and press `Enter`. Tecos replies `DRR not found`. The name it couldn’t find is the command itself. You can look up the spelling under **DIR List files** in `help`. The command is `dir`.
 
-Now enter `type sample.asm`. You’ll see `SAMPLE.ASM not found`. The name in the message is the file. The command ran, but drive `A:` still holds the empty `WORK` volume.
+Now enter `type sample.asm`. You’ll see `SAMPLE.ASM not found`. The name in the message is the file. The command ran, but drive `A:` still holds the `WORK` volume.
 
 ## Finding SAMPLE.ASM
 

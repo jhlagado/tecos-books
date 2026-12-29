@@ -1,59 +1,56 @@
 ---
-title: First-session reference
+title: Quick reference
 parent: Using Tecos
-nav_order: 4
+nav_order: 6
 nav_group: Reference
 ---
 
-# 4. First-session reference
+# 6. Quick reference
 
-Check the drive letter in the prompt before copying or deleting a file. At `A:WORK>`, `times.bas` means `A:TIMES.BAS`. Use `b:times.bas` for the backup on `B:STORE`.
+At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:notes.txt` refers to a file on whichever volume is on B. Check with `cd b:` before copying or replacing a file.
 
 ## Commands
 
-| Command | Result |
+| Task | Example |
 | --- | --- |
-| `dir` | List the files on the current drive |
-| `dir b:` | List the files on `B:` without moving there |
-| `b:` | Move to drive `B:` |
-| `cd` | List every volume on the card with its size and any drive assignment |
-| `cd b:basic` | Put the volume `BASIC` on drive `B:` |
-| `copy b:times.bas a:` | Copy a file from `B:` to `A:` |
-| `type times.bas` | Show a text file |
-| `del times.bas` | Check the drive and name, then press `Enter` to delete or `Esc` to cancel |
-| `basic times` | Open `TIMES.BAS` in BASIC |
-| `cmdr` | Start Commander |
-| `help` | Open the help topics |
-| `help cd` | Open the help topic for `cd` |
+| Browse help or look up a command | `help` or `help cd` |
+| List volumes and drive assignments | `cd` |
+| Check the space on a volume | `vol work` |
+| Put ASM on B, then put STORE back | `cd b:asm` then `cd b:store` |
+| Switch to drive B | `b:` |
+| List files, names only or text files | `dir`, `dir /w` or `dir *.txt` |
+| Read a file on B | `type b:notes.txt` |
+| Create or edit a file | `ted notes.txt` |
+| Make a copy on B | `copy notes.txt b:` |
+| Rename a file | `move notes.txt old.txt` |
+| Delete one file after checking the name | `del old.txt` |
+| Open two drives in Commander | `cmdr a: b:` |
+| Run a script on the current drive | `start` or `start.cmd` |
+| Check the display in use | `con` |
 
 ## Keys
 
-On the matrix keyboard use `Fn+5` for `F5` and `Fn+0` for `F10`.
+On the matrix keyboard, hold `Fn` and press a digit. Use `0` for `F10`.
 
 | Where | Keys | Action |
 | --- | --- | --- |
-| A paused listing | `Space` | Show the next screen |
-| A paused listing | `Esc` | Stop the listing |
-| The prompt | `Up`, `Down` | Bring back an earlier command |
+| Shell | `Up`, `Down` | Recall a command |
+| Paused listing | `Space`, `Esc` | Continue or stop |
+| TED | `Ctrl+S`, `Ctrl+Q` | Save, quit |
+| Commander | `Tab` | Change panels |
+| Commander | `F3`, `F4` | View, edit |
+| Commander | `F5`, `F6` | Copy, move |
+| Commander | `F7`, `F8` | Choose a volume, delete files |
+| Commander | `F9`, `F10` | Open the menu, quit |
 | BASIC | `F5` | Run the program |
-| BASIC | `Ctrl+F` | Find text |
-| BASIC | `Ctrl+Left`, `Ctrl+Right` | Start and end of the line |
-| BASIC | `Ctrl+S` | Save |
 | BASIC | `Ctrl+Q` or `F10` | Quit |
-| BASIC save question | `Esc` | Return to the listing with the edits still in memory |
-| BASIC save question | `N` | Quit and discard unsaved edits |
-| Commander | `Tab` | Change to the other drive |
-| Commander | `F10` | Leave Commander |
-| Help | `Esc` or `F10` | Leave Help |
 
 ## Messages and repairs
 
-| Screen | Cause | Action |
-| --- | --- | --- |
-| A blinking block in the corner | A listing is waiting | Press `Space`, or `Esc` to stop |
-| `TIMS not found` | Tecos found no command or program called `TIMS` | Check the spelling. The first letter may have gone to a paused listing |
-| `BASC not found` after `cd basc` | The card has no volume of that name | Use `cd` to see the names |
-| `BASIC is on A:` | The volume you asked for is on another drive | Use it there, or put another volume on `A:` first |
-| `No matches` | `copy` or `del` found no such file | Use `dir` and check the drive in the prompt |
-| `0 files, 0 B` | The volume is empty | Check that the right volume is on the drive |
-| `?SYNTAX ERROR IN 10` in BASIC | The interpreter could not read the statement on line 10 | Press a key at `[Edit]` and correct line 10 |
+If `dir` reports `0 files, 0 B`, check the volume name in the prompt. To find an example program, put BASIC on B with `cd b:basic` and type `dir b:*.bas`. If Tecos says `BASIC is on A:`, use `dir a:*.bas` instead.
+
+If you see `No matches`, check the name with `dir` on the drive you meant to use. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
+
+If you see `NOTES.TXT not found` followed by `Line 1 failed`, the shell stopped at the first command in your script. Check the name with `dir` and read the script with `type start.cmd`.
+
+See the [shell reference](../shell/05-reference.md) for patterns, scripts and error messages, or the [Commander reference](../commander/04-reference.md) for file operations and shortcuts.

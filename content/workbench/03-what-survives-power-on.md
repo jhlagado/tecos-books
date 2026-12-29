@@ -11,7 +11,7 @@ In **Emulator**, **Reset** restarts the machine with its working memory (RAM) an
 
 ## The saved note
 
-Open **Cards** and duplicate **Practice** from the [image lesson](02-what-travels-in-an-image.md). Use the copy that still has `NOTE.TXT` on **A: WORK**. Give the duplicate an unused name such as **Power practice**, open it and choose **Run in emulator**. Check the card name in **Emulator** before continuing.
+Open **Cards** and duplicate **Practice** from the [image lesson](02-what-travels-in-an-image.md). Use the copy that still has `PRACTICE.TXT` on **A: WORK**. Give the duplicate an unused name such as **Power practice**, open it and choose **Run in emulator**. Check the card name in **Emulator** before continuing.
 
 Click the display with the prompt. If the prompt is on a larger display, enter `con lcd` first. Type `type a:note.txt` and press `Enter`. On a four-line LCD, press `Space` if the listing pauses. Check the line against the note you saved. Choose **Power cycle**, wait for the new prompt and read the note again. When Workbench shows **Saved**, reload the page, check that the same practice card is in the emulator and read the note once more.
 
@@ -23,7 +23,7 @@ When Tecos starts, it runs the commands in `C:STARTUP.CMD`. A `con` command move
 2. Enter `con lcd`. Wait for the prompt on the LCD and choose **Power cycle**. Check that Tecos starts on the LCD.
 3. Enter `con vdp 40` so you can read the file on the wider display. Leave the machine running. The last start was on the LCD, so you should still find `WELCOME` alone. Enter `type c:startup.cmd` to check.
 
-Return to the four-line display with `con lcd`. Keep **Power practice** for experiments. To return to your programs, open **Cards** and select the card you used for the first three lessons.
+Return to the four-line display with `con lcd`. Keep **Power practice** for experiments. To return to your programs, open **Cards** and select the card you used for the opening lessons.
 
 ## Keyboard and display problems
 

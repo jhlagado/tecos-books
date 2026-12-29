@@ -13,9 +13,9 @@ sidebar: false
 
 ## Your first session with Tecos 0.1
 
-Open [Workbench](https://workbench.tec-os.org/) in your browser. Choose **Cards**, then **New starter card**. You can try the examples on this card without changing any files on your other cards.
+Tecos is the operating system for the TEC-1G. You can run it on the machine or in [Workbench](https://workbench.tec-os.org/) in your browser.
 
-Start with [Using Tecos](using/index.md). You’ll copy a short BASIC program, change it and save your version. Then you’ll switch the machine off and open your program again.
+Start with [Using Tecos](using/index.md). Take a tour of the starter card, try the commands at the prompt and make a text file in TED. You’ll use Commander to keep a spare copy and write a short script to read the file each time you sit down to work.
 
 On a physical TEC-1G, [install Tecos](workbench/04-install-tecos.md) before the first lesson. The instructions cover programming a spare ROM and writing the starter image to an SD card.
 

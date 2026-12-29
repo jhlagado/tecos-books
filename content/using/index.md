@@ -6,43 +6,38 @@ nav_exclude: true
 
 # Using Tecos
 
-In three lessons you’ll copy a BASIC program, run it, change it and save your version. Then you’ll switch the machine off and recover the program from a backup. Chapter 4 is a reference for the commands and keys.
+Tecos is the operating system for the TEC-1G. It gives you a way to run programs, keep files on an SD card and work on them with a keyboard and screen. The operating system starts from ROM. The programs you use each day come on the starter card.
+
+You can do most of your work on the TEC-1G itself. For example, you can write a letter in TED, make a spare copy in Commander or play Caverns. You can also write and run BASIC programs and assemble Z80 programs. The card includes the source code for Tecos and its tools.
 
 ## The machine for these lessons
 
-On a physical TEC-1G, follow the [installation guide](../workbench/04-install-tecos.md) first if you need a ROM or a starter card.
+In [Workbench](https://workbench.tec-os.org/), open **Cards** and choose **New starter card**. Workbench opens the new card in **Emulator**. Make a note of its name so you can find your files again. Each card has its own files. If you used Workbench before, your earlier cards are still in **Cards**.
 
-You can do all three lessons in [Workbench](https://workbench.tec-os.org/) in your browser. If you’ve just made a starter card from the library instructions, keep it in **Emulator**. Otherwise, save any work, go to **Cards** and choose **New starter card**. Workbench starts the machine with the new card and the matrix keyboard already enabled. Note the card name at the top of **Emulator** so you can find it again.
+On a TEC-1G, use the [installation guide](../workbench/04-install-tecos.md) to prepare the ROM and SD card. With the power off, insert the card and turn on the Matrix keyboard switch. Switch on the machine.
 
-The **Emulator** view shows the running machine. **Power cycle** restarts it with the same card. Save any changes before restarting. Click the display showing `A:WORK>`. If the prompt is on a larger screen, type `con lcd` and press `Enter`. Click the four-line LCD. The [Workbench keyboard lesson](../workbench/01-which-machine-am-i-using.md) shows how to get the keys back if you click elsewhere.
-
-On a physical TEC-1G, insert a fresh starter card, turn the Matrix switch on and switch on the machine. Use the 20-column, four-line LCD and the matrix keyboard.
+Look for `A:WORK>`. In Workbench, click the screen that shows it. You can use the large video display or the four-line LCD. The examples fit both. For the small screen, type `con lcd`, press `Enter` and click the LCD.
 
 ## The keys
 
-Press `Enter` after each command. Tecos accepts upper and lower case and displays file names in upper case. Hold `Ctrl` while you press a letter or an arrow. In the BASIC editor, `Ctrl+Right` moves to the end of a line and `Ctrl+Left` to its start.
+Press `Enter` after each command. You can type commands in either case. When a listing pauses with a blinking block in the corner, press `Space` for another screen or `Esc` to stop.
 
-In Workbench, press the function key in the first column. On a phone, tap it on the keypad beside the displays. On the TEC-1G matrix keyboard, hold `Fn` and press the digit in the second column.
-
-| Workbench | Matrix keyboard | In BASIC |
-| --- | --- | --- |
-| `F1` | `Fn+1` | Help |
-| `F5` | `Fn+5` | Run |
-| `F10` | `Fn+0` | Quit |
+On the TEC-1G matrix keyboard, hold `Fn` and press a digit for a function key. For example, `Fn+1` gives you `F1` and `Fn+0` gives you `F10`. In Workbench you can use the function keys on your computer or the keys beside the display.
 
 <a id="chapters"></a>
 
 ## First steps
 
-1. [Drives, volumes and the prompt](01-where-will-the-next-edit-go.md)
-2. [A program of your own](02-a-program-of-your-own.md)
-3. [Tomorrow's session](03-tomorrows-session.md)
-4. [First-session reference](04-reference.md)
+1. [The starter card](01-where-will-the-next-edit-go.md). Find the examples, the system programs and the source volumes.
+2. [Commands and files](files.md). Create a note in TED, read it at the prompt, copy it and rename it.
+3. [Commander](panels.md). View and edit the note, then use the two panels to make a backup.
+4. [A program of your own](02-a-program-of-your-own.md). Save a few shell commands in a file and run them by typing one word.
+5. [Saving and recovering files](03-tomorrows-session.md). Restart the machine and restore a working file from the backup.
 
-## Cards, commands and files
+The [quick reference](04-reference.md) lists the commands and keys used in these lessons.
 
-[Workbench and the SD card](../workbench/index.md) covers the keyboard, displays and saved cards. It also includes [installation on a TEC-1G](../workbench/04-install-tecos.md).
+## Further reading
 
-Use [HELP](../help/index.md) to look up a command on the machine. In [At the Tecos prompt](../shell/index.md) you’ll give commands to copy and move files. In [Working in Commander](../commander/index.md) you’ll do the same jobs by choosing files in two panels.
+[Workbench and the SD card](../workbench/index.md) covers displays, keyboards and copies of whole cards. [HELP](../help/index.md) explains how to look up a command while you work.
 
-Once you’ve made a spare card, follow [Managing volumes with VOL](../vol/index.md) to create, rename and remove volumes on that copy.
+The longer [shell](../shell/index.md) and [Commander](../commander/index.md) exercises cover groups of files, command scripts and recovery after a mistake. [Managing volumes](../vol/index.md) shows how to set aside space on a card for a new project.

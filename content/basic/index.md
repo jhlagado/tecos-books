@@ -36,7 +36,7 @@ The matrix keyboard has no forward `Delete` key. To remove the character under t
 1. [Running and saving a first program](01-what-survives-a-run.md)
 2. [Saving versions and recovering from errors](02-how-do-i-recover-my-work.md)
 3. [Decisions and loops](loops.md) on starter 185 or later
-4. [Two programs for the VDP](05-examples.md)
+4. [Programs on the BASIC volume](05-examples.md)
 
 ## Compiling a program with BASC
 
