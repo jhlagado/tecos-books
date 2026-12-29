@@ -89,8 +89,7 @@ later. You can change it and give it away. Give your sources with it.
 
 ### Assembling the raw ROM directly
 
-On starter 136 and newer, you can assemble the raw ROM on the card in a single
-`TAS` invocation, without the host's two-pass workspace probe:
+On TECOS-SRC, type this command to assemble the ROM on the machine.
 
 ```text
 TAS TECOS.ASM TECOS.BIN
@@ -215,16 +214,17 @@ lifetimes.
 
 ## Two passes to place the workspace
 
-Workspace placement must satisfy a fixed upper boundary despite changing
-stack and variable declarations. It ends immediately below the RAM BIOS
-table at `BF00h`. The build obtains its size from an assembled label
-rather than duplicating the declaration count.
+The workspace must end just below the BIOS jump table at `BF00h`.
+Its size depends on the variables and stacks in `ram.asm`. The PC
+build assembles the ROM twice so you don’t have to count those bytes.
 
-A probe assembly starts with `WSBASE = 8000h`. Its real `SHEND` label
-minus `8000h` gives the size. Subtracting that size from `BF00h` gives the
-final base, `BA59h` in this build. The build writes it to `wsbase.asm`,
-assembles again and checks the reported `WSBASE`. A missing marker, an equate
-in its place or an invalid extent stops placement.
+On the first pass the workspace starts at `8000h`. The label `SHEND`
+marks the first byte after it. Subtracting `8000h` from that address
+gives the size, `04A7h` bytes.
+
+The build subtracts `04A7h` from `BF00h` and writes the result, `BA59h`,
+to `wsbase.asm`. On the second pass TAS uses that starting address.
+The build checks that `SHEND` now falls exactly at `BF00h`.
 
 The build then checks the TAS symbol file against the sources before it takes
 the ROM bytes. The resulting map in Debug80's D8 format records source files,
@@ -239,11 +239,11 @@ The ROM has a fixed 16 KiB extent at `C000h–FFFFh`:
 | `C000h–C002h` | 3 | Reset jump |
 | `C003h–C00Ah` | 8 | ROM interface |
 | `C00Bh–C425h` | 1,051 | Read-only data |
-| `C426h–FA9Eh` | 13,945 | Code |
-| `FA9Fh–FFFFh` | 1,377 | Free, filled with `FFh` |
+| `C426h–FB25h` | 14,080 | Code |
+| `FB26h–FFFFh` | 1,242 | Free, filled with `FFh` |
 
-The first four regions use 15,007 of 16,384 bytes. The complete hash is
-`abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582`.
+The first four regions use 15,142 of 16,384 bytes. The complete hash is
+`b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be`.
 
 `JP RSTENT` at `C000h` transfers control into the code. The interface at
 `C003h` contains `TNA`, major 6 and minor 14. `C008h` keeps three bytes that
@@ -303,8 +303,8 @@ uses them. It then builds the card's programs and writes `dist/`:
 | `abi.inc` | The interface names for your own programs |
 | `FONT-NOTICES.txt`, `manifest.json` | The font's notices and the build's figures |
 
-The recipe for this card is revision 135. It has twelve volumes. WORK on A: and
-STORE on B: are empty G2M volumes. SYSTEM on C: is a G8M volume with 28 files,
+The card has twelve volumes. WORK on A: and STORE on B: are empty G2M
+volumes. SYSTEM on C: is a G8M volume with 32 files,
 including the shell, both display drivers, `STARTUP.CMD`, TED, TAS, BASIC,
 Commander and LIVE. Nine more G2M volumes have no drive. ASM and BASIC hold
 examples and the seven whose names end in `-SRC` hold sources.
@@ -319,8 +319,14 @@ reference card has two G2M drives and no G8M SYSTEM, so its figure is larger
 than the starter's:
 
 <!-- Tecos 414d3e41, starter 135: the last line printed by npm run -s build. -->
+<!-- Previous build
 ```text
 tecos: ROM 15007/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 abf6d656ab3a6e81
+```
+-->
+<!-- Tecos 9657e636, starter 164: npm run -s build, final line. -->
+```text
+tecos: ROM 15142/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 b5edbc11b35ac204
 ```
 
 The difference between 47,318 and 47,062 bytes is the 256-byte

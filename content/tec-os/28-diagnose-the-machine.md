@@ -68,10 +68,9 @@ explains the recognition and reselection conditions.
 
 Board diagnostics test assumptions that a card retry cannot establish.
 MON-3, the TEC-1G monitor, remains in the ROM socket and loads them as
-a RAM program. SD checks
-run first because the recorded Tecos SD results so far come from a host
-model whose card answers immediately without stalls. Physical checks
-measure the waits a real card consumes.
+a RAM program. The SD checks run first. The model card answers
+immediately. On the board you can measure how long your card takes
+to respond.
 
 The diagnostic includes the actual Tecos SD driver and VDP probe.
 Checks that need

@@ -397,9 +397,8 @@ Tecos assembles its eight files in this order:
 | `bdosalv.asm` | the allocation vectors and the drive masks |
 | `bdoscon.asm` | the errors and the console's output |
 
-On starter 135's ROM the BDOS code runs from `E008h` to `EE7Bh`, 3,700 bytes.
-Chapter 27 describes the ROM layout. The function table and disk-error strings
-also reside in ROM. Hooks must therefore use a writable RAM interface.
+The BDOS routines, function table and disk-error strings are in ROM.
+Install hooks through a writable RAM entry as in [Chapter 14](14-write-a-resident-service.md).
 
 Writable working state occupies `BDOSRAM` through exclusive `BDOSRME`,
 `BDBEh–BE4Bh` on the starter card. Its top contains

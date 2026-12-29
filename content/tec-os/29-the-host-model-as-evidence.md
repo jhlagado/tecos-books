@@ -9,11 +9,11 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A capture of `HELLO.COM written` shows what TAS printed. To check
-that the program reached the card, read it back from the card image.
-To check where the message appeared, inspect the display or the serial
-output. The host model records these separately. A physical board
-needs its own test.
+Use the emulator to find out where a program pauses, which display
+receives its output and what it writes to memory. Start with the
+[TYPE exercise](#a-complete-pagination-fixture) to see how two long
+lines fill most of a graphics LCD. Then compare the screen with the
+serial output from the same command.
 
 ## A shared machine
 
@@ -152,12 +152,8 @@ Memory watches expose attempted operations that real RAM does not report.
 Machine records `rom-write` for CPU writes to `C000h–FFFFh` and
 `overlay-write` below `0800h` while overlay is active. `violations` stores
 address and program counter before the memory hook processes the write.
-Such a report establishes an attempted
-write, not a changed ROM byte.
-
-Ordinary tests assert no violations and the
-diagnostic test makes the same assertion. It covers only the paths a test
-actually runs.
+Look up the program counter in the ROM map to find the instruction
+that tried to write. A write to ROM leaves the byte unchanged.
 
 A second watch covers EXPAND 1 after cold boot's clear. Writes to
 `8000h–BCFFh` are permitted for the cache's recognised writers. Writes to
@@ -172,11 +168,9 @@ wrapper asserts the shared list empty after each file and optional
 `TEST_TRACE` connects entries with test names.
 Only callers using that wrapper receive its after-file assertion.
 
-A deliberate `BF80h` write under EXPAND 1 tests the watch itself.
-A test checks the report then removes its intentional
-shared-list entry. The underlying write still happens: the watch adds
-observation rather than protection. Setup
-through `Machine.write` or force-write helpers bypasses this CPU watch.
+For example, a CPU write to `BF80h` with EXPAND 1 selected changes the
+byte and appears in the list. A setup call to `Machine.write` bypasses
+the watch.
 
 ## Commands and stopping conditions
 
@@ -225,8 +219,15 @@ cp dist/starter.img long.img
 node tools/tecvol.mjs put long.img A lines.txt --text
 ```
 
-GLCD has eight rows of 21 characters. A listing uses all eight and then
-waits with a block in the last cell:
+Run the command below to see the eight rows of the graphics LCD.
+
+```sh
+node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'
+```
+
+Replace `--screen` with `--serial` and repeat the command. With the GLCD
+selected you’ll see no listing on the serial line. On screen, look for
+the pause after `Four`.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -243,6 +244,7 @@ Four
 Each of the first two file lines wraps across three rows. Counting starts at
 the listing's first row, so the command has scrolled away before the pause.
 Press `x` to continue. The next page should start with `Five`.
+Append `'@key x'` to the capture command to send that key at the pause.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -278,43 +280,18 @@ The ROM's pager defines the dimensions and stop paths. A serial console shows
 
 ## Fixtures, assertions and pinned inputs
 
-The package command runs every top-level `test/*.test.mjs` file with Node, three
-at a time. A test file describes checks that still require an actual run.
+Use the starter image when you need the same files and drives as on
+the machine. The `standardCard` helper makes an empty SYSTEM on A:
+and WORK on B:. A command that finds a program on the starter can
+therefore fail on that card.
 
-`romFor` reads `build/tecos/tecos.rom` and its D8 map. `boot` prepares the
-card for the requested display and waits for the first prompt with the fixed
-test clock. `withDisplay` adds the display driver and a STARTUP.CMD line for it
-and keeps a STARTUP.CMD that already names one.
+When a program changes a file, read it back before resetting. The
+`volume` helper allows setup writes even to a read-only volume. To
+check write protection, issue the command through Tecos itself.
 
-Program fixtures also depend on their assembly inputs. `program` runs
-TAS through `assembleProgram` for `test/programs/NAME.asm`, where `NAME` is
-a placeholder for the requested program name, and caches
-bytes and symbols in `build/test-programs`. The key includes origin,
-the first sixteen hash digits of TAS.COM and a recursive source/include
-digest. Editing an included file produces a different key. It omits other assembler
-and runtime dependencies, so the key is not a complete artifact identity.
-`service` uses makeSvc,
-whose writer Chapter 14 explains.
-
-Fixture population can bypass runtime protections. `standardCard`
-creates empty SYSTEM on A and WORK on B, optionally adding volumes.
-It is distinct from populated starter. `volume` deliberately supplies
-`readOnly: false` to CpmVolume for setup.
-The same library serves tecvol and the page. Ordinary reads reject block
-references above DSM and writes/erase enforce attributes unless forced.
-Privileged
-setup therefore cannot establish a protected operation through the ROM.
-
-The TAS that assembles the ROM is the only external input. `test/inputs.json`
-records its repository, full commit, path, byte count and SHA-256. Selection
-uses an explicit environment override, then `.inputs/`, then a sibling path. A
-selected file remains authoritative even if broken or stale. `npm run inputs`
-prepares the missing file as described in Chapter 27. A hash mismatch is a
-failure and not a reason to try another candidate.
-
-The Tecos repository tests run outside the browser. The public [Workbench](https://workbench.tec-os.org/) has its
-own browser tests in its own repository.
-
+[Chapter 27](27-build-the-rom-and-media.md) explains how to prepare TAS.
+For the public [Workbench](https://workbench.tec-os.org/), see
+[Appendix I](appendix-i-web-page.md).
 ## The browser as another caller
 
 The browser is another caller of the shared implementation. After ROM
@@ -348,28 +325,12 @@ stored image excludes bytes still held in the ROM cache.
 Power-on prepares a staged copy of STARTUP.CMD for the selected display and
 width, publishing the change only after successful preparation. A VDP gets a
 `CON VDP` line with its width and a GLCD gets `CON GLCD`. The LCD needs no line.
-[Appendix I](appendix-i-web-page.md) gives the rules. This describes the
-source and does not establish a browser run.
+[Appendix I](appendix-i-web-page.md) explains what happens to your own file.
 
-Import stages every selected file on a card copy. It waits for an older
-save, attempts persistence then copies staged bytes into the running
-image before reset. Normally failed saving prevents publication. If
-storage loading previously disabled saving, import can remain in memory
-only. Appendix I explains that recovery state and its notices.
-Reset clears
-ROM cache and rebuilds free space. Before import, finish the guest's normal Save and close workflow and resolve
-pending writes. After `Write pending`, Ctrl-C and the prompt alone do not
-prove completion. Await `Cache clear` before the reset. Import does not
-perform that guest flush itself. Queue clearance does not repair rejected
-metadata, and browser storage remains a separate boundary.
+Import resets the machine. Save and close your work first and resolve
+any pending writes as in [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 ## From a model result to a board observation
-
-The book's transcripts and T-state figures are model evidence. README
-also records model-only execution. A source assertion
-states a condition to test. A passing run establishes it for the actual
-ROM, runtime, inputs and exercised paths. Similar source at another pin
-cannot transfer that result to a new artifact or physical board.
 
 The runtime sends overlay writes to underlying RAM and permits latch readback.
 The board documentation instead selects ROM under the overlay and describes the
@@ -378,11 +339,8 @@ ordinary decode uses latch bits 3–6. The `ram96` mapping is a separate
 configuration that follows the board documentation. Tecos avoids overlay writes
 and latch reads, so the paths it uses hold on both.
 
-Physical observations require the separate route in
-[Chapter 28](28-diagnose-the-machine.md). MON-3 loads the board diagnostic
-and each log line records that board's response. Its model-test source checks
-diagnostic logic rather than board behaviour. A board log supports
-its particular observation, leaving other timings, devices and application
-workflows to be checked separately.
+Use [Chapter 28](28-diagnose-the-machine.md) to check your board.
+Load the diagnostic with MON-3 and compare the card’s response times
+with the immediate replies you get in the emulator.
 
 ![Model and physical-board results require separate runs. Each result applies to its recorded setup and the paths actually exercised.](/images/tec-os/evidence-scopes.svg)

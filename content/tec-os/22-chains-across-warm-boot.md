@@ -12,8 +12,8 @@ nav_group: "Inside Tecos"
 In `tas banner &banner`, TAS overwrites the shell in memory. When TAS
 finishes, a fresh copy of the shell must find `banner` and check the
 build result. The shell saves the line and its position in resident
-memory. The ROM uses the same area to record why it loaded the shell. Chapter 13
-explains how to use chains.
+memory. The ROM records why it loaded the shell in the same area.
+[Chapter 13](13-results-and-command-chains.md) explains when the second command runs.
 
 <a id="where-the-line-is-kept"></a>
 

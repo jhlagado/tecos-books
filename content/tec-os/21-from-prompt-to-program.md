@@ -161,60 +161,9 @@ starter's entry at `B8D6h` gives ceiling `B800h`: 46,848 bytes from `0100h`, 214
 below the TPA byte limit. The shell takes nothing from it. Each installed service
 moves the entry word and load ceiling to its first page.
 
-Save the ARGS listing below as `build/args.asm`. These commands use
-TAS on the PC to assemble it, as for HELLO in Chapter 27. They also
-put two test programs on B:. Both start with `RET` followed by zeros.
-FITS fills all 46,848 bytes. BIG has one extra byte, so it needs one
-more 128-byte record.
-
-```sh
-node -e 'const b = n => { const x = Buffer.alloc(n); x[0] = 0xC9; return x; };
-require("fs").writeFileSync("build/fits.com", b(46848));
-require("fs").writeFileSync("build/big.com", b(46849));'
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' build/args.asm build/args.com
-cp dist/starter.img build/ccp.img
-node tools/tecvol.mjs put build/ccp.img B build/args.com
-node tools/tecvol.mjs put build/ccp.img B build/fits.com
-node tools/tecvol.mjs put build/ccp.img B build/big.com
-```
-
-FITS returned to the prompt and BIG was refused:
-
-<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
-```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
-47062 bytes free
-A:WORK>B:
-B:STORE>FITS
-
-B:STORE>BIG
-Cannot run
-BIG
-B:STORE>
-```
-
-## Page zero before entry
-
-The loaded program receives both parsed names and the original argument tail.
-`PREPPAGE` fills argument FCBs at `005Ch` and `006Ch`, ignoring parse errors. It
-copies the tail to `0081h`, places its length at `0080h` and appends zero. Function
-26 resets DMA to `0080h`. The initial space belongs to the tail. Spaces before a
-separator have already been removed and letters are already upper case.
-
-These default buffers overlap. The FCBs begin sixteen bytes apart, so parsing the
-second overwrites the first's last twenty bytes. Tail storage at `0080h` also
-occupies the second FCB's final sixteen bytes. Drive and eleven name and type
-bytes remain intact in both. [Chapter 10](10-read-and-write-a-file.md) explains the
-complete FCB and DMA contracts.
-
-ARGS prints those drive and name fields, then the tail between brackets. This
-complete listing is the `build/args.asm` used in the capacity-card recipe above:
+ARGS prints the drive and name from each of the two file control
+blocks (FCBs), then the command tail between brackets. Save it as
+`build/args.asm` in your Tecos checkout.
 
 ```asm
 ; ARGS: prints the two FCBs and the command tail that the CCP leaves in
@@ -267,6 +216,57 @@ PUT:    PUSH    HL
         RET
 ```
 
+These commands assemble ARGS with TAS on the PC as in Chapter 27. They also
+put two test programs on B:. Both start with `RET` followed by zeros.
+FITS fills all 46,848 bytes. BIG has one extra byte, so it needs one
+more 128-byte record.
+
+```sh
+node -e 'const b = n => { const x = Buffer.alloc(n); x[0] = 0xC9; return x; };
+require("fs").writeFileSync("build/fits.com", b(46848));
+require("fs").writeFileSync("build/big.com", b(46849));'
+node --input-type=module -e '
+import { writeFileSync } from "node:fs";
+import { assembleProgram } from "./tools/lib/assemble.mjs";
+const [src, out] = process.argv.slice(1);
+writeFileSync(out, (await assembleProgram(src)).bytes);
+' build/args.asm build/args.com
+cp dist/starter.img build/ccp.img
+node tools/tecvol.mjs put build/ccp.img B build/args.com
+node tools/tecvol.mjs put build/ccp.img B build/fits.com
+node tools/tecvol.mjs put build/ccp.img B build/big.com
+```
+
+FITS returned to the prompt and BIG was refused:
+
+<!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
+```text
+Tecos 0.1 HELP
+B:STORE C:SYSTEM
+47062 bytes free
+A:WORK>B:
+B:STORE>FITS
+
+B:STORE>BIG
+Cannot run
+BIG
+B:STORE>
+```
+
+## Page zero before entry
+
+The loaded program receives both parsed names and the original argument tail.
+`PREPPAGE` fills argument FCBs at `005Ch` and `006Ch`, ignoring parse errors. It
+copies the tail to `0081h`, places its length at `0080h` and appends zero. Function
+26 resets DMA to `0080h`. The initial space belongs to the tail. Spaces before a
+separator have already been removed and letters are already upper case.
+
+These default buffers overlap. The FCBs begin sixteen bytes apart, so parsing the
+second overwrites the first's last twenty bytes. Tail storage at `0080h` also
+occupies the second FCB's final sixteen bytes. Drive and eleven name and type
+bytes remain intact in both. [Chapter 10](10-read-and-write-a-file.md) explains the
+complete FCB and DMA contracts.
+
 The output routine preserves the registers needed to traverse those buffers.
 `PUT` saves BC and HL around function 2. `SHOWFCB` prints eleven name and type
 bytes and `TAIL` follows the length at `0080h`:
@@ -307,7 +307,7 @@ byte.
 The initial stack supplies the return route. `CMDRUN` sets SP to `CSTKTOP`, pushes
 `0000h` and jumps to `0100h`. The 56-byte CCP stack leaves 54 bytes below that
 return word, with a guard below. CP/M 2.2's eight levels provide sixteen bytes.
-[Chapter 15](15-state-and-memory.md) gives measured use.
+[Chapter 15](15-state-and-memory.md) describes the stack limits.
 
 Programs start with HL = `0100h` and A = `FFh` for a startup line or zero
 otherwise. These are implementation values. CP/M 2.2 guarantees no entry register.
@@ -395,10 +395,7 @@ The CCP uses the same CP/M interface as programs. Its code stays in ROM:
 | `ccpcmd.asm` | File-name parsing and page-zero preparation |
 | `ccpterm.asm` | The pager |
 
-On starter 135's ROM these occupy `DA56h–E007h`, 1,458 bytes, immediately below the
-BDOS.
-
-Their RAM state spans `BC4Bh–BDBDh`. `CMDFCB` comes first, then the drives' labels
+The CCP’s RAM state spans `BC4Bh–BDBDh`. `CMDFCB` comes first, then the drives' labels
 for the prompt and the command history. `CPMINIT` clears from `CCPCLR` at `BCF3h`
 through the BDOS state. The command line, the open script and the shell's position
 lie above that span and survive. [Appendix C](appendix-c-memory-map.md) gives the

@@ -21,10 +21,9 @@ History occupies `HISTBUF`, 97 bytes at `BC92h–BCF2h`, just below the span tha
 boot clears. The newest line comes first and each line ends with a zero. Two further
 zeros after the 95 bytes end the last entry.
 
-Capacity is measured in bytes rather than commands. `DIR` needs four bytes including
-its zero. The longest line kept has 93 characters. A longer line still runs but is
-not stored. The ROM keeps non-empty lines of up to 93 characters, even if you
-type the same command twice.
+Count one byte per character and one for the final zero. For example,
+`DIR` takes four bytes. The ROM keeps each line of 1 to 93 characters,
+including repeats. Longer lines run but you can’t recall them.
 
 ## Lines from the prompt
 

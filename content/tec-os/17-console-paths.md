@@ -400,21 +400,19 @@ prevents overwriting source rows before use.
 
 TERM exercises erasure, positioning and attributes. It writes ABCDEFG, moves
 to row 1 column 3 and clears forwards to leave AB. It also places X at row 5
-column 10 with a reverse R beside it. The source is `test/programs/term.asm`,
-absent from the starter card. These
-repository-root commands assemble it with TAS as in Chapter 27 and add it to
-`con.img`, a starter-card copy:
+column 10 with a reverse R beside it. Use the example in
+`test/programs/term.asm` from the Tecos checkout. The file of the same
+name on TECOS-SRC is part of the ROM.
+
+From the top of the checkout, copy the example to a practice image.
 
 ```sh
-node --input-type=module -e '
-import { writeFileSync } from "node:fs";
-import { assembleProgram } from "./tools/lib/assemble.mjs";
-const [src, out] = process.argv.slice(1);
-writeFileSync(out, (await assembleProgram(src)).bytes);
-' test/programs/term.asm term.com
 cp dist/starter.img con.img
-node tools/tecvol.mjs put con.img B term.com
+node tools/tecvol.mjs put con.img B test/programs/term.asm --text
 ```
+
+Start Tecos with that image. Type `b:`, then `tas term`. Once TAS
+reports `TERM.COM written`, type `a:` to return to WORK.
 
 Run `b:term` at `A:WORK>`. Look for `AB` on the first row and `XR`
 on the fifth. The text capture omits the reverse-video attribute,

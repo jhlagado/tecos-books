@@ -18,12 +18,12 @@ uses the number in `C` to find the routine. It must pass on `B` and
 ## From a number to a routine
 
 The stable entry is `TEC_SVC`, a three-byte jump at `BF40h` in RAM. Boot
-writes the JP opcode and points it at `SVCDSP`. A resident service can replace the destination word to intercept
+writes the JP opcode and points it at `SVCDSP`, the dispatcher in
+`src/services.asm`. A resident service can replace the destination word to intercept
 calls and pass on those it doesn’t handle. Boot and the release of a service's pages
 restore it. The ROM's own table at `C003h` holds the signature `TNA`, ABI
-version bytes 6 and 14, and at `C008h` the retired entry, three bytes that
-return `TN_EBAD` with carry. The caller
-supplies the number in `C` and arguments in `B`, `DE` and `HL`. Since `A`
+version bytes 6 and 14. The caller supplies the number in `C` and
+arguments in `B`, `DE` and `HL`. Since `A`
 carries no argument, dispatch can use it and flags immediately.
 
 `SVCDSP` first sends three numbers straight to their routines: `TN_GLYPH`,
@@ -41,9 +41,7 @@ physical worker stack does not make BDOS reentrant.
 The table has 35 entries, 0–34. `SVGO` compares `C` through `A` with the
 exclusive bound `TN_COUNT`, 35. Numbers 35 and above reach `HWBAD`, which
 loads `TN_EBAD` and falls into `HWERR` without altering `B`, `DE` or `HL`. The
-result is status 1 with carry set and Z clear. The retired numbers have
-`HWSNO`, the same address, in the table and return the same way. They are 1,
-4, 5, 7, 8, 10, 14, 15, 16, 26 and 28.
+result is status 1 with carry set and Z clear. Unused slots lead to the same routine.
 
 A lookup through `SVTAB` needs four temporary stack bytes. It pushes `HL` and
 `DE`, doubles the service number in `DE` and adds that offset to `SVTAB`.
@@ -91,12 +89,6 @@ Use the service number to find its routine in the source.
 [Appendix B](appendix-b-rom-services.md) gives the arguments, results and
 stack bound of each.
 
-The digits, the speaker and the clock left the ROM at ABI 6.2, the joystick
-and positioned text with them. Their routines are library code a program
-assembles in: `DigScan` and `PlayTone` in `programs/DIGTONE.INC`, `RtcClock`
-in `programs/RTC.INC`. The sections below describe them where they now
-live.
-
 ## Stored state and the status LCD
 
 The INFO handler inspects resident console and device state without probing
@@ -122,67 +114,6 @@ After validation, `LCDROWS` supplies the row address. `HWSLCD` sends it
 then writes exactly twenty bytes from `HL`, advancing after each and
 calling `LCDWAIT` before each character. Zero bytes count as output too. `LCDWAIT`
 limits busy polling to 256 attempts, bounding the wait on an absent display.
-
-## Digits and sound on port 01h
-
-Shared port wiring constrains both digit and sound output. Port `01h`
-also carries serial transmission, whose bit 6 must stay high while either
-routine changes other bits. Every `DigScan` and `PlayTone` write includes
-`DGT_IDLE`, `40h`. This avoids a false serial start
-bit. The rule is why these routines were once the ROM's. They now keep it as
-library code.
-
-`DigScan` scans six patterns from `HL`, leftmost first. It starts `C` at
-`20h` so only the leftmost select bit is set. Each pattern goes to
-`DGT_SEG` before that digit is enabled through `DGT_PORT`. A `DJNZ` loop
-starting with `B` at zero makes 256 turns, about 0.8 ms at 4 MHz.
-The routine writes `DGT_IDLE` alone to turn the digit off, advances `HL`
-and shifts `C` right. The scan ends when the select bit leaves the
-register.
-
-`PlayTone` starts its port value at `DGT_IDLE` and toggles bit 7 for each half
-cycle. `B` supplies the delay count and `DE` the number of half cycles.
-The loop copies `B` to `C`, counts it down and uses `C` again to save the
-port value while testing `DE` for zero. Between successive loop toggles the
-instruction cost is `16 × B + 51` T-states. `B` at zero makes 256 delay turns
-because `DEC C` wraps to `FFh`. Zero half cycles return immediately. After a
-nonempty tone the last port write is `DGT_IDLE`, leaving the speaker low and
-the serial line high. [Chapter 12](12-use-the-boards-devices.md) uses both.
-
-## Matrix rows and the joystick
-
-Keyboard and joystick input share port `FEh`. For `IN A,(C)`, register
-`B` drives upper address lines and a low bit selects a matrix row.
-`HWSKEYS` starts at `BC = FEFEh`, complements each input byte, stores it
-through `HL` then rotates `B` left. Returned
-1 bits consequently identify pressed keys.
-
-`RLC B` also copies the old top bit to carry. The low select bit reaches
-that position for the eighth read, after which carry is clear and the
-loop ends. The buffer contains eight row bytes. The joystick is read with
-`F7FEh`, the fourth select value in that scan, so it shares row 3. Its
-service, `JOY`, is retired. A program makes the single read and complements
-the byte itself, as Chapter 12's ROWS does.
-
-## Clock transfers
-
-`RtcClock`, in `RTC.INC`, validates the operation before accessing the clock.
-Mode `B` must be 0 for read or 1 for write. Other values return `TN_EBAD`
-without touching the clock. Each valid call probes the DS1302 seconds register
-with `RTCHAS`. A byte below `60h` counts as a response, using the BCD seconds
-range. This test does not validate every BCD digit. No response returns
-`TN_ENODV`.
-
-`RTCCMD` raises the enable line and enters `RTCWR` to send the command.
-`RTCWR` shifts the byte in `D` out least significant bit first, setting
-each data bit before raising the clock. A read uses burst command `BFh` to
-read seven time bytes into the buffer at `HL`: seconds, minutes, hours, date,
-month, weekday and year. Each read byte advances `HL`.
-
-A write first calls `RTCPUT` with `8E00h` in `DE` to clear write protect.
-It then sends burst command `BEh`, the seven bytes from `HL` and control
-byte `80h` to turn protection on again. Both directions finish by taking
-enable low.
 
 ## Display claims
 
@@ -210,12 +141,6 @@ turns off the chip's interrupt before page zero is rebuilt. It asks the
 driver to do so through the word at offset 12 or writes `80h` to register 1
 itself when no driver is installed. A program's claim ends with its exit.
 
-To position text, send a cursor command to the console. `PUTAT`, service 7, which wrote cells at a
-row and column through the video driver, is retired. A program sends
-`ESC [ r; c H` and the terminal in `src/term.asm` moves the cursor, as Chapter
-12's PLACE does. A screen program that redraws whole rows can use `ROW`, 31.
-It copies up to a row of cells to one place, cuts them at the right edge and
-interprets no control characters.
 
 ## The ROM font
 
@@ -232,11 +157,7 @@ The dispatcher tests for service 17 before anything else and jumps straight
 to `FNTGLY`, as it does for PARSE and ASCII, so GLYPH is never a housekeeping
 point. A driver drawing at
 depth 0 cannot have the worker print through it in the middle of a draw.
-Service 15, `FONT`, which returned the old
-table's address in ABI 5.1, now returns status 1.
-
-The selected font is TEC Compact from `format/font5x7.txt`. The package check
-verifies the selected font's identity.
+The font comes from `format/font5x7.txt`.
 
 `VDP.SVC` and `GLCD.SVC` are display drivers on the starter card and both take
 their glyphs from the ROM. Neither carries a font of its own.
@@ -254,9 +175,8 @@ to be disabled on entry.
 A stack bound counts additional space below the caller's return address.
 This applies even when the caller is already using part of the BDOS or
 CCP stack. Bounds in `abi.inc` include the dispatcher's temporary four
-bytes despite their removal before routine entry. They are maxima rather
-than measurements of every path. Service calls also preserve preceding
-interrupt state.
+bytes even though the dispatcher restores the stack before entering the
+routine. Service calls preserve the caller’s interrupt state.
 
 KEYS and GLYPH each need at most four additional bytes, just the
 dispatcher's saves, and ASCII two. INFO needs 6 and LCD 10. VIDEO's bound is

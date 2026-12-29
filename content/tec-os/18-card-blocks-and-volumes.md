@@ -38,10 +38,11 @@ gives the byte layout and compares host and ROM validation. Mounting must
 read this metadata afresh so a previous mount's cached bytes cannot determine
 the new assignment.
 
-`MNBLK` reads each new table block from the card, even if the cache
-already holds a copy.
-`MNTCB` records the last table block read in the current operation. It can reuse the same block for the next descriptor. Cold `MOUNT` and service
-entry `VSIN` initialise `MNTCB` to `FFh` so the first block is read too.
+The byte `MNTCB` in `src/ram.asm` holds the number of the last table block
+read. At cold boot `MOUNT` sets it to `FFh`, outside the range 0 to 7.
+The service entry `VSIN` does the same. The first call to `MNBLK` therefore
+reads from the card even if the cache holds a copy. The next descriptor
+can reuse that block if its number matches `MNTCB`.
 
 A fresh read may first need to evict a dirty cache line. `CWRITE`
 remaps the BIOS record and changes `SDLBA`. `MNBLK` therefore invokes
@@ -88,7 +89,7 @@ its assigned drive. Any later failure calls `UNMOUNT`. The returned result
 therefore has all assignments mounted or all drives empty.
 
 Each descriptor must describe a supported payload. A zero volume id,
-unsupported flag bits, unknown or retired geometry, wrong payload length or invalid
+unsupported flag bits, unsupported geometry, wrong payload length or invalid
 start returns `26h`. Only the read-only flag bit is permitted. Length must
 match the geometry with a zero upper word. The start must be nonzero and
 aligned to eight blocks, placing the first possible payload at block 8.
@@ -124,12 +125,11 @@ card CSD to measure capacity. An out-of-range transfer then depends on the
 card's response. Nonzero R1 from `CMD17` produces SD error 5. A failed BIOS
 read reaches the BDOS `Bad Sector` path.
 
-Tecos's SD range tests distinguish the
-address ceiling from a short image. Standard-capacity volumes starting at
+A short image and an address beyond the card’s limit fail at different
+points. Standard-capacity volumes starting at
 `800800h` or straddling the ceiling from `7FF000h` return `27h`. A volume
 ending exactly at `800000h` mounts. The straddling volume also mounts in
-high-capacity mode. Beyond-image cases assert error 5 with no image changes.
-These describe source test cases, not newly executed results.
+high-capacity mode. A transfer beyond the image returns error 5.
 
 To see a card mount successfully and fail on a later read, make a
 practice image with SYSTEM first. Copy SYSTEM from `dist/starter.img`
@@ -229,9 +229,6 @@ their payload sizes and allocation layout:
 | `AL0` / `AL1` | `F0h` / 0 | `F0h` / 0 |
 | `CKS` / `OFF` | 0 / 0 | 0 / 0 |
 
-The ROM rejects retired geometry ids 1 and 2. Id 2 once identified
-a 1 MiB volume.
-
 Fixed-media handling leaves `CKS` zero. CP/M uses that check vector to
 detect disk changes on removable floppy drives. Tecos uses the DPH scratch
 words for directory state retained across warm boot. Their changed flag and
@@ -279,9 +276,7 @@ waiting block may already have been written on entry. Mapping and type workspace
 
 File callers normally encounter the BDOS `R/O` check before a write
 reaches that BIOS boundary. Function 16, close, differs: on read-only media
-it succeeds without writing. The source test includes an FCB that was never
-opened. Direct BIOS callers can receive the BIOS
-read-only error instead.
+it succeeds without writing. A direct BIOS write returns a read-only error.
 
 Directory changes also affect the next allocation-vector rebuild. Marking
 uses the mapped address, regardless of whether the caller supplied type 1.
@@ -388,9 +383,6 @@ physical capacity.
 
 ## Reading and writing a block
 
-The cycle figures here come from the host model running an early Tecos build,
-`57a8c38`. They cover the transfer alone and set no limit for a physical card.
-
 A read begins with `SDREAD` sending `CMD17`. Nonzero R1 returns error 5,
 `SDECMD`. With R1 zero, the driver waits for the data token: `FFh` continues
 the wait and `FEh` begins the block. The limit is 65,536 polls before error 6,
@@ -418,8 +410,7 @@ Both loops write out all eight bit operations for each byte. `SDRBLK` counts
 256 two-byte passes in `I`. This ROM uses interrupt mode 1 so `I` supplies no
 interrupt-vector address. `SDWBLK` uses two passes of
 256 bytes. The routines clobber their declared registers, including `I`
-on reads. In the host model, `SDREAD` takes 219,232
-T-states per block, about 55 ms at 4 MHz. `SDWRITE` takes 216,264.
+on reads. A slow card can extend either transfer by keeping the driver waiting.
 
 Cache transfers also change the memory mapping. Setting `SDXB` to `LATEXP`
 makes the block loop select EXPAND 1 for its buffer and restore `LATCHV`
@@ -443,7 +434,7 @@ Two services expose the container:
 | 9, `MOUNT` | `B` = drive 0 or 1, `E` = container index. Mount that volume on A or B. |
 | 11, `DESC` | `E` = index, `HL` = 32-byte destination. Copy the descriptor and substitute the current drive byte or `FFh` for unmounted. |
 
-Service 10 once emptied a drive and is retired. Both handlers, `VSMNT` and
+Both handlers, `VSMNT` and
 `VSDSC`, begin through `VSIN`. It copies the drive argument into `C` and
 invalidates `MNTCB`. Descriptor reads
 therefore start afresh. Completion returns `A` = 0 with carry clear.

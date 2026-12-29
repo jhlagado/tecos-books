@@ -41,8 +41,9 @@ return on a hidden stack has the separate problem described in [Chapter
 COLD disables maskable interrupts, places SP at `8000h` and writes LATCLAS,
 `01h`, to the latch. This removes the overlay and selects EXPAND 0. It selects
 interrupt mode 1 with entry `0038h`. Interrupts remain disabled until a program or service
-enables them. BIOS routines such as CEI restore enabled state only if saved at
-entry. Writing EI into the default `0038h` handler
+enables them. The BIOS routine `CEI` in `src/bios.asm` checks the saved
+interrupt state and executes `EI` only if interrupts were enabled on entry.
+Writing `EI` into the default `0038h` handler
 does not execute it. A qualifying resident jump there is preserved instead.
 
 ## Cold-boot order
@@ -272,7 +273,7 @@ Warm boot reconstructs the environment in this sequence:
    the scroll region to the whole screen.
 7. `CWBOOT` tries once to write every queued block. Blocks that fail stay
    queued. The rest of the command line is dropped and the return code becomes
-   a failure. A notice reports `Write pending`, `Cache clear` or `Write error`.
+   a failure. See [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error) for the notices.
 8. `CCPENT` receives the page-zero drive byte in `C`.
 
 BUFOK clearing prevents an old continuation key from skipping a required block
@@ -307,25 +308,3 @@ Other keys do nothing. This path does not start the card again or compare its
 identity, so put the same card back before pressing Enter. Startup that had not
 yet begun still runs afterwards. The `R` at the cold-boot diagnostic prompt is
 separate.
-
-## Boot costs
-
-These measurements are from an early Tecos build, `be50c71`, on the host model
-with a serial console. Starter 135 loads its shell and drivers differently and
-has not been timed. The figures show the relative cost of each step. At 4 MHz
-each 4,000,000 T-states represents a second.
-
-Cold boot took 1,371,831 T-states from reset's first instruction to CCP entry,
-about 0.34 seconds. Clearing EXPAND 1 used most of MEMINIT's 346,677. Reading
-container block 0 took 219,232. Each serial character took 9,448.
-
-An unchanged warm boot took 32,494 T-states, about 8 milliseconds, and read no
-card blocks. After a sixteen-record file was written on A the same interval took
-146,209. Rebuilding A's vector through the last used directory entry added
-roughly 114,000 with all reads supplied by the cache. An ordinary program's
-function 13 instead logged A out and scanned the whole directory, taking
-1,063,001 T-states even from cache. The first selection of B after cold boot
-read 32 directory blocks for its 512 entries and took 9,159,227.
-
-The automated warm-boot test uses a different card and limit. Its unchanged
-case requires no block reads, an unchanged vector and at most 386,604 T-states.

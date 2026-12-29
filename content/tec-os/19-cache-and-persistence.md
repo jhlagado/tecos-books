@@ -14,18 +14,12 @@ in RAM. The cache collects 128-byte records into 512-byte card blocks before
 writing them. A *flush* writes those changed blocks to the card. Until it succeeds,
 a power cut can still lose the changes.
 
-Retaining those blocks avoids repeated slow card transfers. A host-model
-block read takes about 55 milliseconds because the driver transfers bits
-individually, as Chapter 18 explains. Directory scans revisit the same
+A card read transfers 4,096 bits one at a time. Directory scans revisit the same
 blocks, so a cached copy in EXPAND 1 replaces later card reads with memory
 copies. Writes use those same lines. Data on the logged drive accumulates
 in several lines. Other drives share a pending block until a flush point.
 An ordinary system call can write one completed block before it
 starts its usual work. No timer writes them while the program owns the CPU.
-
-The timings in this chapter were measured on early Tecos builds and have not
-been repeated on starter 135. They show relative cost. The behaviour described
-around them, and the failed-write capture, are current.
 
 ## Thirty lines and their table
 
@@ -96,17 +90,12 @@ order, so a line that fails is passed and later lines still get their turn.
 
 ### Read costs
 
-A cached read is far cheaper than a card read. On the model a directory record
-found in the cache took 13,538 T-states including the lookup and the copy to
-`DIRBUF`. A miss took about 235,000, or 59 milliseconds at 4 MHz.
-
 The copy cost depends on the DMA address. `CRDREC` and `CWRREC` select source
 and destination banks through `XMSRC` and `XMDST`: 0 is the program view and 1 is
 EXPAND 1. They call `MVCOPY`. Below `8000h` the program's memory stays visible
 with EXPAND 1 selected, so that part of a copy uses `LDIR`. A buffer in EXPAND 0,
 such as `DIRBUF`, shares the window with the cache. The copy must then switch the
-latch between each byte read and write. A hit copied to `0080h` took 4,565 to
-6,334 T-states. Programs that read whole files gain from a buffer below `8000h`.
+latch between each byte read and write. For a faster copy, put the buffer below `8000h`.
 
 READ measures the effect over a whole file. It opens the command-line file and
 repeats function 20 reads to `0080h`:
@@ -129,12 +118,10 @@ NEXT:   LD      DE,FCB
         JP      $0000
 ```
 
-With a 12,288-byte file the first run after cold boot took 1.65 seconds and the
-second 0.33, about a fifth as long. Both include loading READ. A file that fills
-the cache loses that advantage. With a 15,360-byte file the two runs took 2.04
-and 2.10 seconds. Its data alone fills all thirty lines. Directory and program
-reads also need lines, so each data block is replaced before the next run
-reaches it.
+Try reading a file twice. A 12,288-byte file takes 24 of the 30 lines,
+so there’s room for the program and directory blocks too. At 15,360
+bytes the data alone fills the cache. Reloading READ can evict the
+first block you need, and fetching it can evict the next one.
 
 ## Two kinds of drive
 
@@ -180,7 +167,6 @@ The starter boots with A logged. A BDOS, ROM service or returning BIOS call can
 write one finished block before its normal operation. Printing through the BDOS
 and reading the directory give further opportunities. Calls made inside another
 call do not start a second pass.
-A prompt after `Write pending` is not proof that the card is current.
 
 ## Writes off the logged drive
 
@@ -255,20 +241,10 @@ remain. Otherwise `CPOUT` checks the single pending block.
 
 ### Write costs
 
-An early build timed the same files written with A logged and with B logged. In
-every case the destination was B. The number of card writes was the same:
-
-| Bytes written | A logged, seconds | B logged, seconds | Card writes |
-| ---: | ---: | ---: | ---: |
-| 2,048 | 2.782 | 0.488 | 6 |
-| 4,096 | 3.069 | 0.767 | 10 |
-| 40,960 | 8.607 | 6.205 | 85 |
-
-The A-logged times include B's first directory scan, which the B-logged runs had
-already done, so most of the constant difference is that scan. The 40,960-byte
-file needed 80 data writes and five directory writes. Eight records share a
-kilobyte and four share a card block, so the write count follows the file's size
-rather than its number of record calls.
+Four 128-byte records fill one card block. A 40,960-byte file therefore
+needs 80 full data blocks. Allow for directory writes too. When comparing
+two drives, select each one before timing the write. Otherwise you may
+include the first directory scan in just one of the times.
 
 ## Flush order and interrupted updates
 
@@ -306,27 +282,11 @@ block each. These opportunities depend on the program making calls.
 
 ## A failed write
 
-A delayed write can fail after its data call succeeded. Warm boot keeps the
-bytes and drops the rest of the command line. A notice reports the failure
-separately:
+A delayed write can fail after its data call succeeded. Warm boot keeps
+the block and cancels the rest of the line. Each failed block occupies
+a cache line until the write succeeds.
 
-- `Write pending` appears once while blocks are waiting to be retried.
-- `Cache clear` follows when every waiting block has been written.
-- `Write error` reports a failure that left nothing to retry, such as a
-  directory block that was dropped.
-
-In function 45’s silent `FFh` mode, Tecos defers the notice until
-messages are enabled again.
-
-`Cache clear` covers cached records. It does not close a file or rewrite a
-dropped directory entry. After `Write pending` a prompt alone does not mean the
-card is current. Put the same card back and wait for `Cache clear`. A cold reset
-discards the waiting data.
-
-Reinserting a card neither starts it again nor identifies it. Warm boot and
-`Enter retries` do not either, so another card in the socket could receive the
-waiting blocks. Failed blocks make each retry slow and occupy cache lines until
-they are written.
+For the recovery procedure see [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 <a id="current-retained-data-observation"></a>
 
@@ -401,12 +361,9 @@ or a program's `RST 38h`. `DI` cannot block NMI.
 The NMI conditions from Chapter 15 still apply.
 
 Programs that enable interrupts must schedule disk operations around
-required response times. A read miss masks interrupts for roughly 235,000
-T-states, or 59 milliseconds. A directory write or console read can keep
-them masked while every dirty line transfers. At 217,338 T-states per `CWRITE`, thirty
-lines imply about 6.5 million T-states, or 1.6 seconds, for data transfer
-alone. This is a model-based estimate, not a measured all-dirty flush or
-a physical-card upper bound.
+required response times. A cache miss can keep interrupts off for a
+whole block read. A directory write can keep them off for as many
+as thirty data writes before the directory block itself goes out.
 
 Avoiding disk calls is not enough for a short interrupt response. Any BDOS, ROM
 service or returning BIOS call may first write one waiting block with interrupts

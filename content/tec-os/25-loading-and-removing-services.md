@@ -155,8 +155,9 @@ page is stored in `SLDL` as the relocation delta. With no other service, COUNT's
 100 bytes below `B8D6h` select page `B7h`.
 
 The image is then read into those pages. A file that ends too soon is
-rejected. If the image starts with an execution record, its entry offset must
-also lie inside the image.
+rejected. An optional [execution record](appendix-h-service-file-format.md#the-execution-record)
+at the start of the image tells the shell where to enter an installed
+service. Its offset must point inside the image.
 
 ### 2. Dependencies
 
@@ -239,15 +240,12 @@ Warm boot inside INIT restores the earlier ceiling and releases the
 tentative pages. It rewrites `0006h` from unchanged
 `PZTOP` and clears busy. Restart jumps into released pages fail the
 following sweep. Arbitrary device and BIOS changes are not undone.
-A previously installed BIOS hook can still point into released TPA, as
-the dangling-hook test records. Hook
-installation must therefore be last.
+Install a BIOS hook last. If INIT exits early, the hook could still point
+into pages that the next program can overwrite.
 
 An accepted function 47 call from INIT reaches the same warm boot. Its
 replacement line remains subject to the failed-flush cancellation explained
 in [Chapter 13](13-results-and-command-chains.md).
-The tests
-also cover a later successful load after INIT's warm boot and function 47.
 A reset can recognise a hung INIT's temporary ceiling because `RSLCAP`
 checks the stub and valid page range without comparing `0006h` to `PZTOP`.
 
@@ -327,16 +325,16 @@ Header offset 8 links the next older owner.
 ## Registry lookup and lifetime
 
 FIND, numbered service 13, takes an eight-byte name at DE and the least
-version in B. `SVFND` moves the version to C and clears B for a 256-record
+version in B. The FIND handler, `SVFND` in `src/registry.asm`, moves
+the version to C and clears B for a 256-record
 limit. `REGFIND` compares name bytes at offset 2 and the version at offset
 10, then returns the table pointer at offset 11 and the generation in A. There
-is no service that lists the records. Number 14, which did, is retired.
+is no service that lists the records.
 
 New records are linked before old ones, so FIND selects the newest
 matching name with a sufficient version. Removing that owner exposes the
 older match again. The ROM registers nothing itself, so the registry is empty
-until a service supplies a record. The duplicate-name test
-checks restoration of the older interface.
+until a service supplies a record.
 
 FIND's walk is bounded at 256 records, even after a program corrupts links
 into a cycle. `REGFIND` saves three register pairs. An internal call adds its
@@ -346,8 +344,7 @@ including dispatcher use.
 
 The count before installation is bounded too. `SVCNT` decrements B for
 links beyond the first and rejects when that limit reaches zero. A corrupted
-cycle cannot keep this current loop running indefinitely.
-The client-cycle test exercises FIND, not a load.
+cycle therefore cannot trap the loader in this loop.
 
 There is no numbered operation to remove a single record. Proposed records become visible only after `SVCLK`
 so INIT cannot find its own newly proposed record through FIND.
@@ -368,8 +365,6 @@ that addition means the entry word was relocated and the command is
 rejected. Otherwise `CMDRN1` uses the program-start path
 to prepare page zero and the command tail. Entry receives HL at its own
 address.
-[Appendix H](appendix-h-service-file-format.md#the-execution-record) gives
-the record's layout.
 
 ## Removing the newest owner
 
@@ -387,8 +382,6 @@ REMOVE can refuse before any head or ceiling changes. `SVCCALL` runs
 the callback and `SVCSHUT` clears busy while preserving carry. A refusal
 must leave the service's own state intact. Warm boot or accepted function
 47 inside REMOVE also keeps the committed owner and clears busy.
-The function-47 test
-still finds that service afterwards.
 
 Successful removal releases claimed restart slots with `SVCFRE`. A
 three-byte `LDIR` restores both heads from header offset 6, removing all
@@ -416,7 +409,7 @@ Chapter 14 explains the client contract.
 
 Ordinary warm boot preserves `REGHEAD`, `SVCHEAD` and `PZTOP` outside
 `CPMINIT`'s clear. Cold boot clears resident workspace and removes loaded
-owners. The reset test ends with both heads empty.
+owners. Both heads then contain zero.
 
 ## Checks and service responsibilities
 
@@ -433,8 +426,6 @@ the slot at `0038h` only when it holds JP to an address strictly above
 comparison. At `0038h` the EI/RETI default is installed only when no
 qualifying jump remains.
 Cold reset clears the old service vectors too.
-The tests cover removal, failed INIT, warm boot during INIT
-and recognised reset.
 
 Header flags reserve RST 7's slot before INIT can install its jump.
 The claim check reads only the first byte. Even a JP into ROM from a
@@ -460,5 +451,5 @@ loader adds declarations rather than measuring callbacks.
 GLCD declares 2, 0 and 6 bytes and so does VDP. Together they take the whole
 CCP allowance and COUNT's additional 2 then cannot fit. With one display
 driver installed, 6 CCP bytes remain and COUNT loads.
-The stack-watch test declares 2 while using 6 and still
-loads: the arithmetic check cannot detect the understated use.
+The loader can check only the declared sizes. If a service declares
+two bytes and uses six, it can overwrite four bytes of its caller’s stack.

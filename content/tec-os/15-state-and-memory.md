@@ -9,11 +9,15 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-An ordinary program exit preserves services and command history but resets the
-BDOS state for the next program. For example, press Up at the prompt and you can recall the command
-that ran the program. Run another program and its first file read uses
-the default buffer again. Warm boot keeps the command history but
-resets the address of the file buffer.
+Run a program, then press Up at the prompt. You can recall the command
+because warm boot preserves the history. The next program starts with
+a fresh file buffer address, even if the first program changed it.
+
+A label names a place in the source. For example, `CWBOOT` in
+`src/cache.asm` marks the routine that writes queued blocks at warm boot.
+`CHPOS` in `src/ram.asm` names a byte that tells the shell why it started.
+To follow another label, search for its name in the ROM map,
+`dist/tecos.d8.json`. The entry gives its source file, line and address.
 
 ROM holds the CCP's command processing, BDOS file and console operations and
 BIOS device routines. RAM holds their changing state. EXPAND 1 stores cache
@@ -87,7 +91,7 @@ reaches the prompt.
 CPMINIT also clears BUFOK. The next write can no longer rely on a
 previous write to skip reading the block first. Newly allocated blocks may still qualify for a clear
 without reading. Warm boot tries to write every queued block. Blocks that fail
-stay queued, and CWBOOT cancels the rest of the command line through CHPOS.
+stay queued. `CWBOOT` writes 2 to `CHPOS` to cancel the rest of the line.
 
 The retained BIOS block includes drive assignments and the logged-in vector.
 The shell's position, the open script and the command line lie between the
@@ -187,16 +191,14 @@ An eleven-byte guard lies below the CCP's stack. Warm boot fills it with
 `A5h`. Another value proves an overwrite but does not identify its source
 instruction.
 
-The emulator tests watch each stack while they drive the consoles,
-write-behind, remounting and the diagnostic prompt. The deepest use they reach
-is 36 of 64 bytes on the BDOS stack, 18 of 48 on the BIOS stack and 16 of 56 on
-the CCP stack. A resident service may add up to 8, 12 and 12 bytes to those
-three. SVCLIM holds the limits because every service adds depth to its caller's
-stack. The figures cover the tested paths and exclude interrupt handlers.
+A service adds to the stack depth of its caller. The table at `SVCLIM`
+limits the extra space all services together can claim to 8 bytes on
+the BDOS stack, 12 on the BIOS stack and 12 on the CCP stack. Allow
+separately for any interrupt handler you install.
 
 Housekeeping writes queued blocks and prints notices on a fifth stack of 56
-bytes at `BFADh–BFE4h`, with a two-byte guard below it. The tests reach 22 bytes
-there. The caller's SP is restored afterwards. A console hook called from this
+bytes at `BFADh–BFE4h`, with a two-byte guard below it.
+Tecos restores the caller’s SP afterwards. A console hook called from this
 stack must still not enter the BDOS.
 
 [Appendix C](appendix-c-memory-map.md#the-stacks) lists reservations and

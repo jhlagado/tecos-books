@@ -37,23 +37,13 @@ same selection, so startup follows a successful mount.
 
 ## Reading the file
 
-The shell opens `STARTUP.CMD` on SYSTEM's drive, which the ROM recorded at boot. A
-card with no such file goes straight to the prompt and no message appears. The shell
-keeps the FCB, the record offset and the script state in the handoff area described in
-[Chapter 22](22-chains-across-warm-boot.md), so the next copy of the shell can
-continue after each program.
+The shell keeps the file control block, record offset and line number in
+the [handoff area](22-chains-across-warm-boot.md). A program can overwrite
+the record at `0080h`, so the next shell reads it again with BDOS function
+33 and resumes at the saved offset.
 
-Records are read with function 33 into the default buffer at `0080h`. Each new shell
-reads the current record again because the program it ran has used that memory. The
-script FCB also carries the line number between reads.
-
-CR, LF or CR LF ends a line. Zero, `^Z` or the end of the file ends the script. Empty
-lines and lines that begin with `;` are passed over but still counted. A line keeps
-its first 127 characters. A file is read to its end, however many records it has.
-
-Startup lines are quiet. The shell does not echo them, so only the commands' own
-output appears. If any command fails, the shell prints the line number, skips the
-rest of that line and the rest of the file and returns to the prompt.
+Try this example on a copy of the card. The line number in the error
+message includes the comment even though the shell never executes it.
 
 ```sh
 printf '; Three lines\nECHO Starting\nNOSUCH\nECHO Not reached\n' > startup.cmd
@@ -80,9 +70,7 @@ A:WORK>
 `Starting` comes from line 2. The comment counts as line 1, so
 `NOSUCH` fails on line 3 and `Not reached` never appears.
 
-To run the file again without a reset, type `c:startup.cmd`. This time the shell runs it as an ordinary script and echoes each
-command. Scripts do not nest. A startup line
-that names another `.CMD` file gives `Script already open`.
+[Chapter 8](08-commands-at-startup.md) explains how to run the file again at the prompt.
 
 ## Startup origin
 
