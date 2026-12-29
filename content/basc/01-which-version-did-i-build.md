@@ -13,7 +13,9 @@ Start with a new starter card in [Workbench](https://workbench.tec-os.org/) on t
 
 ## The first build
 
-Type `basic` and enter this complete listing. It reads one side of a right triangle and prints the hypotenuse. The constant 9 is the square of the other side.
+If you finished [BASIC Chapter 1](../basic/01-what-survives-a-run.md), you already know this three-line function. Starting fresh here with `+9` on `B:` keeps `WORK` separate and gives a clean pair of outputs (`5` before editing, `6` after) so you can tell at a glance which version ran.
+
+Type `basic` and enter the listing:
 
 ```basic
 10 DEF FNH(X)=SQR(X^2+9)
@@ -21,7 +23,7 @@ Type `basic` and enter this complete listing. It reads one side of a right trian
 30 PRINT FNH(A)
 ```
 
-For a side of 4, the program adds 9 to 16 and takes the square root of 25, giving 5. Press `F5` (`Fn+5` on the TEC-1G matrix keyboard) to run the listing in the editor. At `SIDE?` type `4` and press `Enter`. Check for `5`, then press `Space` at `[Edit]` to return to the listing.
+Press `F5` (`Fn+5` on the TEC-1G matrix keyboard) to run it in the editor. At `SIDE?` type `4` and press `Enter`. With 16 plus 9 equal to 25, BASIC prints `5` above `[Edit]`. Press `Space` to return to the listing.
 
 Press `F9` (`Fn+9`) and enter `b:trial.bas` as the filename. BASIC saves the listing as `TRIAL.BAS`, displays `Build B:TRIAL.BAS` and compiles `TRIAL.COM` beside it.
 

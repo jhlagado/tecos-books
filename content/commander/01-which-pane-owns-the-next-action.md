@@ -23,13 +23,12 @@ The arrow marks the **active panel**, which is the one your keys act on. The oth
 
 Press `Tab`. The arrow moves to `B:STORE`, which is empty too. Press `Tab` again to return to `A:WORK`.
 
-The volume row gives way to a file as soon as you press another key. To see it again without changing panels, press the arrow for the side you are on. `Left` selects the left panel and `Right` selects the right one.
+The volume row gives way to a file as soon as you press another key. To show the volume row again without switching panels, press the `Left` arrow key when the left panel is active or the `Right` arrow key when the right panel is active.
 
 ## Drive letters and panels
 
 Read `A:WORK` as “drive A currently holds the volume called WORK”.
-A panel shows a volume through a drive. Left and Right are the two
-places you can look. They can even show the same drive.
+Each panel shows whatever volume is mounted on its drive. Both panels can even show the same drive: if you open `B:STORE` on both sides, pressing `F5` asks for a new filename so you can duplicate a file on `STORE` beside the original.
 
 Starting from `A:WORK>` on a fresh card, here’s what happens if you
 open `F7` on the left, choose one volume and press `Enter` once.
@@ -45,10 +44,6 @@ STORE and SYSTEM already have drives. Commander uses those drives
 where they are. BASIC needs a drive, so in this example Commander
 puts it on A. Select WORK again to bring it back. The switch leaves
 the files on both volumes intact.
-
-If both panels show STORE, there is still only one copy of STORE.
-Pressing `F5` asks for a new filename so you can make a second copy
-beside the original.
 
 ## A volume for the panel
 
