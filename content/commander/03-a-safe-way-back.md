@@ -9,7 +9,7 @@ nav_group: Changing files
 
 `STORE` holds a changed program that has never been built, and a few files that have served their purpose. In this chapter you build and run the program from the panel, tidy up and leave with the finished work on `WORK`.
 
-Start with `B:STORE` active and the five files from Chapter 2.
+Start with `B:STORE` active and the five files from Chapter 2. If you used TED, you may also see its session file, `TED.SES`. Leave it in place.
 
 ## A command from the panel
 
@@ -125,6 +125,6 @@ cmdr b: a:samp2.txt
 
 Before you press any keys, predict which panel is active, which file is current and where `F5` would send it. Press `Right` to check.
 
-`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `SAMPLE.ASM`, press `Down` twice to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
+`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. On starter 134, press `Down` twice from `SAMPLE.ASM` to select `SAMP2.TXT`. If you have extra files, follow the names until the triangle reaches `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
 
 _Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

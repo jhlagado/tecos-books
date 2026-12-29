@@ -81,6 +81,8 @@ TED shares a plain-text clipboard file named `CLIP.TXT` on the SYSTEM volume (`C
 
 TED's piece table holds files up to 65,535 bytes because offsets are 16-bit. Opening a larger file stops at the prompt with `EDIT error 04`. The piece table holds 400 pieces and TED stores the text you type in a separate area of RAM. If either fills up during a long editing session, the status row shows `Full`. Press `Ctrl+S` to save, collapse the pieces back into one file piece and free the space for new text.
 
-When you save, TED writes the complete file to `NAME.$$$`, closes it, reopens it for reading and only then renames the old file to `NAME.BAK` and `NAME.$$$` to `NAME.EXT`. If a save fails, TED keeps your draft in RAM and attempts to restore the original. The status code is hexadecimal. `Save failed 16` means the target is read-only. Use `Ctrl+Shift+S` with a different writable name on the same volume. If you see `Save failed 15`, the rollback failed. Keep your draft open and check `NAME.BAK` before reusing the original name.
+TED writes the complete draft to `NAME.$$$` and closes it. Once TED can reopen that file for reading, it renames the original to `NAME.BAK` and the new file to `NAME.EXT`.
+
+If a save fails, TED keeps your draft in RAM and attempts to restore the original. The status code is hexadecimal. `Save failed 16` means the target is read-only. Use `Ctrl+Shift+S` with a different writable name on the same volume. `Save failed 15` means TED couldn’t restore the original name. Keep your draft open and check `NAME.BAK` before reusing the original name.
 
 For the complete tables of keys, status messages, limits and error codes, see [Chapter 4](04-reference.md).

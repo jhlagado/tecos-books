@@ -68,7 +68,7 @@ Press `Tab`. `STORE` now holds `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM` and `SPA
 
 ## A small edit
 
-Make `SAMP2.ASM` current on `B:STORE`. First use `F3` to copy the old message. This works whichever editor you have.
+Make `SAMP2.ASM` current on `B:STORE`. On starter 134 press `F4` to open the quick editor. On starter 144 and later press `F3` to open the viewer first. Both let you copy whole lines.
 
 The program ends by printing `Back to the prompt.` You will change that message and keep a note of the old one.
 
@@ -83,24 +83,24 @@ DONE:     DB    "Back to the prompt."
 
 Hold `Shift` and press `Down`. Both lines show `*` in the last column. Press `Ctrl+C`. The bottom row says `Copied`, and the two lines are on the clipboard.
 
-Press `Esc` to return to the panel and `F4` to edit `SAMP2.ASM`. Choose the steps for the editor on your screen.
+If you’re in the quick editor, stay there and follow **Quick editor on starter 134** below.
 
 ### TED on starter 144 and later
+
+Press `Esc` to leave the viewer. If the marks clear and the text stays on screen, press `Esc` again. At the panel press `F4` to open `SAMP2.ASM` in TED.
 
 Press `Ctrl+F`, type `Back to the prompt.` and press `Enter`. With the cursor on the match, press `Ctrl+R`. At `Replace: ` type `Built in Commander.` and press `Enter`. Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. Continue at **The clipboard and a new file**.
 
 ### Quick editor on starter 134
 
-Press `Ctrl+F`, enter `Back to the prompt.` again and press `Enter`. Press `Esc` to leave the search.
-
-1. Press `Up` once to reach the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
+1. Press `Up` twice. The first press takes you to `DONE:` and the second to the preceding line, `CRLF:`. Press `Ctrl+Left` so the search starts before the message.
 2. Press `Ctrl+R`. The search text is still there from last time, so press `Enter`.
 3. At `Replace with`, type `Built in Commander.` and press `Enter`.
 4. The match appears with `Enter Replace N Skip` below it. Press `Enter`.
 
 If the search finds nothing, you see `No match` straight away. If you enter the same text in both fields, the cursor stays where it was and the editor makes no change.
 
-After each replacement, Commander searches forwards from the end of the new text. `Replaced` means it found no further match. Earlier matches, including any you skipped with `N`, can still be there.
+After each replacement, Commander searches forwards from the end of the new text. `Replaced` means there are no more matches after the new text. Earlier matches, including any you skipped with `N`, can still be there.
 
 Press `Ctrl+S` to save the change. The editor shows `Saved` and stays open.
 
@@ -122,6 +122,6 @@ The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use th
 
 Open `NOTES.TXT` with `F4`. Remove `Old message:` from the first line without saving. In TED press `Ctrl+Q`, then `N`. In the quick editor press `Esc`, then `N`. View the file with `F3`.
 
-The heading should still be there, followed by the two old lines. Press `Esc` to return to the panel. Look for these five files on `STORE`, `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
+The heading should still be there, followed by the two old lines. Press `Esc` to return to the panel. Check `STORE` for `SAMPLE.ASM` and its include file `DIGTONE.INC`. You should also have the edited copy, the spare and the note. Look for `SAMP2.ASM`, `SPARE.ASM` and `NOTES.TXT`.
 
 _Checked against Tecos starter 161 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._

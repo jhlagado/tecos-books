@@ -68,7 +68,7 @@ The HEX record reads:
 :00000001FF
 ```
 
-`DONE` moved to `010Ah`, so `18 07` became `18 08`. The jump skips the new `nop` too. Enter `tas skip2 &skip2` to check that the program still prints `!`. The space before `&` tells the shell to run `skip2` only if the assembly succeeds.
+`DONE` moved to `010Ah`, so `18 07` became `18 08`. The jump skips the new `nop` too. Enter `tas skip2 &skip2` to check that the program still prints `!`. Keep the space before `&`. The shell runs `skip2` only if the assembly succeeds.
 
 Use `jr` for distances from `-128` to `+127` bytes. If TAS reports `relative jump out of range` here, use the three-byte `jp` instead.
 
