@@ -9,14 +9,13 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A resident service must remain callable after another program loads.
-The loader therefore keeps its code out of the transient program area
-and lowers the program ceiling. It reads the file's header first, chooses
-whole reserved pages and reads the image straight into them. INIT then runs
-and validated records become public. Nothing passes through the program area,
-so a program can load a service while its own code stays in memory. Removal must
-restore the old owner and registry state before those pages become program
-memory again.
+A program can load a service without overwriting its own code. The
+loader reads the header, works out how many 256-byte pages the service
+needs and loads the image directly into those pages above the program.
+It lowers the limit for later programs, runs INIT and checks the new
+registry records before making them available. On removal it restores
+the previous list of services and registry records before returning
+the pages to program memory.
 [Chapter 14](14-write-a-resident-service.md) explains service authoring and
 [Appendix H](appendix-h-service-file-format.md) gives the file format.
 
@@ -24,8 +23,8 @@ memory again.
 
 The memory boundary must also support programs that place their stack
 at the top of available RAM. Word `0006h` is both the jump target from
-`0005h` and the program-memory ceiling. Starter TAS reads it and sets SP
-at `010Dh` using `2Ah`, `06h`, `00h`, `F9h`. Every resident
+`0005h` and the program-memory ceiling. The sequence at `010Dh` in starter TAS is `2Ah`, `06h`, `00h`, `F9h`.
+These instructions load `HL` from `0006h` and copy `HL` to `SP`. Every resident
 byte must lie at or above the new ceiling so a downward-growing program
 stack moves away from service storage.
 
@@ -136,9 +135,10 @@ requires both the absent-device INIT status and the matching loader
 outcome. [Chapter 26](26-startup-inside-the-ccp.md)
 explains that exception.
 
-The seven stages below separate tentative work from a committed
-reservation. INIT runs with `0006h` lowered while `PZTOP` retains the old
-ceiling. Writing `PZTOP` is the final reservation commit.
+Follow two addresses during installation. While INIT runs, `0006h`
+already holds the lower limit but `PZTOP` still holds the old one.
+Until the loader updates `PZTOP`, a warm boot can restore the old
+limit.
 
 ### 1. File and page validation
 
@@ -318,9 +318,10 @@ proposed record chain. The target scan covers RAM BIOS entries only,
 excluding a DRVR table and arbitrary stored pointers. `PZSWP` separately drops
 a console hook that points into released pages.
 
-SERVICES reports reserved owners rather than public interfaces. It
-walks `SVCHEAD` while FIND walks `REGHEAD`. A failed retained service can
-therefore appear in SERVICES without its proposed interface being findable.
+If `services` lists a service but FIND can’t locate its record, check
+whether the loader had to keep its pages after a failed installation.
+SERVICES follows `SVCHEAD`, the list of reserved pages. FIND follows
+`REGHEAD`, the list of published records.
 Header offset 8 links the next older owner.
 
 ## Registry lookup and lifetime
@@ -400,7 +401,7 @@ UNLOAD attempts only this owner, even when it is nonremovable. A refusal prints
 
 A program can do both jobs through `RES`, numbered service 29. `B` selects a
 load, a removal or a query of the current top. A load takes a file control
-block and the end of the memory the program wants to protect. A removal
+block and the end of the program’s protected memory. A removal
 takes the top that the program expects and is refused if another service has
 been installed since. RES requires interrupts to be disabled and refuses calls
 from INIT, REMOVE and the background worker.

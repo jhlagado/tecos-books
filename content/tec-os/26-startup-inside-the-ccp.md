@@ -9,9 +9,9 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Startup must survive each program's warm boot, yet a command that fails must not
-repeat for ever. The ROM's part is small. After cold boot it selects the shell and
-sets one event bit. `SHELL.COM` then reads `STARTUP.CMD` from the SYSTEM volume with
+A program in `STARTUP.CMD` can return through warm boot. The next copy
+of the shell must continue where the previous one left off. Cold boot
+selects the shell and sets one event bit to start the file. `SHELL.COM` then reads `STARTUP.CMD` from the SYSTEM volume with
 the same code that runs any script. [Chapter 8](08-commands-at-startup.md) explains
 preparing the file.
 
@@ -77,8 +77,11 @@ Line 3 failed
 A:WORK>
 ```
 
-To run the file again without a reset, type `C:STARTUP.CMD`. It then runs as an
-ordinary script and its commands count as typed. Scripts do not nest. A startup line
+`Starting` comes from line 2. The comment counts as line 1, so
+`NOSUCH` fails on line 3 and `Not reached` never appears.
+
+To run the file again without a reset, type `c:startup.cmd`. The shell
+echoes the commands as it runs them as an ordinary script. Scripts do not nest. A startup line
 that names another `.CMD` file gives `Script already open`.
 
 ## Startup origin
@@ -114,11 +117,12 @@ With the matrix keyboard enabled, the board begins on the 20 × 4 LCD, which the
 drives itself. With it disabled, the console is serial and both drivers pass quietly.
 
 `VDP.SVC` needs a VDP that answered the ROM's cold-boot probe. `GLCD.SVC` needs the
-panel's busy flag to clear. Each returns `TN_ENODV` when its device is absent. Each
-then registers a table of display routines through service 12. [Chapter
+panel's busy flag to clear. If the device is absent, its driver returns `TN_ENODV`. If the
+check succeeds, the driver tries to register its table of display
+routines through service 12. [Chapter
 17](17-console-paths.md#display-registration-and-claims) describes the table.
 
-The first display in the file becomes the console and keeps it. When the second
+The first driver to register successfully takes the console. When the second
 driver tries to register from a startup line, the ROM sees that another display's
 table is in use and refuses. The second driver is then not resident. With both
 displays fitted the starter therefore uses the VDP. Put `GLCD.SVC` first to use the

@@ -24,9 +24,8 @@ describes the PC build and the checks it makes.
 
 ## Build the ROM on the TEC-1G
 
-The volume TECOS-SRC holds every source file of the ROM. You are invited to
-read them, change them and build your own. Put the volume on A: and read its
-guide first:
+TECOS-SRC holds the ROM source files. Start on drive A: and put
+TECOS-SRC on that drive so you can read the build instructions.
 
 ```text
 CD A:TECOS-SRC
@@ -55,18 +54,22 @@ card and starts a copy. The button now reads **ROM: TECOS.ROM**. You can
 also choose a 16 KiB Tecos `.bin` or `.rom` file from your computer.
 
 Type `CON TTY`. Click the serial terminal and type `TYPE C:HELP.TXT`.
-The first pause should say `[MORE]`. Press the space bar to continue.
+The first pause should say `[MORE]`. Press the space bar for another
+page or `Q` to return to the prompt.
 
 Reset and Power cycle keep your ROM. Choose **ROM: TECOS.ROM** and
 **Restart this card with the supplied ROM** to try the same command with
-the original ROM. You should see `[more]` again. While your ROM runs, use
+the original ROM. Select `con tty` again if necessary, then type
+`type c:help.txt` in the serial terminal. Look for `[more]` and press
+`Q` to finish. While your ROM runs, use
 Tecos to edit files on the copy. The Files page allows changes again
 after you restore the supplied ROM or power off.
 
 Choose the original card to go back to your source. Changing cards or
 reloading Workbench restores the supplied ROM. The copy stays in Cards.
-On the original card, put TECOS-SRC on A: again, change the word back
-and build again. The build then ends with `Same as this ROM`.
+On the original card, put TECOS-SRC on A: again. Open `ted text.asm`,
+restore `[more]` on line 20, save with `Ctrl+S` and quit with `F10`.
+Run `build` again. The build then ends with `Same as this ROM`.
 
 ### The ROM chip
 
@@ -320,7 +323,9 @@ than the starter's:
 tecos: ROM 15007/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 abf6d656ab3a6e81
 ```
 
-The displayed hash is the first sixteen digits of the full SHA-256.
+The difference between 47,318 and 47,062 bytes is the 256-byte
+allocation vector for SYSTEM on the starter card. The displayed hash
+is the first sixteen digits of the full SHA-256.
 
 ## HELLO through TED and TAS
 
@@ -378,7 +383,8 @@ HELLO.COM        128
 A:WORK>
 ```
 
-TAS has written `HELLO.COM` and its symbol file `HELLO.TBG` beside the source.
+`DIR` shows 128 bytes for `HELLO.COM` because the 33 program bytes
+fit in one CP/M record. `HELLO.TBG` is the separate symbol file.
 TED can also build and run the program with `F9` and `F5` and return to the
 line of an error, as [the TED book](../ted/03-a-diagnostic-with-an-address.md)
 shows.

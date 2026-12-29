@@ -51,8 +51,8 @@ saved drive other than A. If either fails, the CCP waits at `Disk reset failed`
 and `Enter retries` instead of loading a program. [Chapter
 20](20-a-file-through-the-bdos.md) explains vector reuse.
 
-A service may ask to be removed when its program ends. `CCPRDY` checks that
-request on the newest service, then joins `STARTED`.
+`CCPRDY` checks the newest service for a request to unload it when
+the program ends, then continues at `STARTED`.
 
 ## Loading the shell
 
@@ -310,7 +310,7 @@ return word, with a guard below. CP/M 2.2's eight levels provide sixteen bytes.
 
 Programs start with HL = `0100h` and A = `FFh` for a startup line or zero
 otherwise. These are implementation values. CP/M 2.2 guarantees no entry register.
-A resident service may ask to see each program before it starts, through the launch
+A resident service can intercept program launches through the launch
 vector described in [Appendix B](appendix-b-rom-services.md).
 
 A top-level RET uses the pushed address to reach warm boot at `0000h`. A jump there

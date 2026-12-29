@@ -9,18 +9,17 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Numbered calls let programs use ROM services without embedding routine
-addresses. A call to `TEC_SVC` must find the selected routine while leaving
-its register arguments intact. The dispatcher saves the pairs needed for
-lookup on the caller's stack then removes them before entry.
-Programs, the CCP and resident routines can
-therefore use the same call path without an argument buffer.
+To write a row on the LCD, put 2 in `C`, the row number in `B` and
+the text address in `HL`, then call `TEC_SVC`. You can use the same
+call even if the LCD routine moves in a later ROM. The *dispatcher*
+uses the number in `C` to find the routine. It must pass on `B` and
+`HL` unchanged, even if it uses those registers during the lookup.
 
 ## From a number to a routine
 
 The stable entry is `TEC_SVC`, a three-byte jump at `BF40h` in RAM. Boot
-writes the JP opcode and points it at `SVCDSP`. A resident service may replace the destination word to see
-calls first and pass the rest on. Boot and the release of a service's pages
+writes the JP opcode and points it at `SVCDSP`. A resident service can replace the destination word to intercept
+calls and pass on those it doesn’t handle. Boot and the release of a service's pages
 restore it. The ROM's own table at `C003h` holds the signature `TNA`, ABI
 version bytes 6 and 14, and at `C008h` the retired entry, three bytes that
 return `TN_EBAD` with carry. The caller
@@ -46,9 +45,10 @@ result is status 1 with carry set and Z clear. The retired numbers have
 `HWSNO`, the same address, in the table and return the same way. They are 1,
 4, 5, 7, 8, 10, 14, 15, 16, 26 and 28.
 
-Valid dispatch needs four temporary stack bytes. It pushes `HL` and
+A lookup through `SVTAB` needs four temporary stack bytes. It pushes `HL` and
 `DE`, doubles the service number in `DE` and adds that offset to `SVTAB`.
-Thirty-five address words occupy 70 ROM-data bytes. This routine table is separate from the table at
+For LCD, doubling 2 gives offset 4, the third word in the table.
+The 35 address words occupy 70 bytes of ROM. This routine table is separate from the table at
 `C003h`.
 
 The selected address replaces a saved word rather than requiring another
@@ -70,8 +70,7 @@ other register result from the contract of the service you call.
 
 ## The code behind the table
 
-Service numbers group several implementation boundaries. The table gives each
-live number and the source that holds its routine:
+Use the service number to find its routine in the source.
 
 | Numbers | Work | Source |
 | --- | --- | --- |
@@ -211,7 +210,7 @@ turns off the chip's interrupt before page zero is rebuilt. It asks the
 driver to do so through the word at offset 12 or writes `80h` to register 1
 itself when no driver is installed. A program's claim ends with its exit.
 
-Positioned text is the console's. `PUTAT`, service 7, which wrote cells at a
+To position text, send a cursor command to the console. `PUTAT`, service 7, which wrote cells at a
 row and column through the video driver, is retired. A program sends
 `ESC [ r; c H` and the terminal in `src/term.asm` moves the cursor, as Chapter
 12's PLACE does. A screen program that redraws whole rows can use `ROW`, 31.
