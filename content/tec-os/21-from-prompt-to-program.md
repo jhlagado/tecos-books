@@ -9,9 +9,8 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Running a command requires more than finding its file. Tecos must retain the
-selected drive, prepare the arguments and provide a return to the prompt. Two
-programs share the work. `SHELL.COM` reads command lines and runs built-in
+At `B:STORE>` you can run TAS from SYSTEM and return to B: when it
+finishes. Two programs share that work. `SHELL.COM` reads command lines and runs built-in
 commands. The console command processor in ROM, or CCP, loads the shell and every
 other program. Program execution begins at `0100h` after page zero is ready.
 [Appendix J](appendix-j-command-reference.md) gives the exact grammar.
@@ -21,8 +20,8 @@ other program. Program execution begins at `0100h` after page zero is ready.
 The shell is an ordinary transient program. It occupies the program area while
 you type a command, and the program you start replaces it. No part of it stays
 resident. Whenever a program ends, the ROM loads `SHELL.COM` again from the SYSTEM
-volume. A small handoff area in the workspace, `BE4Ch–BEFFh`, tells the new copy
-what happened and what to do next. [Chapter 22](22-chains-across-warm-boot.md)
+volume. The new copy reads `BE4Ch–BEFFh` in the workspace to find the result
+of the previous operation and the next command to run. [Chapter 22](22-chains-across-warm-boot.md)
 follows that exchange.
 
 The shell handles these words itself: CD, CLS, CON, COPY, DEL, DIR, ECHO, EXIT,
@@ -84,9 +83,9 @@ it leaves the piece's address in `SHRUN`, sets the run bit in `CHPOS` and warm
 boots. `STARTED` finds that bit and calls `runPiece`.
 
 `runPiece` starts an output line and saves the word's beginning in `CMDSTRT`.
-`CMDPARSE` fills `CMDFCB` and leaves its delimiter in `ARGSTRT`. Parsing starts
-from a complete reset: a zero drive, eleven name and type spaces and zeros
-through the remaining 36 bytes.
+`CMDPARSE` fills `CMDFCB` and leaves its delimiter in `ARGSTRT`. The parser starts with a 36-byte FCB. It sets the drive byte to zero,
+fills the eleven name and type positions with spaces and clears the
+remaining 24 bytes.
 
 An initial letter and colon set the drive byte to 1 through 16 for A to P. The
 parser fills up to eight name bytes and three type bytes after a dot. Zero, space,
@@ -112,7 +111,7 @@ a program called DIR.
 
 A refusal is recorded in `CHPOS` with the reason: no file of that name, a file
 that cannot run, or a missing MON3 service. The ROM also sets the return code to
-`FF00h`. The next copy of the shell reports it. A missing name gives `NAME?` and an
+`FF00h`. The next copy of the shell reports it. A missing name gives `NAME not found` and an
 unusable file gives `Cannot run` with its name. At the recovery prompt the ROM
 prints `NAME?` itself.
 
@@ -161,9 +160,11 @@ starter's entry at `B8D6h` gives ceiling `B800h`: 46,848 bytes from `0100h`, 214
 below the TPA byte limit. The shell takes nothing from it. Each installed service
 moves the entry word and load ceiling to its first page.
 
-The capacity fixture places FITS, BIG and ARGS on B. FITS and BIG contain RET
-followed by zeros. ARGS has the complete listing below and is assembled on the PC
-by TAS, as Chapter 27's HELLO is. FITS has 46,848 bytes and BIG has 46,849:
+Save the ARGS listing below as `build/args.asm`. These commands use
+TAS on the PC to assemble it, as for HELLO in Chapter 27. They also
+put two test programs on B:. Both start with `RET` followed by zeros.
+FITS fills all 46,848 bytes. BIG has one extra byte, so it needs one
+more 128-byte record.
 
 ```sh
 node -e 'const b = n => { const x = Buffer.alloc(n); x[0] = 0xC9; return x; };
@@ -371,6 +372,10 @@ A:WORK>CON CRT: 32
 CON: VDP
 A:WORK>
 ```
+
+In the three rejected commands, `VDP80` lacks a space, 50 is not a
+supported width and TTY takes no width. `CRT:` is another name for the
+VDP, so the last command selects 32 columns.
 
 UNLOAD removes the newest service through the ROM. A service that refuses gives
 `Cannot unload`. SERVICES walks upwards from the lowest resident page and prints

@@ -9,10 +9,10 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-A command chain must preserve its next position while the program it starts exits
-through warm boot. The shell cannot do this in its own memory, because each program
-overwrites it. It keeps the line and its place in a small resident area instead.
-The ROM reads and writes the same area to say why it loaded the shell. Chapter 13
+In `tas banner &banner`, TAS overwrites the shell in memory. When TAS
+finishes, a fresh copy of the shell must find `banner` and check the
+build result. The shell saves the line and its position in resident
+memory. The ROM uses the same area to record why it loaded the shell. Chapter 13
 explains how to use chains.
 
 <a id="where-the-line-is-kept"></a>
@@ -60,7 +60,7 @@ The event byte at `BE4Dh`, `CHPOS` in the ROM's source, has one bit for each rea
 | ---: | --- | --- |
 | 0 | Function 47 | Take the new line in place of the old one |
 | 1 | `^C`, a disk error or a failed write | Drop the rest of the line |
-| 2 | The ROM found no such program | Try a script of that name, then report `NAME?` |
+| 2 | The ROM found no such program | Try a script of that name, then report `NAME not found` if the script is absent |
 | 3 | Cold boot | Open `STARTUP.CMD` |
 | 4 | The shell itself | None. The ROM runs the piece at `BE54h` |
 | 5 | The ROM refused the file | Report `Cannot run` and the name |
@@ -68,8 +68,8 @@ The event byte at `BE4Dh`, `CHPOS` in the ROM's source, has one bit for each rea
 
 With none set, a command has ended normally and the shell continues.
 
-A command therefore makes a round trip. The shell cuts the next piece, records the
-place after it, sets bit 4 and warm boots. The ROM clears the event, loads the
+To start TAS, the shell separates `tas banner` from the rest of the
+line, saves the position of the next piece, sets bit 4 and warm boots. The ROM clears the event, loads the
 program over the shell and enters it. When the program ends, warm boot runs again
 and the ROM loads a new shell, which finds the recorded place. A built-in command
 needs no trip through the ROM's loader, but it too ends by continuing at the same
@@ -131,7 +131,9 @@ CON: TTY
 A:WORK>
 ```
 
-DIR succeeds and permits TYPE before the next startup line. This serial board has no
+The three commands visible below the file size are the contents of
+`STARTUP.CMD`. You see them because `DIR` succeeded and `TYPE` printed
+the file, even though startup runs without echoing commands. This serial board has no
 graphics LCD. In a startup line a display driver with no display counts as success,
 so CD still runs.
 

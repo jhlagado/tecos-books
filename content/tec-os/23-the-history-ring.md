@@ -9,9 +9,9 @@ nav_group: "Inside Tecos"
 
 <!-- Checked against Tecos 414d3e41 and starter 135. Captures are rerun with scripts/recapture.py. -->
 
-Command recall remains useful only if an old entry is complete. The ROM keeps up to
-95 bytes of history in its workspace, so new lines eventually push out old ones. An
-entry that would lose part of its text is removed whole. BDOS function 10 supplies
+Press Up at the prompt to recall the last command. The ROM keeps up
+to 95 bytes of history. When a new line would push part of an old one
+out of that space, the ROM drops the whole old line. BDOS function 10 supplies
 the editing keys, storage and recall in `src/cpm/bdos.asm`. The shell and the ROM's
 recovery prompt therefore share one history.
 
@@ -23,7 +23,8 @@ zeros after the 95 bytes end the last entry.
 
 Capacity is measured in bytes rather than commands. `DIR` needs four bytes including
 its zero. The longest line kept has 93 characters. A longer line still runs but is
-not stored. Every line typed at a prompt is stored, including a repeat of the last.
+not stored. The ROM keeps non-empty lines of up to 93 characters, even if you
+type the same command twice.
 
 ## Lines from the prompt
 
@@ -39,9 +40,9 @@ A typed chain is stored whole, including `!` and `&`. Taking its pieces from the
 buffer stores nothing more. Function 47, script and startup lines never pass through
 the marked read. Cold boot clears the history.
 
-The typed case is kept. The line is stored before function 10 returns and the shell
-folds it afterwards. Recalling `con` with the Up key in this VDP capture therefore
-gives lower-case text:
+Type `con` and press Enter. Press Up and then Enter again. Both
+commands appear in lower case because function 10 saves the line
+before the shell converts it to capitals.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -73,8 +74,9 @@ Function 10 reads the arrow keys' escape sequences. Left and Right move within t
 line for any program. Up and Down act only while `HFLAG` is set. `HISTPOS` counts
 which line is shown: 0 for the one being typed and 1 for the newest.
 
-Each new line starts at 0. Up adds one and skips that many entries from the front of
-`HISTBUF`. An empty entry means there is none that old, so the count returns to its
+Each new line starts at 0. Up adds one to `HISTPOS`. At 1 the ROM
+reads the first entry in `HISTBUF`. At 2 it skips one entry and reads
+the next. An empty entry means there is none that old, so the count returns to its
 previous value and the oldest line stays shown. Down subtracts one. At 0 it gives an
 empty line.
 
