@@ -17,16 +17,17 @@ F5 Run F9 Build
 ^Q/F10 Quit Esc Out
 ```
 
-Read `^S` as “hold Ctrl and press S”. The slash in `^Q/F10` gives you two ways to quit. There’s a separate key for leaving this screen. Press `Esc` and you’ll see the untitled program again. Now press `F10` to quit BASIC.
+Read `^S` as “hold Ctrl and press S”. The slash in `^Q/F10` gives you two ways to quit, while `Esc` leaves the help screen itself and returns you to the untitled program. On starter 160 and newer, BASIC lists every editing key under `F1` and scrolls with `Up` and `Down`. Press `Esc` to close help, then press `F10` to quit BASIC.
 
-## Where to look in each program
+## Help keys in each program
 
 | Where you’re working | What to try after pressing F1 |
 | --- | --- |
-| Commander file panels | Scroll through the keys with `Up` and `Down`. Press `Esc` to see the panels again. |
+| Commander file panels | Scroll through the keys with `Up` and `Down`. Press `Esc` to return to the panels. |
 | TED editor | Use `Left` and `Right` for a page at a time or `Up` and `Down` for one line. Press `Esc` to resume editing. |
-| LIVE | Open help while the prompt or error is still on screen. The topic depends on what you were doing. On longer topics, turn pages with `Left` and `Right`. |
+| BASIC editor | Scroll the full key list with `Up` and `Down`. Press `Esc` to return to the listing. |
+| LIVE | Open help while the prompt or error is still on screen. The topic matches what you were doing, and `Left` and `Right` turn longer pages. |
 
 Next, [find a file after a command fails](03-when-a-name-isnt-found.md).
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026._

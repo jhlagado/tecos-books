@@ -27,14 +27,14 @@ DIR /W names only.
 Esc ends a listing.
 ```
 
-Use `Ctrl+Up` to go back a page. For a single line at a time use `Up` or `Down` on its own.
+Use `Ctrl+Up` to go back a page, or `Up` and `Down` on their own to move a line at a time.
 
-Press `Esc` once. You’re back at the list with `DIR` selected. Press `Esc` again and type `dir` at the prompt. On a fresh card you’ll see `0 files, 0 B`. That’s the count for WORK. There are files on other volumes on this card.
+Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` or `F10` (`Fn+0`) to leave Help, then type `dir` at the prompt. On a fresh card `WORK` reports `0 files, 0 B`, while the supplied files sit on other volumes.
 
 ## Straight to a topic
 
-Type `help cd` and press `Enter`. The heading reads `CD Volumes`. This time one press of `Esc` takes you straight back to the prompt. You went directly to the topic, so there’s no menu to leave.
+Type `help cd` and press `Enter` to open `CD Volumes` directly. Because you skipped the topic menu, a single press of `Esc` or `F10` returns you straight to the prompt.
 
 Next, [look up a key while you’re editing](02-keys-in-a-program.md).
 
-_Checked against starter 134 on the emulated TEC-1G, 28 December 2026._
+_Checked against Tecos starter 161 (source) and starter 134 (emulated TEC-1G), 29 December 2026._
