@@ -15,7 +15,7 @@ Our first program works out the length of the longest side of a right-angled tri
 
 At `A:WORK>` on a fresh starter card, type `basic` and press `Enter`.
 
-The top row of the LCD shows `Untitled`. You have three rows below it for your program. Type these lines, pressing `Enter` after the first two.
+The top row of the LCD shows `Untitled F1 Help`. You have three rows below it for your program. Type these lines, pressing `Enter` after the first two.
 
 ```text
 10 DEF FNH(X)=SQR(X^2+9)
@@ -33,9 +33,9 @@ Press `F5` (`Fn+5` on the matrix keyboard). At `SIDE?`, type `4` and press `Ente
 
 ## Trying a change
 
-On the four-line LCD the listing now starts at line `20`. Press `Up` until the cursor reaches line `10`. The listing scrolls down to bring the first line back into view.
+On the four-line LCD the listing now starts at line `20`. The cursor is on line `30`. Press `Up` twice to reach line `10`. The listing scrolls down to bring the first line back into view.
 
-The top row reads `*Untitled`. The star means you have changes you haven’t saved.
+The top row reads `*Untitled F1 Help`. The star means you have changes you haven’t saved.
 
 Let’s widen the base until the longest side measures 6. We need the number inside `SQR` to be 36, since the square root of 36 is 6. The height is still 4, so `X^2` gives us 16. That leaves 20 to add in place of 9.
 
@@ -55,9 +55,11 @@ Press `Space`. The star beside `Untitled` is still there. You’ve run the new v
 
 ## Saving and reopening the program
 
+Press `F1` (`Fn+1`) to check the keys. The first four rows show `Up/Down Scroll`, `Esc Back`, `F5 Run` and `F9 Build`. Press `Esc` to return to the listing.
+
 Press `Ctrl+S`. At the `File:` prompt, type `tri.bas` and press `Enter`. Include the `.bas` when you name the file in the editor.
 
-The top row shows `Saved TRI.BAS`. Press `Left` to move the cursor. The message clears and you can see the file name `TRI.BAS` without the star.
+The top row shows `Saved TRI.BAS`. Press `Left` to move the cursor. The message clears. You should see `TRI.BAS F1 Help` without the star.
 
 Press `Ctrl+Q` to quit. At `A:WORK>`, type `dir` and press `Enter`. You’ll see `TRI.BAS` listed at 128 bytes. Tecos counts space in whole 128-byte records, so even this short text file takes up one record.
 
@@ -69,7 +71,7 @@ basic tri
 
 At the Tecos prompt you can leave off the `.bas`. BASIC adds it for you.
 
-On the LCD you can see only the start of line `10`. Press `Ctrl+Right` to see the `+20)` at the end. Run the program with `4` once more. The result should be `6`, just as it was before you quit. Press `Space` to return to the listing.
+The top row again reads `TRI.BAS F1 Help`. Below it you can see only the start of line `10`. Press `Ctrl+Right` to see the `+20)` at the end. Run the program with `4` once more. The result should be `6`, just as it was before you quit. Press `Space` to return to the listing.
 
 ## Exercise
 
@@ -83,4 +85,4 @@ At `A:WORK>`, enter `basic tri`. Check the end of line `10` with `Ctrl+Right`, t
 
 The version you discarded printed `8`. The file on the card still has `20` in the formula, so it prints `6`. Press `Space` and quit with `Ctrl+Q`. You’ll use this copy of `TRI.BAS` in [Chapter 2](02-how-do-i-recover-my-work.md).
 
-_Checked against Tecos starter 164 (source) and starter 134 (emulated four-line LCD and matrix keyboard), 29 December 2026._
+_Checked against Tecos starter 164 (source and emulated four-line LCD and matrix keyboard), 29 December 2026._

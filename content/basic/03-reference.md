@@ -27,7 +27,7 @@ At the Tecos prompt, `basic` appends `.BAS` when no file type is given. Inside B
 | `F5` (`Fn+5`) | Run the current listing from memory |
 | `F9` (`Fn+9`) | Save any unsaved edits (leaving an unchanged file untouched) and compile it to `.COM` with `BASC` |
 | `F10` (`Fn+0`) or `Ctrl+Q` | Quit to the Tecos prompt |
-| `Ctrl+S` | Save the current file. An `Untitled` listing asks `File:` |
+| `Ctrl+S` | Save the current file. For `Untitled`, type a name at `File:` |
 | `Ctrl+Shift+S` | Save As under a new name or drive |
 | `Ctrl+O` | Open another file by full name |
 | `Ctrl+F` | Find text |
