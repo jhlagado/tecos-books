@@ -33,13 +33,14 @@ The ROM's routines are *numbered services*. A resident service such as
 the same program. A resident service can call a numbered routine through the
 same entry. Chapter 14 explains resident code.
 
-Since version 6.2 of the application binary interface (ABI), you
-assemble the digit and speaker routines into your program from
+Assemble the digit and speaker routines into your program from
 `DIGTONE.INC` and the clock routines from `RTC.INC`. A program reads the joystick
 port itself, and positions text through the console's escape sequences.
 The ROM keeps what the operating system itself uses or must share.
 
 ## The ABI and its entry address
+
+The application binary interface (ABI) specifies how a program calls the ROM.
 
 Programs need a stable way to reach routines whose locations may change
 between builds. The ABI specifies the entry address, which registers to set
@@ -156,57 +157,65 @@ digits unchanged.
 
 ; Test for Tecos with ABI 6. Returns Z if the table's four bytes match,
 ; NZ if not. Changes AF, B, DE and HL.
-CHKHW:	LD	HL,ABITAB	; signature, then the major version
-	LD	DE,TAG		; what they must be
-	LD	B,4		; a major of 7 fails as a wrong letter does
-CHKH1:	LD	A,(DE)
-	CP	(HL)
-	RET	NZ		; NZ: not what TAG holds
-	INC	HL		; on to the next of each
-	INC	DE
-	DJNZ	CHKH1
-	RET			; Z from the last comparison
+CHKHW:
+  ld hl,ABITAB   ; signature, then the major version
+  ld de,TAG      ; what they must be
+  ld b,4         ; a major of 7 fails as a wrong letter does
+CHKH1:
+  ld a,(de)
+  cp (hl)
+  ret nz         ; NZ: not what TAG holds
+  inc hl         ; on to the next of each
+  inc de
+  djnz CHKH1
+  ret            ; Z from the last comparison
 
 ; End a program that found another system. Takes nothing, and returns to
 ; the CCP through the program's own return address.
-NOTHW:	LD	DE,NOTMSG	; no board devices here, and no harm done
+NOTHW:
+  ld de,NOTMSG   ; no board devices here, and no harm done
 ; Print the $-ended string at DE. A jump here prints and ends the program.
 ; Changes AF, BC, DE and HL.
-SAY:	LD	C,9		; BDOS print string
-	JP	BDOS		; its RET is this routine's
+SAY:
+  ld c,9         ; BDOS print string
+  jp BDOS        ; its RET is this routine's
 
 ; Print the $-ended label at DE, then A in hex. Changes AF, BC and DE.
-LABHEX:	PUSH	AF		; the value, across the BDOS call
-	PUSH	HL		; the BDOS changes HL
-	CALL	SAY
-	POP	HL
-	POP	AF		; on into HEX
+LABHEX:
+  push af        ; the value, across the BDOS call
+  push hl        ; the BDOS changes HL
+  call SAY
+  pop hl
+  pop af         ; on into HEX
 ; Print A as two hex digits, which also prints a BCD byte in decimal.
 ; Changes AF, BC and DE.
-HEX:	PUSH	HL		; a caller may keep a value here
-	PUSH	AF		; the low digit comes second
-	RRCA			; the high digit down to bits 0 to 3
-	RRCA
-	RRCA
-	RRCA
-	CALL	NIBBLE		; the high digit
-	POP	AF
-	CALL	NIBBLE		; the low digit
-	POP	HL
-	RET
+HEX:
+  push hl        ; a caller may keep a value here
+  push af        ; the low digit comes second
+  rrca           ; the high digit down to bits 0 to 3
+  rrca
+  rrca
+  rrca
+  call NIBBLE    ; the high digit
+  pop af
+  call NIBBLE    ; the low digit
+  pop hl
+  ret
 
 ; Print the low four bits of A as a hex digit. Changes AF, BC, DE and HL.
-NIBBLE:	AND	$0F		; one digit
-	ADD	A,'0'
-	CP	'9'+1		; past 9: the letters start seven later
-	JR	C,NIBB1
-	ADD	A,7
-NIBB1:	LD	E,A		; BDOS console output
-	LD	C,2
-	JP	BDOS		; its RET is this routine's
+NIBBLE:
+  and $0F        ; one digit
+  add a,'0'
+  cp '9'+1       ; past 9: the letters start seven later
+  jr c,NIBB1
+  add a,7
+NIBB1:
+  ld e,a         ; BDOS console output
+  ld c,2
+  jp BDOS        ; its RET is this routine's
 
-TAG:	DB	"TNA",6
-NOTMSG:	DB	"not Tecos with ABI 6",13,10,"$"
+TAG: db "TNA",6
+NOTMSG: db "not Tecos with ABI 6",13,10,"$"
 ```
 
 ## The board's report
@@ -234,54 +243,54 @@ rejected-number result:
 
 ```asm
 ; BOARD: print what INFO reports, then what a bad number returns.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	C,TN_INFO
-	CALL	TEC_SVC
-	PUSH	HL		; the size, across the printing
-	PUSH	DE		; and the version
-	LD	A,B		; the device bits
-	LD	DE,MSGB		; the first line
-	CALL	LABHEX
-	POP	HL		; the version, high byte first
-	LD	A,H
-	LD	DE,MSGVER	; the second
-	CALL	LABHEX
-	LD	A,L		; then the low byte on the same line
-	CALL	HEX
-	POP	HL		; the console's size
-	PUSH	HL		; the rows, for the next line
-	LD	A,L		; the columns
-	LD	DE,MSGCOL	; the third
-	CALL	LABHEX
-	POP	HL		; the rows
-	LD	A,H
-	LD	DE,MSGROW	; the fourth
-	CALL	LABHEX
-	LD	C,TN_COUNT	; the number after the last service
-	CALL	TEC_SVC
-	PUSH	AF		; the status, and its carry
-	LD	DE,MSGBAD
-	CALL	LABHEX
-	POP	AF		; only the carry is wanted now
-	LD	DE,MSGNC
-	JP	NC,SAY		; prints and ends the program
-	LD	DE,MSGC		; the carry was set
-	JP	SAY		; prints and ends the program
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+  ld c,TN_INFO
+  call TEC_SVC
+  push hl        ; the size, across the printing
+  push de        ; and the version
+  ld a,b         ; the device bits
+  ld de,MSGB     ; the first line
+  call LABHEX
+  pop hl         ; the version, high byte first
+  ld a,h
+  ld de,MSGVER   ; the second
+  call LABHEX
+  ld a,l         ; then the low byte on the same line
+  call HEX
+  pop hl         ; the console's size
+  push hl        ; the rows, for the next line
+  ld a,l         ; the columns
+  ld de,MSGCOL   ; the third
+  call LABHEX
+  pop hl         ; the rows
+  ld a,h
+  ld de,MSGROW   ; the fourth
+  call LABHEX
+  ld c,TN_COUNT  ; the number after the last service
+  call TEC_SVC
+  push af        ; the status, and its carry
+  ld de,MSGBAD
+  call LABHEX
+  pop af         ; only the carry is wanted now
+  ld de,MSGNC
+  jp nc,SAY      ; prints and ends the program
+  ld de,MSGC     ; the carry was set
+  jp SAY         ; prints and ends the program
 
 ; What each line starts with, and how the last ends.
-MSGB:	DB	"Devices  B = $"
-MSGVER:	DB	13,10,"Version DE = $"
-MSGCOL:	DB	13,10,"Columns  L = $"
-MSGROW:	DB	13,10,"Rows     H = $"
+MSGB: db "Devices  B = $"
+MSGVER: db 13,10,"Version DE = $"
+MSGCOL: db 13,10,"Columns  L = $"
+MSGROW: db 13,10,"Rows     H = $"
 ; The last line: the status, then its carry.
-MSGBAD:	DB	13,10,"Number 35: status $"
-MSGC:	DB	", carry set",13,10,"$"
-MSGNC:	DB	", carry clear",13,10,"$"
+MSGBAD: db 13,10,"Number 35: status $"
+MSGC: db ", carry set",13,10,"$"
+MSGNC: db ", carry clear",13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
@@ -289,8 +298,15 @@ For the full set of examples, save the listings in the Tecos directory
 as `hwlib.asm`, `board.asm`, `lcdmsg.asm`, `digclk.asm`, `now.asm`,
 `rows.asm` and `place.asm`. For BOARD alone, save the first two and
 use only `hwlib board` in the loop below. The commands copy the sources
-and include files to B: on a practice image. The card's ASM volume also holds `DIGTONE.INC`, `RTC.INC` and
-`FILEREC.INC`. `CD ASM` puts it on the current drive:
+and include files to B: on a practice image.
+
+On the machine, you can collect the includes on B: before entering the
+listings in TED. From `A:WORK>` type `cd a:tecos-src` and `copy abi.inc b:`.
+Then type `cd a:asm`, `copy digtone.inc b:` and `copy rtc.inc b:`.
+`FILEREC.INC` is a separate file in the repository at
+`programs/FILEREC.INC`. These examples don’t need it.
+
+On the PC, use these commands instead:
 
 ```sh
 cp dist/starter.img hw.img
@@ -370,24 +386,24 @@ returns status 1 before writing. LCDMSG writes row 1 and sounds a beep through
 
 ```asm
 ; LCDMSG: write a row of the 20 x 4 LCD and beep, on Tecos only.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	B,1		; the LCD's second row
-	LD	HL,TEXT		; exactly 20 characters
-	LD	C,TN_LCD
-	CALL	TEC_SVC		; A is the status, 0 for this row
-	LD	B,120		; about 1 kHz
-	LD	DE,400		; 400 half cycles, about 0.2 s
-	CALL	PlayTone	; DIGTONE.INC's; returns when the tone ends
-	LD	DE,DONE
-	JP	SAY		; prints and ends the program
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+  ld b,1         ; the LCD's second row
+  ld hl,TEXT     ; exactly 20 characters
+  ld c,TN_LCD
+  call TEC_SVC   ; A is the status, 0 for this row
+  ld b,120       ; about 1 kHz
+  ld de,400      ; 400 half cycles, about 0.2 s
+  call PlayTone  ; DIGTONE.INC's; returns when the tone ends
+  ld de,DONE
+  jp SAY         ; prints and ends the program
 
-TEXT:	DB	"Hello on the LCD    "
-DONE:	DB	"Written and beeped",13,10,"$"
+TEXT: db "Hello on the LCD    "
+DONE: db "Written and beeped",13,10,"$"
 %INCLUDE "HWLIB.ASM"
 %INCLUDE "DIGTONE.INC"
 ```
@@ -412,14 +428,10 @@ B:STORE>
 Hello on the LCD
 ```
 
-The LCD portion shows the message on the second row. The other rows are blank,
-because the serial terminal is this board's console:
+The message appears on the second row. The other rows stay blank
+because the serial terminal is the console on this board.
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. LCD rows only; trailing empty rows omitted. -->
-```text
-
-Hello on the LCD
-```
 
 The LCD text survives program exit. On another ABI major the check instead
 branches to NOTHW, prints `not Tecos with ABI 6` and leaves the LCD
@@ -458,8 +470,8 @@ segment-pattern table.
 minutes, hours, date, month, weekday and year. B = 0 reads and B = 1 sets
 them. A set finishes with write protection enabled. Other B values return
 status 1 with carry before any port access. The routine probes the clock each
-time it is called, and with no clock it returns status 2 with carry before
-touching the buffer. INFO's bit 3 no longer reports a clock.
+time you call it. If the clock is absent, it returns status 2 with carry
+before touching the buffer. Use this result to detect the clock.
 
 DIGCLK repeats that scan until BDOS function 6 returns a key. Every 32nd pass
 it reads the clock and converts hours, minutes and seconds into six patterns.
@@ -469,66 +481,70 @@ The counter starts at 31. On the first pass `INC (HL)` raises it to
 
 ```asm
 ; DIGCLK: the time on the 7-segment digits, until a key.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-LOOP:	LD	HL,PASSES	; the clock is read one pass in 32
-	INC	(HL)
-	LD	A,(HL)
-	AND	31		; 0 on every 32nd pass
-	CALL	Z,TOSEG
-	LD	HL,DIGS		; one pass over the six digits
-	CALL	DigScan		; DIGTONE.INC's
-	LD	E,$FF		; BDOS direct input: a key, or 0
-	LD	C,6
-	CALL	BDOS
-	OR	A
-	JR	Z,LOOP		; no key: the digits need another pass
-	RET			; DigScan left them dark
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+LOOP:
+  ld hl,PASSES   ; the clock is read one pass in 32
+  inc (hl)
+  ld a,(hl)
+  and 31         ; 0 on every 32nd pass
+  call z,TOSEG
+  ld hl,DIGS     ; one pass over the six digits
+  call DigScan   ; DIGTONE.INC's
+  ld e,$FF       ; BDOS direct input: a key, or 0
+  ld c,6
+  call BDOS
+  or a
+  jr z,LOOP      ; no key: the digits need another pass
+  ret            ; DigScan left them dark
 
 ; Read the clock and turn hours, minutes and seconds into six patterns at
 ; DIGS. Changes AF, BC, DE and HL; with no clock DIGS stays as it was.
-TOSEG:	LD	HL,TIME		; seven BCD bytes, seconds first
-	LD	B,0		; B = 0: read
-	CALL	RtcClock	; RTC.INC's
-	RET	C		; status 2, with carry: no clock
-	LD	DE,DIGS		; the leftmost digit's pattern first
-	LD	A,(TIME+2)	; hours
-	CALL	PAIR
-	LD	A,(TIME+1)	; minutes
-	CALL	PAIR
-	LD	A,(TIME)	; seconds, and PAIR's RET ends TOSEG
+TOSEG:
+  ld hl,TIME     ; seven BCD bytes, seconds first
+  ld b,0         ; B = 0: read
+  call RtcClock  ; RTC.INC's
+  ret c          ; status 2, with carry: no clock
+  ld de,DIGS     ; the leftmost digit's pattern first
+  ld a,(TIME+2)  ; hours
+  call PAIR
+  ld a,(TIME+1)  ; minutes
+  call PAIR
+  ld a,(TIME)    ; seconds, and PAIR's RET ends TOSEG
 ; Store the two digits of the BCD byte in A as patterns at DE, which moves
 ; on by two. Changes AF, BC and HL.
-PAIR:	PUSH	AF		; the units digit, for after the tens
-	RRCA			; the tens digit down to bits 0 to 3
-	RRCA
-	RRCA
-	RRCA
-	CALL	SEG		; the tens
-	POP	AF		; on into SEG for the units
+PAIR:
+  push af        ; the units digit, for after the tens
+  rrca           ; the tens digit down to bits 0 to 3
+  rrca
+  rrca
+  rrca
+  call SEG       ; the tens
+  pop af         ; on into SEG for the units
 ; Store the low four bits of A as a pattern at DE, which moves on. Changes
 ; AF, BC and HL.
-SEG:	AND	$0F		; one digit
-	LD	C,A		; BC = the digit
-	LD	B,0
-	LD	HL,SEGTAB	; the digit's segments, one bit each
-	ADD	HL,BC
-	LD	A,(HL)
-	LD	(DE),A		; into the row of six
-	INC	DE
-	RET
+SEG:
+  and $0F        ; one digit
+  ld c,a         ; BC = the digit
+  ld b,0
+  ld hl,SEGTAB   ; the digit's segments, one bit each
+  add hl,bc
+  ld a,(hl)
+  ld (de),a      ; into the row of six
+  inc de
+  ret
 
 ; The digits 0 to 9 as segment patterns.
-SEGTAB:	DB	$EB,$28,$CD,$AD	; 0 to 3
-	DB	$2E,$A7,$E7,$29	; 4 to 7
-	DB	$EF,$AF		; 8 and 9
-PASSES:	DB	31		; 31: the first pass reads the clock
-DIGS:	DB	0,0,0,0,0,0
-TIME:	DS	7
+SEGTAB: db $EB,$28,$CD,$AD ; 0 to 3
+  db $2E,$A7,$E7,$29 ; 4 to 7
+  db $EF,$AF     ; 8 and 9
+PASSES: db 31    ; 31: the first pass reads the clock
+DIGS: db 0,0,0,0,0,0
+TIME: ds 7
 %INCLUDE "HWLIB.ASM"
 %INCLUDE "DIGTONE.INC"
 %INCLUDE "RTC.INC"
@@ -544,49 +560,50 @@ text:
 
 ```asm
 ; NOW: print the date and time from the clock.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	HL,TIME		; seven BCD bytes
-	LD	B,0		; B = 0: read
-	CALL	RtcClock	; RTC.INC's
-	LD	DE,NOCLK
-	JP	C,SAY		; status 2, with carry: no clock answered
-	LD	DE,CENTY	; the clock holds two digits of the year
-	CALL	SAY
-	LD	HL,PLAN		; each field's offset, then what follows it
-NEXT:	LD	C,(HL)		; BC = the field's offset in TIME
-	LD	B,0
-	INC	HL
-	PUSH	HL		; the plan, across the printing
-	LD	HL,TIME
-	ADD	HL,BC
-	LD	A,(HL)		; a BCD byte prints as decimal
-	CALL	HEX
-	POP	HL
-	LD	E,(HL)		; the separator
-	INC	HL
-	PUSH	HL		; the plan again
-	LD	C,2		; BDOS console output
-	CALL	BDOS
-	POP	HL
-	LD	A,(HL)		; another field?
-	INC	A
-	JR	NZ,NEXT		; FFh ends the plan
-	LD	DE,ENDLN
-	JP	SAY		; prints and ends the program
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+  ld hl,TIME     ; seven BCD bytes
+  ld b,0         ; B = 0: read
+  call RtcClock  ; RTC.INC's
+  ld de,NOCLK
+  jp c,SAY       ; status 2, with carry: no clock answered
+  ld de,CENTY    ; the clock holds two digits of the year
+  call SAY
+  ld hl,PLAN     ; each field's offset, then what follows it
+NEXT:
+  ld c,(hl)      ; BC = the field's offset in TIME
+  ld b,0
+  inc hl
+  push hl        ; the plan, across the printing
+  ld hl,TIME
+  add hl,bc
+  ld a,(hl)      ; a BCD byte prints as decimal
+  call HEX
+  pop hl
+  ld e,(hl)      ; the separator
+  inc hl
+  push hl        ; the plan again
+  ld c,2         ; BDOS console output
+  call BDOS
+  pop hl
+  ld a,(hl)      ; another field?
+  inc a
+  jr nz,NEXT     ; FFh ends the plan
+  ld de,ENDLN
+  jp SAY         ; prints and ends the program
 
-PLAN:	DB	6,'-',4,'-'	; year, month
-	DB	3,' ',2,':'	; date, hours
-	DB	1,':',0,' '	; minutes, seconds
-	DB	5,13,$FF	; weekday, 1 to 7; FFh ends the plan
-CENTY:	DB	"20$"
-NOCLK:	DB	"no clock",13,10,"$"
-ENDLN:	DB	10,"$"		; after the plan's carriage return
-TIME:	DS	7
+PLAN: db 6,'-',4,'-' ; year, month
+  db 3,' ',2,':' ; date, hours
+  db 1,':',0,' ' ; minutes, seconds
+  db 5,13,$FF    ; weekday, 1 to 7; FFh ends the plan
+CENTY: db "20$"
+NOCLK: db "no clock",13,10,"$"
+ENDLN: db 10,"$" ; after the plan's carriage return
+TIME: ds 7
 %INCLUDE "HWLIB.ASM"
 %INCLUDE "RTC.INC"
 ```
@@ -628,64 +645,69 @@ the eight rows and the joystick byte:
 ```asm
 ; ROWS: wait for a key on the matrix keyboard, then print the eight rows
 ; and the joystick's byte.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	C,TN_INFO	; is there a matrix keyboard to wait for?
-	CALL	TEC_SVC
-	BIT	0,B		; INFO's matrix bit
-	LD	DE,NOMTX
-	JP	Z,SAY		; none: the wait would never end
-WAIT:	CALL	SCAN		; until a key is down
-	JR	Z,WAIT
-	LD	BC,$F7FE	; the same moment, read as the joystick:
-	IN	A,(C)		; port FEh with address line 11 low
-	CPL			; 1 for each line pulled low
-	LD	(STICK),A	; printed after the rows
-	LD	HL,BUF		; the eight rows, on one line
-	LD	B,8
-SHOW:	LD	A,(HL)		; one row's byte
-	INC	HL
-	PUSH	BC		; the count, across the printing
-	CALL	HEX
-	LD	E,' '		; BDOS console output
-	LD	C,2
-	PUSH	HL		; the BDOS changes HL
-	CALL	BDOS
-	POP	HL
-	POP	BC
-	DJNZ	SHOW
-	LD	A,(STICK)	; the joystick's bits
-	LD	DE,MSGJOY
-	CALL	LABHEX
-	LD	DE,CRLF		; end the line
-	CALL	SAY
-DRAIN:	CALL	SCAN		; end only when every key is up
-	JR	NZ,DRAIN
-	RET
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+  ld c,TN_INFO   ; is there a matrix keyboard to wait for?
+  call TEC_SVC
+  bit 0,b        ; INFO's matrix bit
+  ld de,NOMTX
+  jp z,SAY       ; none: the wait would never end
+WAIT:
+  call SCAN      ; until a key is down
+  jr z,WAIT
+  ld bc,$F7FE    ; the same moment, read as the joystick:
+  in a,(c)       ; port FEh with address line 11 low
+  cpl            ; 1 for each line pulled low
+  ld (STICK),a   ; printed after the rows
+  ld hl,BUF      ; the eight rows, on one line
+  ld b,8
+SHOW:
+  ld a,(hl)      ; one row's byte
+  inc hl
+  push bc        ; the count, across the printing
+  call HEX
+  ld e,' '       ; BDOS console output
+  ld c,2
+  push hl        ; the BDOS changes HL
+  call BDOS
+  pop hl
+  pop bc
+  djnz SHOW
+  ld a,(STICK)   ; the joystick's bits
+  ld de,MSGJOY
+  call LABHEX
+  ld de,CRLF     ; end the line
+  call SAY
+DRAIN:
+  call SCAN      ; end only when every key is up
+  jr nz,DRAIN
+  ret
 
 ; Read the rows into BUF. Returns Z if no key is down, NZ if one is.
 ; Changes AF, BC, DE and HL.
-SCAN:	LD	HL,BUF		; eight bytes, row 0 first
-	LD	C,TN_KEYS
-	CALL	TEC_SVC
-	LD	HL,BUF		; OR the rows together
-	LD	B,8
-	XOR	A		; nothing seen yet
-SCAN1:	OR	(HL)		; a key leaves a bit set
-	INC	HL
-	DJNZ	SCAN1
-	OR	A		; Z if every row was 0
-	RET
+SCAN:
+  ld hl,BUF      ; eight bytes, row 0 first
+  ld c,TN_KEYS
+  call TEC_SVC
+  ld hl,BUF      ; OR the rows together
+  ld b,8
+  xor a          ; nothing seen yet
+SCAN1:
+  or (hl)        ; a key leaves a bit set
+  inc hl
+  djnz SCAN1
+  or a           ; Z if every row was 0
+  ret
 
-NOMTX:	DB	"no matrix keyboard",13,10,"$"
-MSGJOY:	DB	" JOY $"
-CRLF:	DB	13,10,"$"
-BUF:	DS	8		; the rows, as KEYS leaves them
-STICK:	DS	1		; the joystick's byte
+NOMTX: db "no matrix keyboard",13,10,"$"
+MSGJOY: db " JOY $"
+CRLF: db 13,10,"$"
+BUF: ds 8        ; the rows, as KEYS leaves them
+STICK: ds 1      ; the joystick's byte
 %INCLUDE "HWLIB.ASM"
 ```
 
@@ -778,19 +800,19 @@ below, then moves the cursor to the start of row 14:
 ```asm
 ; PLACE: write a word at two screen positions, plain and in reverse,
 ; through the console's escape sequences, then go to a row below them.
-BDOS	EQU	$0005
+BDOS equ $0005
 
-	ORG	$0100
-	LD	DE,TEXT		; one string does it all
-	LD	C,9		; BDOS print string
-	JP	BDOS		; its RET is this program's
+  org $0100
+  ld de,TEXT     ; one string does it all
+  ld c,9         ; BDOS print string
+  jp BDOS        ; its RET is this program's
 
-ESC	EQU	27
-TEXT:	DB	ESC,"[11;31H"	; row 11, column 31, counted from 1
-	DB	"Tecos"
-	DB	ESC,"[12;31H"	; the row below
-	DB	ESC,"[7m","Tecos",ESC,"[0m"	; reverse video, then plain
-	DB	ESC,"[14;1H$"	; below both, for the prompt
+ESC equ 27
+TEXT: db ESC,"[11;31H" ; row 11, column 31, counted from 1
+  db "Tecos"
+  db ESC,"[12;31H" ; the row below
+  db ESC,"[7m","Tecos",ESC,"[0m" ; reverse video, then plain
+  db ESC,"[14;1H$" ; below both, for the prompt
 ```
 
 The text decoder used for this VDP capture omits attributes so both copies

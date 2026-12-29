@@ -15,7 +15,10 @@ use the same calls whether text goes to a serial terminal or a board display.
 
 ## A COM program and its calls
 
-The console command processor (CCP) loads a `.COM` file at `0100h` and starts its first instruction there.
+`SHELL.COM` reads your command line and runs built-in commands. To run
+another program, it hands control back to the console command processor
+(CCP) in ROM. The CCP loads the `.COM` file at `0100h` and starts its
+first instruction there. It loads the shell itself the same way.
 The file contains code and literal data with no executable header. `ORG $0100`
 gives labels the addresses they will have after loading.
 
@@ -72,13 +75,13 @@ and count after printing each byte. This fragment saves the pointer in `HL`
 and count in `B` before the call. The character is already in `A`:
 
 ```asm
-        PUSH    HL
-        PUSH    BC
-        LD      E,A
-        LD      C,2             ; print the character in E
-        CALL    BDOS
-        POP     BC
-        POP     HL
+  push hl
+  push bc
+  ld e,a
+  ld c,2         ; print the character in E
+  call BDOS
+  pop bc
+  pop hl
 ```
 
 Both values are available when the loop resumes. Restoring the pairs in

@@ -56,7 +56,7 @@ reached the card. Use BDOS 48 to flush pending writes.
 | C006h | 1 | ABIMAJ | 6 |
 | C007h | 1 | ABIMIN | 14 decimal (0Eh) |
 | C008h | 3 | Retired entry | Returns `TN_EBAD` with carry set |
-| BF40h | 3 | TEC_SVC | Jump in classic RAM to the dispatcher |
+| BF40h | 3 | TEC_SVC | Jump in EXPAND 0 to the dispatcher |
 
 Check all three signature bytes, require major version 6 and check that
 the minor version covers the operation you need. For example, the
@@ -116,7 +116,8 @@ return address. Allow two bytes for each CALL and space for any hooks
 and drivers. Set up a private stack before using more space.
 
 An outer call can write a queued card block on a separate worker
-stack. A nested call doesn’t start a second pass. GLYPH, PARSE and ASCII bypass housekeeping.
+stack. A nested call doesn’t start a second pass. GLYPH, PARSE and ASCII
+skip this [queued write](19-cache-and-persistence.md#when-blocks-are-written).
 Use these calls in foreground code. Keep MOUNT, PAGE, PRMPT, RES, LINE
 and BLOCK outside BDOS. Never print from an interrupt handler.
 
@@ -145,7 +146,7 @@ and BLOCK outside BDOS. Never print from an interrupt handler.
 | 31 | TN_ROW | HL points to B cells. D = row, E = column. B = 0 positions the cursor. Changes AF, BC, DE and HL. | — |
 | 32 | TN_LINE | Begin a new output row. On the LCD stay at column zero if the row is already blank. Changes AF, BC, DE and HL. | — |
 | 33 | TN_UC1 | B = 1 for the ROM LCD or 0 for the GLCD driver. Select UC1 at the next output. Changes AF, BC and HL. | — |
-| 34 | TN_BLOCK | B = 0 to read or 1 to write. DE points to a four-byte little-endian absolute block number, HL to 512 bytes in classic RAM. | 24 |
+| 34 | TN_BLOCK | B = 0 to read or 1 to write. DE points to a four-byte little-endian absolute block number, HL to 512 bytes in [program RAM](appendix-c-memory-map.md) below C000h, with EXPAND 0 selected. | 24 |
 
 ### Compatibility
 
@@ -168,7 +169,7 @@ The following selectors and all numbers from 35 to 255 return
 | --- | --- | --- |
 | 5.2 | 15 FONT | GLYPH |
 | 6.2 | 1 digits, 4 tone, 5 joystick, 7 cursor, 8 clock | `DIGTONE.INC`, direct joystick input, console cursor positioning and `RTC.INC` |
-| 6.4 | 26 file record | `FILEREC.INC` |
+| 6.4 | 26 file record | `programs/FILEREC.INC` in the Tecos repository |
 | 6.10 | 10 UNMNT, 14 LIST, 16 SHELL, 28 SCRPT | Replace a volume with MOUNT and look up a record with FIND. The shell manages its own prompt and scripts. |
 
 ## Displays and input

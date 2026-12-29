@@ -15,8 +15,8 @@ shows how to print a message and return to the prompt.
 ## The source
 
 Start on a drive with room for your own files. This chapter uses STORE
-on B:, so type `b:` and then `ted banner.asm`. Press Enter if TED asks
-whether to create the file. Enter these lines. The instruction lines
+on B:, so type `b:` and then `ted banner.asm`. TED opens an empty buffer
+for a new name. Enter these lines. The instruction lines
 begin with two spaces. A label names an address. Here `START:` marks
 the first instruction and `MSG:` marks the first byte of the greeting.
 When you use the address, write the name without the colon.
@@ -48,7 +48,8 @@ console. Function 9 prints the text at `MSG` up to the dollar sign.
 `db` defines the bytes of that message. The 13 and 10 after the greeting
 move the cursor to the start of the next line.
 The final `ret` goes back to Tecos through the return address the ROM
-placed on the stack. The ROM then warm boots and the prompt returns.
+placed on the stack. The ROM then performs a *warm boot*, restoring
+the prompt without restarting the board.
 
 [Editing with TED](../ted/index.md) covers the editor and
 [Assembling with TAS](../tas/index.md) the language.

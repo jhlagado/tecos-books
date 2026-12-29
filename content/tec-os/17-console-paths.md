@@ -127,12 +127,9 @@ output polling uses the cursor-free entry.
 BCONIN consumes buffered input first. A blocking video read shows the cursor
 and repeatedly calls KBSTEP until a key is delivered, then hides the cursor.
 Serial input waits for port `03h` bit 7 to go low. Console receive strips bit
-7 and skips a resulting NUL. The source identifies a leading NUL before
-Debug80's first input as the reason for filtering it.
-
-Before serial waiting, a read from port `00h` triggers queued host-model input
-in Debug80. On a board the same read accesses the keypad encoder and leaves
-serial unchanged. It is a model trigger rather than a hardware receive buffer.
+7 and skips a resulting NUL. A program waiting for a key therefore
+receives neither `00h` nor `80h` through this path. [Appendix G](appendix-g-tec-1g.md)
+explains why a serial read also accesses the keypad port.
 
 The BDOS has its own single-byte reserve in PENDCHR and PENDING. GETCHAR
 consumes it before calling RAM CONIN. CONSTAT reports it ready before asking
@@ -189,10 +186,10 @@ HFLAG before its function 10 call, and completing the line consumes the flag.
 Empty-line `^C` clears it through warm boot. [Chapter
 23](23-the-history-ring.md) explains the history.
 
-The figures below give the cost of the transfer alone. A complete console call
-can take longer because it may first write a waiting block to the card.
-
 ## Serial bits and timing
+
+The figures below cover the transfer alone. A console call can take
+longer because it may first write a queued block to the card.
 
 Serial transfers use CPU timing because the TEC-1G has no UART for hardware
 transmission or reception. Port `01h` bit 6 transmits and port `03h` bit 7

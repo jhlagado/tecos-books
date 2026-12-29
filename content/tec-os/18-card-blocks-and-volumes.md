@@ -310,7 +310,7 @@ block collects its records. Chapter 19 explains the full policy.
 
 Sequential new allocation therefore avoids pre-reads, and four records written
 in order to one block normally cost one card write. The block being filled is
-held back from ordinary entry service until its last record arrives or a flush
+held back from [writes on entry to a call](19-cache-and-persistence.md#when-blocks-are-written) until its last record arrives or a flush
 point writes it.
 
 ## Bytes on the card interface

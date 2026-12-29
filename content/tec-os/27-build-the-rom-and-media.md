@@ -100,7 +100,7 @@ For Intel HEX output, give `TECOS.HEX` as the second name instead. The binary
 card in whole 128-byte CP/M records, whereas `.HEX` writes ASCII Intel HEX
 records representing the same bytes.
 
-`WSBASE.ASM` sets the starting address of the resident workspace in RAM,
+On the card, `WSBASE.ASM` sets the starting address of the resident workspace in RAM,
 `RAM.ASM` reserves workspace addresses with `BSS` without emitting bytes and
 `ORG $C000` in `RESET.ASM` starts the ROM image. If you add workspace bytes
 before `ShBlk`, lower `WSBASE` by the same amount first. TAS stops with
@@ -204,9 +204,10 @@ separates declarations from emitted bytes:
 
 The first files establish names before use. `abi.inc` defines the published
 interface addresses and numbers. `layout.asm` names ports, latch values,
-page-zero fields and fixed RAM locations. `ram.asm` selects `WSBASE` and
-reserves variables and stacks with unfilled `DS`. These addresses are not
-initial data to copy from ROM.
+page-zero fields and fixed RAM locations. On the PC, `src/ram.asm` starts
+the workspace with `ORG WSBASE`. On the card, `RAM.ASM` uses `BSS WSBASE`.
+Both copies reserve variables and stacks with unfilled `DS`. These
+addresses describe RAM, with no initial data to copy from ROM.
 
 `reset.asm` then selects `ORG $C000`. The data files and routine files follow.
 [Chapter 15](15-state-and-memory.md) explains the declared workspace's
@@ -340,16 +341,16 @@ routes. The complete source is:
 ```asm
 ; HELLO: print a line and return.
 
-BDOS      EQU   $0005
+BDOS equ $0005
 
-  ORG $0100
+  org $0100
   ld de,MESSAGE  ; the string, ended by $
   ld c,9         ; print a string
   call BDOS
   ret            ; back to Tecos
 
 MESSAGE:
-  DB "Hello from the TEC-1G",13,10,"$"
+  db "Hello from the TEC-1G",13,10,"$"
 ```
 
 The origin matches CCP loading at `0100h`. Function 9 reads the

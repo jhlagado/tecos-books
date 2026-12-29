@@ -131,8 +131,6 @@ Run `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` to read the record. The byte
 Count from the start of the file. The 25-byte header and 16-byte
 execution record occupy the first 41 bytes, so execution starts
 immediately after the record.
-The ROM loads `SHELL.COM` as a transient program. It takes no resident
-pages.
 
 ## The relocation data
 

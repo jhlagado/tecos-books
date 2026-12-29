@@ -267,8 +267,9 @@ Warm boot reconstructs the environment in this sequence:
 5. `CPMINIT` clears `CCPCLR` through the byte before `BDOSRME`, including
    the BDOS state and error mode. One key waiting for the BDOS is saved
    across the clear. It keeps the command text above that span, restores DMA to `0080h`, sets the command maximum to 127 and
-   fills the CCP stack guard with `A5h`. It also clears `BUFOK`, invalidating
-   the old no-pre-read key.
+   fills the CCP stack guard with `A5h`. Clearing `BUFOK` tells the BIOS
+   to forget which [512-byte card block](18-card-blocks-and-volumes.md)
+   it was filling before warm boot.
 6. `VREST` restores the display mode for a video console. `VTREGR` resets
    the scroll region to the whole screen.
 7. `CWBOOT` tries once to write every queued block. Blocks that fail stay
@@ -276,9 +277,10 @@ Warm boot reconstructs the environment in this sequence:
    a failure. See [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error) for the notices.
 8. `CCPENT` receives the page-zero drive byte in `C`.
 
-BUFOK clearing prevents an old continuation key from skipping a required block
-read. A fresh type-2 allocation may still start by clearing its block instead
-of reading.
+For a partial update the BIOS normally reads the old block first so it
+can preserve the other records. A fresh type-2 allocation may start with
+a cleared block instead. [Chapter 19](19-cache-and-persistence.md) explains
+when the BIOS writes those blocks back to the card.
 
 A replacement command from function 47 also depends on the flush. When every write succeeds its replacement
 command runs. When one fails the command is dropped and the unwritten data stays

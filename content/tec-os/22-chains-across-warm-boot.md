@@ -83,10 +83,10 @@ The shell looks for work in this order:
 2. The next line of the open script, `STARTUP.CMD` included
 3. A line typed at the prompt
 
-A script line therefore completes its pieces before the file advances. A typed or
-function 47 piece is echoed after a prompt. Script lines are not shown as lines.
-Their pieces are echoed unless they come from startup, which runs quietly. This
-card's startup file has three lines:
+The shell finishes the current line before reading the next one. It echoes
+a typed or function 47 command after a prompt. For an ordinary script you
+see each command just before it runs. During startup you see only the
+output from those commands. This card’s startup file has three lines:
 
 ```sh
 printf 'DIR C:*.CMD &TYPE C:STARTUP.CMD\nGLCD.SVC &CD\nCON\n' > startup.cmd

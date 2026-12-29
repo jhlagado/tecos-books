@@ -28,8 +28,9 @@ carries no argument, dispatch can use it and flags immediately.
 
 `SVCDSP` first sends three numbers straight to their routines: `TN_GLYPH`,
 17, to `FNTGLY`, `TN_PARSE`, 18, to `PARSEFCB` and `TN_ASCII`, 21, to the key
-translator. None touches the disk or the console, so none is a housekeeping
-point. Every other call from outside the operating system then marks an outer
+translator. These three calls skip the queued card write described in
+[Chapter 19](19-cache-and-persistence.md#when-blocks-are-written).
+Every other call from outside the operating system marks an outer
 context and attempts one eligible line of queued writes on its private worker
 stack. Nested and busy calls inherit that context. An outer entry saves its
 original return address in `APIRTPC` and substitutes `HKAPIRET` in the
@@ -141,7 +142,6 @@ turns off the chip's interrupt before page zero is rebuilt. It asks the
 driver to do so through the word at offset 12 or writes `80h` to register 1
 itself when no driver is installed. A program's claim ends with its exit.
 
-
 ## The ROM font
 
 Display drivers share the ROM font through service 17, `GLYPH`. It writes a
@@ -153,10 +153,9 @@ rebuilds the rows.
 Packing saves 376 ROM bytes over the 768-byte table, less the routine that
 unpacks it.
 
-The dispatcher tests for service 17 before anything else and jumps straight
-to `FNTGLY`, as it does for PARSE and ASCII, so GLYPH is never a housekeeping
-point. A driver drawing at
-depth 0 cannot have the worker print through it in the middle of a draw.
+The direct jump to `FNTGLY` lets a driver draw a glyph without starting
+a queued card write. Even at depth 0, the driver can finish drawing
+without a write error sending a message back through the same driver.
 The font comes from `format/font5x7.txt`.
 
 `VDP.SVC` and `GLCD.SVC` are display drivers on the starter card and both take

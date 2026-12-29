@@ -97,28 +97,29 @@ with EXPAND 1 selected, so that part of a copy uses `LDIR`. A buffer in EXPAND 0
 such as `DIRBUF`, shares the window with the cache. The copy must then switch the
 latch between each byte read and write. For a faster copy, put the buffer below `8000h`.
 
-Use READ to compare two runs over a whole file. It opens the command-line file and
-repeats function 20 reads to `0080h`:
+READ illustrates the cost of rereading a file. It prints nothing. Each
+successful function 20 call puts another record at `0080h`:
 
 ```asm
 ; READ: open the file named on the command line and read it to the end.
-BDOS    EQU     $0005
-FCB     EQU     $005C           ; the name from the command line
-        ORG     $0100
-        LD      DE,FCB
-        LD      C,15            ; BDOS function 15: open a file
-        CALL    BDOS
-        INC     A               ; FFh, no such file, becomes 0
-        RET     Z
-NEXT:   LD      DE,FCB
-        LD      C,20            ; BDOS function 20: read a record to 0080h
-        CALL    BDOS
-        OR      A               ; 0: a record was read
-        JR      Z,NEXT
-        JP      $0000
+BDOS equ $0005
+FCB equ $005C    ; the name from the command line
+  org $0100
+  ld de,FCB
+  ld c,15        ; BDOS function 15: open a file
+  call BDOS
+  inc a          ; FFh, no such file, becomes 0
+  ret z
+NEXT:
+  ld de,FCB
+  ld c,20        ; BDOS function 20: read a record to 0080h
+  call BDOS
+  or a           ; 0: a record was read
+  jr z,NEXT
+  jp $0000
 ```
 
-Try reading a file twice. A 12,288-byte file takes 24 of the 30 lines,
+On a second pass, a 12,288-byte file can still occupy 24 of the 30 lines,
 so there’s room for the program and directory blocks too. At 15,360
 bytes the data alone fills the cache. Reloading READ can evict the
 first block you need, and fetching it can evict the next one.
@@ -134,7 +135,8 @@ unchanged. That drive can retain several dirty blocks. All other volumes
 share one pending-block boundary in `CPEND`, and changing blocks flushes it.
 Read-only volumes reject writes.
 
-Ordinary entry service writes finished blocks between calls. It passes over the
+On entry to an ordinary BDOS, BIOS or ROM service call, Tecos can write
+one queued block to the card. It passes over the
 logged drive's block until its fourth record arrives, and passes over the other
 drives' pending block. Four records written in order to one block therefore cost
 one card write. While an earlier write has failed and is waiting to be retried,
@@ -149,18 +151,18 @@ Both policies use the same directory and console boundaries:
 2. **Every console read attempts to write every changed line.** Functions 1, 6 with
    `E = FFh`, 10 and 11 and the BIOS's `CONIN` write every changed line, on
    every drive, before they read, subject to errors. BIOS `CONST` and the raw
-   reader give only the ordinary entry opportunity.
+   reader can write just one queued block on entry.
 
 The table shows when Tecos must try each write. A failed attempt can
-leave data in memory. Ordinary
-entry service may write it sooner. Neither cold reset nor power loss preserves
+leave data in memory. A call may write a queued block sooner.
+Neither cold reset nor power loss preserves
 dirty RAM.
 
 | Write | Reaches the card | A reset before then loses |
 | --- | --- | --- |
 | Data on the logged drive's volume, written behind | at the next console read, directory write on any volume, write that needs a line when all are changed, function 48, drive change, `CD` or warm boot | the changed blocks since the program's last key wait or directory write, up to 30 |
 | Data on any other volume, coalesced | its pending block at the first of: a console read, any directory request, a write to another block on any drive, function 48, a drive change, `CD`, warm boot | at most one block, 512 bytes |
-| A directory write, on any volume | before the call returns, after every changed and kept data line; refused if one fails | nothing that the call reported done |
+| A directory write, on any volume | before the call returns, after all changed data blocks, including partly filled blocks | nothing that the call reported done |
 | Any write to a read-only volume | never: refused | nothing |
 
 The starter boots with A logged. A BDOS, ROM service or returning BIOS call can
@@ -330,8 +332,8 @@ at the error. Without the COPY, `DIR B:` on this card lists an empty volume.
 
 The drive in the error message is the one Tecos was trying to log
 in. The waiting block may belong to a different drive. While the card keeps refusing it, a command that reads another drive
-fails in the same way, including the one that loads the shell from C. Put the
-right card back or reset the machine. A reset discards the waiting data.
+fails in the same way, including the one that loads the shell from C.
+Follow [the recovery procedure for Write pending](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 ## Time with maskable interrupts off
 
@@ -362,8 +364,9 @@ The NMI conditions from Chapter 15 still apply.
 
 Programs that enable interrupts must schedule disk operations around
 required response times. A cache miss can keep interrupts off for a
-whole block read. A directory write can keep them off for as many
-as thirty data writes before the directory block itself goes out.
+whole block read. For a directory write, one of the 30 lines holds the
+directory block. `CFLUSH` skips that line, leaving at most 29 data writes
+followed by the directory write with interrupts off.
 
 Avoiding disk calls is not enough for a short interrupt response. Any BDOS, ROM
 service or returning BIOS call may first write one waiting block with interrupts

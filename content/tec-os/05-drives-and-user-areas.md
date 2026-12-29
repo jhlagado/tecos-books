@@ -113,7 +113,8 @@ Type `C:SHELL.COM` there to start the shell again.
 ## A MON-3 session
 
 Start on drive A with a fresh starter card. These commands assemble
-HELLO3 on ASM, load the MON-3 service and run the program.
+HELLO3 on ASM, load the MON-3 service and run the program. The `.MN3`
+file type tells the shell to run the program through MON-3.
 
 ```text
 cd a:asm

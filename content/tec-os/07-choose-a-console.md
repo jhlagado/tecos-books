@@ -24,7 +24,7 @@ in the browser.
 | LCD | Matrix keyboard | 20 × 4 | In the ROM |
 | VDP | Matrix keyboard | 40, 80 or 32 × 24 | `C:VDP.SVC` |
 | GLCD | Matrix keyboard | 21 × 8 | `C:GLCD.SVC` |
-| Serial | Serial terminal | Counted as 80 × 24 | In the ROM |
+| Serial | Serial terminal | The pager assumes 80 × 24. INFO reports 0 × 0. | In the ROM |
 
 With the Matrix switch on, the ROM starts on the character LCD. The shell
 runs `VDP.SVC` and then `GLCD.SVC` during startup. If a VDP answers,
@@ -48,6 +48,9 @@ the sizes.
 | `CON VDP 80`, `CON VDP 40`, `CON VDP 32` | VDP at that width |
 | `CON GLCD` | Graphics LCD |
 | `CON TTY` | Serial terminal |
+
+After `con tty`, use the serial terminal to select your display again.
+If you have no terminal, switch Matrix on and reset the board.
 
 The shell loads `VDP.SVC` or `GLCD.SVC` from SYSTEM when you first ask
 for one. This run starts on the VDP, moves to the graphics LCD and back,
@@ -111,9 +114,6 @@ In the startup file the same missing display passes without a message, so
 one startup file can serve several boards.
 
 ## A silent console
-
-After `con tty`, use the serial terminal to select your display again.
-If you have no terminal, switch Matrix on and reset the board.
 
 After `con bat`, the console is silent. On the serial terminal, type
 `con tty` and press Enter even though you can’t see the command.

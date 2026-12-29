@@ -57,64 +57,70 @@ routine that reads it:
 ; the count in a record. REMOVE puts CONOUT back.
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-HDR:	DB	'D',SVCFMT,0,1	; magic, format, no dependencies, removable
-	DW	0,0,0,0		; REMOVE, size, extra memory, relocation
-	DB	2,2,2		; bytes added to the BDOS, BIOS, CCP stacks
-	DW	0		; INIT
-	DB	"COUNT   "	; the name SERVICES prints
+  org $0100
+HDR: db 'D',SVCFMT,0,1 ; magic, format, no dependencies, removable
+  dw 0,0,0,0     ; REMOVE, size, extra memory, relocation
+  db 2,2,2       ; bytes added to the BDOS, BIOS, CCP stacks
+  dw 0           ; INIT
+  db "COUNT   "  ; the name SERVICES prints
 
 ; Point CONOUT at MYCO, keeping the old target. Returns HL = the record,
 ; carry clear. Changes AF, DE and HL.
-INIT:	CALL	CONSLOT		; HL = the address held by CONOUT's JP
-	LD	E,(HL)		; DE = that jump's target
-	INC	HL
-	LD	D,(HL)
-	LD	(OLDCO),DE	; MYCO ends by jumping there
-	LD	DE,MYCO		; the hook goes in last
-	LD	(HL),D
-	DEC	HL
-	LD	(HL),E
-	LD	HL,REC		; the record for the loader
-	OR	A		; carry clear: installed
-	RET
+INIT:
+  call CONSLOT   ; HL = the address held by CONOUT's JP
+  ld e,(hl)      ; DE = that jump's target
+  inc hl
+  ld d,(hl)
+  ld (OLDCO),de  ; MYCO ends by jumping there
+  ld de,MYCO     ; the hook goes in last
+  ld (hl),d
+  dec hl
+  ld (hl),e
+  ld hl,REC      ; the record for the loader
+  or a           ; carry clear: installed
+  ret
 
 ; Put CONOUT back. Returns carry clear. Changes AF, DE and HL.
-REMOVE:	CALL	CONSLOT		; HL = the address held by CONOUT's JP
-	LD	DE,(OLDCO)	; the target INIT saved
-	LD	(HL),E
-	INC	HL
-	LD	(HL),D
-	OR	A		; carry clear: removal goes ahead
-	RET
+REMOVE:
+  call CONSLOT   ; HL = the address held by CONOUT's JP
+  ld de,(OLDCO)  ; the target INIT saved
+  ld (hl),e
+  inc hl
+  ld (hl),d
+  or a           ; carry clear: removal goes ahead
+  ret
 
 ; Find CONOUT's slot in the BIOS table. Returns HL = the address held by its
 ; JP. Changes F and DE.
-CONSLOT:LD	HL,($0001)	; HL = the WBOOT entry
-	LD	DE,9+1		; three entries on, and past the JP's opcode
-	ADD	HL,DE
-	RET
+CONSLOT:
+  ld hl,($0001)     ; HL = the WBOOT entry
+  ld de,9+1      ; three entries on, and past the JP's opcode
+  add hl,de
+  ret
 
 ; The hook: count a character, then CONOUT as it was. Keeps every register
 ; for that jump.
-MYCO:	PUSH	HL		; two bytes of the caller's stack
-	LD	HL,(CHARS)	; the count, a word
-	INC	HL
-	LD	(CHARS),HL
-	POP	HL		; C still holds the character
-	DB	$C3		; JP to the entry replaced
-OLDCO:	DW	0		; INIT fills this in
+MYCO:
+  push hl        ; two bytes of the caller's stack
+  ld hl,(CHARS)  ; the count, a word
+  inc hl
+  ld (CHARS),hl
+  pop hl         ; C still holds the character
+  db $C3         ; JP to the entry replaced
+OLDCO: dw 0      ; INIT fills this in
 
 ; The record's one entry. Returns HL = the count. Changes nothing else.
-GETCNT:	LD	HL,(CHARS)
-	RET
+GETCNT:
+  ld hl,(CHARS)
+  ret
 
-REC:	DW	0		; the link: the loader fills it
-	DB	"COUNT   "	; the record's name
-	DB	1		; its interface version
-	DW	TABLE		; its entry table
-TABLE:	JP	GETCNT		; offset 0: the count
-CHARS:	DW	0		; the count itself
+REC: dw 0        ; the link: the loader fills it
+  db "COUNT   "  ; the record's name
+  db 1           ; its interface version
+  dw TABLE       ; its entry table
+TABLE:
+  jp GETCNT      ; offset 0: the count
+CHARS: dw 0      ; the count itself
 ```
 
 ### The header
@@ -194,39 +200,40 @@ calls its first routine to read the count.
 
 ```asm
 ; CHARS: print the count that COUNT.SVC publishes, in hex.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW	; prints and ends the program
-	LD	DE,NAME		; the record's eight-byte name
-	LD	B,1		; the least interface version
-	LD	C,TN_FIND	; the registry's find
-	CALL	TEC_SVC
-	LD	DE,NONE
-	JP	C,SAY		; carry: no such record, so print and end
-	CALL	CALLHL		; offset 0 of the table: HL = the count
-	PUSH	HL		; the low byte, for after the label
-	LD	A,H		; the high byte first
-	LD	DE,MSG		; the label
-	CALL	LABHEX		; A is the high byte
-	POP	HL
-	LD	A,L		; the low byte, on the same line
-	CALL	HEX
-	LD	DE,CRLF		; end the line
-	JP	SAY		; prints and ends the program
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW    ; prints and ends the program
+  ld de,NAME     ; the record's eight-byte name
+  ld b,1         ; the least interface version
+  ld c,TN_FIND   ; the registry's find
+  call TEC_SVC
+  ld de,NONE
+  jp c,SAY       ; carry: no such record, so print and end
+  call CALLHL    ; offset 0 of the table: HL = the count
+  push hl        ; the low byte, for after the label
+  ld a,h         ; the high byte first
+  ld de,MSG      ; the label
+  call LABHEX    ; A is the high byte
+  pop hl
+  ld a,l         ; the low byte, on the same line
+  call HEX
+  ld de,CRLF     ; end the line
+  jp SAY         ; prints and ends the program
 
 ; Call the routine at HL, whose RET returns to the caller of CALLHL. Changes
 ; what that routine changes.
-CALLHL:	JP	(HL)
+CALLHL:
+  jp (hl)
 
-NAME:	DB	"COUNT   "	; the record to find
-NONE:	DB	"no COUNT "	; printed when there is no record
-	DB	"record"
-	DB	13,10,"$"
-MSG:	DB	"count $"	; the label before the count
-CRLF:	DB	13,10,"$"
+NAME: db "COUNT   " ; the record to find
+NONE: db "no COUNT " ; printed when there is no record
+  db "record"
+  db 13,10,"$"
+MSG: db "count $" ; the label before the count
+CRLF: db 13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
@@ -382,21 +389,23 @@ source as `fail.asm`:
 ; FAIL.SVC: a service whose INIT returns carry set, so the load fails.
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-HDR:	DB	'D',SVCFMT,0,1	; magic, format, no dependencies, removable
-	DW	0,0,0,0		; REMOVE, size, extra memory, relocation
-	DB	0,0,0		; no stack bytes added
-	DW	0		; INIT
-	DB	"FAIL    "	; the name SERVICES would print
+  org $0100
+HDR: db 'D',SVCFMT,0,1 ; magic, format, no dependencies, removable
+  dw 0,0,0,0     ; REMOVE, size, extra memory, relocation
+  db 0,0,0       ; no stack bytes added
+  dw 0           ; INIT
+  db "FAIL    "  ; the name SERVICES would print
 
 ; Nothing was done, so there is nothing to undo. Returns carry set: not
 ; installed.
-INIT:	SCF
-	RET
+INIT:
+  scf
+  ret
 
 ; Never reached: a failed INIT runs no REMOVE. Returns carry clear.
-REMOVE:	OR	A
-	RET
+REMOVE:
+  or a
+  ret
 ```
 
 SCF sets carry and RET returns failure. The loader calls REMOVE only after a
@@ -495,10 +504,13 @@ tells the loader how to install the file. It says nothing about which
 ROM calls are available. In INIT, check for major version 6 and the
 minor version your calls require. Check the result of each call too.
 
-makeSvc rejects source ROM literals from `$C000–$FFFF` and `0C000h–0FFFFh`
-after excluding comments. Decimal, binary and other expressions can evade this
-text check so it does not prove interface-only access. Pinned TAS has no
-matching check. Separately the loader refuses nested load or removal while
+`makeSvc` checks the source for hexadecimal ROM addresses in the ranges
+`$C000–$FFFF` and `0C000h–0FFFFh`. It ignores comments and can miss
+expressions written in decimal or binary. When assembling with TAS,
+check the addresses yourself. A literal address can send a call to the
+wrong routine after a ROM change.
+
+The loader refuses nested load or removal while
 INIT or REMOVE is active. Those routines cannot run ordinary CCP commands but
 could attempt a direct internal call.
 
@@ -518,7 +530,7 @@ CHEAT changes COUNT's BDOS declaration to 9, which exceeds 8 even alone.
 These host commands make it from COUNT's source and put it on the card:
 
 ```sh
-sed 's/DB\t2,2,2\t/DB\t9,2,2\t/' count.asm > cheat.asm
+sed 's/db 2,2,2/db 9,2,2/' count.asm > cheat.asm
 node tools/tecvol.mjs put svc.img B cheat.asm --text
 ```
 
@@ -600,49 +612,52 @@ FINDS does that for the two display drivers and COUNT:
 
 ```asm
 ; FINDS: look up three records by name and print each table's address.
-BDOS	EQU	$0005
+BDOS equ $0005
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-	CALL	CHKHW		; the numbers below hold only on ABI 6
-	JP	NZ,NOTHW
-	LD	HL,NAMES
-	LD	B,3		; three names
-NEXT:	PUSH	BC		; the count, across the calls
-	PUSH	HL		; the name
-	LD	B,8
-SHOW:	LD	E,(HL)		; print the eight bytes
-	LD	C,2
-	PUSH	BC
-	PUSH	HL
-	CALL	BDOS
-	POP	HL
-	POP	BC
-	INC	HL
-	DJNZ	SHOW
-	POP	DE		; DE = the name, HL = the next one
-	PUSH	HL
-	LD	B,1		; any version
-	LD	C,TN_FIND
-	CALL	TEC_SVC
-	LD	DE,NONE
-	JR	C,ABSENT	; carry: no such record
-	LD	A,H		; the table's address, high byte first
-	LD	DE,TABL
-	CALL	LABHEX		; LABHEX and HEX keep HL
-	LD	A,L
-	CALL	HEX
-	LD	DE,CRLF
-ABSENT:	CALL	SAY
-	POP	HL
-	POP	BC
-	DJNZ	NEXT
-	RET
+  org $0100
+  call CHKHW     ; the numbers below hold only on ABI 6
+  jp nz,NOTHW
+  ld hl,NAMES
+  ld b,3         ; three names
+NEXT:
+  push bc        ; the count, across the calls
+  push hl        ; the name
+  ld b,8
+SHOW:
+  ld e,(hl)      ; print the eight bytes
+  ld c,2
+  push bc
+  push hl
+  call BDOS
+  pop hl
+  pop bc
+  inc hl
+  djnz SHOW
+  pop de         ; DE = the name, HL = the next one
+  push hl
+  ld b,1         ; any version
+  ld c,TN_FIND
+  call TEC_SVC
+  ld de,NONE
+  jr c,ABSENT    ; carry: no such record
+  ld a,h         ; the table's address, high byte first
+  ld de,TABL
+  call LABHEX    ; LABHEX and HEX keep HL
+  ld a,l
+  call HEX
+  ld de,CRLF
+ABSENT:
+  call SAY
+  pop hl
+  pop bc
+  djnz NEXT
+  ret
 
-NAMES:	DB	"VDP     GLCD    COUNT   "
-TABL:	DB	"table $"
-NONE:	DB	"absent"	; and on into the line end
-CRLF:	DB	13,10,"$"
+NAMES: db "VDP     GLCD    COUNT   "
+TABL: db "table $"
+NONE: db "absent" ; and on into the line end
+CRLF: db 13,10,"$"
 %INCLUDE "HWLIB.ASM"
 ```
 
@@ -726,32 +741,34 @@ and binds its table once in INIT:
 ; it once, at INIT. Its own entry would use TABLE.
 %INCLUDE "ABI.INC"
 
-	ORG	$0100
-HDR:	DB	'D',SVCFMT,0,1	; the tool writes the dependency count
-	DW	0,0,0,0		; REMOVE, size, extra memory, relocation
-	DB	0,0,0		; no stack bytes added
-	DW	0		; INIT
-	DB	"NEEDS   "
+  org $0100
+HDR: db 'D',SVCFMT,0,1 ; the tool writes the dependency count
+  dw 0,0,0,0     ; REMOVE, size, extra memory, relocation
+  db 0,0,0       ; no stack bytes added
+  dw 0           ; INIT
+  db "NEEDS   "
 
 ; Find COUNT's table and keep it. Returns HL = 0, no record, carry clear.
 ; Changes AF, BC and DE.
-INIT:	LD	DE,NAME		; the same name and version as the dependency
-	LD	B,1
-	LD	C,TN_FIND	; the registry's find
-	CALL	TEC_SVC
-	RET	C		; the loader has checked this already
-	LD	(TABLE),HL	; safe to keep: COUNT can't leave first
-	LD	HL,0		; no record of its own
-	OR	A
-	RET
+INIT:
+  ld de,NAME     ; the same name and version as the dependency
+  ld b,1
+  ld c,TN_FIND   ; the registry's find
+  call TEC_SVC
+  ret c          ; the loader has checked this already
+  ld (TABLE),hl  ; safe to keep: COUNT can't leave first
+  ld hl,0        ; no record of its own
+  or a
+  ret
 
 ; Nothing to undo. Returns carry clear.
-REMOVE:	OR	A		; carry clear: removal goes ahead
-	RET
+REMOVE:
+  or a           ; carry clear: removal goes ahead
+  ret
 
-NAME:	DB	"COUNT   "	; the record to find
-TABLE:	DW	0		; the table, once found
-DEPS:	DB	1,"COUNT   "	; the least version, then the record's name
+NAME: db "COUNT   " ; the record to find
+TABLE: dw 0      ; the table, once found
+DEPS: db 1,"COUNT   " ; the least version, then the record's name
 ```
 
 These host commands put NEEDS's source on the card beside COUNT's:

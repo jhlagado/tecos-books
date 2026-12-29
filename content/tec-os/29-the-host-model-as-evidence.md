@@ -133,10 +133,9 @@ appearance by itself. `lcdScreen` reads the character LCD's four rows and
 
 GLCD text decoding has a different dependency. `glcdScreen` compares
 six-by-eight pixel cells with supplied `Machine.font`, accepting inverted
-patterns and returning `?` for unknown cells. Test and capture callers
-use the repository font parser. Matching decoded
-strings alone cannot qualify another font, display default or editor
-layout.
+patterns and returning `?` for unknown cells. If you change the font,
+compare the pixels as well as the decoded text. Two different glyphs
+can represent the same character.
 
 ## Write watches
 
@@ -154,11 +153,9 @@ the clear's end from MEMINIT's first LDIR. Symbols identify permitted
 writers: SD block loops, cold-boot cache initialisation and MVCOPY called
 from the cache.
 
-Unexpected EXPAND writes accumulate in per-machine `expand1Writes`.
-The first sixteen also enter process-wide `EXPAND1_WRITES`. The Node
-wrapper asserts the shared list empty after each file and optional
-`TEST_TRACE` connects entries with test names.
-Only callers using that wrapper receive its after-file assertion.
+Inspect `expand1Writes` on the machine that ran your program. Each
+unexpected write tells you where to look for the instruction that
+changed the bank.
 
 For example, a CPU write to `BF80h` with EXPAND 1 selected changes the
 byte and appears in the list. A setup call to `Machine.write` bypasses
@@ -195,7 +192,9 @@ and latches while retaining RAM and card. `ramImage` copies mapped
 restores that layout. Neither captures all optional MAIN regions, device
 registers, CPU registers or pending input.
 
-## A complete pagination fixture
+<a id="a-complete-pagination-fixture"></a>
+
+## Where TYPE pauses
 
 To check where `TYPE` pauses, use a file with two lines wider than
 the screen. You’ll need the host tools and starter image from Chapter 6.
@@ -265,7 +264,9 @@ A:WORK>
 The ROM's pager defines the dimensions and stop paths. A serial console shows
 `[more]` at each pause instead of the block.
 
-## Fixtures, assertions and pinned inputs
+<a id="fixtures-assertions-and-pinned-inputs"></a>
+
+## Choosing a card image
 
 Use the starter image when you need the same files and drives as on
 the machine. The `standardCard` helper makes an empty SYSTEM on A:
@@ -279,14 +280,13 @@ check write protection, issue the command through Tecos itself.
 [Chapter 27](27-build-the-rom-and-media.md) explains how to prepare TAS.
 For the public [Workbench](https://workbench.tec-os.org/), see
 [Appendix I](appendix-i-web-page.md).
+
 ## The browser as another caller
 
-The browser is another caller of the shared implementation. After ROM
-and media preparation, `npm run web` builds `web/dist` using esbuild.
-It bundles Machine and container/file libraries into app.js and aliases
-fs to a stub. After clearing old output, it copies the page, style, ROM,
-symbols, recipe and distribution files. The page builds its card from the same
-recipe as `starter.img`.
+When comparing a browser session with a PC run, start with the same
+card contents. The local web page builds its initial card from the
+recipe for `starter.img`. A saved browser card can already contain
+changes from a previous session.
 
 Each animation frame targets 4 MHz for the elapsed wall time, capped at 100 ms.
 Every 1,024 instructions it checks a 30 ms execution budget and can stop the

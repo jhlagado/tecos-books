@@ -132,42 +132,45 @@ prints the characters it receives:
 
 ```asm
 ; SHOW NAME: print the text file NAME on the console.
-BDOS    EQU     $0005
-FCB     EQU     $005C           ; the CCP's FCB for the first name
-DMA     EQU     $0080           ; where the BDOS reads a record
+BDOS equ $0005
+FCB equ $005C    ; the CCP's FCB for the first name
+DMA equ $0080    ; where the BDOS reads a record
 
-        ORG     $0100
-        XOR     A
-        LD      (FCB+32),A      ; read from the first record
-        LD      DE,FCB
-        LD      C,15            ; open the file
-        CALL    BDOS
-        INC     A               ; FFh: no such file
-        JR      Z,NOFILE
-NEXT:   LD      DE,FCB
-        LD      C,20            ; read the next record into DMA
-        CALL    BDOS
-        OR      A
-        RET     NZ              ; no more records
-        LD      HL,DMA
-        LD      B,128
-PUT:    LD      A,(HL)
-        CP      $1A             ; ^Z ends a text file
-        RET     Z
-        PUSH    HL
-        PUSH    BC
-        LD      E,A
-        LD      C,2             ; print the character in E
-        CALL    BDOS
-        POP     BC
-        POP     HL
-        INC     HL
-        DJNZ    PUT
-        JR      NEXT
-NOFILE: LD      DE,NOMSG
-        LD      C,9
-        JP      BDOS            ; print, and return from there
-NOMSG:  DB      "No such file",13,10,"$"
+  org $0100
+  xor a
+  ld (FCB+32),a  ; read from the first record
+  ld de,FCB
+  ld c,15        ; open the file
+  call BDOS
+  inc a          ; FFh: no such file
+  jr z,NOFILE
+NEXT:
+  ld de,FCB
+  ld c,20        ; read the next record into DMA
+  call BDOS
+  or a
+  ret nz         ; no more records
+  ld hl,DMA
+  ld b,128
+PUT:
+  ld a,(hl)
+  cp $1A         ; ^Z ends a text file
+  ret z
+  push hl
+  push bc
+  ld e,a
+  ld c,2         ; print the character in E
+  call BDOS
+  pop bc
+  pop hl
+  inc hl
+  djnz PUT
+  jr NEXT
+NOFILE:
+  ld de,NOMSG
+  ld c,9
+  jp BDOS        ; print, and return from there
+NOMSG: db "No such file",13,10,"$"
 ```
 
 After open, `INC A` turns failure's `FFh` into zero and sets the zero flag for
@@ -193,9 +196,15 @@ that return-code convention.
 
 ### The card and output
 
-You can type SHOW into TED on B: and build it there. To follow the recorded
-run, save the listing as `show.asm` in the Tecos repository and put it on a
-copy of the starter card:
+On a fresh starter card, type `b:` and then `ted show.asm`. Enter the
+listing, save with `Ctrl+S` and leave with `F10`. Type `ted hello.txt`.
+Enter `First line.` and press Enter, then enter `Second line.` and press
+Enter again. Save and leave as before. At `B:STORE>` type `tas show`.
+When you see `SHOW.COM written`, type `show hello.txt`. You should see
+both lines. Try `show nosuch.txt` to see the missing-file message.
+
+To prepare the same files on a PC for the recorded run, save the listing
+as `show.asm` in the Tecos repository and work on a copy of the starter card:
 
 ```sh
 cp dist/starter.img show.img
@@ -309,21 +318,23 @@ say:
   ld c,9
   jp 5
 
-error:    db    "Write failed$"
-taken:    db    "NOTE.TXT exists$"
-file:     db    0,"NOTE    TXT"
-          ds    24,0
-line:     db    "OK",13,10
-          ds    124,$1A
+error: db "Write failed$"
+taken: db "NOTE.TXT exists$"
+file: db 0,"NOTE    TXT"
+  ds 24,0
+line: db "OK",13,10
+  ds 124,$1A
 ```
 
 At `B:STORE>` type `tas write &write`, then `type note.txt`. You should
 see `OK`. Run `write` again and you’ll see `NOTE.TXT exists`. If you
 already have NOTE.TXT, use an empty practice volume for the first run.
 
-Why save AF after the write? The close call changes A. With the result
+The close call changes A, so the program saves AF after the write. With the result
 on the stack, the program can close a partial file and still report a
 failed write. Both paths after close take the saved word off the stack.
+If a failed write leaves a partial file, check that it’s your practice
+file and use `del note.txt` on B: before trying again.
 
 A successful function 21 updates `CR`, the record count and allocation state.
 Refill the buffer before each following write. The DMA address stays selected
@@ -338,12 +349,11 @@ directory. Flush transfers pending cache contents to the card. A flush cannot
 reconstruct file state left only in an unclosed FCB. Warm boot performs the
 flush but does not close FCBs after a program ends.
 
-Directory writes follow data writes on every volume. Every changed or kept
-data line reaches the card before its directory block. A close that writes the
+On every volume Tecos writes all changed data blocks to the card before
+the directory block, even if a block is only partly full. A close that writes the
 directory performs this ordering. An unmodified FCB may close without a
 directory write. Function 48 supplies an explicit flush after closing. Chapter
 19 explains the cache ordering and failures.
-
 
 A write result of 1 or 2 can follow earlier successful records. Close that
 partial file and check the close result before reporting progress. A failed

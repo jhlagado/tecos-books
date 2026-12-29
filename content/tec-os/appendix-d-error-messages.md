@@ -108,7 +108,7 @@ check. `create` and `put`, or a starter recipe, can construct a fresh image.
 
 The browser uses a high-capacity card model and rejects truncated images
 before opening them. It therefore does not reproduce the standard-capacity
-limit or Chapter 18’s short-image failure through Open image. Other code
+limit or Chapter 18’s short-image failure through **Import image…**. Other code
 27 causes remain ROM checks, including end overflow and the declared
 container bound.
 
@@ -122,8 +122,8 @@ is fixed on C, with WORK on A and STORE on B. On a card without the
 
 | Message | Cause and action |
 | --- | --- |
-| `Cannot run SHELL.COM` | The ROM could not load the selected shell or the shell repeatedly returned without taking a line or reaching its prompt. The ROM drops the interrupted line and script and tries `CMDR.COM` from SYSTEM. |
-| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on the starter card. Use `a:` as the destination when A is the system drive. Restart after restoring the system files you need. |
+| `Cannot run SHELL.COM` | The ROM could not load the selected shell or the shell repeatedly returned without taking a line or reaching its prompt. The ROM drops the interrupted line and script and tries `CMDR.COM` from SYSTEM. If Commander starts, use it to copy a working `SHELL.COM` to SYSTEM. |
+| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on the starter card. Use `a:` as the destination when A is the system drive. Check the destination before confirming a replacement. The first shell name runs the copy on B for one command. The second names the file to copy. Restart after the copy succeeds. |
 
 Holding a keypad key through cold start skips the automatic shell and
 startup script. Once the shell starts normally it reads SYSTEM's
@@ -198,14 +198,14 @@ device and cleanup leaves nothing resident. Syntax and width refusals
 still report an error. See [Chapter 7](07-choose-a-console.md) for console
 selection.
 
-### A card from an older Tecos
+<a id="a-card-from-an-older-tecos"></a>
 
-Keep a copy of the card before changing its system files. Put the matching
-`SHELL.COM`, `CMDR.COM` and display services on SYSTEM. Update
-`STARTUP.CMD` to select the display with `con vdp 40` or `con glcd` as
-appropriate. Remove obsolete shell and display driver lines. Use the
-[PC card tools](appendix-f-tecvol.md) to restore files when the ROM
-recovery command cannot reach a working copy on B.
+### Restoring system files
+
+Back up the card before changing SYSTEM. Use the [PC card tools](appendix-f-tecvol.md)
+if you can’t reach a working copy on B. Restore `SHELL.COM`, `CMDR.COM`
+and the display services that match your ROM. In `STARTUP.CMD` select
+the display with `con vdp 40` or `con glcd`.
 
 ## The BDOS's errors
 
@@ -278,7 +278,7 @@ describes changing volumes.
 
 | Message | Cause and action |
 | --- | --- |
-| `CD [d:][volume]` | The label exceeds 11 characters, there is extra text or the old `cd ?` form was used. Use bare `cd` for the list. |
+| `CD [d:][volume]` | The label exceeds 11 characters or the command has extra text. Use bare `cd` for the list. |
 | `LABEL not found` | No volume has the given label. Check the list from `cd`. |
 | `LABEL is on d:` | The volume is already mounted on another drive. Use that drive or mount another volume there first. |
 | `Script drive in use` | The target drive holds the running script. Use another drive or wait for the script to finish. |

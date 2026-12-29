@@ -131,7 +131,7 @@ The ROM prompt can look just like the shell prompt. Try `dir`.
 A reply of `DIR?` means the shell’s directory command is unavailable.
 With a working shell file, type `c:shell.com type c:startup.cmd` to
 inspect the file from the ROM prompt. If the shell itself cannot
-start, follow [the shell recovery procedure](appendix-j-command-reference.md#recovery-from-a-missing-shell).
+start, follow [the shell recovery procedure](appendix-d-error-messages.md#shell-recovery).
 
 ## Restore the original
 

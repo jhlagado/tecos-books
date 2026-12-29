@@ -142,7 +142,7 @@ and backspace.
 **2 Console output.** Prints the character in `E`. A tab becomes spaces to the
 next multiple of 8 columns. The output routine polls for a key and keeps one
 pending byte for the next input call. This includes `^S`, `^P` and `^C`.
-Output continues with list copying unchanged. The input routine handles
+Output continues. `^P` does not switch on printer copying. The input routine handles
 the key when the program next reads it. Returns nothing.
 
 **3 Reader input.** Waits for a byte from the reader device, the serial port.
@@ -157,7 +157,7 @@ Returns nothing.
 **6 Direct console I/O.** With `E` = `FFh`, reads a waiting character without
 echo. Input returns the character in `A` or 0 if none is waiting.
 With any other `E`, sends the byte directly and returns 0. Direct output
-skips input polling, tab expansion, list copying and column tracking.
+skips input polling, tab expansion and column tracking.
 The values `FEh` and `FDh`, which CP/M 3 gives a meaning of their own, are sent as characters.
 
 **7 Get IOBYTE.** Reads the byte at `0003h`.
@@ -371,7 +371,8 @@ drive's next selection logs it in again with a full directory scan.
 Returns 0.
 
 **38 Access drive** and **39 Free drive.** MP/M's functions, which CP/M 2.2
-does not define. Both unsupported operations return 0 after ordinary entry service.
+does not define. Both return 0. Like other BDOS calls, they can still
+[write a queued card block on entry](19-cache-and-persistence.md#when-blocks-are-written).
 
 **40 Write random with zero fill.** Function 34, with each allocation block the
 write newly allocates filled with zeros before the record is written.

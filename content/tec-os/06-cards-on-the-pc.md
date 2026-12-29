@@ -40,7 +40,12 @@ A card reader appears on the PC as a device, `/dev/rdiskN` on a Mac or a
 name such as `/dev/sdX` on Linux. These are placeholders. Find the
 removable card and its capacity with the PC's disk tools and unmount its
 filesystems before you read or write it. A raw write goes to the device
-you name, even if that is the PC's own disk.
+you name, even if that is the PC’s own disk.
+
+You may need administrator rights both to read the device with `dd`
+and to write it with `tecvol install`. If you see `Permission denied`,
+check the device name again and ask the administrator for access to
+that card reader before retrying.
 
 The starter card image occupies 63,488 blocks (31 MiB). Choose a new
 file name for your backup. The commands below assume that `backup.img`
@@ -196,7 +201,7 @@ container: format 1.1, 43008 blocks (22020096 bytes), 4 volume(s), 3 drive(s) wa
   -: SPARE       id 4 G2M start 38912 rw 0 file(s), 2080768 bytes free
 ```
 
-`SHELL.COM` is the one program a card can't do without. The rest is up to
+Include `SHELL.COM` for the usual command prompt. The other programs are up to
 you. Add `:ro` after the drive to protect a whole volume. An 8 MiB work
 volume costs 384 bytes of program space, even while it has no drive.
 Compare the serial greetings. With the larger WORK volume you have
@@ -238,7 +243,8 @@ cmp mystarter.img dist/starter.img
 ## Writing the physical card
 
 `install` copies an image to a device from block 0. It overwrites whatever
-is there.
+is there. Check the device name and your write access before running
+`install`. The `--yes` option gives no extra device permissions.
 
 ```sh
 node tools/tecvol.mjs install my.img /dev/rdiskN --yes

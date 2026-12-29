@@ -80,33 +80,36 @@ TOP prints the boundary word at `0006h` in hexadecimal:
 
 ```asm
 ; TOP: print the word at 0006h, the first byte above the program area.
-BDOS    EQU     $0005
+BDOS equ $0005
 
-        ORG     $0100
-        LD      A,($0007)       ; the high byte first
-        CALL    HEX
-        LD      A,($0006)
-        CALL    HEX
-        LD      DE,CRLF
-        LD      C,9
-        JP      BDOS
+  org $0100
+  ld a,($0007)   ; the high byte first
+  call HEX
+  ld a,($0006)
+  call HEX
+  ld de,CRLF
+  ld c,9
+  jp BDOS
 
-HEX:    PUSH    AF              ; A as two hex digits
-        RRCA
-        RRCA
-        RRCA
-        RRCA
-        CALL    DIGIT
-        POP     AF
-DIGIT:  AND     $0F
-        ADD     A,'0'
-        CP      '9'+1
-        JR      C,DIGIT1
-        ADD     A,'A'-'9'-1
-DIGIT1: LD      E,A
-        LD      C,2
-        JP      BDOS
-CRLF:   DB      "h",13,10,"$"
+HEX:
+  push af        ; A as two hex digits
+  rrca
+  rrca
+  rrca
+  rrca
+  call DIGIT
+  pop af
+DIGIT:
+  and $0F
+  add a,'0'
+  cp '9'+1
+  jr c,DIGIT1
+  add a,'A'-'9'-1
+DIGIT1:
+  ld e,a
+  ld c,2
+  jp BDOS
+CRLF: db "h",13,10,"$"
 ```
 
 TOP prints the high byte first and appends `h`. Each half of a byte
@@ -220,46 +223,49 @@ available byte count:
 
 ```asm
 ; AREA: print the size of the program area in bytes, in decimal.
-BDOS	EQU	$0005
+BDOS equ $0005
 
-	ORG	$0100
-	LD	HL,($0006)	; the first byte above the area
-	LD	DE,$0100	; the area's first byte
-	OR	A		; clear carry for the subtraction
-	SBC	HL,DE		; HL = the size in bytes
-	CALL	PUTDEC
-	LD	DE,BYTES	; the text after the number
-	LD	C,9		; BDOS function 9: print a string
-	JP	BDOS		; print, and return from there
+  org $0100
+  ld hl,($0006)  ; the first byte above the area
+  ld de,$0100    ; the area's first byte
+  or a           ; clear carry for the subtraction
+  sbc hl,de      ; HL = the size in bytes
+  call PUTDEC
+  ld de,BYTES    ; the text after the number
+  ld c,9         ; BDOS function 9: print a string
+  jp BDOS        ; print, and return from there
 
 ; PUTDEC: print HL in decimal, always as five digits. Takes HL.
 ; Returns nothing. Changes AF, BC, DE and HL.
-PUTDEC:	LD	BC,-10000	; the ten-thousands digit
-	CALL	DIGIT
-	LD	BC,-1000	; the thousands, from what is left
-	CALL	DIGIT
-	LD	BC,-100		; the hundreds
-	CALL	DIGIT
-	LD	BC,-10		; the tens
-	CALL	DIGIT
-	LD	BC,-1		; the units: fall into DIGIT
+PUTDEC:
+  ld bc,-10000   ; the ten-thousands digit
+  call DIGIT
+  ld bc,-1000    ; the thousands, from what is left
+  call DIGIT
+  ld bc,-100     ; the hundreds
+  call DIGIT
+  ld bc,-10      ; the tens
+  call DIGIT
+  ld bc,-1       ; the units: fall into DIGIT
 
 ; DIGIT: print how many times a power of ten goes into HL. Takes the
 ; negative of the power in BC and the number in HL. Returns the
 ; remainder in HL. Changes AF, BC and DE.
-DIGIT:	LD	A,'0'-1		; one below the character for 0
-DLOOP:	INC	A		; the next digit
-	ADD	HL,BC		; take off one power of ten
-	JR	C,DLOOP		; carry: HL is still 0 or more
-	SBC	HL,BC		; one too many: add the power back
-	PUSH	HL		; function 2 changes the registers
-	LD	E,A
-	LD	C,2		; BDOS function 2: print E
-	CALL	BDOS
-	POP	HL
-	RET
+DIGIT:
+  ld a,'0'-1     ; one below the character for 0
+DLOOP:
+  inc a          ; the next digit
+  add hl,bc      ; take off one power of ten
+  jr c,DLOOP     ; carry: HL is still 0 or more
+  sbc hl,bc      ; one too many: add the power back
+  push hl        ; function 2 changes the registers
+  ld e,a
+  ld c,2         ; BDOS function 2: print E
+  call BDOS
+  pop hl
+  ret
 
-BYTES:	DB	" bytes",13,10,"$"
+BYTES: db " bytes",13,10,"$"
 ```
 
 PUTDEC prints five decimal digits. For 47,062 the first four
@@ -288,8 +294,11 @@ B:STORE>
 
 The COM loader has a stricter limit than runtime storage. It reads from
 `0100h` in 128-byte records and stops at the start of the 256-byte page
-containing the TPA boundary. Its end-of-file probe uses the CCP's `LOADBUF`
-instead of loading another record across that ceiling. An oversized file fails
+containing the TPA boundary. At that limit the loader tries one more read
+into `LOADBUF`, a 128-byte buffer in the CCP workspace. On the starter
+card, type `cd a:tecos-src` and open `ted a:ram.asm`. Look for `LOADBUF:`.
+`CCPLOAD.ASM` uses it to check for another record without writing across
+the ceiling. An oversized file fails
 with `Cannot run` and its name.
 
 On the bare starter card the last loaded record ends at `B7FFh`. The largest
@@ -402,47 +411,53 @@ address beyond it, before making any call:
 ```asm
 ; KEY: read keys through the BIOS and print each one's code in hex, until
 ; Return.
-        ORG     $0100
-        LD      SP,STACK        ; the BIOS's routines run on this stack
-        LD      HL,($0001)      ; the BIOS's warm boot entry, table + 3
-        LD      DE,6
-        ADD     HL,DE
-        LD      (CONIN+1),HL    ; table + 9: CONIN
-        LD      DE,3
-        ADD     HL,DE
-        LD      (CONOUT+1),HL   ; table + 0Ch: CONOUT
-NEXT:   CALL    CONIN           ; wait for a key; A = its code
-        PUSH    AF
-        CALL    HEX
-        LD      C,' '
-        CALL    CONOUT
-        POP     AF
-        CP      13
-        JR      NZ,NEXT
-        LD      C,13
-        CALL    CONOUT
-        LD      C,10
-        CALL    CONOUT
-        JP      $0000           ; no return word on this stack
-CONOUT: JP      0               ; print C; the address goes here
-CONIN:  JP      0               ; the address goes here
+  org $0100
+  ld sp,STACK    ; the BIOS's routines run on this stack
+  ld hl,($0001)  ; the BIOS's warm boot entry, table + 3
+  ld de,6
+  add hl,de
+  ld (CONIN+1),hl ; table + 9: CONIN
+  ld de,3
+  add hl,de
+  ld (CONOUT+1),hl ; table + 0Ch: CONOUT
+NEXT:
+  call CONIN     ; wait for a key; A = its code
+  push af
+  call HEX
+  ld c,' '
+  call CONOUT
+  pop af
+  cp 13
+  jr nz,NEXT
+  ld c,13
+  call CONOUT
+  ld c,10
+  call CONOUT
+  jp $0000       ; no return word on this stack
+CONOUT:
+  jp 0           ; print C; the address goes here
+CONIN:
+  jp 0           ; the address goes here
 
-HEX:    PUSH    AF              ; A as two hex digits
-        RRCA
-        RRCA
-        RRCA
-        RRCA
-        CALL    DIGIT
-        POP     AF
-DIGIT:  AND     $0F
-        ADD     A,'0'
-        CP      '9'+1
-        JR      C,DIGIT1
-        ADD     A,'A'-'9'-1
-DIGIT1: LD      C,A
-        JR      CONOUT
+HEX:
+  push af        ; A as two hex digits
+  rrca
+  rrca
+  rrca
+  rrca
+  call DIGIT
+  pop af
+DIGIT:
+  and $0F
+  add a,'0'
+  cp '9'+1
+  jr c,DIGIT1
+  add a,'A'-'9'-1
+DIGIT1:
+  ld c,a
+  jr CONOUT
 
-        DS      64
+  ds 64
 STACK:
 ```
 

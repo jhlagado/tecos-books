@@ -22,8 +22,8 @@ while a key on the hexadecimal keypad is held. In that case boot continues with 
 shell selected and no startup, so the recovery prompt appears. Otherwise the ROM sets
 the state's bit 0, which selects the shell, and event bit 3.
 
-Hold the key through the banner until the prompt appears. The bypass is the way back
-when a startup line starts something that never returns.
+[Chapter 8](08-commands-at-startup.md) explains how to use this bypass
+when a startup program never returns.
 
 The event bit is used once. The shell clears it as soon as it takes the first line, so
 a program that crashes during startup does not start the file again on the next warm

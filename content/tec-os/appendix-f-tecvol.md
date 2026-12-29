@@ -104,7 +104,7 @@ within the requested count. A G8M volume on C requires `--drives 3`.
 Each payload starts filled with `E5h`, giving an empty CP/M directory
 and data area.
 
-This fixture has SYSTEM on A, WORK on B and a read-only ARCHIVE on no drive:
+This image has SYSTEM on A, WORK on B and a read-only ARCHIVE on no drive:
 
 ```sh
 node tools/tecvol.mjs create build/my.img --volume G2M:SYSTEM:A --volume G8M:WORK:B --volume G2M:ARCHIVE::ro
@@ -391,8 +391,10 @@ recipe and all its input files came from the same build.
 ## install
 
 **Check the device name and back up the card before running this command.**
-`/dev/rdiskN` below stands for the removable card. Choosing the PC’s
-own disk would overwrite it.
+`/dev/rdiskN` stands for the removable card on a Mac. On Linux the name
+may be `/dev/sdX`. Check its capacity and unmount its filesystems first.
+You may need administrator rights. `--yes` authorises the overwrite
+without checking which device you chose. Naming the PC’s disk overwrites it.
 
 `install IMAGE DEVICE --yes` validates the image as a container, opens the
 device and writes from offset 0. Without `--yes` it gives a usage error.
@@ -401,15 +403,7 @@ device and writes from offset 0. Without `--yes` it gives a usage error.
 node tools/tecvol.mjs install dist/starter.img /dev/rdiskN --yes
 ```
 
-`/dev/rdiskN` is a placeholder for the identified removable card's raw Mac
-device. A Linux device may have a name such as `/dev/sdX`. Check its identity
-and capacity and unmount its filesystems before writing. Opening it usually
-requires administrator rights. `--yes` authorises the overwrite, not device
-identification or a backup. The tool does not check whether the named device
-is the intended card. Naming the PC's disk overwrites that disk instead.
-
-The original device contents are overwritten during installation. An
-interruption can therefore leave a partial card. The temporary-file
+An interruption can leave a partial card. The temporary-file
 replacement used for image edits cannot protect this direct write.
 Chapter 6 gives the backup and physical transfer procedure.
 

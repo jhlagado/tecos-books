@@ -16,8 +16,10 @@ a fresh file buffer address, even if the first program changed it.
 A label names a place in the source. For example, `CWBOOT` in
 `src/cache.asm` marks the routine that writes queued blocks at warm boot.
 `CHPOS` in `src/ram.asm` names a byte that tells the shell why it started.
-To follow another label, search for its name in the ROM map,
-`dist/tecos.d8.json`. The entry gives its source file, line and address.
+On the starter card, type `cd a:tecos-src`, then `ted a:cache.asm`.
+Look for `CWBOOT:`. Leave with `F10` and open `ted a:ram.asm` to find
+`CHPOS:` and `LOADBUF:`. On a PC, search the ROM map from your build,
+`dist/tecos.d8.json`, for a label’s source file, line and address.
 
 ROM holds the CCP's command processing, BDOS file and console operations and
 BIOS device routines. RAM holds their changing state. EXPAND 1 stores cache
@@ -87,6 +89,9 @@ value (`LATCHV`), releases a VDP claim and clears the loader busy flag. It resto
 DMA at `0080h`, command maximum 127 and the `A5h` stack guard. It also saves
 and restores the BDOS's one pending key, so a key typed as a program ends
 reaches the prompt.
+
+Tecos keeps copies of 512-byte card blocks in RAM. This [cache](19-cache-and-persistence.md)
+can hold changes until Tecos writes them to the card.
 
 CPMINIT also clears BUFOK. The next write can no longer rely on a
 previous write to skip reading the block first. Newly allocated blocks may still qualify for a clear

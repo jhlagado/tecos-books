@@ -33,16 +33,8 @@ and scripts. Type `C:SHELL.COM` to start it again.
 
 ### Recovery from a missing shell
 
-If the ROM reports `Cannot run SHELL.COM`, it tries to start Commander
-from SYSTEM. Use Commander to copy a known good `SHELL.COM` to SYSTEM.
-If Commander also fails, the ROM displays a repair command.
-
-Check that SYSTEM is on C: and B: holds a working `SHELL.COM`.
-At the ROM prompt type `B:SHELL.COM COPY B:SHELL.COM C:`. The first
-name runs the good shell for one command. The second names the file
-to copy. C: is the destination. If asked to replace an existing file,
-check the destination before [confirming](#copy). Reset after the copy
-succeeds.
+For `Cannot run SHELL.COM` or `Repair SYSTEM from B`, follow
+[Shell recovery](appendix-d-error-messages.md#shell-recovery).
 
 ## Names and patterns
 
@@ -209,11 +201,7 @@ the interpreter `BASIC.COM`, the compiler `BASC.COM` and its runtime
 
 Enter, Ctrl+J or filling the 127-byte line ends input. Ctrl+C on an empty
 line warm boots. Once you have typed text the line editor ignores Ctrl+C.
-For examples see [Lines and scripts](../shell/05-reference.md#lines-and-scripts).
-`!` always separates commands. An `&` within a word is text. Use a
-space or tab before a conditional `&`. Adjacent separators count as
-one, and any `!` makes the group unconditional. A leading `&` gives
-the usage message `command &command`.
+For the separator rules see [Lines and scripts](../shell/05-reference.md#lines-and-scripts).
 
 The shell tests the result returned through BDOS function 108.
 `FF00h` through `FFFEh` indicate failure. A skipped command leaves the
@@ -225,20 +213,7 @@ See [Results and command chains](13-results-and-command-chains.md).
 
 Type `C:STARTUP.CMD` to run the starter's startup file as an ordinary
 script. At `A:WORK>`, typing `STARTUP.CMD` alone looks on WORK.
-The shell ignores arguments after the script name. It finishes the
-other pieces on the calling line before reading the first script line.
-For example, `DEMO.CMD !ECHO Ready` prints the message before the
-commands in `DEMO.CMD` run.
-
-The shell reads 128-byte records until Ctrl+Z, a zero byte or the
-end of the file. CR, LF and CR LF end a line. The shell keeps the
-first 127 characters of each line. Put `;` in the first column for a
-comment. Blank lines and lines containing only blanks and `!` are
-skipped. Outside cold startup the shell echoes each piece it runs.
-
-**A failed command stops the entire script.** Even a following `!`
-cannot continue it. `Line n failed` counts physical lines from one,
-including comments and blank lines. Esc at a replacement or deletion
-question stops the script. An attempt to start a second script gives
-`Script already open`. Changing the volume holding the running
-script gives `Script drive in use`.
+For the file format, execution order and error handling, see
+[Lines and scripts](../shell/05-reference.md#lines-and-scripts).
+[Chapter 22](22-chains-across-warm-boot.md) explains how the shell
+finds its place again after a program ends.

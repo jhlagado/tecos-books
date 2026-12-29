@@ -30,9 +30,8 @@ stack moves away from service storage.
 
 Each resident header starts with `JP BENTRY`. The loader points `0006h`
 at that page, so a BDOS call still takes the page-zero jump followed by
-a direct jump into ROM. Added services do not
-add dispatch hops. Tests count two jumps with zero, one and two services
-and exercise a stack initialised from `0006h`.
+a direct jump into ROM. The path stays two jumps long however many
+services you install.
 
 Without installed services, the three-byte stub at `STUBAD` sits directly
 below allocation vectors. Every warm boot, `PZINIT` rebuilds `JP BENTRY`

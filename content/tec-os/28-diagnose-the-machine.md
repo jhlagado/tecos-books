@@ -86,10 +86,9 @@ builds diagnostics with:
 npm run diag
 ```
 
-`tools/diag.mjs` generates `diag/gen/config.asm` and `diag/gen/fmt.asm`
-as generated build outputs, not tracked assembly inputs,
-for version, serial delays and container fields. Serial timing uses the
-ROM build's derivation. TAS then assembles `diag/diag.asm`.
+`tools/diag.mjs` writes the version, serial delays and container fields to
+`diag/gen/config.asm` and `diag/gen/fmt.asm`. It calculates the delays in
+the same way as the ROM build. TAS then assembles `diag/diag.asm`.
 Four outputs are written under `build/diag/`:
 
 | File | Contents |
