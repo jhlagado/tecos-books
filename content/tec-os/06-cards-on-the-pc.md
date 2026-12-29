@@ -118,6 +118,7 @@ node tools/tecvol.mjs info dist/starter.img
 ```
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
+<!-- Earlier output
 ```text
 container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
   A: WORK        id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
@@ -129,6 +130,23 @@ container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) w
   -: TED-SRC     id 7 G2M start 38912 rw 44 file(s), 1683456 bytes free
   -: TAS-SRC     id 8 G2M start 43008 rw 37 file(s), 1708032 bytes free
   -: BASIC-SRC   id 9 G2M start 47104 rw 217 file(s), 520192 bytes free
+  -: UTIL-SRC    id 10 G2M start 51200 rw 52 file(s), 1679360 bytes free
+  -: LIVE-SRC    id 11 G2M start 55296 rw 108 file(s), 1163264 bytes free
+  -: TECOS-SRC   id 12 G2M start 59392 rw 53 file(s), 1622016 bytes free
+```
+-->
+<!-- Tecos 9657e636, starter 164: host-tool output of the command above. -->
+```text
+container: format 1.1, 63488 blocks (32505856 bytes), 12 volume(s), 3 drive(s) wanted
+  A: WORK        id 1 G2M start 2048 rw 0 file(s), 2080768 bytes free
+  B: STORE       id 2 G2M start 6144 rw 0 file(s), 2080768 bytes free
+  C: SYSTEM      id 3 G8M start 10240 rw 32 file(s), 8081408 bytes free
+  -: ASM         id 4 G2M start 26624 rw 19 file(s), 1908736 bytes free
+  -: BASIC       id 5 G2M start 30720 rw 9 file(s), 1990656 bytes free
+  -: CMDR-SRC    id 6 G2M start 34816 rw 46 file(s), 1773568 bytes free
+  -: TED-SRC     id 7 G2M start 38912 rw 44 file(s), 1683456 bytes free
+  -: TAS-SRC     id 8 G2M start 43008 rw 37 file(s), 1708032 bytes free
+  -: BASIC-SRC   id 9 G2M start 47104 rw 217 file(s), 516096 bytes free
   -: UTIL-SRC    id 10 G2M start 51200 rw 52 file(s), 1679360 bytes free
   -: LIVE-SRC    id 11 G2M start 55296 rw 108 file(s), 1163264 bytes free
   -: TECOS-SRC   id 12 G2M start 59392 rw 53 file(s), 1622016 bytes free

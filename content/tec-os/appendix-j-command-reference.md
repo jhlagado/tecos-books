@@ -9,14 +9,13 @@ nav_group: "Reference"
 
 <!-- Command reference checked against Tecos 414d3e41 and starter 135. -->
 
-At `A:WORK>`, type `cd` to see the volumes on the card or `help`
-to look up a command. To find a file on another drive, include the
-drive in the command. For example, `dir c:*.com` lists programs on
-SYSTEM and leaves you on WORK.
+Use the [Shell reference](../shell/05-reference.md) for command forms,
+keys and messages. This appendix explains how the shell parses a name,
+selects a program and handles a failure partway through a command.
 
 ## The shell and the ROM prompt
 
-On starter 135 the ROM loads `C:SHELL.COM`. The shell runs as a
+The ROM loads `C:SHELL.COM`. The shell runs as a
 transient program and takes no resident service pages. At cold startup
 it reads `C:STARTUP.CMD` without echoing the commands. The stock file
 tries `VDP.SVC`, then `GLCD.SVC`, then runs `WELCOME`. Workbench can
@@ -38,13 +37,12 @@ If the ROM reports `Cannot run SHELL.COM`, it tries to start Commander
 from SYSTEM. Use Commander to copy a known good `SHELL.COM` to SYSTEM.
 If Commander also fails, the ROM displays a repair command.
 
-On starter 135, first make sure B: holds a working `SHELL.COM`.
+Check that SYSTEM is on C: and B: holds a working `SHELL.COM`.
 At the ROM prompt type `B:SHELL.COM COPY B:SHELL.COM C:`. The first
 name runs the good shell for one command. The second names the file
 to copy. C: is the destination. If asked to replace an existing file,
 check the destination before [confirming](#copy). Reset after the copy
-succeeds. On an older card check which drive holds SYSTEM before
-copying anything.
+succeeds.
 
 ## Names and patterns
 
@@ -84,19 +82,11 @@ whole command tail to upper case, including a command passed to
 
 ### Drives and program lookup
 
-A bare drive letter followed by a colon selects that drive. `B:`
-takes you to STORE on a fresh starter card. `A:` takes you back to WORK.
+Follow the [shell search order](../shell/05-reference.md#the-search-order)
+when two files share a name. A ready resident service can satisfy a
+service lookup without a file read.
 
-For a bare program name the search proceeds in this order.
-
-| Type | Where Tecos looks |
-| --- | --- |
-| `.COM` | Current drive, then SYSTEM |
-| `.SVC` | Current drive, then SYSTEM, with a ready resident service available for reuse |
-| `.MN3` | Current drive, then SYSTEM |
-| `.CMD` | Current drive only, under the shell |
-
-A `.COM` on SYSTEM takes precedence over a `.CMD` of the same name
+A COM file on SYSTEM takes precedence over a script of the same name
 on WORK. Include `.cmd` to run the script on WORK.
 `NAME.` selects only `NAME.COM`. A drive prefix restricts file lookup
 to that drive. If Tecos finds an executable but cannot load it, the
@@ -109,18 +99,7 @@ and contents of the named file.
 
 ### CD
 
-| Command | Effect |
-| --- | --- |
-| `CD` | List the card's volumes in order, with sizes and drive assignments |
-| `CD B:` | Show the volume and size on B: |
-| `CD ASM` | Put ASM on the current drive |
-| `CD B:BASIC` | Put BASIC on B: and keep the current drive selected |
-
-A: and B: can each hold a 2 MiB or 8 MiB volume. C: holds SYSTEM.
-Changing a volume leaves its files intact. To release a volume, put
-another one on its drive. A volume can be on only one drive at a time.
-If `CD` reports that BASIC is on B:, type `B:` to use it there.
-
+See [Drives and volumes](../shell/05-reference.md#drives-and-volumes) for the forms of `CD`.
 Selecting the volume already on a drive does nothing. If a change
 fails, check the drive with `cd b:` for B: or `cd a:` for A:.
 A failure before the change leaves the old volume in place. A read
@@ -129,32 +108,19 @@ A running script cannot change the volume on the drive holding its file.
 
 ### DIR and TYPE
 
-`DIR [pattern]` lists visible files with their sizes, then gives the
-count, total bytes and free space. `DIR B:` lists B: from any drive.
-An empty listing still gives the free space. The four-line LCD uses
-shorter summary labels. Sizes count 128-byte records through the last
+The four-line LCD uses shorter summary labels. Sizes count 128-byte records through the last
 logical record, including padding and any gaps in a sparse file.
 
 `DIR /W [pattern]` fits as many names as possible on each row and
 omits the summary. An empty wide listing gives `No matches`.
 
 `TYPE file` displays text up to Ctrl+Z or the end of the file.
-Both commands pause at a screenful. Look for `[more]` on the serial
-terminal or a marker in the bottom right corner on the other displays.
-Press Space to continue, Esc or Q to stop the listing or Ctrl+C to
-stop the listing and abandon the rest of the command line.
+Both commands use the [listing keys](../shell/05-reference.md#keys).
+Ctrl+C also discards later commands on the same line.
 
 ### COPY
 
-`COPY source destination` requires both operands. On a fresh starter
-card, type `CD ASM` on A: before trying these examples.
-
-| Command | Effect |
-| --- | --- |
-| `COPY SAMPLE.ASM B:` | Copy one file to STORE under its original name |
-| `COPY SAMPLE.ASM B:TRIAL.ASM` | Give the copy a different name |
-| `COPY *.ASM B:` | Copy all matching files under their original names |
-
+For the source and destination forms see [Files](../shell/05-reference.md#files).
 A destination such as `B:.TXT` lacks a name. Supply the full name or
 just `B:`. A file cannot replace itself. Each successful transfer
 reports the destination and decimal byte count including record padding.
@@ -163,17 +129,8 @@ reports the destination and decimal byte count including record padding.
 the matching names before they start. `DIR` omits files with the system
 attribute, so its listing can be shorter than the set the command acts on.
 
-When a writable destination exists, the shell asks before replacing it.
-Release any held key first. If you tried the first copy above and
-then `copy *.asm b:`, the pattern includes `SAMPLE.ASM` again.
-Press `N` to keep the copy already on B: and continue.
-
-| Answer | Matrix keyboard | Serial terminal |
-| --- | --- | --- |
-| Replace this file | Enter | Y at the first `>`, then Enter at the second |
-| Skip this file | N | N |
-| Replace this file and all later matches | A | A, offered only when a pattern matches several files |
-| Stop and keep the changes already made | Esc | Esc |
+Use the [replacement keys](../shell/05-reference.md#keys) to accept, skip
+or stop. A batch keeps the changes it has already made.
 
 On a serial terminal, wait for each `>` before typing. The shell discards
 anything that arrives earlier and shows the question again. Any other key
@@ -187,10 +144,7 @@ writes, inspect any temporary files such as `SHELL000.TMP` and
 
 ### MOVE
 
-`MOVE source destination` renames a file on the same volume.
-For example, `MOVE B:TRIAL.ASM B:TEST.ASM` changes the name on B:.
-Include both drive prefixes when B: is not the current drive.
-
+On one volume MOVE changes the directory name without copying data.
 Across drives, `MOVE B:TEST.ASM A:` copies the file and closes the
 destination before deleting the source. If deletion fails, both copies
 remain. A read-only file can be copied. It cannot be moved, replaced
@@ -198,28 +152,23 @@ or deleted. The same restrictions apply to the running script.
 
 ### DEL
 
-`DEL pattern` asks once before deleting any matches, even for a
-single file. Check the drive and the name or count. On the matrix
-keyboard, press a fresh Enter to delete or Esc to cancel. On a serial
-terminal, press Y at the first `>` and Enter at the second. Esc cancels
-at either one. For example, `DEL B:TRIAL.ASM` names one disposable copy.
-If the count surprises you, cancel and use a more specific name. A failure stops the batch. The shell reports how many
-files it deleted and how many remain.
+One confirmation covers every match, including hidden files.
+Check the count before using the [delete keys](../shell/05-reference.md#keys).
+A failure stops the batch. The shell reports how many files it deleted
+and how many remain.
 
 With no matches there is no question. At the prompt this counts as
 failure. In a script `No matches` lets optional cleanup continue.
 
 ### CLS, ECHO and PAUSE
 
-`CLS` clears the screen. `ECHO text` prints the text. `PAUSE text`
-displays the text and waits for a key. With no text it displays
-`[more]`. Esc signals failure. Ctrl+C also drops the rest of the line.
+See [Lines and scripts](../shell/05-reference.md#lines-and-scripts) for
+the command forms. At `PAUSE`, Esc signals failure. Ctrl+C also
+drops the rest of the line.
 
 ### CON
 
-`CON` shows the current console. Use `CON LCD` for the character LCD,
-`CON GLCD` for the graphics LCD or `CON TTY` for the serial terminal.
-`CON VDP 32`, `CON VDP 40` and `CON VDP 80` select the VDP width.
+[Displays and services](../shell/05-reference.md#displays-and-services) lists the console names and widths.
 
 `CRT` selects the VDP. `UC1` uses the graphics LCD or the character
 LCD. `BAT` reads from serial and discards output. To see a prompt
@@ -229,9 +178,7 @@ the VDP and GLCD services from SYSTEM when first needed.
 
 ### Resident services
 
-`SERVICES` lists installed services newest first, with their sizes
-in 256-byte pages. `UNLOAD` removes the newest service. Check the
-list before removing one.
+Use the [shell service commands](../shell/05-reference.md#displays-and-services) to inspect or remove installed services. The loader releases them in reverse installation order. [Chapter 25](25-loading-and-removing-services.md) explains when removal can fail.
 
 `MON3.SVC` installs the MON-3 service. `LIVE.SVC` also enters the
 application when installed. A unique, ready service with an entry
@@ -260,17 +207,9 @@ the interpreter `BASIC.COM`, the compiler `BASC.COM` and its runtime
 
 ## Several commands
 
-A line holds up to 127 characters. Enter, Ctrl+J or filling the line
-ends input. Left and Right move the cursor. Backspace and Delete remove
-the preceding character. Up recalls an older command and Down a newer
-one. Ctrl+C on an empty line warm boots. Once you have typed text the
-line editor ignores Ctrl+C.
-
-| Typed at the shell prompt | When the second command runs |
-| --- | --- |
-| `TAS X !TED X.ASM` | Even if assembly fails |
-| `TAS X &X` | Only if assembly succeeds |
-
+Enter, Ctrl+J or filling the 127-byte line ends input. Ctrl+C on an empty
+line warm boots. Once you have typed text the line editor ignores Ctrl+C.
+For examples see [Lines and scripts](../shell/05-reference.md#lines-and-scripts).
 `!` always separates commands. An `&` within a word is text. Use a
 space or tab before a conditional `&`. Adjacent separators count as
 one, and any `!` makes the group unconditional. A leading `&` gives

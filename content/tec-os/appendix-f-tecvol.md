@@ -63,12 +63,7 @@ to durable storage. `install` has a different failure boundary because it
 writes directly to the device.
 
 Never change a card on the PC while Tecos is using it. Save and close
-your files before leaving the program. If you see `Write pending`,
-keep the same card in place and wait for `Cache clear` even if the
-prompt returns. Warm boot keeps pending data. Cold reset loses it.
-`Cache clear` confirms only that the queued blocks reached the image
-or card. Check separately that you closed the file and, in a browser,
-that the image was saved.
+your files before leaving the program. For `Write pending`, see [Appendix D](appendix-d-error-messages.md#write-pending-cache-clear-and-write-error).
 
 After changing a card on the PC, put it back and reset Tecos to clear
 cached blocks and allocation maps from the old contents.
@@ -140,11 +135,9 @@ free space. ARCHIVE starts at block 22,528, immediately after WORK.
 Each G2M volume has 512 allocation blocks of 4 KiB. Four hold the
 directory, leaving 508 for files.
 
-At the inspected source, directory faults are printed as `problem:` lines.
+Look for `problem:` at the start of a line reporting a directory fault.
 If duplicate allocations or a block beyond DSM prevent a free-space count,
 the volume line says `free unknown` and later volumes are still listed.
-These are source-derived reporting rules, not new output added to the
-healthy-card example.
 
 `verify IMAGE` uses the same report as `info` but returns status 1 when it
 finds a directory problem. `info` does not fail solely for those reported
@@ -167,13 +160,14 @@ tecvol: header checksum mismatch
 `dir IMAGE [DRIVE]` lists A by default. Each line gives user area, filename and
 record-rounded byte length. `R/O` and `SYS` mark file attributes.
 CP/M records are 128 bytes long, so the listing includes any padding.
-On starter 135, A:WORK and B:STORE are empty. List SYSTEM on C.
+On a fresh card A:WORK and B:STORE are empty. List SYSTEM on C:.
 
 ```sh
 node tools/tecvol.mjs dir dist/starter.img C
 ```
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
+<!-- Earlier output
 ```text
  0 BASC.COM        24704
  0 BASC.RTL        15744
@@ -208,11 +202,45 @@ node tools/tecvol.mjs dir dist/starter.img C
  0 XFER.COM         1408
  0 ZIP.COM          2176
 ```
+-->
+<!-- Tecos 9657e636, starter 164: host-tool output of the command above. -->
+```text
+ 0 BASC.COM        24704
+ 0 BASC.RTL        15744
+ 0 BASIC.COM       25344
+ 0 CMDR.COM        12544
+ 0 CMDR.EXT          128
+ 0 CMDR.MNU          256
+ 0 CMDRHELP.HLP      768
+ 0 GLCD.SVC         1024
+ 0 HELP.COM          768
+ 0 HELP.TXT         3840
+ 0 HEX.COM          1152
+ 0 LIVE_DBG.SVC    13696
+ 0 LIVE_DSK.SVC    10496
+ 0 LIVE_ED.SVC      8448
+ 0 LIVE_OV1.SVC     3200
+ 0 LIVE_OV2.SVC     3328
+ 0 LIVE_OV3.SVC     2432
+ 0 LIVE_OV4.SVC     3584
+ 0 LIVE_SAV.SVC    12800
+ 0 LIVE.HLP         6272
+ 0 LIVE.SVC          768
+ 0 LIVEX.COM       12928
+ 0 MON3.SVC         3200
+ 0 SHELL.COM        6656
+ 0 STARTUP.CMD       128
+ 0 TAS.COM         12032
+ 0 TED.COM         14464
+ 0 UNZIP.COM        5120
+ 0 VDP.SVC           896
+ 0 VOL.COM          2560
+ 0 XFER.COM         1408
+ 0 ZIP.COM          2176
+```
 
-The starter 163 listing above has 32 files. Its `SHELL.COM` occupies
-52 records (6,656 bytes). On starter 135, SYSTEM holds 28 files and
-`SHELL.COM` is 6,152 bytes in `dist/files`, or 49 records (6,272 bytes)
-on the card. `STARTUP.CMD` contains
+Divide the size of `SHELL.COM` by 128 to get its length in records.
+Here 6,656 bytes occupy 52 records. `STARTUP.CMD` contains
 `VDP.SVC`, `GLCD.SVC` and `WELCOME`, one per line.
 
 ## put
@@ -340,8 +368,8 @@ are applied after the files are written. The web page uses the same recipe funct
 for New starter card.
 
 `npm run media` prepares `dist/starter.recipe.json` and its image.
-Chapter 27 describes the process. Rebuilding the image from revision 135
-of the recipe gave the same SHA-256 as the original.
+[Chapter 27](27-build-the-rom-and-media.md) explains how to build them.
+To check a reconstructed image, compare its SHA-256 with the original.
 
 ```sh
 node tools/tecvol.mjs recipe dist/starter.recipe.json build/book-fresh.img
@@ -349,15 +377,16 @@ sha256sum build/book-fresh.img dist/starter.img
 ```
 
 <!-- Tecos ba656075, ROM b5edbc11, starter 163: host-tool output of the command above. -->
+<!-- Earlier output
 ```text
 a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e  build/book-fresh.img
 a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e  dist/starter.img
 ```
+-->
 
-The same recipe and matching inputs produce the same image bytes.
-Placement, fill bytes and file contents are fixed, so the PC's clock does
-not affect construction. The printed hashes are for starter 163 at `ba656075`. Compare the two
-hashes from your own run if you’re using another revision.
+The two hashes should match. The recipe fixes the order and placement
+of the files and the fill bytes. If the hashes differ, check that the
+recipe and all its input files came from the same build.
 
 ## install
 

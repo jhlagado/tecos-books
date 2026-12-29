@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix C. Memory map
 
-_Tecos 0.1, starter 135, ABI 6.14._
+_Tecos 0.1, ABI 6.14._
 
 Read the word at `0006h` to find the first byte above the transient
 program area (TPA). Subtract `0100h` to get its size. On the starter
@@ -35,9 +35,9 @@ pages. The startup file tries `VDP.SVC` and `GLCD.SVC` before
 
 | Card | Resident display driver | Word at `0006h` | TPA bytes |
 | --- | --- | --- | ---: |
-| Starter 135 | None | B8D6h | 47,062 |
-| Starter 135 | VDP | B500h | 46,080 |
-| Starter 135 | GLCD | B400h | 45,824 |
+| Starter card | None | B8D6h | 47,062 |
+| Starter card | VDP | B500h | 46,080 |
+| Starter card | GLCD | B400h | 45,824 |
 | With an 8 MiB working volume | None | B756h | 46,678 |
 | With an 8 MiB working volume | VDP | B400h | 45,824 |
 | With an 8 MiB working volume | GLCD | B300h | 45,568 |
@@ -57,11 +57,11 @@ vectors for the mounted drives. The two-volume reference card has
 | C000h–C002h | 3 | Reset jump |
 | C003h–C00Ah | 8 | [ROM table](appendix-b-rom-services.md) |
 | C00Bh–C425h | 1,051 | Data including the packed font at C143h–C2C2h |
-| C426h–FA9Eh | 13,945 | Code |
-| FA9Fh–FFFFh | 1,377 | Unused |
+| C426h–FB25h | 14,080 | Code |
+| FB26h–FFFFh | 1,242 | Unused |
 
-The ROM uses 15,007 of 16,384 bytes. Its SHA-256 is
-`abf6d656ab3a6e81b08d8066c502b973a0367feba46fa85c61f556bf2ef85582`.
+The ROM uses 15,142 of 16,384 bytes. Its SHA-256 is
+`b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be`.
 
 ## Page zero
 
@@ -292,10 +292,6 @@ leaves 54 bytes for the program and its calls.
 | BDOS | BE0Ch–BE4Bh | 64 |
 | Housekeeping | BFADh–BFE4h | 56 |
 
-In the emulator, the display, write-behind and remount tests reached
-36 bytes on the BDOS stack, 18 on the BIOS stack, 16 on the CCP stack
-and 22 on the worker stack. These measurements cover those paths only.
-
 All resident services together can add up to eight bytes on the BDOS
 stack, 12 on the BIOS stack and 12 on the CCP stack. The housekeeping
 worker switches stacks temporarily. BDOS still cannot be re-entered.
@@ -316,7 +312,7 @@ for (const n of process.argv.slice(1)) {
 }' CMDTXT PRGCODE CHPOS
 ```
 
-The starter 135 map gives these addresses.
+Look for these addresses in the starter map.
 
 ```text
 CMDTXT BE80h

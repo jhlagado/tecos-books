@@ -76,7 +76,7 @@ measured fields and routine offsets:
 Leave the measured sizes, dependency count and routine-offset fields zero in the
 source. Supply `SVCFMT` in the format byte. `makeSvc` overwrites that byte with
 its own format value.
-The TAS on starter 135 preserves the supplied format byte. It writes the dependency count only when the source defines `DEPS`. Leave the count at zero for a service without dependencies.
+TAS preserves the supplied format byte. It writes the dependency count only when the source defines `DEPS`. Leave the count at zero for a service without dependencies.
 
 ## The dependencies
 
@@ -125,7 +125,7 @@ boot Tecos checks bit 2 on the lowest resident only. It clears the
 bit before attempting removal. A refusal leaves the service installed
 with the bit clear.
 
-On starter 135, `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` gives
+Run `od -A x -t x1 -j 25 -N 16 dist/files/LIVE.SVC` to read the record. The bytes are
 `45 58 01 02 29 00 20 20 20 20 20 20 20 20 00 01`. The state byte
 `02h` requests execution and the entry offset is `0029h`, or 41.
 Count from the start of the file. The 25-byte header and 16-byte
@@ -158,14 +158,6 @@ without moving again.
 Every position reached by a gap must remain inside the header and image,
 below the size at offset 6. This includes the positions reached by a 255
 gap. An out-of-bounds position rejects the load.
-
-A first gap of 0 is different: it reaches header byte 24, the final name
-byte, so it passes the bounds check. The loader does not reject it.
-`makeSvc` produces no such gap because all its fixups lie in the image.
-For example, suppose the last name byte is a space (`20h`) and
-the base page is `B0h`. A first gap of zero changes the space to
-`D0h`. The shell masks bit 7 when displaying the name, so the final
-character appears as `P` (`50h`).
 
 ## GLCD.SVC
 

@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix B. The ROM table and hardware services
 
-_Tecos 0.1, starter 135, ABI 6.14._
+_Tecos 0.1, ABI 6.14._
 
 For ordinary file and console operations use the [BDOS functions](appendix-a-bdos-functions.md).
 For a BIOS operation call its jump in RAM. For a Tecos service check the ROM

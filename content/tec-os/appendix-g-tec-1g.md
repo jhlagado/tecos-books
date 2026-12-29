@@ -46,7 +46,7 @@ not a hardware serial buffer.
 
 Cold boot probes the PICO9918 by writing and reading two patterns at
 video memory address `3FFFh`. The ROM records a successful response.
-With Matrix enabled, the ROM starts on the 20 × 4 LCD. On starter 135,
+With Matrix enabled, the ROM starts on the 20 × 4 LCD.
 `STARTUP.CMD` tries `VDP.SVC` first. A detected VDP takes the console
 at 40 columns. Otherwise `GLCD.SVC` tries the graphics LCD. If neither
 display is available, the console stays on the character LCD.
@@ -63,9 +63,7 @@ A write to port `01h` affects serial output as well as the digits and
 speaker. Bit 6 must stay high while serial is idle. Clearing it resembles
 the start of another serial character. `DIGTONE.INC`'s `DigScan` keeps the
 bit high during and after each digit's lit interval. Its `PlayTone` keeps it
-high while toggling speaker bit 7. The ROM's digit and speaker services are
-retired. Programs assemble in that include file to preserve the shared
-serial bit.
+high while toggling speaker bit 7.
 
 The CPU generates the serial bits itself. It sends through `01h` bit 6 and
 receives through `03h` bit 7. The connection uses 4800 baud, eight data bits, no
@@ -128,12 +126,8 @@ it only for the cache. Cache accesses restore the recorded value afterwards
 and perform no stack operation while that bank hides the
 resident EXPAND 0 stacks. Chapter 15 explains the memory boundary.
 
-On the board, bit 2 selects the U9 half. Debug80 also decodes bits
-3–6 as a bank selector and allows a program to read `FFh` back.
-A probe in Debug80 0.3.3 checked all 16 selector values across nine
-writable expansion windows and classic RAM. The probe confirmed
-isolation and restoration in the emulator. On the board, use the
-latch copy at `0040h` and leave bits 3–6 alone.
+On the board, bit 2 selects the U9 half. The latch is write-only.
+Read its RAM copy at `0040h` and leave bits 3–6 alone.
 
 ## U9 and the RAM
 
@@ -221,9 +215,8 @@ reads the seconds register and treats a value below `60h` as a responding
 clock. An empty port returning `FFh` fails that check. This is the library's
 presence test, not validation of every BCD digit or the date.
 
-Cold boot does not test the clock. Bit 3 of `B` after `INFO` now
-indicates that the character LCD is the console. It used to indicate
-a clock. The retired `RTC` service returns `TN_EBAD`.
+Cold boot does not test the clock. Bit 3 of `B` after `INFO` tells you
+whether the character LCD is the console.
 `RTC.INC`'s `RtcClock` tests on each valid call and transfers seven BCD
 fields: seconds, minutes, hours, date, month, weekday and year.
 
@@ -248,14 +241,11 @@ validation with `27h`. A direct transfer beyond the bound returns driver
 error 9 before sending a command.
 
 Every card wait has a finite limit. A missing or unsuitable response returns
-one of the driver codes in Appendix D. Chapter 18 follows initialisation,
+one of the driver codes in Appendix D. [Chapter 18](18-card-blocks-and-volumes.md) follows initialisation,
 block transfers and the container checks.
 
 For cache transfers the block loop selects EXPAND 1 and restores the recorded
 latch afterwards. It uses no stack while the bank is visible.
-The retained `57a8c38` host-model
-measurement of Tecos's `SDREAD` is 219,232 T-states a block, about 55 ms
-at 4 MHz, as [Chapter 18](18-card-blocks-and-volumes.md) explains.
 On the board, use SD2 to check initialisation, SD3 to check how close
 read waits come to their limits and SD6 to measure read speed. Record the board, diagnostic
 image and timing method with the results.

@@ -25,7 +25,7 @@ container's start. `tecvol install` puts that start at the card's block 0.
 
 ## The header
 
-The first 128 bytes of starter 135 contain the header fields and the
+The first 128 bytes of the starter image contain the header fields and the
 descriptors for the three drives mounted at cold boot.
 
 ```sh
@@ -213,8 +213,7 @@ or directory check vector.
 | 3 | G2M | 2 MiB | 4,096 | 4 KiB | 512 | 64 bytes |
 | 4 | G8M | 8 MiB | 16,384 | 4 KiB | 512 | 256 bytes |
 
-Geometry ids 1 and 2 are retired. The ROM and host tools accept ids 3 and
-4.
+The ROM and host tools accept only geometry IDs 3 and 4.
 
 The build emits the following disk parameter blocks as `DPB` and
 `DPB8M` in `src/gen/geom.asm`. The ROM selects the block and checks the

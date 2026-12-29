@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix A. BDOS functions
 
-_Tecos 0.1, ABI 6.14, starter 135._
+_Tecos 0.1, ABI 6.14._
 
 Put the function number in `C`, load the input registers shown in the
 table and call `0005h`. An arrow means the register pair holds the
@@ -78,7 +78,7 @@ A BDOS call begins with the function number in `C` and its argument in `E`
 or `DE`. The program then calls `0005h`. The result returns in `HL`, with
 its low byte copied to `A` and its high byte to `B`.
 A byte result has 0 in `H` and `B`.
-The value is 0 for entries labelled “returns nothing”.
+A blank Out cell means the call has no useful result. Tecos returns zero.
 
 A caller tests the documented result instead of using carry as a general
 success flag. Save any registers you need across the call, including `IX` and `IY`.
@@ -404,11 +404,8 @@ unmounted drive, gives the `Select` error.
 **47 Chain to program.** Replaces what is left of the CCP's command line with
 the command at the DMA address, which ends with a 0 within its first 128
 bytes. It ends the program by warm boot and the CCP runs the command next.
-The call ignores `E`. The recovery CCP splits the line at `!` and keeps
-the next piece across a warm boot. With `SHELL.COM`, `!` also separates
-commands. An `&` after a space or tab runs the next command only on
-success. Within a word it is part of the word. The shell rejects a
-leading `&`.
+The call ignores `E`. See [Chapter 13](13-results-and-command-chains.md)
+for the rules that apply to the replacement line.
 Warm boot attempts pending records before the next command. A failed write cancels
 the chain. The cache retains the acknowledged data for retry. Does not return on success.
 Returns `FFh` in `A` for a command with no 0 in its first 128 bytes or with

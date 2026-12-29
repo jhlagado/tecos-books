@@ -14,6 +14,17 @@ and `nn` a hexadecimal code. [Appendix F](appendix-f-tecvol.md) describes
 `tecvol` on a PC. [Chapter 28](28-diagnose-the-machine.md) covers the
 separate board diagnostics loaded by MON-3.
 
+## Program messages
+
+| Message | Where to look |
+| --- | --- |
+| `Save failed 16` | The target is read-only. Keep TED open and save under a different name. See [TED save codes](../ted/04-reference.md#startup-and-save-error-codes). |
+| `Too big` | Check whether Commander was comparing free space, handling a file or expanding a menu command. See [Commander messages](../commander/04-reference.md#messages). |
+| `relative jump out of range` | Count from the instruction after the jump. The displacement must fit in −128 to +127 bytes. See [TAS errors](../tas/04-reference.md#error-messages). |
+
+For a BASIC program, look up [editor and runtime messages](../basic/03-reference.md#messages-during-editing-and-running)
+or [BASC compiler errors](../basc/03-reference.md#errors-with-a-basic-line-number).
+
 ## Cold boot
 
 Cold boot checks RAM before printing the banner. If the check fails,
@@ -105,14 +116,14 @@ container bound.
 
 ## Shell recovery
 
-The ROM normally starts `SHELL.COM` from SYSTEM. On starter 135, SYSTEM
+The ROM normally starts `SHELL.COM` from SYSTEM. On the starter card, SYSTEM
 is fixed on C, with WORK on A and STORE on B. On a card without the
 8 MiB geometry on C, the ROM uses A for system files.
 
 | Message | Cause and action |
 | --- | --- |
 | `Cannot run SHELL.COM` | The ROM could not load the selected shell or the shell repeatedly returned without taking a line or reaching its prompt. The ROM drops the interrupted line and script and tries `CMDR.COM` from SYSTEM. |
-| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on starter 135. Use `a:` as the destination when A is the system drive. Restart after restoring the system files you need. |
+| `Repair SYSTEM from B` | Neither system program could be started by the loader. The ROM prompt can still run a program from an explicit drive. If B holds a working copy, type `b:shell.com copy b:shell.com c:` on the starter card. Use `a:` as the destination when A is the system drive. Restart after restoring the system files you need. |
 
 Holding a keypad key through cold start skips the automatic shell and
 startup script. Once the shell starts normally it reads SYSTEM's
@@ -236,10 +247,15 @@ even across a warm boot.
 | `Cache clear` | The pending queue has drained after an earlier warning. Check the file before relying on it. |
 | `Write error` | A write failed and there is no pending retry for that failure. Check the file and directory. |
 
-A cold reset loses pending data. A prompt alone does not confirm that
-the card caught up. A rejected directory update is discarded, so even
-`Cache clear` cannot confirm that a file was closed or renamed. BDOS
-function 45 in silent mode (FFh) defers the notice.
+If the card came out, put the same one back. Tecos can write the
+waiting blocks to whatever card is in the socket. Leave the power on
+and wait for `Cache clear`, even if the prompt has returned. A cold
+reset discards the queue.
+
+Reopen the file and check the last change. A failed directory update
+is lost even when every data block reaches the card. If necessary,
+save again from a copy you still have. BDOS function 45 in silent
+mode (`FFh`) defers the notice.
 
 ## `Disk reset failed` and `Enter retries`
 
