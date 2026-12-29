@@ -6,7 +6,7 @@ nav_exclude: true
 
 # BASIC on the TEC-1G
 
-BASIC on Tecos is an editor and interpreter in one program, `BASIC.COM` on `C:SYSTEM`. You type a numbered listing, press `F5` to run it straight from memory and save it to the storage card when it is worth keeping. When a finished program needs to run on its own at the prompt, [BASC](../basc/index.md) compiles the same `.BAS` file into a `.COM` program.
+BASIC on Tecos is an editor and interpreter in one program, `BASIC.COM` on `C:SYSTEM`. You type a numbered listing, press `F5` to run it (small programs run straight from memory) and save it to the storage card when it is worth keeping. When a finished program needs to run on its own at the prompt, [BASC](../basc/index.md) compiles the same `.BAS` file into a `.COM` program.
 
 This book is for anyone who can run commands at the Tecos prompt and switch between volumes. If drives and volumes are new to you, start with [Using Tecos](../using/index.md).
 

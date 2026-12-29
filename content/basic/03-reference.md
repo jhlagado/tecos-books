@@ -7,7 +7,7 @@ nav_group: Reference
 
 # 3. Keys, prompts and errors
 
-This page gathers the commands, editor keys, prompts and error messages introduced in Chapters 1 and 2.
+If a run stops with a line number, press `Space` at `[Edit]` to return to that line. For a message on the editor’s top row, look under **Messages during editing and running**.
 
 ## Starting BASIC
 
@@ -70,7 +70,7 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
 | `?ILLEGAL QUANTITY ERROR IN <line>` | A function argument was out of range (such as `SQR` of a negative number) on `<line>` |
 | `?SYNTAX ERROR IN <line>` | A statement on `<line>` could not be parsed while running |
-| `Unfinished line` | A line could not be tokenised before running, for example when a line number is missing |
+| `Unfinished line` | BASIC could not convert the line to its internal form. Check for a missing line number |
 | `No match` | Find or Replace found no occurrence of the search text |
 | `Duplicate line` / `DUPLICATE LINE` | A line number was repeated on the next row (reported on Run and Build respectively) |
 | `Line numbers must ascend` | A line number is lower than the line above it |
