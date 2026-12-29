@@ -123,7 +123,7 @@ Errors print as `FILE:line:col: message` (apart from usage).
 | `unexpected text` | Extra tokens at the end of a statement or on a `%` line |
 | `out of memory` | Symbol table and pending references met the 4 KiB image window |
 | `line too long` | Code before `;` exceeds 128 characters |
-| `cannot read file` | Source or `%INCLUDE` file missing or unreadable |
+| `cannot open file WSBASE.ASM` | TAS could not open the named file. For a missing include, the line number points to the `%INCLUDE` directive. |
 | `invalid %INCLUDE` | Malformed `%INCLUDE` filename |
 | `include cycle` | A file directly or indirectly includes itself |
 | `includes too deep` | Nesting exceeds 9 files or total source files exceed 255 |
