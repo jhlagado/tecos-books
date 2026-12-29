@@ -197,6 +197,7 @@ that return-code convention.
 On a fresh starter card, type `b:` and then `ted show.asm`. Enter the
 listing. Enter keeps the indent. Once you’ve typed two spaces, start
 the next instruction straight away. Press Backspace twice before a
+label. Type the two spaces again on the first indented line after each
 label. Save with `Ctrl+S` and leave with `F10`. Type `ted hello.txt`.
 Enter `First line.` and press Enter, then enter `Second line.` and press
 Enter again. Save and leave as before. At `B:STORE>` type `tas show`.

@@ -19,7 +19,9 @@ gives its full syntax.
 
 ## The host tools
 
-`tecvol` needs a clone of the Tecos repository and Node.js 20 or later.
+The Tecos source repository is private. You need a clone and Node.js 20
+or later to run `tecvol`. You can [recover files in Workbench](#recovery-after-a-power-cut)
+without either.
 Run the commands from the repository root. The examples also use
 `dist/starter.img`. A fresh clone has no `dist` folder until you build the
 card as [Chapter 27](27-build-the-rom-and-media.md) describes. An image
@@ -41,16 +43,23 @@ removable card and its capacity with the PC's disk tools and unmount its
 filesystems before you read or write it. A raw write goes to the device
 you name, even if that is the PC’s own disk.
 
-On a Mac, run `diskutil list external physical` before and after
+Decline any offer to initialise or format the card. A Tecos card has
+no partition table for the PC to recognise. The physical card commands
+here cover macOS and Linux. On Windows you can use Workbench with an
+image you already have.
+
+On a Mac, run `diskutil list` before and after
 inserting the card. On Linux, use `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`.
 Check the model and capacity of the new device. Choose the
 whole card, not a partition. Stop if you can’t identify it.
 
 For a complete backup you need free space for the card’s full capacity,
-even if the starter image uses only 31 MiB. Open a terminal in a folder
-you can write to. Choose a new name for the backup. The shell will
-overwrite an existing file of that name.
+even if the starter image uses only 31 MiB. Open a terminal in a new, empty folder.
+Use `backup.img` for a good card. After an interruption, use `check.img`
+instead in the read, byte count and comparison below. Keep any earlier
+backup in its own folder.
 
+Run each command separately and stop at the first error.
 On a Mac, replace `N` in both names with the disk number you just
 checked. On Linux, unmount each mounted partition with the disk utility,
 skip the first command and substitute the whole device, such as
@@ -58,10 +67,12 @@ skip the first command and substitute the whole device, such as
 
 ```sh
 diskutil unmountDisk /dev/diskN
-sudo dd if=/dev/rdiskN bs=1048576 > backup.img
+(set -C && sudo dd if=/dev/rdiskN bs=1048576 > backup.img)
 wc -c < backup.img
 ```
 
+The parentheses limit `set -C` to this
+command. It stops the shell from overwriting an existing file.
 `sudo` gives `dd` permission to read the device. Your shell creates
 the backup under your own account. On a managed PC you may need the
 administrator’s help. Check that `dd` finished without an error and
@@ -254,8 +265,8 @@ cmp mystarter.img dist/starter.img
 
 ## Writing the physical card
 
-**Writing starts at block zero and destroys the old contents.** Back up
-the destination first. Repeat the [device checks](#a-copy-before-a-change)
+**Writing starts at block zero and destroys the old contents.** Save anything you need from
+the destination in a separate folder first. Repeat the [device checks](#a-copy-before-a-change)
 and unmount its filesystems. Check the number again after every
 reconnection. Use a card at least as large as the image.
 
@@ -268,9 +279,11 @@ sudo dd if=backup.img of=/dev/rdiskN bs=1048576
 sync
 ```
 
-For a same-size card, repeat the byte comparison above. A larger card
-has bytes beyond the end of the backup, so a whole-device comparison
-will report the end of the file.
+After a successful write and `sync`, run `sudo cmp /dev/rdiskN backup.img`
+with the same device and image you used for the write. On a same-size
+card a match prints nothing. On a larger card, `EOF on backup.img`
+means the whole image matched if `cmp` reported no earlier difference
+or read error. The spare has bytes beyond the end of the image.
 
 To write the smaller `my.img` from the exercise instead, `tecvol install`
 checks the container before writing it. Use this command if your
@@ -306,8 +319,28 @@ Work still in memory at the moment of the cut is lost.
 A cut during a write can leave a block with old, new or mixed contents. A
 directory block holds sixteen entries and any of them can be damaged.
 
-Start with a copy of the card, as above. `verify` looks for these faults
-in each volume's directory:
+[Save and compare the interrupted card](#a-copy-before-a-change) as
+`check.img` in a new folder. Put the original card aside. If you were
+using Workbench, choose **Export image** instead and keep the download
+as `check.img`. Leave your earlier good backup untouched.
+
+1. In Workbench choose **Cards → Import image…** and select `check.img`.
+   Open the new entry and select the volume you want to recover.
+2. Choose **binary, as it is** to preserve every byte. Select a file
+   and choose **Download**. Save each volume’s files in a separate
+   folder. If the image won’t open or a file is unreadable, keep the
+   image and look for an earlier copy.
+3. Choose **Cards → New starter card**. Select STORE, choose
+   **binary, as it is** and use **Upload…** to add the recovered files.
+   Give each file an unused name. Open the files and check their contents
+   against the originals or an earlier backup.
+4. For a board, choose **Export image** on the new card. Save it in a
+   new folder as `recovered.img`. Use this name in place of `backup.img`. [Write that
+   image to a spare card](#writing-the-physical-card) and compare it
+   with the export before you reset the board with the spare in place.
+
+If you have `tecvol`, `verify` looks for these faults in each volume’s
+directory:
 
 - an allocation block claimed twice
 - an allocation block number beyond the volume

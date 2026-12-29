@@ -15,8 +15,9 @@ shows how to print a message and return to the prompt.
 Start on a drive with room for your own files. This chapter uses STORE
 on B:, so type `b:` and then `ted banner.asm`. TED opens an empty buffer
 for a new name. Enter these lines. The instruction lines
-begin with two spaces. Enter keeps the indent, so type those spaces
-only once. Press Backspace twice before a label. A label names an address. Here `START:` marks
+begin with two spaces. Enter keeps the indent, so press Backspace twice
+before a label. Type the two spaces again on the first indented line
+after each label. A label names an address. Here `START:` marks
 the first instruction and `MSG:` marks the first byte of the greeting.
 When you use the address, write the name without the colon.
 

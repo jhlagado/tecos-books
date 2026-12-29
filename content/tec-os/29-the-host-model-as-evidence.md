@@ -153,8 +153,9 @@ from the cache.
 
 Inspect `expand1Writes` on the machine that ran your program. Each entry
 gives the address written to and the program counter at the time of
-the write. Look up that program counter in the listing to find the
-instruction that wrote the byte.
+the write. Find the instruction that contains that address in the listing.
+For example, a three-byte instruction at `0105h` can leave a recorded
+program counter of `0107h`.
 
 For example, a CPU write to `BF80h` with EXPAND 1 selected changes the
 byte and appears in the list. A setup call to `Machine.write` bypasses
@@ -302,9 +303,9 @@ see an unsaved notice, keep the page open and export a copy before
 you leave. A browser save can only include blocks Tecos has already
 written to the image.
 
-Power-on prepares a staged copy of STARTUP.CMD for the selected display and
-width, publishing the change only after successful preparation. A VDP gets a
-`CON VDP` line with its width and a GLCD gets `CON GLCD`. The LCD needs no line.
+At power-on the emulator sets up the display in `STARTUP.CMD`. For a VDP
+it adds `CON VDP` with the selected width. For a GLCD it adds `CON GLCD`.
+The LCD needs no line.
 [Appendix I](appendix-i-web-page.md) explains what happens to your own file.
 
 Import resets the machine. Save and close your work first and resolve

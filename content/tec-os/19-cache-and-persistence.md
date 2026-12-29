@@ -370,7 +370,8 @@ requested block. For a directory write, one of the 30 lines holds the
 directory block. `CFLUSH` skips that line, leaving at most 29 data writes
 followed by the directory write with interrupts off.
 
-Avoiding disk calls is not enough for a short interrupt response. Even a console
-call may first write one waiting block with interrupts
-masked. Finish and close files, or call function 48, before a
+Console output can write one waiting block with interrupts masked.
+A console read or a BDOS status check (function 11) can write up to
+30 blocks with interrupts masked throughout. BIOS `CONST` can write
+at most one. Finish and close files, or call function 48, before a
 section of code that depends on timing.

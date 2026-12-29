@@ -7,7 +7,7 @@ nav_group: On the machine
 
 # 3. Removing a scratch volume
 
-Before you remove anything, open the disposable card from Chapter 2 in **Cards** and choose **Export image**. Save the download as `before-delete.img`. Keep it separate from the original `vol-practice.img`, which has no DRAFT or BIGWORK yet.
+Before you remove anything, open the disposable card from Chapter 2 in **Cards** and choose **Export image**. Save the download in a new folder as `before-delete.img`. Keep it separate from the original `vol-practice.img`, which has no DRAFT or BIGWORK yet.
 
 Return to **Emulator**. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Expect all three deletion attempts to fail. If you see a deletion prompt, press `Esc` to cancel.
 
@@ -39,9 +39,9 @@ The gap where DRAFT sat can hold another 2 MiB volume. Try `vol /n scratch` and 
 
 VOL reads back the updated volume table after writing it. The starter card has a single copy of that table. A power cut during the write can damage it. If VOL reports possible damage and the files are still readable, copy them off before restarting. Keep your earlier backup separate.
 
-On a board, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) to preserve the damaged state for later inspection. Put the suspect card aside. [Restore your latest good backup to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Compare the spare with that backup before putting it in the board and resetting. Check your volumes with `vol` and your files with `dir`.
+On a board, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Put the suspect card aside. If you have no earlier good backup, keep the card and its image intact and stop. [Restore your earlier good backup to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Run both the write and comparison commands from the folder holding the good `backup.img`. Use that file for both commands, never `check.img`. If the spare matches, put it in the board and reset. Check your volumes with `vol` and your files with `dir`.
 
-In Workbench, choose **Export image** on the suspect card and save it as `check.img` for later inspection. Leave that entry alone. In **Cards**, choose **Import image…** and select your latest good backup. If you have no good backup, keep the suspect card and its image intact.
+In Workbench, choose **Export image** on the suspect card and save it as `check.img` in a new folder. Leave that entry alone. In **Cards**, choose **Import image…** and select your latest good backup. If you have no good backup, keep the suspect card and its image intact.
 
 For this exercise the backup is `before-delete.img`. Open the new entry and check that DRAFT holds `SAMPLE.ASM` and that BIGWORK is present. Choose **Run in emulator** on that entry. At the prompt, type `cd draft` and `cd b:bigwork` to restore the mounts for this exercise.
 
