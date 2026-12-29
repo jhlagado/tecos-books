@@ -2,7 +2,7 @@
 title: A change during a run
 parent: LIVE
 nav_order: 5
-nav_group: Using LIVE
+nav_group: Editing and debugging with LIVE
 ---
 
 # 5. A change during a run

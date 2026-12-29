@@ -1,5 +1,5 @@
 ---
-title: Using LIVE
+title: Editing and debugging with LIVE
 sidebar: false
 aside: false
 search: false
@@ -8,6 +8,6 @@ head:
   - [meta, {http-equiv: refresh, content: "0; url=/live/04-breakpoints.html"}]
 ---
 
-# Using LIVE
+# Editing and debugging with LIVE
 
 [Continue to the LIVE manual](../live/04-breakpoints.md).

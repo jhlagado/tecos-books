@@ -22,7 +22,7 @@ type `cd work` to return to your files.
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
 | Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [Tecos BASIC](../basic/index.md) |
 | Compile `TRIAL.BAS` after saving it on `B:STORE` | `basc b:trial` | [Build TRIAL.COM](../basc/01-which-version-did-i-build.md) |
-| Open the LIVE example | `cd asm` then `live hello` | [Using LIVE](../live/index.md) |
+| Open the LIVE example | `cd asm` then `live hello` | [Editing and debugging with LIVE](../live/index.md) |
 | List the volumes | `vol` | [Managing volumes with VOL](../vol/index.md) |
 | Copy the files on `A:` into a ZIP archive on `B:` | `zip b:work.zip a:` | [ZIP and UNZIP](#copying-a-volume) |
 | Send TIMES.BAS to a PC after unpacking it | `xfer send times.bas` | [XFER](#one-file-over-the-serial-line) |

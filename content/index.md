@@ -6,25 +6,10 @@ sidebar: false
 
 <div class="library-hall">
   <Mark class="library-hall__mark" size="46" />
-  <p class="library-hall__eyebrow">TEC-1G · CP/M · Z80</p>
   <h1 class="library-hall__title">The Tecos Library</h1>
   <p class="library-hall__tagline">Books on using Tecos and programming the TEC-1G.</p>
 </div>
 
-## Your first session with Tecos 0.1
-
-Tecos is a disk operating system for the Z80-based TEC-1G. You can write, run and save programs on the machine itself.
-
-Start with [Using Tecos](using/index.md). Take a tour of the starter card, try the commands at the prompt and make a text file in TED. You’ll use Commander to keep a spare copy and write a short script to read the file each time you sit down to work.
-
-The [installation guide](using/install.md) covers programming a spare ROM and writing the starter image to an SD card.
-
-To run Tecos on a PC, see the [Workbench guide](workbench/index.md).
-
-## Guides and reference books
-
 <BookShelf />
 
-## Programming the TEC-1G
-
-You can go straight to the [BASIC compiler](basc/index.md), the [TED editor](ted/index.md) or the [TAS assembler](tas/index.md). For a list of commands and their uses, see [The tools](tools/index.md).
+[Installing Tecos on a TEC-1G](using/install.md)

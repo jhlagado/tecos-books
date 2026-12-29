@@ -4,25 +4,15 @@ has_children: true
 nav_exclude: true
 ---
 
-# Using LIVE
+# Editing and debugging with LIVE
 
-Start with a Z80 program that prints a greeting three times. Once the program has stored the number 3 in memory, stop it and change the instruction that sets the count. Resume from the point where you stopped and count the greetings. Then restart the program from the beginning and compare the two counts.
+In [TED](../ted/index.md) you edited a source file and ran [TAS](../tas/index.md) to assemble it. In LIVE you can edit and test a short program one instruction at a time. The editor assembles each line as you enter it. The debugger lets you stop the program and inspect the registers and memory.
 
-LIVE stands for **LIVE Interactive Visual Environment**. You write assembly language on the four-line LCD of the TEC-1G. The Editor assembles each line as you go. In the Debugger you can follow the same lines by name, examine the bytes they produce and step through the program. The console stays free for your program’s output.
+You’ll use the four-line LCD for the editor and debugger. The program prints its output on the video display. This lets you watch the instructions on one screen and see their effect on the other.
 
 ## A first project
 
-Start with [A greeting for Mark](01-greeting.md). In [The Editor](02-editor.md),
-find the loop counter and repair a missing letter. Then follow
-[Your first stop](03-first-stop.md) and [Breakpoints and the loop counter](04-breakpoints.md)
-to see why three greetings take four visits to the same instruction.
-
-[Change the count during a run](05-changes.md) and compare resuming
-with restarting. Then [give the count a name](06-constants.md)
-and check that it survives a cold start.
-
-[Keys, limits and fault finding](07-reference.md) lists the controls
-and explains which answers keep your edits.
+The program prints a greeting three times. Once it has stored the number 3 in memory, you’ll stop it and change the instruction that sets the count. You’ll see why the change takes effect only when you restart the program.
 
 ## Chapters
 

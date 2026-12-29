@@ -607,16 +607,6 @@ html {
   --mark-accent: var(--vol-accent);
 }
 
-.library-hall__eyebrow {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--signal);
-  margin: 0 0 10px;
-}
-
 .library-hall__title {
   font-size: 2.4rem;
   font-weight: 700;
@@ -635,7 +625,7 @@ html {
 
 .library-shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin: 34px 0 10px;
   padding: 0;
@@ -659,6 +649,16 @@ html {
     transform 0.14s ease;
 }
 
+@media (max-width: 640px) {
+  .library-shelf { grid-template-columns: 1fr; }
+}
+
+.library-shelf [data-book="workbench"] {
+  grid-column: 1 / -1;
+  border-top-width: 1px;
+  background: transparent;
+}
+
 .library-shelf .volume:hover {
   border-color: var(--spine);
   transform: translateY(-2px);
@@ -676,15 +676,6 @@ html {
   border-bottom: 1px solid var(--spine);
 }
 
-.library-shelf .volume__tag {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--spine);
-}
-
 .library-shelf .volume__title {
   font-size: 1.06rem;
   font-weight: 700;
@@ -697,15 +688,6 @@ html {
   font-size: 0.86rem;
   color: var(--dim);
   line-height: 1.55;
-}
-
-.library-shelf .volume__enter {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--spine);
-  margin-top: 2px;
 }
 
 

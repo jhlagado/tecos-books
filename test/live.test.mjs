@@ -6,7 +6,8 @@ import matter from 'gray-matter';
 import { catalogue, CONTENT, markdownFiles } from '../scripts/catalogue.mjs';
 
 test('the old book and chapter bookmarks forward to published LIVE pages', () => {
-  const live = catalogue().find(book => book.id === 'live');
+  const assembly = catalogue().find(book => book.id === 'ted');
+  const live = assembly.parts.find(part => part.id === 'live');
   const destinations = new Set([live.link, ...live.chapters.map(chapter => chapter.link)]);
   for (const slug of ['index', '01-first-stop', '02-watch-the-stack', '03-breakpoints',
     '04-follow-data', '05-symbols', '06-reference']) {
@@ -20,7 +21,7 @@ test('the old book and chapter bookmarks forward to published LIVE pages', () =>
   }
 });
 
-test('the LIVE book keeps its LCD examples within four rows of twenty cells', () => {
+test('the LIVE section keeps its LCD examples within four rows of twenty cells', () => {
   const examples = new Set();
   for (const path of markdownFiles(join(CONTENT, 'live'))) {
     const source = readFileSync(path, 'utf8');

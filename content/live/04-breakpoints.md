@@ -2,7 +2,7 @@
 title: Breakpoints and the loop counter
 parent: LIVE
 nav_order: 4
-nav_group: Using LIVE
+nav_group: Editing and debugging with LIVE
 ---
 
 # 4. Breakpoints and the loop counter

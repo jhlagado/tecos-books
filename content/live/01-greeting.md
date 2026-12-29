@@ -13,8 +13,7 @@ Use one byte of memory to count how many greetings are left to print. Start at t
 
 ## A new project
 
-Use a fresh starter card in [Workbench](https://workbench.tec-os.org/)
-with the 40-column video display and the matrix keyboard. Keep the
+Use a fresh starter card, the 40-column video display and the matrix keyboard. Keep the
 four-line LCD in view. LIVE uses it for editing and debugging. The
 greeting will appear on the video display.
 

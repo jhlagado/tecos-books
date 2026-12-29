@@ -2,7 +2,7 @@
 title: Giving the count a name
 parent: LIVE
 nav_order: 6
-nav_group: Using LIVE
+nav_group: Editing and debugging with LIVE
 ---
 
 # 6. Giving the count a name

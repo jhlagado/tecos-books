@@ -75,4 +75,4 @@ Once the original is running again, type `clean` on `A:TAS-SRC`. `CLEAN.CMD` rem
 
 [Chapter 4](04-reference.md) lists the directives, operators, limits and error messages.
 
-In [Using LIVE](../live/index.md) you’ll stop a program between instructions and inspect the registers.
+In [Editing and debugging with LIVE](../live/index.md) you’ll stop a program between instructions and inspect the registers.

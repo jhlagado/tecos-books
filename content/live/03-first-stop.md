@@ -2,7 +2,7 @@
 title: Your first stop
 parent: LIVE
 nav_order: 3
-nav_group: Using LIVE
+nav_group: Editing and debugging with LIVE
 ---
 
 # 3. Your first stop

@@ -103,15 +103,14 @@ test('a grouped book exposes one ordered sidebar across all constituent routes',
   assert.throws(() => catalogue(root), /Invalid or duplicate part id/);
 }));
 
-test('the six-book library groups all twelve guides with coherent traversal and excludes unpublished directories', () => {
+test('the five-book library groups all twelve guides with coherent traversal and excludes unpublished directories', () => {
   const books = catalogue();
   assert.deepEqual(
     books.map(book => ({ id: book.id, title: book.title, parts: book.parts.map(part => part.id) })),
     [
       { id: 'using', title: 'Using Tecos', parts: ['using', 'help', 'shell', 'commander', 'vol'] },
       { id: 'basic', title: 'Tecos BASIC', parts: ['basic', 'basc'] },
-      { id: 'ted', title: 'Assembly language programming', parts: ['ted', 'tas'] },
-      { id: 'live', title: 'Using LIVE', parts: ['live'] },
+      { id: 'ted', title: 'Assembly language programming', parts: ['ted', 'tas', 'live'] },
       { id: 'tec-os', title: 'Inside Tecos', parts: ['tec-os'] },
       { id: 'workbench', title: 'Workbench', parts: ['workbench'] }
     ]
@@ -140,7 +139,12 @@ test('the six-book library groups all twelve guides with coherent traversal and 
     '/basc/03-reference.html'
   ]);
   const ted = books.find(book => book.id === 'ted');
-  assert.equal(ted.sidebar.at(-1).text, 'Assembling with TAS');
+  assert.equal(ted.sidebar.at(-1).text, 'Editing and debugging with LIVE');
+  const assembly = flattenSidebar(ted.sidebar);
+  const live = assembly.indexOf('/live/');
+  assert.deepEqual(assembly.slice(live - 1, live + 2), [
+    '/tas/04-reference.html', '/live/', '/live/01-greeting.html'
+  ]);
 });
 
 test('multi-part BASIC defers Reference sections and supports fractional nav_order, while engineering starts at 09 without interleaving', () => temporary(root => {

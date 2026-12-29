@@ -3,7 +3,7 @@
     "id": "using",
     "title": "Using Tecos",
     "label": "Using Tecos",
-    "description": "Tour the starter card, use the shell, write a note in TED and make a backup in Commander. Save commands in a script and recover a file after a restart.",
+    "description": "The shell, files, volumes and Commander.",
     "parts": [
       {
         "id": "using",
@@ -36,7 +36,7 @@
     "id": "basic",
     "title": "Tecos BASIC",
     "label": "Tecos BASIC",
-    "description": "Run and change BASIC programs on the TEC-1G, recover work safely and compile finished listings into Tecos commands with BASC.",
+    "description": "Write, run and compile BASIC programs.",
     "deferReference": true,
     "parts": [
       {
@@ -55,7 +55,7 @@
     "id": "ted",
     "title": "Assembly language programming",
     "label": "Assembly language programming",
-    "description": "Edit Z80 source in TED, assemble runnable programs with TAS, trace diagnostics and rebuild TAS on the machine.",
+    "description": "Edit, assemble and debug Z80 programs with TED, TAS and LIVE.",
     "parts": [
       {
         "id": "ted",
@@ -66,22 +66,20 @@
         "id": "tas",
         "title": "Assembling with TAS",
         "parent": "TAS"
+      },
+      {
+        "id": "live",
+        "title": "Editing and debugging with LIVE",
+        "parent": "LIVE"
       }
     ]
-  },
-  {
-    "id": "live",
-    "title": "Using LIVE",
-    "label": "Using LIVE",
-    "parent": "LIVE",
-    "description": "Write a Z80 program in the Editor, step through it in the Debugger and change an instruction while the program is stopped."
   },
   {
     "id": "tec-os",
     "title": "Inside Tecos",
     "label": "Inside Tecos",
     "parent": "Tecos",
-    "description": "Follow a system call from a Z80 program into the ROM, trace a file write to the card and build the operating system.",
+    "description": "The operating system, its hardware and its source code.",
     "accent": "tec-os"
   },
   {
@@ -89,6 +87,6 @@
     "title": "Workbench",
     "label": "Workbench",
     "parent": "Workbench",
-    "description": "Run a TEC-1G in your browser, try the starter card and transfer files between the emulator and your computer."
+    "description": "Run the TEC-1G in a web browser."
   }
 ]

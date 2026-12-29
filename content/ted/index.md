@@ -6,7 +6,7 @@ nav_exclude: true
 
 # Assembly language programming
 
-In this book you’ll change the greeting in a Z80 program and run your own version on the TEC-1G. You’ll use TED to edit the source file and TAS to assemble the instructions into machine code.
+In this book you’ll change the greeting in a Z80 program and run your own version on the TEC-1G. You’ll use TED to edit the source file and TAS to assemble the instructions into machine code. In the last part of the book you’ll use LIVE to stop a program, inspect its registers and change an instruction while the program is in memory.
 
 ## Editing with TED
 
@@ -39,3 +39,15 @@ The [TAS lessons](../tas/index.md) start at the Tecos prompt. You’ll assemble 
 2. [Labels, branches and build switches](../tas/02-where-does-a-label-point.md)
 3. [Rebuild TAS on the machine](../tas/03-rebuild-tas-on-the-machine.md)
 4. [Directives, operators, limits and errors](../tas/04-reference.md)
+
+## Editing and debugging with LIVE
+
+In the [LIVE lessons](../live/index.md) you’ll write a new program that prints a greeting three times. You’ll stop it inside the loop and watch the counter change. Then you’ll change the instruction that sets the counter and see when the new value takes effect.
+
+1. [A greeting for Mark](../live/01-greeting.md)
+2. [The Editor](../live/02-editor.md)
+3. [Your first stop](../live/03-first-stop.md)
+4. [Breakpoints and the loop counter](../live/04-breakpoints.md)
+5. [A change during a run](../live/05-changes.md)
+6. [Giving the count a name](../live/06-constants.md)
+7. [Keys, limits and fault finding](../live/07-reference.md)
