@@ -20,19 +20,19 @@
         "id": "shell",
         "title": "A Z80 program of your own",
         "parent": "Shell",
-        "order": 6
+        "order": 7
       },
       {
         "id": "commander",
         "title": "Working in Commander",
         "parent": "Commander",
-        "order": 18
+        "order": 19
       },
       {
         "id": "vol",
         "title": "Managing volumes",
         "parent": "VOL",
-        "order": 15
+        "order": 16
       }
     ],
     "linear": true

@@ -1,11 +1,11 @@
 ---
 title: Copying files in Commander
 parent: Commander
-nav_order: 19
-folio: 19
+nav_order: 20
+folio: 20
 ---
 
-# 19. Copying files in Commander
+# 20. Copying files in Commander
 
 The files on `ASM` came with the card, and a safe change starts with a copy. In this chapter you copy a program to `STORE`, make a second version under a new name and edit that version without leaving Commander.
 
@@ -53,7 +53,7 @@ Now make the version you are going to change. With `SAMPLE.ASM` still current, p
 
 Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Commander shows names in capitals whichever way you type them.
 
-`Shift+Fn+5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. You will delete `SPARE.ASM` in Chapter 20.
+`Shift+Fn+5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. You will delete `SPARE.ASM` in Chapter 21.
 
 Here’s how the name is chosen for each command.
 

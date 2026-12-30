@@ -1,11 +1,11 @@
 ---
 title: Commander reference
 parent: Commander
-nav_order: 21
-folio: 21
+nav_order: 22
+folio: 22
 ---
 
-# 21. Commander reference
+# 22. Commander reference
 
 For a failed copy or move, note the message and any file names before pressing a key. Look them up under [Recovery](#recovery).
 

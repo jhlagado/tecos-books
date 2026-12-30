@@ -2,10 +2,10 @@
 title: Working in Commander
 parent: Commander
 nav_exclude: true
-folio: 18
+folio: 19
 ---
 
-# 18. Working in Commander
+# 19. Working in Commander
 
 At the shell you copied a file by typing its name and the destination drive. In Commander you select the file in one panel and choose the destination in the other. You can see both directories side by side on a 40-column video display. On the four-line LCD you switch between panels with `Tab`.
 

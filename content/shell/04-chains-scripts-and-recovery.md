@@ -1,11 +1,11 @@
 ---
 title: Commands, scripts and recovery
 parent: Shell
-nav_order: 13
-folio: 13
+nav_order: 14
+folio: 14
 ---
 
-# 13. Commands, scripts and recovery
+# 14. Commands, scripts and recovery
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
@@ -121,11 +121,7 @@ On the starter card, `VDP.SVC` and `GLCD.SVC` load the optional display drivers.
 
 ## Displays and loaded services
 
-`con` names the display in use. On the LCD it answers `CON: LCD`. With a graphics LCD fitted, `con glcd` and `con lcd` switch between the two. With a VDP card, `con vdp 40` and `con vdp 80` choose its width.
-
-If the display isn’t fitted, you’ll see `GLCD unavailable` or `VDP unavailable`. Type `con` again to check that the original display is still in use.
-
-`con tty` moves both the screen and the keyboard to the serial port. Use it only when a terminal is connected. Type `con lcd` on that terminal to come back. Deleting and replacing files from the terminal takes [`Y` and then `Enter`](03-removing-the-right-files.md#the-serial-question).
+The [console commands](../using/console.md) let you move the prompt to another display. The first time you select a GLCD or VDP, the shell needs its driver on SYSTEM.
 
 A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Type `services` to check what’s already loaded. If `MON3` is already there, leave it in place and skip to [the ROM prompt](#the-prompt-without-the-shell). Otherwise load it and list the services again.
 
@@ -185,6 +181,6 @@ Check that the destination is `C:SHELL.COM` and the byte count matches the copy 
 
 ## Exercise
 
-Return to the card you used in Chapter 11 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
+Return to the card you used in Chapter 12 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
 
 You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot open file SAMP2.ASM` before it reaches the pause. Give the file its old name back when you have finished.

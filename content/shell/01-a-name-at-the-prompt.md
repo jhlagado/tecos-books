@@ -1,11 +1,11 @@
 ---
 title: Drives and file names
 parent: Shell
-nav_order: 10
-folio: 10
+nav_order: 11
+folio: 11
 ---
 
-# 10. Drives and file names
+# 11. Drives and file names
 
 <!-- Original captures: Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 

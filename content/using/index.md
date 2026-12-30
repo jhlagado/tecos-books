@@ -31,6 +31,8 @@ You can also make your own commands. You’ll write a short Z80 program in TED, 
 
 ## Getting started
 
-If you have the standard monitor ROM, start with [Installing Tecos](install.md). If your machine already displays `A:WORK>`, go straight to [Finding help](../help/index.md).
+To run Tecos on a standard TEC-1G, replace the MON-3 ROM with the Tecos ROM, fit an extra 32 KiB of RAM in U9 and prepare a microSD card. [Installing Tecos](install.md) takes you through each step. If your machine already displays `A:WORK>`, go straight to [Finding help](../help/index.md).
+
+The four-line LCD and matrix keyboard are enough to get started. If you have a graphics LCD or a video display, you can [change consoles](console.md) as you work.
 
 You’ll use the shell to explore the starter card, edit files and run programs. Once you know how the drives work, you can [manage the volumes](../vol/index.md) and try [Commander](../commander/index.md) to work with files in two panels.

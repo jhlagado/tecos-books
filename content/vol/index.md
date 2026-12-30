@@ -2,10 +2,10 @@
 title: Managing volumes
 parent: VOL
 nav_exclude: true
-folio: 15
+folio: 16
 ---
 
-# 15. Managing volumes
+# 16. Managing volumes
 
 A volume holds files. On Tecos, `cd` puts an existing volume on a drive so you can work with those files. Use `vol` to see what the card holds and to create, rename or remove a volume.
 

@@ -1,11 +1,11 @@
 ---
 title: Shell reference
 parent: Shell
-nav_order: 14
-folio: 14
+nav_order: 15
+folio: 15
 ---
 
-# 14. Shell reference
+# 15. Shell reference
 
 Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir` for the whole directory or `dir *.asm` for assembly files. Leave the brackets out.
 

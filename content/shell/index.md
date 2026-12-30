@@ -2,10 +2,10 @@
 title: A Z80 program of your own
 parent: Shell
 nav_exclude: true
-folio: 6
+folio: 7
 ---
 
-# 6. A Z80 program of your own
+# 7. A Z80 program of your own
 
 You can add a command to Tecos by saving a program in a file with the extension `.COM`. You’ll make a command called `hi` that prints the letters `HI` and returns to the shell.
 

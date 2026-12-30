@@ -7,7 +7,13 @@ folio: 1
 
 # 1. Installing Tecos
 
-The Z80 starts Tecos from the ROM in U7. Tecos then reads the shell and programs from a microSD card on the GPIO board. Keep your monitor ROM and your usual card intact. Use a spare ROM and a spare card so you can put the machine back as it was.
+The standard TEC-1G has a Z80 processor, 32 KiB of RAM and the MON-3 ROM. For Tecos you’ll add another 32 KiB of RAM, replace the MON-3 ROM with the Tecos ROM and fit a microSD card containing the system programs.
+
+You can use the four-line LCD and the matrix keyboard for everything in this chapter. The graphics LCD (GLCD) and video display processor (VDP) are optional. You can also use a [serial terminal](console.md#the-serial-terminal).
+
+## Before you start
+
+You’ll need a GPIO board with a microSD socket, a spare microSD card and a computer with a card reader. If you’re preparing the ROM yourself, you’ll also need a compatible ROM or EEPROM and a programmer that supports it. Keep the MON-3 ROM and your usual card so you can restore the original setup.
 
 Open the [download page](https://workbench.tec-os.org/#/) on your computer. Choose **Tecos ROM (.bin)** to download `tecos.bin` (16,384 bytes). Choose **Starter card (.img)** to download `starter.img`. Keep both downloads on your computer.
 
@@ -15,11 +21,25 @@ Open the [download page](https://workbench.tec-os.org/#/) on your computer. Choo
 
 Switch off and disconnect power, including any backup supply. Photograph the original chip orientation, jumpers and switches. Check the [TEC-1G jumper photographs](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/Assembly/Jumpers%2BSwitches.md) against your board revision before moving anything.
 
-You need 32 KiB of RAM in U8 and another 32 KiB in U9. Check the EXPAND jumpers for the U9 chip. On a standard monitor build U9 may be empty. Use a spare ROM or EEPROM whose pinout and supply match the U7 configuration and whose exact part number your programmer supports. Pin count alone won’t tell you this.
+Find the three memory sockets on the board. The [TEC-1G memory map](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/memmap.md) shows how the Z80 uses them.
+
+| Socket | Memory | Installation |
+| --- | --- | --- |
+| U8 | 32 KiB of RAM | Leave the existing RAM in place. |
+| U9 (EXPAND) | 32 KiB of extra RAM | Fit a 62256 or equivalent and set the [EXPAND jumpers](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/Assembly/Jumpers%2BSwitches.md#expand-jumpers) for 32 KiB. |
+| U7 | 16 KiB of ROM at `C000h` to `FFFFh` | Replace the MON-3 ROM with the Tecos ROM. |
+
+Tecos needs all 64 KiB of RAM. The Z80 sees one 16 KiB half of U9 at a time, at `8000h` to `BFFFh`. Tecos switches between the two halves as it runs.
+
+If your Tecos ROM is already programmed, check the orientation of pin 1 and the jumper settings for that device, fit it in U7 and go to [Writing the starter card](#writing-the-starter-card).
+
+## Programming the Tecos ROM
+
+Check that the pin connections and supply voltage of the spare ROM match the U7 configuration. Select the exact part number in your programmer.
 
 ### Choosing the programmer offset
 
-The [TEC-1G memory map](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/memmap.md) places U7 at CPU addresses `C000h` to `FFFFh`. The programmer counts from the start of the chip. **Don’t load the binary at offset `C000h`.**
+The Z80 reads the Tecos ROM starting at `C000h`. The programmer counts from the start of the chip. **Don’t load the binary at offset `C000h`.**
 
 | Selected part of U7 | First byte in the programmer | Last byte |
 | --- | --- | --- |
@@ -38,20 +58,28 @@ The monitor photographs show one configuration. Switch direction, A15 wiring on 
 
 ## Writing the starter card
 
-**Writing the image erases the destination card.** Back up the whole card first if you need anything on it. Disconnect other removable drives to reduce the chance of choosing the wrong one.
+The file `starter.img` contains the volume layout and all the files on the starter card. Write the image directly to the card. You don’t need to format the card first. Copying `starter.img` into a folder would leave Tecos unable to find the volumes.
 
-1. Insert the spare card in the computer. Check which device appeared and note its capacity.
-2. In [balenaEtcher](https://etcher.balena.io/), choose **Flash from file** and open `starter.img`. The image contains the entire Tecos volume layout. Copying it into a folder won’t work.
-3. Choose **Select target**. Match the reader and capacity to the card you just inserted. If in doubt, remove the card and see which device disappears. Reinsert it and check again before selecting **Flash!**.
-4. Wait for writing and validation to finish successfully. Cancel any offer to format or initialise the card. Eject it safely and fit it to the unpowered board.
+**Writing the image erases the destination card.** Back up anything you want to keep. Disconnect other removable drives before inserting the spare card and check its capacity.
+
+Use either of these programs on your computer.
+
+- In [balenaEtcher](https://etcher.balena.io/), choose **Flash from file**, open `starter.img` and choose **Select target**.
+- In [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html#write-an-image-file-from-your-computer), open the **OS** list, select **Use custom** at the bottom and open `starter.img`. Go to **Storage**.
+
+Select the spare card. Check the device and capacity again before you start writing. If you’re unsure, remove the card and check which device disappears. Reinsert it and select it again.
+
+Start the write and wait for verification to finish. Decline any offer to format or initialise the card. Eject it safely and insert it in the GPIO board with the TEC-1G switched off.
 
 ## First start
 
-Check the [Tecos board settings](../tec-os/appendix-g-tec-1g.md) before reconnecting power. On the starter card, [TECOS-SRC](../tec-os/27-build-the-rom-and-media.md) contains the reset routine `RSTENT` in `BOOT.ASM` and the console selection routine `CONINIT` in `CONSOLE.ASM`.
+Check the [board settings](../tec-os/appendix-g-tec-1g.md) before reconnecting power. Select **FAST** with the 4 MHz oscillator, leave the keypad NMI jumper off and switch **Matrix** on for the matrix keyboard.
 
-Set **FAST** with the 4 MHz oscillator and leave the keypad NMI jumper off. With the matrix keyboard and character LCD, switch **Matrix** on. For serial, switch it off and connect a terminal at 4800 baud, eight data bits, no parity and two stop bits. Leave the hex keypad alone at startup.
+Switch on the TEC-1G without pressing the hexadecimal keypad. The Z80 starts Tecos from the ROM. Tecos loads the shell from the SD card. On a machine with the four-line LCD, look for the prompt `A:WORK>` on the bottom row. If you have a VDP, look on the video display first. With a GLCD and no VDP, the prompt appears on the GLCD.
 
-Switch on. Look for `A:WORK>` on the selected display. Type `cd` and press Enter to list the volumes. Type `dir c:` to see the system programs. You’re ready to [look up a command](../help/index.md).
+When you see `A:WORK>`, Tecos is running and ready for a command. To follow the examples on the four-line LCD, type `con lcd` on the matrix keyboard and press `Enter`. You can now [look up a command](../help/index.md).
+
+## Startup problems
 
 - **Blank LCD.** Check any attached VDP or GLCD and the serial output. Switch off before checking Matrix, U7 seating, pin 1 and the bank selection. If MON-3 starts, check which ROM bank you selected.
 - **`Tecos needs 64K RAM` on serial.** Disconnect power and check U9 and the EXPAND jumpers.

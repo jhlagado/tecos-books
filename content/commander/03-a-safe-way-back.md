@@ -1,15 +1,15 @@
 ---
 title: Checking and recovering copies
 parent: Commander
-nav_order: 20
-folio: 20
+nav_order: 21
+folio: 21
 ---
 
-# 20. Checking and recovering copies
+# 21. Checking and recovering copies
 
 `STORE` holds a changed program that has never been built, and a few files that have served their purpose. In this chapter you build and run the program from the panel, tidy up and leave with the finished work on `WORK`.
 
-Start with `B:STORE` active and the six files from Chapter 19. Leave TED’s session file, `TED.SES`, in place.
+Start with `B:STORE` active and the six files from Chapter 20. Leave TED’s session file, `TED.SES`, in place.
 
 ## A command from the panel
 
