@@ -13,7 +13,7 @@ When you see `A:WORK>`, the shell is ready. You can type commands in upper or lo
 
 To find the command for listing files, type `help` at `A:WORK>` and press `Enter`. The first four topics fill the LCD.
 
-<!-- Tecos 42b5396d | starter 134 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
+<!-- Tecos 5c6b8d15 | starter 194 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
 ```text
 >HELP Keys
  DIR List files
@@ -23,17 +23,19 @@ To find the command for listing files, type `help` at `A:WORK>` and press `Enter
 
 The `>` points to the topic you’ll open with `Enter`. Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
 
-<!-- Tecos 42b5396d | starter 134 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
+<!-- Tecos 5c6b8d15 | starter 194 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text
-DIR *.ASM lists all
+DIR *.ASM lists
 assembly files.
-DIR /W names only.
-Esc ends a listing.
+DIR /W lists
+filenames only.
 ```
 
-In `DIR *.ASM`, the star matches any name with the type `ASM`. Use `DIR /W` for a shorter list without file sizes. To reread the first page press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
+The star in `*.ASM` stands for any name before the dot. You can combine the two examples. `DIR /W *.ASM` lists the filenames of assembly programs without showing their sizes.
 
-Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help, then type `dir` at the prompt. On a fresh card `WORK` reports `0 files, 0 B`, while the supplied files sit on other volumes.
+To reread the first page of Help, press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
+
+Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help, then type `dir` at the prompt. On a fresh card, `WORK` is empty. Try `dir c:` to list the files on SYSTEM. Press `Esc` to stop the listing when it pauses.
 
 ## Straight to a topic
 

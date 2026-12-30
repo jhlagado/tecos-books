@@ -14,12 +14,12 @@ Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir
 | Command | Result |
 | --- | --- |
 | `DIR [pattern]` | List files with sizes, the total and the free space |
-| `DIR /W [pattern]` | List names only |
+| `DIR /W [pattern]` | List filenames without file sizes |
 | `TYPE file` | Show a text file |
 | `COPY file destination` | Copy one file to a drive or to a new name |
-| `COPY pattern drive` | Copy every matching file, keeping the names |
+| `COPY pattern drive` | Copy every matching file, keeping the filenames |
 | `MOVE file destination` | Rename a file, or move it to another drive |
-| `MOVE pattern drive` | Move every matching file, keeping the names |
+| `MOVE pattern drive` | Move every matching file, keeping the filenames |
 | `DEL pattern` | Delete one or more files after a question |
 
 A name can begin with a drive, as in `B:SAMPLE.ASM`. Without one, the command uses the current drive. A name has up to eight characters and a type of up to three. In a pattern `*` stands for the rest of the name or type and `?` for one character.

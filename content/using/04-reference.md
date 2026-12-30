@@ -18,7 +18,9 @@ At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:no
 | Check the space on a volume | `vol work` |
 | Put ASM on B, then put STORE back | `cd b:asm` then `cd b:store` |
 | Switch to drive B | `b:` |
-| List files, names only or text files | `dir`, `dir /w` or `dir *.txt` |
+| List files and their sizes | `dir` |
+| List filenames only | `dir /w` |
+| List files with the extension `.TXT` | `dir *.txt` |
 | Read a file on B | `type b:notes.txt` |
 | Create or edit a file | `ted notes.txt` |
 | Make a copy on B | `copy notes.txt b:` |
