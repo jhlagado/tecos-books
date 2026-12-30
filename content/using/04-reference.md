@@ -50,8 +50,8 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 
 If `dir` reports `0 files, 0 B`, check the volume name in the prompt. To find an example program, put BASIC on B with `cd b:basic` and type `dir b:*.bas`. If Tecos says `BASIC is on A:`, use `dir a:*.bas` instead.
 
-If you see `No matches`, check the name with `dir` on the drive you meant to use. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
+`No matches` means that no filename matched the pattern on the specified drive. Check the name with `dir`. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
 
-If you see `NOTES.TXT not found` followed by `Line 1 failed`, the shell stopped at the first command in your script. Check the name with `dir` and read the script with `type start.cmd`.
+`NOTES.TXT not found` followed by `Line 1 failed` means the shell stopped at the first command in the script. Check the name with `dir` and read the script with `type start.cmd`.
 
 See the [shell reference](../shell/05-reference.md) for patterns, scripts and error messages, or the [Commander reference](../commander/04-reference.md) for file operations and shortcuts.

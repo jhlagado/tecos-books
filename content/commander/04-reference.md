@@ -7,7 +7,7 @@ folio: 23
 
 # 23. Commander reference
 
-For a failed copy or move, note the message and any file names before pressing a key. Look them up under [Recovery](#recovery).
+For a failed copy or move, note the message and any file names before pressing a key. The [Recovery](#recovery) tables explain the messages and the state of the files.
 
 ## Starting Commander
 
@@ -17,11 +17,11 @@ For a failed copy or move, note the message and any file names before pressing a
 | `cmdr b: c:` | Open `B:` on the left and `C:` on the right |
 | `cmdr b: a:note.txt` | Make the right panel active with `NOTE.TXT` current |
 
-If one of the drives you name has no volume, Commander starts as if you had typed `cmdr` alone.
+If either named drive has no volume, Commander uses the same settings as `cmdr` without arguments.
 
 ## Panel keys
 
-Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing `samp2` and pressing `Enter`. Both ways leave the output on screen. When you see `[Press a key]`, press `Space` to return to the panel.
+Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing `samp2` and pressing `Enter`. Both ways leave the output on screen. At `[Press a key]`, press `Space` to return to the panel.
 
 | Keys | Action |
 | --- | --- |
@@ -46,21 +46,21 @@ Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing 
 | `Fn+8` | Delete |
 | `Fn+9` | Open the `CMDR.MNU` command menu (`Tab` switches between the volume's menu and `SYSTEM`) |
 | `Fn+9` twice | Show the free space and whether the marked files fit |
-| `Fn+0` | Return to the shell. Changing panels keeps the current drive. Running a command selects the active panel’s drive. See [Which drive?](#which-drive). |
+| `Fn+0` | Return to the shell. Changing panels keeps the current drive. Running a command selects the active panel’s drive. See [The current drive](#which-drive). |
 
 A `.MN3` program needs `MON3.SVC` loaded first.
 
 To stop a batch, press a key. Commander finishes the file it is working on, and the files not yet done keep their marks.
 
-When you delete a file, overwrite one, replace text or leave an editor with unsaved changes, Commander waits for a fresh keypress. If you’re holding `Enter`, release it before you press it again.
+Commander requires a fresh keypress to confirm a deletion, an overwrite, a text replacement or an exit from an editor with unsaved changes. If `Enter` is still down, release it before pressing it again.
 
 Filename, search and replacement fields show `Enter OK` and `Esc Cancel`. Press `Enter` to accept the text or `Esc` to cancel.
 
 With the same volume in both panels, `Fn+5` asks for a new name and plain `Fn+6` is refused (`Ctrl+Fn+6` and `Shift+Fn+6` rename in place, as `Fn+2` does).
 
-### Which drive?
+### The current drive {#which-drive}
 
-Start Commander from `A:WORK>`. Press `Tab` to select `B:STORE` and then `Fn+0`. You’re back at `A:WORK>` because selecting a panel leaves the shell drive alone. Start Commander again, press `Tab`, type `dir` and press `Enter`. When you see `[Press a key]`, press `Space` and then `Fn+0`. Running the command made B the current drive, so the prompt is `B:STORE>`.
+Start Commander from `A:WORK>`. Press `Tab` to select `B:STORE` and then `Fn+0`. The prompt remains `A:WORK>` because selecting a panel leaves the shell drive unchanged. Start Commander again, press `Tab`, type `dir` and press `Enter`. At `[Press a key]`, press `Space` and then `Fn+0`. Running the command made B the current drive, so the prompt is `B:STORE>`.
 
 ### Choosing a filename
 
@@ -68,16 +68,16 @@ With `SAMPLE.ASM` selected, `Fn+4` opens TED straight away.
 `Ctrl+Fn+4` first shows `Edit/New` with `SAMPLE.ASM` in the name field.
 Press `Enter` to edit it, use `Backspace` to change the name or press
 `Esc` to cancel. To type a new name from scratch, press `Shift+Fn+4`.
-A new file appears on the card when you first save it.
+A new file appears on the card after the first save.
 
 | Start with the selected name | Start with a blank name | What Enter does |
 | --- | --- | --- |
 | `Ctrl+Fn+3` | `Shift+Fn+3` | View the named file on the active volume |
 | `Ctrl+Fn+4` | `Shift+Fn+4` | Edit the named file or start a new one |
-| `Ctrl+Fn+5` | `Shift+Fn+5` | Copy the selected file to the other panel under the name you give |
+| `Ctrl+Fn+5` | `Shift+Fn+5` | Copy the selected file to the other panel under the specified name |
 | `Ctrl+Fn+6` | `Shift+Fn+6` | Move the selected file under that name, or rename it if both panels show the same volume |
 
-For `Ctrl+Fn+5`, hold `Ctrl` and `Fn` together and press `5`. These commands apply only to the file you name.
+For `Ctrl+Fn+5`, hold `Ctrl` and `Fn` together and press `5`. These commands apply only to the named file.
 
 ## Viewer and editor keys
 
@@ -107,10 +107,10 @@ The quick editor also has these keys.
 Typing a character while lines are selected replaces those lines.
 
 Press `Ctrl+S` to save and keep editing. Press `Esc` to return to the panels.
-If lines are selected, the first `Esc` clears the selection. If you have
+If lines are selected, the first `Esc` clears the selection. If there are
 unsaved changes, press `Enter` to save, `N` to discard or `Esc` to keep
-editing. If you press `Enter` and the save succeeds, you return to the
-panels. If the save fails, you return to the editor with your text intact.
+editing. After a successful save with `Enter`, Commander returns to the
+panels. If the save fails, the editor stays open with the text intact.
 
 Press `Fn+0` at the panels to leave Commander. In Commander’s viewer and quick editor, `Fn+0` and `Ctrl+Q` do nothing. Use `Esc` to return to the panels.
 
@@ -125,9 +125,9 @@ List files=dir
 Read this file=type $
 ```
 
-Start `cmdr` and press `Fn+9` with WORK active. Choose **List files** and press `Enter`. Look for `CMDR.MNU` in the directory. Press a key to return to the panels.
+Start `cmdr` and press `Fn+9` with WORK active. Choose **List files** and press `Enter`. The directory should include `CMDR.MNU`. Press a key to return to the panels.
 
-Select `CMDR.MNU` and open `Fn+9` again. Move to **Read this file**. Below the list you’ll see the command with `A:CMDR.MNU` in place of `$`. Press `Ctrl+Enter` to edit the command before running it or `Esc` to close the menu.
+Select `CMDR.MNU` and open `Fn+9` again. Move to **Read this file**. The command below the list shows `A:CMDR.MNU` in place of `$`. Press `Ctrl+Enter` to edit the command before running it or `Esc` to close the menu.
 
 Commander reads the first 1,024 bytes. Each line has a label, an equals sign and a command. A line without `=` is a heading. Labels show up to 19 characters. The command must fit in 39 characters after Commander puts in the filename. A longer command gives `Too big`.
 
@@ -159,7 +159,7 @@ A line starting with `*=` covers every type not listed above it. Unassociated bi
 | `Text full` | The editor has no room for more text |
 | `Unchanged` | There was nothing to save, or the new name is the old one |
 | `Changed` | The file or its volume isn't the one the panel listed |
-| `Not saved: text kept` | The save failed and your text is still in the editor |
+| `Not saved: text kept` | The save failed and the text is still in the editor |
 | `Bad name` | The name isn't valid, is one Commander reserves or isn't listed for `Fn+3` |
 | `Exists` | The volume already has a file of that name |
 | `Same file` | The source and the destination are the same |
@@ -169,12 +169,12 @@ A line starting with `*=` covers every type not listed above it. Unassociated bi
 | `Dir full` | The volume can't hold any more file names |
 | `Disk full` | The volume has no room |
 | `Too big` | In `Fn+9`, the files won't fit. After a copy, move or rename, the file is 8 MiB or larger |
-| `No drive` | Neither drive can take the volume you chose in `Fn+7` |
+| `No drive` | Neither drive can take the volume selected in `Fn+7` |
 | `Not mapped` | The volume couldn't be put on the drive |
 | `Clipboard error` | The clipboard couldn't be read, written or used here |
-| `Cancelled` | You declined a confirmation or stopped a batch. `Esc` in a name field returns quietly |
+| `Cancelled` | Confirmation was declined or a batch was stopped. `Esc` in a name field returns quietly |
 
-At the prompt, `CMDR: LCD/GLCD/VDP only.` means that you started Commander on a serial terminal. `CMDR: need ABI 6.12` means that the machine's Tecos ROM is too old for it.
+At the prompt, `CMDR: LCD/GLCD/VDP only.` means that Commander was started on a serial terminal. `CMDR: need ABI 6.12` means that the machine's Tecos ROM is too old for it.
 
 ## Recovery
 
@@ -191,14 +191,14 @@ After a failed copy, move, rename or save, the rows around the message can name 
 | Message | State of the files | Action |
 | --- | --- | --- |
 | `Write fail` with `Left` | The source is whole | Check the source, then remove the leftover and copy again |
-| `Write fail` with `Kept` after `Fn+6` | The copy is complete. The source may not be | Check the copy before you delete the source |
+| `Write fail` with `Kept` after `Fn+6` | The copy is complete. The source may not be | Check the copy before deleting the source |
 | `Write fail` with `Kept` after `Fn+8` | Part of the file may be gone | Verify a complete backup before pressing `Fn+8` again |
 | `Bad copy` | The copy didn't match its source | Check the source, remove any leftover `$$$` file and copy again |
 | `Split name` after `Fn+2` | The file is divided between two names | Press `Fn+2` on the old name and give the same new name, before doing anything else (the same applies after `Ctrl+Fn+6` or `Shift+Fn+6` on one volume) |
 | `Split name` after a replacement | The destination is incomplete. The source is whole | Verify the source, remove what is left at the destination and copy again |
 
-After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card. Press a key to return to the editor. You’ll see `Not saved: text kept`. Your edited text remains in memory until you leave the editor.
+After a failed quick save, Commander names the error and stage (such as `write` or `rename`) alongside any files found on the card. Press a key to return to the editor. The message `Not saved: text kept` confirms that the edited text remains in memory until the editor closes.
 
-If you have restarted since a `Split name` from `Fn+2`, keep both names. Neither is a complete file, and repeating the rename is no longer safe.
+If Tecos has restarted since `Fn+2` reported `Split name`, keep both names. Neither is a complete file, and repeating the rename is no longer safe.
 
 Commander compares the copy with the original, but Tecos can supply recently written data from memory. A match alone cannot prove the card is sound. Before removing any files, [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change). Follow [After an interruption](03-a-safe-way-back.md#after-an-interruption) to verify a complete copy on a working card before deleting anything.

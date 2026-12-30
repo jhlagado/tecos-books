@@ -7,13 +7,13 @@ folio: 9
 
 # 9. A command script
 
-Each time you start work you might like to read your notes and see the files on WORK. You already know the two commands. Save them in a text file with the type `.CMD` and you can run them together by typing the name of the file. A file of commands like this is called a **script**.
+A **script** is a text file of shell commands with the file type `.CMD`. A single command, `start`, can run a script called `START.CMD` to display a note and then list the files on WORK.
 
 ## A trial at the prompt
 
 At `A:WORK>`, enter `type notes.txt`. Check that the note lists Bounce, Seam and Life. Then type `dir /w` for a short directory listing.
 
-If you run these commands one after another, the directory soon fills the four-line LCD. Try `pause Ready?` at the prompt. The shell prints `Ready?` and waits for you to press a key. Press `Space`. Put the pause between the two commands to stop the directory scrolling past the end of your note.
+On the four-line LCD the directory soon pushes the note off the screen. The command `pause Ready?` between the two commands keeps the note in view until a key is pressed. The shell displays `Ready?` while it waits.
 
 ## A script in TED
 
@@ -46,8 +46,8 @@ Ready?
 
 Press `Space` at `Ready?`. The directory should now include `START.CMD` itself.
 
-If you see `NOTES.TXT not found`, the script stops before the pause. Type `dir *.txt` and check which drive you’re on. You can correct the script with `ted start.cmd` and try `start` again.
+The message `NOTES.TXT not found` stops the script before the pause. Check the current drive and the spelling of the filename with `dir *.txt`. Correct the script with `ted start.cmd` if necessary, then enter `start` again.
 
-A script uses the current drive for names without a drive letter. To read the spare copy on STORE instead, change the first line to `type b:notes.txt`. For the recovery exercise, leave the first line as `type notes.txt`.
+A script uses the current drive for names without a drive letter. The command `type b:notes.txt` would read the spare copy on STORE instead. Leave the first line as `type notes.txt`.
 
-Keep the script on WORK and the spare note on STORE. You’ll use them to [recover the note](03-tomorrows-session.md).
+[Recovering the note](03-tomorrows-session.md) requires the script on WORK and a spare copy of the note on STORE.

@@ -7,13 +7,13 @@ folio: 6
 
 # 6. Missing commands and files
 
-At `A:WORK>`, type `drr` and press `Enter`. Tecos replies `DRR not found`. The name it couldn’t find is the command itself. You can look up the spelling under **DIR List files** in `help`. The command is `dir`.
+At `A:WORK>`, the command `drr` gives the message `DRR not found`. The shell could not find a command called `drr`. The Help topic **DIR List files** gives the correct spelling, `dir`.
 
-Now enter `type sample.asm`. You’ll see `SAMPLE.ASM not found`. The name in the message is the file. The command ran, but drive `A:` still holds the `WORK` volume.
+The command `type sample.asm` gives a similar message, `SAMPLE.ASM not found`. Here the shell recognised the command. The missing item is the file. Drive A still holds WORK, while `SAMPLE.ASM` is on ASM.
 
 ## Finding SAMPLE.ASM
 
-Type `cd` to list the volumes. Press `Space` at each pause and look for `ASM`, the volume with the assembly examples. If you try `cd c:asm`, you’ll see `C: SYSTEM is fixed`. Drive C holds the system programs. Leave it there and change the volume on A instead.
+Type `cd` to list the volumes. Press a key at each pause. ASM holds the assembly examples. The command `cd c:asm` gives the message `C: SYSTEM is fixed` because drive C is reserved for the system programs. Mount ASM on drive A instead.
 
 ```text
 cd asm
@@ -24,11 +24,11 @@ Look for the prompt `A:ASM>` after the first command. The second prints the open
 
 ## The next check
 
-| What you see | Where to look |
+| Symptom | Check |
 | --- | --- |
-| A file is missing after you’ve changed drives | Check the prompt, then use `dir` and `cd` to [check the files and volumes](../shell/01-a-name-at-the-prompt.md). |
-| TAS reports an error in your source | [Find the line in TED](../ted/03-a-diagnostic-with-an-address.md). |
-| You expected a COM file after assembly | [Check what TAS produced](../tas/01-what-did-tas-make.md). |
+| A file is missing after a change of drive | Check the prompt, then use `dir` and `cd` to [check the files and volumes](../shell/01-a-name-at-the-prompt.md). |
+| TAS reports an error in the source | [Find the line in TED](../ted/03-a-diagnostic-with-an-address.md). |
+| A COM file is missing after assembly | [Check what TAS produced](../tas/01-what-did-tas-make.md). |
 | The prompt looks the same, but `dir` gets the reply `DIR?` | [Recover the shell](../shell/04-chains-scripts-and-recovery.md#the-prompt-without-the-shell). |
 
 <!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

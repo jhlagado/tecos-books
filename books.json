@@ -18,7 +18,7 @@
       },
       {
         "id": "shell",
-        "title": "A Z80 program of your own",
+        "title": "A small Z80 program",
         "parent": "Shell",
         "order": 8
       },

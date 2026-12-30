@@ -7,45 +7,45 @@ folio: 22
 
 # 22. Checking and recovering copies
 
-`STORE` holds a changed program that has never been built, and a few files that have served their purpose. In this chapter you build and run the program from the panel, tidy up and leave with the finished work on `WORK`.
+The edited source on `STORE` is ready to assemble. Commander can run the assembler and the resulting program from the file panel. The final move transfers the program and its accompanying note to `WORK`.
 
 Start with `B:STORE` active and the six files from Chapter 21. Leave TED’s session file, `TED.SES`, in place.
 
 ## A command from the panel
 
-You can type a shell command without leaving Commander. Begin typing and the bottom row becomes a prompt for the active drive (`B:>` followed by your text and an underscore). Type:
+Typing a shell command in Commander opens a prompt for the active drive on the bottom row. On drive B the row shows `B:>` followed by the command and an underscore. Enter the following command to assemble the program.
 
 ```text
 tas samp2
 ```
 
-Press `Enter`. You’ll see `SAMP2.COM written` followed by `[Press a key]`. The shell waits so you have time to read the result. Commands that finish cleanly with no output return to Commander at once.
+Press `Enter`. On success, TAS reports `SAMP2.COM written` and the shell displays `[Press a key]`. The result stays on screen until the next keypress. Commands that finish cleanly with no output return to Commander at once.
 
-Press `Space`. The panel refreshes with `NOTES.TXT` current. Look below `SAMP2.ASM` for the two new files on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
+Press `Space`. The panel refreshes with `NOTES.TXT` current. Two new files appear below `SAMP2.ASM` on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
 
 If `TAS` reports an error instead, note the line number and press a key. Correct `SAMP2.ASM` with `Fn+4`, then type the command again.
 
-The prompt takes 39 characters. `Backspace` corrects the line and `Esc` drops it. While you are typing, `Space` puts a space in the command. Everything the [shell](../shell/05-reference.md) accepts will work here, including `!` and `&`.
+The prompt takes 39 characters. `Backspace` corrects the line and `Esc` drops it. At the command prompt, `Space` puts a space in the command. The prompt accepts the full [shell](../shell/05-reference.md) syntax, including `!` and `&`.
 
 ## Two ways to run a program
 
-Type the program's name as a command:
+The program name is also a shell command.
 
 ```text
 samp2
 ```
 
-Look for `Hello from Tecos.`, `Screen: 20 by 4` and `Built in Commander.` above `[Press a key]`. The new message tells you that TAS used your edited source. Press `Space` to return to `B:STORE`.
+The program prints `Hello from Tecos.`, `Screen: 20 by 4` and `Built in Commander.` above `[Press a key]`. The last line confirms that TAS assembled the edited source. Press `Space` to return to `B:STORE`.
 
-Now run the same program from the file list. Press `Ctrl+Left`, then `Down` three times to select `SAMP2.COM`. Press `Enter`. You’ll see the same three lines and `[Press a key]`. Press `Space` to return to the panel.
+To run the same program from the file list, press `Ctrl+Left`, then `Down` three times to select `SAMP2.COM`. Press `Enter`. The same three lines appear, followed by `[Press a key]`. Press `Space` to return to the panel.
 
 `Enter` depends on the type of the file. It runs a program or a script. On `SAMP2.ASM` it opens the editor.
 
-Some commands don't bring you back. A script leaves you at the shell prompt when it ends, and so does a program stopped by a disk error or `Ctrl+C`. Type `cmdr` to return.
+A completed script returns to the shell prompt. The same applies to a program stopped by a disk error or `Ctrl+C`. Type `cmdr` to return.
 
 ## A new name
 
-`NOTES.TXT` could describe anything. Press `Ctrl+Left`, then `Down` once to select it. Press `Fn+2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
+Renaming the note to match the program makes the two files easier to identify. Press `Ctrl+Left`, then `Down` once to select `NOTES.TXT`. Press `Fn+2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
 
 Press `Backspace` nine times, type `samp2.txt` and press `Enter`. Commander reports `Renamed`.
 
@@ -61,9 +61,9 @@ Press `Fn+8` again, check for `Delete SPARE.ASM` and confirm with a fresh `Enter
 
 With several files marked, the first row gives the count (such as `Delete 2 files`), the second names the volume and the third names the first marked file (`First` followed by its name).
 
-If the volume or the first file is protected, you see `Read-only` straight away. If Commander reaches a protected file later, it stops with that file intact. Files already deleted stay deleted.
+If the volume or the first file is protected, Commander immediately reports `Read-only`. If Commander reaches a protected file later, it stops with that file intact. Files already deleted stay deleted.
 
-If the count is higher than you expect, press `Esc` twice. The first cancels the deletion and the second clears the marks.
+If the count exceeds the number of files intended for deletion, press `Esc` twice. The first cancels the deletion and the second clears the marks.
 
 ## The finished work
 
@@ -75,7 +75,7 @@ Press `Right` to check that the other volume is `A:WORK`, then press `Fn+6`.
 
 `Fn+6` moves files. Commander copies each one, checks the copy and only then deletes the original. The result is `Moved` with `2/2`.
 
-Press `Fn+0` to leave. The prompt reads `B:STORE>` because you ran a command on B. [Which drive?](04-reference.md#which-drive) shows how to check this with `dir`.
+Press `Fn+0` to leave. The prompt reads `B:STORE>` because the last command ran on B. [The current drive](04-reference.md#which-drive) shows how to check this with `dir`.
 
 ## A check from the prompt
 
@@ -86,46 +86,48 @@ Type `dir a:` and press `Enter`. The listing finishes in one go. Type `dir b:` a
 | `A:WORK` | `SAMP2.COM`, `SAMP2.TXT` | `2 files, 512 B` |
 | `B:STORE` | `DIGTONE.INC`, `SAMPLE.ASM`, `TED.SES`, `SAMP2.ASM`, `SAMP2.TBG` | `5 files, 12160 B` |
 
-The shell lists the files in a different order from Commander. Run the program from its new home.
+The shell lists the files in a different order from Commander. Run the program from drive A.
 
 ```text
 a:samp2
 ```
 
-It should end with `Built in Commander.` again.
+The output should end with `Built in Commander.` again.
 
 ## After an interruption
 
-Leave the card in place while the busy mark is flashing. If the power fails during a copy, a save or a move, you may find a file you didn't create, such as `SAMP2.$$$` or `SAMP2.BAK`. Commander writes new contents under a temporary name first, so the leftover may be a complete copy, part of one or the previous version.
+Leave the card in place while the busy mark is flashing. If the power fails during a copy, a save or a move, the card may contain an extra file such as `SAMP2.$$$` or `SAMP2.BAK`. Commander writes new contents under a temporary name first, so the leftover may be a complete copy, part of one or the previous version.
 
-Keep the file until you know what it contains.
+Keep the file until its contents have been verified.
 
-Switch off the TEC-1G and [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Keep any earlier backup separate. Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Use `check.img` in place of `backup.img` for both the write and the comparison. If they match, put the spare in the board and reset it. Use the spare as your working card.
+Switch off the TEC-1G and [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Keep any earlier backup separate. Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Use `check.img` in place of `backup.img` for both the write and the comparison. If they match, put the spare in the board and reset it. Use the spare as the working card.
 
-1. Type `cmdr` at the prompt. Look on both volumes for the original, the destination and any temporary files.
-2. For text, press `Fn+3` and read through to the end. Check the contents against a copy you trust. For a program, use the byte comparison below.
-3. If you can’t identify a complete file, keep all the versions and stop.
-4. On your working card, open another volume in the opposite panel. Select the complete file, press `Ctrl+Fn+5` and give the copy an unused name. Leave Commander, wait for the prompt and restart Tecos. Reopen Commander with `cmdr` and check the new copy again as in step 2.
+1. Type `cmdr` at the prompt. Check both volumes for the original, the destination and any temporary files.
+2. For text, press `Fn+3` and read through to the end. Check the contents against a known good copy. For a program, use the byte comparison below.
+3. If no version can be verified as complete, keep all the versions and stop.
+4. On the working card, open another volume in the opposite panel. Select the complete file, press `Ctrl+Fn+5` and give the copy an unused name. Leave Commander, wait for the prompt and restart Tecos. Reopen Commander with `cmdr` and check the new copy again as in step 2.
 5. Only when the new copy matches, use `Fn+8` to remove the unwanted leftovers on the working card. Keep the original card and the backup intact.
 
 ### Comparing programs
 
-Leave Commander, wait for the prompt and switch off. Make a fresh image of the working card. On your computer use [tecvol get](../tec-os/appendix-f-tecvol.md) to extract the program from the image as `trial.com`. Extract the original from a backup you trust as `good.com`. Leave out `--text` so you keep every byte.
+Leave Commander, wait for the prompt and switch off. Make a fresh image of the working card. On the computer, use [tecvol get](../tec-os/appendix-f-tecvol.md) to extract the program from the image as `trial.com`. Extract the original from a known good backup as `good.com`. Leave out `--text` to preserve every byte.
 
 In the folder with both files, run `cmp trial.com good.com` on macOS or Linux, or `fc.exe /b trial.com good.com` on Windows. If the files match, `cmp` prints nothing and `fc.exe` reports no differences. If they differ, keep both files.
 
 The [recovery table](04-reference.md#recovery) explains the words Commander shows when it reports a failure itself.
 
-## Exercise
+<a id="exercise"></a>
 
-Start Commander with a file already chosen:
+## Starting Commander with a file selected
+
+The following command starts Commander with a file selected.
 
 ```text
 cmdr b: a:samp2.txt
 ```
 
-Before you press any keys, predict which panel is active, which file is current and where `Fn+5` would send it. Press `Right` to check.
+Press `Right` to display the volumes and check the direction of the `Fn+5` copy.
 
-`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `Fn+5` would copy it to `B:STORE`. Press `Fn+5`, then `Tab` to switch to `B:STORE`. From `DIGTONE.INC`, press `Down` three times to select `SAMP2.TXT`. Press `Fn+3` and look for `Old message:` above the copied lines. Press `Esc`, then `Fn+0` to leave.
+`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `Fn+5` would copy it to `B:STORE`. Press `Fn+5`, then `Tab` to switch to `B:STORE`. From `DIGTONE.INC`, press `Down` three times to select `SAMP2.TXT`. Press `Fn+3` and check for `Old message:` above the copied lines. Press `Esc`, then `Fn+0` to leave.
 
 <!-- Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD. -->

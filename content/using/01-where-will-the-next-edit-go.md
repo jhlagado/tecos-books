@@ -7,35 +7,35 @@ folio: 4
 
 # 4. The starter card
 
-The first time you type `dir` on a fresh starter card, Tecos reports `0 files`. The part of the card you’re looking at is empty so you can use it for your own work. The card also holds the Tecos programs and a collection of examples. We’ll find one of those examples and read it on the display you chose.
+A fresh starter card contains dozens of programs and examples, yet the first `dir` command at `A:WORK>` reports `0 files`. The listing covers just one part of the card, an empty area called WORK.
 
 ## Disks and volumes
 
-On a computer running CP/M 2.2, you might have kept your programs on one floppy disk and your letters on another. Each disk had a **directory**, a list of the files on that disk. On a PC you can organise files into folders and put one folder inside another. CP/M 2.2 had just one directory per disk. To start a separate collection of files, you could put another disk in the drive.
+On a CP/M 2.2 computer, one floppy disk might hold programs and another a collection of letters. Each disk had a single **directory**, a list of the files on that disk. There were no folders within folders. Changing disks brought a different set of files into use.
 
 An SD card can hold far more than a floppy disk. Tecos divides the space on the card into named areas called **volumes**. Each volume works like a separate disk. It has its own directory and a fixed amount of space for files. The starter card uses two sizes, 2 MiB and 8 MiB. One MiB is 1,048,576 bytes.
 
-You can use a volume much as you’d use a folder for a project. You can even keep a file called `NOTES.TXT` on one volume and a different `NOTES.TXT` on another. Each volume has just one level. You can’t create a folder inside it.
+A volume can serve much the same purpose as a project folder. Two volumes can each hold a different file called `NOTES.TXT`. Like a CP/M disk, a volume has just one directory, with no subdirectories.
 
 ## Three drives
 
-The **drive** was the part of the computer you put the floppy disk into. You could take a disk out of drive B and put another one in. The drive was still B, but you’d see a different list of files.
+A floppy disk **drive** reads and writes the disk inserted in it. Replacing the disk in drive B changes the list of files available on B. The drive letter stays the same.
 
-Tecos gives you three **virtual drives**, called `A:`, `B:` and `C:`. You choose a volume for a drive by typing a command. This is called **mounting** the volume. The SD card stays in the machine.
+Tecos has three **virtual drives**, `A:`, `B:` and `C:`. Assigning a volume to a drive is called **mounting** the volume. A command takes the place of changing a floppy disk. The SD card stays in the machine.
 
-The starter card has twelve volumes. These three are mounted when you first switch on.
+The starter card contains twelve volumes. Three are mounted at startup.
 
 | Drive | Volume | Contents |
 | --- | --- | --- |
-| `A:` | WORK | Space for your own files |
+| `A:` | WORK | Space for new files |
 | `B:` | STORE | Space for copies or a second project |
 | `C:` | SYSTEM | The shell, editors and other programs |
 
-Drive C always holds SYSTEM so that you can reach your tools at any time. You can mount any two of the other eleven volumes on A and B. Each volume can be on only one drive at a time.
+Drive C always holds SYSTEM so the system programs remain available. Drives A and B can each hold any of the other eleven volumes. A volume can be mounted on only one drive at a time.
 
 ## The prompt
 
-When you first switched on, you saw this greeting on the four-line LCD.
+With the Matrix switch on, the startup greeting on the four-line LCD looks like this.
 
 ```text
 Tecos 0.1
@@ -44,29 +44,29 @@ For help, type HELP.
 A:WORK>
 ```
 
-The last line is the **prompt**. It reads the same on all three displays. `A:` tells you which drive you’re using. This is the **current drive**. `WORK` is the name of the volume on that drive. The `>` means the shell is ready for a command.
+The last line is the **prompt**. The drive that the shell uses when a command omits the drive letter is called the **current drive**. In `A:WORK>`, the current drive is A and its volume is WORK. The `>` means the shell is ready for a command.
 
-Type `dir` and press `Enter`. You can leave out the drive letter because `dir` lists the files on the current drive. At `A:WORK>` you’ll see the directory of WORK.
+At this prompt, `dir` lists the files on WORK.
 
 <a id="an-empty-work-area"></a>
 
 ![The WORK prompt before and after DIR on the four-line LCD.](/images/sessions/work-dir.svg)
 
-The line `0 files, 0 B` tells you that WORK contains no files. The free space below it is room for files on WORK. The figure you saw at startup was the space in memory for running a program.
+The line `0 files, 0 B` confirms that WORK is empty. The free space below it is the space available for files on WORK. The startup figure of 47,062 bytes measures the memory available to run a program.
 
 ## Changing the current drive
 
 Type `b:` and press `Enter`. The prompt changes to `B:STORE>`. Now `dir` lists the files on STORE. Both WORK and STORE are empty on a fresh card, so the easiest way to tell them apart is to read the prompt.
 
-Type `c:` to switch to SYSTEM. At `C:SYSTEM>`, type `dir`. You’ll see the files supplied with Tecos. Press `Esc` when the listing pauses, then type `a:` to return to `A:WORK>`.
+Type `c:` to switch to SYSTEM. At `C:SYSTEM>`, `dir` lists the files supplied with Tecos. Press `Esc` when the listing pauses, then type `a:` to return to `A:WORK>`.
 
-You’ve used all three drives. Each still holds the same volume.
+Changing the current drive leaves all three volumes in place.
 
 ## The other volumes
 
-Type `cd` on its own to see every volume on the card. Look at the first four rows. WORK, STORE and SYSTEM each have a drive letter beside them. ASM has a size but no drive letter. Its files are on the card, ready for you to mount ASM on A or B.
+The command `cd` on its own lists every volume on the card. WORK, STORE and SYSTEM each have a drive letter beside them. ASM has a size but no drive letter. Its files become accessible as soon as ASM is mounted on A or B.
 
-On a 40-column video display you can see the whole list at once.
+The whole list fits on a 40-column video display.
 
 <!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board both 'con vdp 40' con cd 'dir /w c:*.com' -->
 ```text
@@ -116,9 +116,9 @@ B:ASM
 A:WORK>
 ```
 
-The letters `CD` stand for *change directory*. On Tecos you change the directory you see on a drive by mounting another volume there. In `cd b:asm`, the `b:` names the drive and `asm` names the volume. The prompt still says `A:WORK>` because A is still your current drive.
+The letters `CD` stand for *change directory*. In Tecos the command changes the directory available on a drive by mounting another volume. In `cd b:asm`, `b:` names the drive and `asm` names the volume. The prompt remains `A:WORK>` because A is still the current drive.
 
-You can now refer to a file on ASM by putting `b:` before its name. Type this command to list the files on B that end in `.ASM`. The star stands for any name before the dot. The `/w` option lists filenames only.
+The prefix `b:` now refers to files on ASM. The following command lists the filenames on B that end in `.ASM`. The star stands for any name before the dot. The `/w` option omits file sizes.
 
 ```text
 dir /w b:*.asm
@@ -126,11 +126,11 @@ dir /w b:*.asm
 
 Look for `SAMPLE.ASM`. The `type` command displays a text file on the screen. Enter `type b:sample.asm` to read the program. The first line begins `; A first program for Tecos.` If the listing pauses, press `Esc`.
 
-If you’re going to work with several files on ASM, it’s easier to make B the current drive. Type `b:`. At `B:ASM>`, enter `type sample.asm`. You’ll see the same file again. If it pauses, press `Esc`. At the prompt, type `a:`.
+Making B the current drive saves repeating the drive letter in each command. Type `b:`. At `B:ASM>`, `type sample.asm` displays the same file. If the listing pauses, press `Esc`. At the prompt, type `a:`.
 
-Type `cd b:store` to put STORE back on B. The file `SAMPLE.ASM` is still on ASM. If you ask for `B:SAMPLE.ASM` now, Tecos will look on STORE.
+Type `cd b:store` to put STORE back on B. The name `B:SAMPLE.ASM` now refers to a file on STORE. The original file remains on ASM.
 
-You can also change the volume on the current drive. For example, at `A:WORK>` the command `cd asm` would put ASM on A and change the prompt to `A:ASM>`. If you try this, type `cd work` afterwards to put WORK back on A.
+Without a drive letter, `cd` mounts the named volume on the current drive. For example, at `A:WORK>` the command `cd asm` puts ASM on A and changes the prompt to `A:ASM>`. The command `cd work` restores the original arrangement.
 
 | Command | Effect |
 | --- | --- |
@@ -139,11 +139,11 @@ You can also change the volume on the current drive. For example, at `A:WORK>` t
 | `cd b:asm` | Mount ASM on B |
 | `cd asm` | Mount ASM on the current drive |
 
-If Tecos says `ASM is on B:` when you try to mount ASM on A, type `b:` to use it there. To move it to A, first put another volume on B.
+The message `ASM is on B:` means ASM must be released from B before it can be mounted on A. Either type `b:` to use it there or mount another volume on B first.
 
 ## Space on a volume
 
-With WORK on A and STORE on B, type `vol asm`. On a fresh starter card you’ll see these figures.
+With WORK on A and STORE on B, `vol asm` reports these figures for a fresh starter card.
 
 ```text
 ASM         2M none
@@ -151,7 +151,7 @@ Files 19 used 168K
 Free 1864K
 ```
 
-Here `none` means that ASM has no drive letter. All 19 files are still there. You can check the space on any volume this way because `VOL` looks up the volume by name.
+Here `none` means that ASM has no drive letter. All 19 files are still there. The `vol` command can report the space on any volume by name, even when the volume is unmounted.
 
 Use `cd` for a quick list of volumes and their drive letters. Use `vol` for a fuller account of the space on the card. [Managing volumes](../vol/index.md) covers creating, renaming and removing volumes.
 
@@ -170,13 +170,13 @@ VOL.COM XFER.COM
 ZIP.COM
 ```
 
-On the 40-column display you’ll see four filenames across. On the four-line LCD press a key at the pause to finish the list. Look for `TED.COM`, the text editor.
+A 40-column display fits four of these filenames across. On the four-line LCD press a key at the pause to finish the list.
 
-The shell carries out commands such as `dir` and `type` itself. To start TED, it needs to find the program file. When you type `ted` at `A:WORK>`, the shell looks for `TED.COM` on WORK first. If it can’t find it there, it looks on SYSTEM.
+The shell carries out commands such as `dir` and `type` itself. To start the TED editor it must find the program file `TED.COM`. At `A:WORK>`, the command `ted` starts a search on WORK. If the file is absent, the shell looks on SYSTEM.
 
-That’s why C always holds SYSTEM. You can keep a project on A and a backup on B, and still run TED without copying it to either volume. To run the copy on SYSTEM explicitly, type `c:ted`.
+Keeping SYSTEM on C leaves A and B free for a project and its backup. Neither volume needs a copy of TED. The command `c:ted` always runs the copy on SYSTEM.
 
-You’re already running `SHELL.COM`. Here are the main tools you can start from its prompt.
+The shell itself is `SHELL.COM`. The following commands start other programs from the shell prompt.
 
 | Command | Use |
 | --- | --- |
@@ -190,8 +190,8 @@ You’re already running `SHELL.COM`. Here are the main tools you can start from
 | `tas` | Assemble Z80 source into machine code |
 | `livex` | Recover an assembly listing from a saved LIVE project |
 
-Type `dir c:` for the full directory. You’ll also see files that the programs use. For example, `CMDR.EXT` lists the programs Commander opens for different file types. The commands in its menu are in `CMDR.MNU`.
+The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs Commander opens for different file types. Its menu commands are in `CMDR.MNU`.
 
 <a id="commander"></a>
 
-Before you go on, check that `cd a:` shows WORK and `cd b:` shows STORE. If the prompt says `B:STORE>`, type `a:`.
+The initial drive assignments are WORK on A and STORE on B. Check the assignments with `cd a:` and `cd b:`. If the prompt says `B:STORE>`, type `a:`.

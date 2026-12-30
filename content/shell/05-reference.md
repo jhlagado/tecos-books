@@ -7,7 +7,7 @@ folio: 16
 
 # 16. Shell reference
 
-Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir` for the whole directory or `dir *.asm` for assembly files. Leave the brackets out.
+Square brackets mark optional parts of a command and are not typed. For `DIR [pattern]`, `dir` lists the whole directory and `dir *.asm` lists assembly files.
 
 ## Files
 
@@ -32,7 +32,7 @@ Sizes are in bytes, rounded up to a multiple of 128. See [Appendix J](../tec-os/
 
 | Command | Result |
 | --- | --- |
-| `B:` | Move to drive `B:` |
+| `B:` | Make `B:` the current drive |
 | `CD` | List every volume with its drive and size |
 | `CD B:` | Show the volume on `B:` and its size |
 | `CD name` | Put a volume on the current drive |
@@ -117,7 +117,7 @@ On a serial terminal, wait for each `>` before answering:
 | `Script drive in use` | A script tried to change the volume it is running from |
 | `ASM is on A:` | The volume is on another drive |
 | `C: SYSTEM is fixed` | `C:` can't take another volume |
-| `SAMPLE.ASM not found` | `type sample.asm` couldn’t find the file on the current drive |
+| `SAMPLE.ASM not found` | `type sample.asm` couldn't find the file on the current drive |
 | `B:SAMPLE.ASM` followed by `Not found` | `TYPE` could not open the named file on drive B |
 | `No matches` | `DIR /W`, `COPY`, `MOVE` or `DEL` found nothing |
 | `COPY source dest` | The command needs a file and a destination. With a pattern the destination must be a drive |
@@ -129,7 +129,7 @@ On a serial terminal, wait for each `>` before answering:
 | `Read-only` | The file is protected and can't be moved, replaced or deleted |
 | `Script is running` | The file is the script in progress |
 | `Both files remain` | A move made its copy but couldn't delete the original |
-| `Cancelled` | You pressed `Esc` |
-| `DIR?` | You’re at the ROM prompt. Type `c:shell.com` to [restart the shell](04-chains-scripts-and-recovery.md#the-prompt-without-the-shell) |
+| `Cancelled` | `Esc` was pressed |
+| `DIR?` | The shell isn't running and the ROM prompt is in use. Type `c:shell.com` to [restart the shell](04-chains-scripts-and-recovery.md#the-prompt-without-the-shell) |
 | `Cannot run SHELL.COM` | The ROM could not start the shell and tries Commander |
 | `Repair SYSTEM from B` | Neither the shell nor Commander could start. See [recovery](../tec-os/appendix-j-command-reference.md#recovery-from-a-missing-shell) |

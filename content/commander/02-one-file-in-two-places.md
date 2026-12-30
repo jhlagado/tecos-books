@@ -7,7 +7,7 @@ folio: 21
 
 # 21. Copying files in Commander
 
-The files on `ASM` came with the card, and a safe change starts with a copy. In this chapter you copy a program to `STORE`, make a second version under a new name and edit that version without leaving Commander.
+The starter card includes assembly programs on `ASM`. Copying a program to `STORE` keeps the original intact. A second copy on `STORE` gives the edited version a separate name.
 
 Start with `A:ASM` active and `B:STORE` in the other panel.
 
@@ -25,13 +25,13 @@ Use `Down` to select `SAMPLE.ASM`. Press `Space`. The mark stays beside `SAMPLE.
 
 Press `Fn+9` to open the command menu and `Fn+9` again to check the space. The first two rows show `Free A:` and `Free B:` with the active drive first. Check for `2 files` and `5504` bytes on the third row and `Fits` on the fourth.
 
-`Fits` means that the other volume has room for both files. The answer allows for the way a volume hands out space in whole blocks, so many small files can need more than their total size. If there were too little room you would see `Too big`.
+`Fits` means that the other volume has room for both files. Tecos allocates space in whole blocks, so a group of small files may occupy more space than the sum of their sizes. Commander reports `Too big` if the files will not fit.
 
-Press any key to close it. The key does nothing else.
+Any key closes the space display without performing its usual action.
 
 ## The copy
 
-Press `Left` to confirm the direction: `A:ASM` is active and `B:STORE` is the other volume. Then press `Fn+5`.
+Press `Left` to check the direction of the copy. `A:ASM` is active and `B:STORE` is the other volume. Then press `Fn+5`.
 
 The copy starts at once. A line flashes under the last cell of the LCD while Commander works. Each file loses its mark as it is finished, and the bottom row reports `Copied` with `2/2` on the right.
 
@@ -39,23 +39,23 @@ Commander compares each copy with its original before giving it its final name. 
 
 ## A name already in use
 
-Press `Ctrl+Left`, then `Down` eight times to reach `SAMPLE.ASM`. Press `Fn+5` once more. This time `STORE` already has a file of that name. Read the first two rows together. They tell you which file you would overwrite, `SAMPLE.ASM` on `B:STORE`. `Enter` would replace it.
+Press `Ctrl+Left`, then `Down` eight times to reach `SAMPLE.ASM`. Press `Fn+5` once more. This time `STORE` already has a file of that name. The first two rows identify the file at the destination, `SAMPLE.ASM` on `B:STORE`. `Enter` would replace it.
 
-When you copy or move several marked files, the third row offers two more choices. `N` skips this file and leaves it marked. `A` replaces this file and any later clashes in the batch.
+For a copy or move involving several marked files, the third row offers two more choices. `N` skips this file and leaves it marked. `A` replaces this file and any later clashes in the batch.
 
 Press `Esc`. Commander reports `Cancelled` and the copy on `STORE` stays as it was.
 
-The question needs a fresh key press. If you are still holding `Enter` when it appears, release the key and press it again.
+Confirmation requires a fresh keypress. If `Enter` is still down when the prompt appears, release it and press it again to confirm.
 
 ## A copy under a new name
 
-Now make the version you are going to change. With `SAMPLE.ASM` still current, press `Ctrl+Fn+5`. Commander opens a four-row prompt headed `Copy SAMPLE.ASM`, with a `to` line prefilled with `SAMPLE.ASM_` ready to edit, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
+The next copy is for editing. With `SAMPLE.ASM` still current, press `Ctrl+Fn+5`. Commander opens a four-row prompt headed `Copy SAMPLE.ASM`, with a `to` line prefilled with `SAMPLE.ASM_` ready to edit, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
 
-Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Commander shows names in capitals whichever way you type them.
+Press `Backspace` six times to leave `SAMP`, type `2.asm` and press `Enter`. Commander displays filenames in upper case regardless of the case used for entry.
 
-`Shift+Fn+5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. You will delete `SPARE.ASM` in Chapter 22.
+`Shift+Fn+5` asks the same question with an empty name. Use it to make a third copy by typing `spare.asm` and pressing `Enter`. The spare copy is safe to delete in Chapter 22.
 
-Here’s how the name is chosen for each command.
+The modifier key determines the initial contents of the name field.
 
 | Press | Commander |
 | --- | --- |
@@ -70,13 +70,13 @@ Press `Tab`. `STORE` now holds `SAMPLE.ASM`, `DIGTONE.INC`, `SAMP2.ASM` and `SPA
 
 ## A small edit
 
-Press `Down` once from `DIGTONE.INC` to select `SAMP2.ASM` on `B:STORE`. Press `Fn+3` to open the read-only viewer. You can copy lines here without changing the file.
+Press `Down` once from `DIGTONE.INC` to select `SAMP2.ASM` on `B:STORE`. Press `Fn+3` to open the read-only viewer. Copying lines from the viewer leaves the file unchanged.
 
-The program ends by printing `Back to the prompt.` You will change that message and keep a note of the old one.
+The program ends by printing `Back to the prompt.` A copy of the original message on the clipboard provides a record of the text before editing.
 
 Press `Ctrl+F`, type `Back to the prompt.` with its full stop and press `Enter`. Press `Esc` to stay at the match, then `Ctrl+Left` for the start of the line.
 
-The message and its line end take two rows of source:
+Two lines of source define the message and its line ending.
 
 ```asm
 DONE:     DB    "Back to the prompt."
@@ -93,7 +93,7 @@ Press `Esc` to return to the panel. The bottom row says `Unchanged`. Press `Fn+4
 
 Press `Ctrl+F`, type `Back to the prompt.` and press `Enter`. When TED shows `Found`, press `Ctrl+R`. At `Replace:` type `Built in Commander.` and press `Enter`.
 
-Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. You’ll see TED’s session file, `TED.SES`, on `STORE`. Leave it there.
+Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` to return to Commander. TED’s session file, `TED.SES`, now appears on `STORE`. Leave it there.
 
 <a id="quick-editor-on-starter-134"></a>
 
@@ -101,17 +101,19 @@ Check for `Replaced` and press `Ctrl+S`. Wait for `Saved`, then press `Ctrl+Q` t
 
 Press `Ctrl+N` in the `STORE` panel. Commander opens the `Edit/New` prompt for `B:STORE` with an empty `name` field. Type `notes.txt` and press `Enter`.
 
-For this new file Commander opens its own quick editor. Press `Fn+1` for help and `Esc` to return to the editor. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines you copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` and wait for `Saved`. Press `Esc` to leave the quick editor.
+For this new file Commander opens its own quick editor. Press `Fn+1` for help and `Esc` to return to the editor. Type `Old message:` and press `Enter`, then press `Ctrl+V`. The two lines copied from `SAMP2.ASM` appear above the cursor's line. Press `Ctrl+S` and wait for `Saved`. Press `Esc` to leave the quick editor.
 
 The clipboard is a text file, `CLIP.TXT` on `SYSTEM`. TED, BASIC and LIVE use the same one, and it is still there after a restart. Commander always copies and pastes whole lines.
 
 <a id="leaving-without-a-mistake"></a>
 
-## Exercise
+<a id="exercise"></a>
 
-Now that `NOTES.TXT` exists, `Fn+4` opens it in TED. Try discarding a change. Press `Fn+4` on `NOTES.TXT` and type `X` before `Old message:`. Press `Ctrl+Q`. At `Save? Enter/N/Esc`, press `N`.
+## Discarding an unsaved change
 
-Press `Fn+3` to check the saved note. You should see `Old message:` without the `X`, followed by the two original lines. Press `Esc` to return to the panel.
+For an existing file such as `NOTES.TXT`, `Fn+4` opens TED. Press `Fn+4` on `NOTES.TXT` and type `X` before `Old message:`. Press `Ctrl+Q`. At `Save? Enter/N/Esc`, press `N`.
+
+Press `Fn+3` to check the saved note. The note should begin with `Old message:` without the `X`, followed by the two original lines. Press `Esc` to return to the panel.
 
 `STORE` now holds six files. In order they are `DIGTONE.INC`, `NOTES.TXT`, `SAMP2.ASM`, `SAMPLE.ASM`, `SPARE.ASM` and `TED.SES`. Leave `NOTES.TXT` current.
 

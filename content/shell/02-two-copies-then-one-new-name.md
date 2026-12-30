@@ -9,7 +9,7 @@ folio: 13
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
-Two files on different volumes can have the same name and different contents. In this chapter you make such a pair, find out which is which, rename one of them and copy several files with a single command.
+Two files on different volumes can have the same name and different contents. The examples in this chapter create such a pair, identify each file by its output, rename one and copy several files with a single command.
 
 Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC` from Chapter 12 and `STORE` on `B:`.
 
@@ -35,9 +35,9 @@ ted sample.asm
 
 ## The copy that changed
 
-`dir` can't tell the two files apart. Both are listed as `SAMPLE.ASM` with 4,480 bytes, because sizes at the prompt are rounded up to a multiple of 128. Build and run each one instead.
+A `dir` listing doesn't distinguish the two files. Both are listed as `SAMPLE.ASM` with 4,480 bytes, because sizes at the prompt are rounded up to a multiple of 128. Building and running each one shows the difference.
 
-You are still at `B:STORE>`:
+At `B:STORE>`, build and run the edited copy:
 
 ```text
 tas sample
@@ -52,11 +52,11 @@ Screen: 20 by 4
 Back to the prompt.
 ```
 
-On the four-line LCD, watch the greeting as it appears. It wraps onto a second line. By the time the prompt returns, only `os.` is still visible.
+On the four-line LCD the greeting wraps onto a second line. By the time the prompt returns, only `os.` is still visible.
 
 The program also writes `Hello from SAMPLE` straight onto the second row of the LCD, shows `123456` on the digits and beeps. That LCD row is replaced as the prompt returns.
 
-Go back to `A:` and build the other copy:
+Return to `A:` and build the other copy:
 
 ```text
 a:
@@ -64,11 +64,11 @@ tas sample
 sample
 ```
 
-This one says `Hello from Tecos.` The current drive decided which source `TAS` read and which `SAMPLE.COM` ran.
+This one prints `Hello from Tecos.` The current drive determined which source `TAS` read and which `SAMPLE.COM` ran.
 
 ## A new name
 
-Give the edited source its own name before you bring it back to `A:`. Use `move` to rename it on `B:` first.
+`move` renames a file. Rename the edited source on `B:` before moving it to `A:`, where the name `SAMPLE.ASM` is already in use.
 
 ```text
 b:
@@ -82,13 +82,13 @@ B:SAMP2.ASM
 
 As with `copy`, the existing file comes first. Within a volume `move` only changes the file's name in the directory, so the text is not copied and no extra space is needed.
 
-Give `move` another drive and the file goes there:
+With another drive as the destination, `move` transfers the file there:
 
 ```text
 move samp2.asm a:
 ```
 
-Look for it on both drives. Use `samp*.asm` to find files whose names start with `SAMP` and end in `.ASM`. You should see both `SAMPLE.ASM` and `SAMP2.ASM`.
+The pattern `samp*.asm` finds files whose names start with `SAMP` and end in `.ASM`. Use it to check both drives:
 
 ```text
 dir samp*.asm
@@ -96,9 +96,11 @@ a:
 dir samp*.asm
 ```
 
-`B:` reports `0 files, 0 B`. `A:` lists both names. At `A:WORK>`, enter `tas samp2`. When the build finishes, enter `samp2` and look for `Hello again from Tecos.` The edit survived a change of name and a change of volume.
+`B:` reports `0 files, 0 B`. `A:` lists both `SAMPLE.ASM` and `SAMP2.ASM`. At `A:WORK>`, enter `tas samp2`. When the build finishes, enter `samp2`. It prints `Hello again from Tecos.`, which confirms that the renamed and moved file contains the edit.
 
-## A move that can't finish
+<a id="a-move-that-cant-finish"></a>
+
+## An incomplete move
 
 Moving to another volume takes three steps. Tecos copies the file, closes the copy and only then deletes the original. A failure before the last step leaves the original in place. On a full volume the move ends like this:
 
@@ -113,13 +115,13 @@ Disk full
 
 A name containing `*` or `?` is a **pattern**. `*` stands for the rest of the name or type and `?` stands for one character. A pattern lets `copy`, `move` and `del` work on several files.
 
-First make a file that a careless pattern would catch by mistake:
+Create a third file whose name also begins with `SAMP`:
 
 ```text
 copy sample.asm samp1.txt
 ```
 
-`WORK` now has three files that begin with `SAMP` and hold source text. `samp*.asm` should match only two of them, because the third has the type `TXT`. Check with `dir` before you copy, then copy:
+`WORK` now has three files that begin with `SAMP` and hold source text. The pattern `samp*.asm` matches only two of them, because the third has the type `TXT`. Check the names with `dir` before copying:
 
 ```text
 dir samp*.asm
@@ -133,7 +135,7 @@ B:SAMP2.ASM
 4480 bytes
 ```
 
-Tecos reports each file as it goes. With a pattern the destination is a drive alone, and each copy keeps its own name.
+Tecos reports each file as it is copied. With a pattern the destination is a drive alone, and each copy keeps its own name.
 
 ## Files already there
 
@@ -146,7 +148,7 @@ N skip  A all
 Esc cancel
 ```
 
-The top row is the file that would be lost. You have four choices:
+The top row names the file that would be replaced. Four keys are available:
 
 | Key | Effect |
 | --- | --- |
@@ -165,8 +167,10 @@ Press `N`. `SAMPLE.ASM` is kept and the question returns for `SAMP2.ASM`. Press 
 
 Tecos writes the replacement completely before removing the old file. Until then the volume needs room for both.
 
-## Exercise
+<a id="exercise"></a>
 
-Put a copy of the edited program on `B:` under the name `GREET.ASM`, using one command from `A:WORK>`. Then build and run it on `B:`.
+## A copy under a new name
 
-It should print `Hello again from Tecos.` If it prints `Hello from Tecos.`, you copied `SAMPLE.ASM` instead of `SAMP2.ASM`. Go back to `A:` and type `copy samp2.asm b:greet.asm`. Check for `B:GREET.ASM` before confirming. Switch to `B:`, run `tas greet` and try `greet` again. Return to `A:WORK>` when you have finished.
+At `A:WORK>`, enter `copy samp2.asm b:greet.asm`. Check that the destination is `B:GREET.ASM` before confirming. Switch to B with `b:`, then enter `tas greet` followed by `greet`.
+
+The expected output is `Hello again from Tecos.` The output `Hello from Tecos.` means that `SAMPLE.ASM` was copied instead of `SAMP2.ASM`. To correct this, return to `A:` and type `copy samp2.asm b:greet.asm`. Check for `B:GREET.ASM` before confirming. Switch to `B:`, run `tas greet` and then `greet` again. Enter `a:` to return to `A:WORK>`.

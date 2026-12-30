@@ -7,19 +7,19 @@ folio: 7
 
 # 7. Commands and files
 
-Suppose you want to keep a note of the programs you’d like to try. You can make a text file for the note, add to it each time you sit down at the machine and read it straight from the prompt.
+A text file is a convenient place to keep a list of programs. The TED editor can add entries or change their order. The shell can display the list without starting the editor.
 
-Start at `A:WORK>` with STORE on B. Type `dir`. The examples use the names `NOTES.TXT`, `COPY.TXT` and `OLD.TXT`. If you already have files with those names, use a fresh practice card.
+Start at `A:WORK>` with STORE on B. Type `dir`. The examples use the names `NOTES.TXT`, `COPY.TXT` and `OLD.TXT`. If any of these names are in use, switch to a fresh practice card.
 
 ## A new file in TED
 
-A Tecos file name has room for eight characters, a dot and a type of up to three characters. The type helps you recognise the contents. Use `.TXT` for ordinary text.
+A Tecos filename has room for eight characters, a dot and a type of up to three characters. The usual type for a text file is `.TXT`. The following command starts TED with a new file called `NOTES.TXT`.
 
 ```text
 ted notes.txt
 ```
 
-TED opens an empty page because `NOTES.TXT` doesn’t exist yet. The bottom row shows your position in the file. Type the following note. Press `Enter` between the lines.
+TED opens an empty page. The bottom row shows the position of the cursor in the file. Enter the following note, pressing `Enter` between lines.
 
 ```text
 Programs to try
@@ -27,9 +27,9 @@ Bounce
 Seam
 ```
 
-Use the arrows to move around the note. `Backspace` removes the character to the left of the cursor. Press `Fn+1` to see the editing keys and `Esc` to return to your text.
+The arrow keys move the cursor. `Backspace` removes the character to its left. Press `Fn+1` to see the editing keys and `Esc` to return to the text.
 
-So far the note is in memory. Hold `Ctrl` and press `S` (written `Ctrl+S`) to save it on WORK. Wait for TED to finish saving, then press `Ctrl+Q` to return to the shell. If TED asks `Save?`, press `Esc` to go back and check your work.
+The note exists only in memory until TED saves it. Hold `Ctrl` and press `S` (written `Ctrl+S`) to save it on WORK. Wait for TED to finish saving, then press `Ctrl+Q` to return to the shell. If TED asks `Save?`, press `Esc` to return to the note and check for unsaved changes.
 
 ## Reading the note
 
@@ -38,13 +38,13 @@ dir *.txt
 type notes.txt
 ```
 
-The first command lists the text files on WORK. The second displays the contents of the note. You can check all three lines without starting TED again.
+The first command lists the text files on WORK. The second displays all three lines of the note.
 
 The directory shows 128 bytes for this short note. Tecos measures file lengths in units of 128 bytes, called records. Even part of a record counts as a whole one.
 
-If you try `dir` without the pattern you may also see `TED.SES`. TED uses this file to remember where you were editing.
+The command `dir` without a pattern may also list `TED.SES`. TED records the last editing position in this file.
 
-Press `Up` at the prompt. The command `type notes.txt` appears again. Press `Enter` to repeat it. You can use `Up` and `Down` to find an earlier command, then `Left`, `Right` and `Backspace` to edit it before pressing `Enter`.
+At the prompt, `Up` recalls the previous command, `type notes.txt`. Press `Enter` to repeat it. The `Up` and `Down` keys move through earlier commands. Use `Left`, `Right` and `Backspace` to edit a command before pressing `Enter`.
 
 ## A copy and a new name
 
@@ -62,7 +62,7 @@ move copy.txt old.txt
 dir *.txt
 ```
 
-You should see `NOTES.TXT` and `OLD.TXT`. Both contain the same note. `copy` left the original in place. `move` gave the second file a new name.
+The directory now lists `NOTES.TXT` and `OLD.TXT`. Both contain the same note. The `copy` command left the original in place and `move` renamed the copy.
 
 
 ## Deleting the spare copy
@@ -77,11 +77,11 @@ The shell shows the drive and file name before it deletes anything. Press `Esc` 
 
 Repeat `del old.txt`. Check that the name is `A:OLD.TXT`. On the matrix keyboard, release `Enter` and press it again to confirm. On a serial terminal, press `Y` and then `Enter` when prompted. Now `dir *.txt` should list only `NOTES.TXT`.
 
-You can use a pattern such as `*.txt` with `del` too. It can match several files at once. Use `dir` with the same pattern first and check the drive. For this exercise always give the single name `old.txt`.
+A command such as `del *.txt` can delete several files at once. Always check the drive and list the matching files with `dir *.txt` first. To delete only the spare copy, use its full name.
 
 ## Other shell commands
 
-`cls` clears the display. `welcome` repeats the startup message. Type `con` to check which display you’re using. On a machine with a video display processor, `con vdp 40` gives you a 40-column screen. Use `con lcd` to return to the four-line display.
+`cls` clears the display. `welcome` repeats the startup message. The `con` command identifies the current console. On a machine with a video display processor, `con vdp 40` selects a 40-column screen. Use `con lcd` to return to the four-line LCD.
 
 Type `help` to browse the command list. The [shell reference](../shell/05-reference.md) gives the full command forms, including the keys to use when a destination file already exists.
 
@@ -94,4 +94,4 @@ copy notes.txt b:
 type b:notes.txt
 ```
 
-You should see Bounce, Seam and Life in that order. Leave both copies on the card.
+The backup should list Bounce, Seam and Life in that order. Leave both copies on the card.
