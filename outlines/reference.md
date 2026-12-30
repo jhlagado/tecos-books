@@ -188,7 +188,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 | `tec-os/use-the-boards-devices.md` | Revised | [system-programming.md](system-programming.md) Ch 4 |
 | `tec-os/results-and-command-chains.md` | Revised | [system-programming.md](system-programming.md) Ch 5 |
 | `tec-os/write-a-resident-service.md` | Revised | [system-programming.md](system-programming.md) Ch 6 |
-| `tec-os/state-and-memory-inside-tecos.md` to `29-the-host-model-as-evidence.md` | Revised (consolidated) | [internals.md](internals.md) |
+| `tec-os/state-and-memory-inside-tecos.md` to `the-host-model-as-evidence.md` | Revised (consolidated) | [internals.md](internals.md) |
 | `tec-os/appendix-a-bdos-functions.md` | Revised | Section 1.2 (authoritative BDOS table) |
 | `tec-os/appendix-b-rom-services.md` | Revised | Section 1.3 (authoritative BIOS/ROM/driver table) |
 | `tec-os/appendix-c-memory-map.md` | Revised | Section 2.1 (authoritative memory and stack table) |
@@ -199,7 +199,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 | `tec-os/appendix-h-service-file-format.md` | Kept and revised | Section 2.3 (authoritative `.SVC` format table) |
 | `tec-os/appendix-i-web-page.md` | Retired (replaced) | Section 3.3 (authoritative Workbench table) |
 | `tec-os/appendix-j-command-reference.md` | Revised | Section 1.1 (authoritative command, `VOL` and key table) |
-| `live/a-greeting-for-mark.md` to `07-reference.md` | Revised (recaptured) | [live.md](live.md) (common starter card, replacing old `GREET.ENV`) |
+| `live/a-greeting-for-mark.md` to `keys-limits-and-fault-finding.md` | Revised (recaptured) | [live.md](live.md) (common starter card, replacing old `GREET.ENV`) |
 | `tbug/*` | Kept as redirects (or retired at G1) | Legacy forwarding stubs to `live/` |
 | `tools/index.md` | Retired | Replaced by library index, [help.md](help.md) and Section 1.1 |
 

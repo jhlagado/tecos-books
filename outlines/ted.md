@@ -6,7 +6,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`TED.COM` o
 
 **Outcome** · Open and navigate files wider and longer than the LCD, keep two versions safely under 8.3 names, build and run directly with `F9` and `F5`, jump straight to a TAS diagnostic via `TED.ERR`, use selection, search, replace and the shared clipboard and recover cleanly from a failed save.
 
-**Existing material** · Revises the editing, saving, diagnostic and repair workflow from [02-make-a-small-program.md](../content/tec-os/make-a-small-program.md), splitting assembler syntax and machine-code checks into [tas.md](tas.md). Authoritative TED key, error and limit tables stay in [reference.md](reference.md) (Appendices D and J).
+**Existing material** · Revises the editing, saving, diagnostic and repair workflow from [make-a-small-program.md](../content/tec-os/make-a-small-program.md), splitting assembler syntax and machine-code checks into [tas.md](tas.md). Authoritative TED key, error and limit tables stay in [reference.md](reference.md) (Appendices D and J).
 
 ## Chapter sequence
 

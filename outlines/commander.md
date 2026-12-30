@@ -6,7 +6,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`CMDR.COM` 
 
 **Outcome** · Navigate two file panels across every display width, mount volumes with `F7`, view and quick-edit files within memory limits, copy, move, rename and delete files safely with marks, launch programs and commands from the active pane and verify surviving files back at the shell.
 
-**Existing material** · New application book for Commander. Pairs with [shell.md](shell.md) (which revises [04-work-with-files.md](../content/tec-os/work-with-files.md) and [05-drives-and-user-areas.md](../content/tec-os/drives-and-user-areas.md)). Authoritative key, association and recovery tables stay in [reference.md](reference.md) (Appendices D and J). Note that `apps/cmdr/README.md` still states `CMDR.COM` sits on every `A:` volume, whereas on starter 114 it lives on `C:SYSTEM`.
+**Existing material** · New application book for Commander. Pairs with [shell.md](shell.md) (which revises [work-with-files.md](../content/tec-os/work-with-files.md) and [drives-and-user-areas.md](../content/tec-os/drives-and-user-areas.md)). Authoritative key, association and recovery tables stay in [reference.md](reference.md) (Appendices D and J). Note that `apps/cmdr/README.md` still states `CMDR.COM` sits on every `A:` volume, whereas on starter 114 it lives on `C:SYSTEM`.
 
 ## Chapter sequence
 

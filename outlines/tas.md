@@ -6,7 +6,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`TAS.COM` o
 
 **Outcome** · Assemble source into runnable programs and `.TBG` symbol files, predict exact machine-code bytes and relative branch displacements, diagnose and repair assembly errors without running stale binaries and rebuild `TAS.COM` itself from `TAS-SRC` on the machine.
 
-**Existing material** · Revises the assembly, directive, diagnostic and `\` multi-statement material from [02-make-a-small-program.md](../content/tec-os/make-a-small-program.md). Authoritative directive, operator, limit and error tables stay in [reference.md](reference.md) (Appendices D and J). Note that `apps/tas/docs/language.md` currently omits the `/C` switch (implemented in `apps/tas/src/tbg.asm` to store comments in `.TBG` for LIVE and LIVEX). Verify `/C` in both this book and [reference.md](reference.md).
+**Existing material** · Revises the assembly, directive, diagnostic and `\` multi-statement material from [make-a-small-program.md](../content/tec-os/make-a-small-program.md). Authoritative directive, operator, limit and error tables stay in [reference.md](reference.md) (Appendices D and J). Note that `apps/tas/docs/language.md` currently omits the `/C` switch (implemented in `apps/tas/src/tbg.asm` to store comments in `.TBG` for LIVE and LIVEX). Verify `/C` in both this book and [reference.md](reference.md).
 
 ## Chapter sequence
 
