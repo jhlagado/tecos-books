@@ -38,7 +38,7 @@ Sizes are in bytes, rounded up to a multiple of 128. See [Appendix J](../tec-os/
 | `CD name` | Put a volume on the current drive |
 | `CD B:name` | Put a volume on `B:` |
 
-Volumes are 2 MiB or 8 MiB. `A:` and `B:` take either size. `C:` holds `SYSTEM`. A volume is on one drive at a time.
+Volumes are 2 MB or 8 MB. `A:` and `B:` take either size. `C:` holds `SYSTEM`. A volume is on one drive at a time.
 
 ## Displays and services
 

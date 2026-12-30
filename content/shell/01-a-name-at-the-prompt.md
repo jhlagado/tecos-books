@@ -43,18 +43,18 @@ dir c:ted.com
 
 ## Volumes on the card
 
-A drive shows one volume at a time and the card holds many. `cd` lists them all, with the size of each and its drive if it has one:
+The command `cd` lists all the volumes on the card, including their sizes and any drive letters assigned to them. The first four entries on a fresh starter card illustrate the difference between mounted and unmounted volumes.
 
-```text
-WORK        A: 2 MiB
-STORE       B: 2 MiB
-SYSTEM      C: 8 MiB
-ASM         2 MiB
-```
+| Volume | Drive | Size |
+| --- | --- | ---: |
+| WORK | A: | 2 MB |
+| STORE | B: | 2 MB |
+| SYSTEM | C: | 8 MB |
+| ASM | Unmounted | 2 MB |
 
-Press `Space` for the rest. A drive letter after `cd` limits the reply to that drive. `cd b:` answers `B:STORE 2 MiB`.
+A drive letter after `cd` limits the reply to that drive. For example, `cd b:` gives the name and size of STORE.
 
-A volume is either 2 MiB or 8 MiB, and `A:` and `B:` accept both sizes. `C:` is reserved for `SYSTEM`. Tecos refuses a command to change it:
+A volume is either 2 MB or 8 MB, and `A:` and `B:` accept both sizes. `C:` is reserved for `SYSTEM`. Tecos refuses a command to change it:
 
 ```text
 cd c:asm

@@ -168,7 +168,7 @@ A line starting with `*=` covers every type not listed above it. Unassociated bi
 | `Panel full` | The panel already lists its maximum of 512 files |
 | `Dir full` | The volume can't hold any more file names |
 | `Disk full` | The volume has no room |
-| `Too big` | In `Fn+9`, the files won't fit. After a copy, move or rename, the file is 8 MiB or larger |
+| `Too big` | In `Fn+9`, the files won't fit. After a copy, move or rename, the file is 8 MB or larger |
 | `No drive` | Neither drive can take the volume selected in `Fn+7` |
 | `Not mapped` | The volume couldn't be put on the drive |
 | `Clipboard error` | The clipboard couldn't be read, written or used here |

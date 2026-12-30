@@ -13,7 +13,7 @@ A fresh starter SD card contains dozens of programs and examples, yet the first 
 
 On a CP/M 2.2 computer, one floppy disk might hold programs and another a collection of letters. Each disk had a single **directory**, a list of the files on that disk. There were no folders within folders. Changing disks brought a different set of files into use.
 
-An SD card can hold far more than a floppy disk. Tecos divides the space on the card into named areas called **volumes**. Each volume works like a separate disk. It has its own directory and a fixed amount of space for files. The starter card uses two sizes, 2 MiB and 8 MiB. One MiB is 1,048,576 bytes.
+An SD card can hold far more than a floppy disk. Tecos divides the space on the card into named areas called **volumes**. Each volume works like a separate disk. It has its own directory and a fixed capacity of either 2 MB or 8 MB.
 
 A volume can serve much the same purpose as a project folder. Two volumes can each hold a different file called `NOTES.TXT`. Like a CP/M disk, a volume has just one directory, with no subdirectories.
 
@@ -25,11 +25,11 @@ Tecos has three **virtual drives**, `A:`, `B:` and `C:`. Assigning a volume to a
 
 The starter card contains twelve volumes. Three are mounted at startup.
 
-| Drive | Volume | Contents |
-| --- | --- | --- |
-| `A:` | WORK | Space for new files |
-| `B:` | STORE | Space for copies or a second project |
-| `C:` | SYSTEM | The shell, editors and other programs |
+| Drive | Volume | Size | Contents |
+| --- | --- | ---: | --- |
+| `A:` | WORK | 2 MB | Space for new files |
+| `B:` | STORE | 2 MB | Space for copies or a second project |
+| `C:` | SYSTEM | 8 MB | The shell, editors and other programs |
 
 Drive C always holds SYSTEM so the system programs remain available. Drives A and B can each hold any of the other eleven volumes. A volume can be mounted on only one drive at a time.
 
@@ -66,29 +66,9 @@ Changing the current drive leaves all three volumes in place.
 
 The command `cd` on its own lists every volume on the card. WORK, STORE and SYSTEM each have a drive letter beside them. ASM has a size but no drive letter. Its files become accessible as soon as ASM is mounted on A or B.
 
-The whole list fits on a 40-column video display.
+The whole list fits on a 40-column video display. It takes two screens on the graphics LCD and three on the four-line LCD. Press any key at each pause to see the next screen.
 
-<!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board both 'con vdp 40' con cd 'dir /w c:*.com' -->
-```text
-WORK        A: 2 MiB
-STORE       B: 2 MiB
-SYSTEM      C: 8 MiB
-ASM         2 MiB
-BASIC       2 MiB
-CMDR-SRC    2 MiB
-TED-SRC     2 MiB
-TAS-SRC     2 MiB
-BASIC-SRC   2 MiB
-UTIL-SRC    2 MiB
-LIVE-SRC    2 MiB
-TECOS-SRC   2 MiB
-```
-
-On the graphics LCD the list takes two screens. On the four-line LCD it takes three. Press any key at each pause to see the next screen.
-
-![Three screens from the CD command on the four-line LCD.](/images/sessions/using-cd.svg)
-
-These are the nine other volumes on the starter card. The names ending in `-SRC` identify volumes that hold the source files used to build Tecos and its programs.
+The other nine volumes each hold 2 MB. The names ending in `-SRC` identify volumes that hold the source files used to build Tecos and its programs.
 
 | Volume | Contents |
 | --- | --- |
@@ -106,11 +86,9 @@ These are the nine other volumes on the starter card. The names ending in `-SRC`
 
 The ASM volume contains a short program called `SAMPLE.ASM`. To read it, leave WORK on A and put ASM on B.
 
-At `A:WORK>`, type `cd b:` to check which volume is on B. Then type `cd b:asm` to change it. Here’s the exchange, including the prompts.
+At `A:WORK>`, enter `cd b:` to check which volume is on B. On a fresh starter card the reply identifies STORE and gives its size as 2 MB. To replace STORE with ASM on drive B, enter `cd b:asm`.
 
 ```text
-A:WORK>cd b:
-B:STORE 2 MiB
 A:WORK>cd b:asm
 B:ASM
 A:WORK>

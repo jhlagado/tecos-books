@@ -11,13 +11,13 @@ A volume holds files. The `cd` command mounts an existing volume on a drive, mak
 
 At `A:WORK>`, type `vol` and press `Enter`. On the starter card the list shows WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A line with `none` names a volume that is on the card and currently has no drive. Press `Space` to continue when the list pauses or `Esc` to return to the prompt.
 
-The command `vol asm` reports the file count and available space on ASM even when the volume is unmounted. At `A:WORK>`, `dir` lists the files on WORK and `vol work` gives the totals for that volume. A fresh WORK has 2,032 KiB free for files, with the rest of its 2 MiB reserved for the directory.
+The command `vol asm` reports the file count and available space on ASM even when the volume is unmounted. At `A:WORK>`, `dir` lists the files on WORK and `vol work` gives the totals for that volume. A fresh WORK has 2,032 KB free for files, with the rest of its 2 MB reserved for the directory.
 
 ## Space for a new volume
 
-Even an empty `WORK` takes up 2 MiB on the card. That space is reserved for the directory and files on WORK. A new volume needs a single stretch of unused space outside all the volumes. The `vol` listing gives the size of each volume but omits its starting position.
+Even an empty `WORK` takes up 2 MB on the card. That space is reserved for the directory and files on WORK. A new volume needs a single stretch of unused space outside all the volumes. The `vol` listing gives the size of each volume but omits its starting position.
 
-The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image of exactly that size, `vol /n notes` reports `Card is too small` before asking for confirmation. NOTES remains absent from the `vol` listing.
+The starter image is 31 MB. Its 12 volumes fill the image from the 1 MB mark to the end, and the first MB is reserved for the card layout. On an image of exactly that size, `vol /n notes` reports `Card is too small` before asking for confirmation. NOTES remains absent from the `vol` listing.
 
 The next chapter shows how to [prepare a spare card](02-two-project-volumes.md) with room for two more volumes. Keep the usual card separate from the practice card.
 
@@ -28,8 +28,8 @@ The next chapter shows how to [prepare a spare card](02-two-project-volumes.md) 
 | `vol ?` | Shows the command forms |
 | `vol` | Lists sizes and drives. Press any key to continue or `Esc` to stop |
 | `vol notes` | Shows the drive, size, file count and used and free space for NOTES |
-| `vol /n notes` | Creates an empty 2 MiB volume |
-| `vol /n bigwork 8` | Creates an empty 8 MiB volume |
+| `vol /n notes` | Creates an empty 2 MB volume |
+| `vol /n bigwork 8` | Creates an empty 8 MB volume |
 | `vol /r notes draft` | Renames NOTES to DRAFT, even while it’s on a drive |
 | `vol /d draft` | Deletes DRAFT if it’s empty and off the drives |
 

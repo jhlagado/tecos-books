@@ -7,13 +7,13 @@ folio: 18
 
 # 18. Two project volumes
 
-The twelve volumes on the starter card occupy all the space available to them in the 31 MiB disk image. Writing the image to a larger SD card leaves the disk layout unchanged. The example uses a 41 MiB image prepared on a computer and written to a spare card. The extra 10 MiB allows room for two new volumes.
+The twelve volumes on the starter card occupy all the space available to them in the 31 MB disk image. Writing the image to a larger SD card leaves the disk layout unchanged. The example uses a 41 MB image prepared on a computer and written to a spare card. The extra 10 MB allows room for two new volumes.
 
 ## A spare SD card
 
 Put a fresh copy of `starter.img` from the [installation guide](../using/install.md) in a new folder. The first 512 bytes of the image contain a header that records the size of the disk. The following program changes that size and recalculates the checksum Tecos uses to check the header.
 
-Save the following program as `practice.mjs` in that folder. It checks for a 31 MiB image with 12 volumes, the layout of the starter card, and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
+Save the following program as `practice.mjs` in that folder. It checks for a 31 MB image with 12 volumes, the layout of the starter card, and writes a new image. It leaves the original alone and refuses to overwrite an existing practice card.
 
 ```js
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -45,9 +45,9 @@ vol /n notes
 vol /n bigwork 8
 ```
 
-For `vol /n notes`, check that the prompt shows NOTES and the default size of 2 MiB. Release `Enter` and press it again to confirm, or press `Esc` to cancel. VOL restarts Tecos after each change. The prompt returns on the startup display. To work on the LCD again, enter `con lcd` there.
+For `vol /n notes`, check that the prompt shows NOTES and the default size of 2 MB. Release `Enter` and press it again to confirm, or press `Esc` to cancel. VOL restarts Tecos after each change. The prompt returns on the startup display. To work on the LCD again, enter `con lcd` there.
 
-Wait for the prompt before entering `vol /n bigwork 8`. Check for BIGWORK and 8 MiB before confirming. Use `vol notes` and `vol bigwork` to check that both volumes are empty and have no drive letters. The card now holds 14 volumes. VOL can create up to 15 on one card.
+Wait for the prompt before entering `vol /n bigwork 8`. Check for BIGWORK and 8 MB before confirming. Use `vol notes` and `vol bigwork` to check that both volumes are empty and have no drive letters. The card now holds 14 volumes. VOL can create up to 15 on one card.
 
 ## A file to reopen
 
@@ -77,6 +77,6 @@ dir b:
 type sample.asm
 ```
 
-The 8 MiB volume is accessible from either working drive. The copy on DRAFT retains its original filename and should still open after the power cycle. Press `Esc` to finish the listing. Leave these mounts in place for [removing a volume](03-removing-a-scratch-volume.md).
+The 8 MB volume is accessible from either working drive. The copy on DRAFT retains its original filename and should still open after the power cycle. Press `Esc` to finish the listing. Leave these mounts in place for [removing a volume](03-removing-a-scratch-volume.md).
 
 <!-- Checked against starter 134 on the emulated TEC-1G, 28 December 2026. -->

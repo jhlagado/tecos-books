@@ -33,7 +33,7 @@ Check for `A:DRAFT>` before typing `del sample.asm`. Confirm only `A:SAMPLE.ASM`
 
 Type `vol /d draft` again. Hold down `Enter` to submit the command. Release the key and check that VOL still awaits confirmation. Check the name, then press `Enter` again. After Tecos restarts, use `vol draft` to check that DRAFT has gone and `cd b:` to check that BIGWORK is still on `B:`.
 
-The gap where DRAFT sat can hold another 2 MiB volume. Enter `vol /n scratch` and confirm it. Power cycle, then check `vol scratch` and `vol bigwork`. After a power cycle, STORE is back on `B:`, so BIGWORK shows `8M none`. To check the original example, mount ASM on `A:`, type `type sample.asm`, press `Esc` to stop the listing and enter `cd work`.
+The gap where DRAFT sat can hold another 2 MB volume. Enter `vol /n scratch` and confirm it. Power cycle, then check `vol scratch` and `vol bigwork`. After a power cycle, STORE is back on `B:`, so BIGWORK shows `8M none`. To check the original example, mount ASM on `A:`, type `type sample.asm`, press `Esc` to stop the listing and enter `cd work`.
 
 ## An interrupted change
 
