@@ -7,7 +7,7 @@ folio: 4
 
 # 4. The starter card
 
-A fresh starter card contains dozens of programs and examples, yet the first `dir` command at `A:WORK>` reports `0 files`. The listing covers just one part of the card, an empty area called WORK.
+A fresh starter SD card contains dozens of programs and examples, yet the first `dir` command at `A:WORK>` reports `0 files`. The listing covers just one part of the card, an empty area called WORK.
 
 ## Disks and volumes
 
