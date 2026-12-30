@@ -20,7 +20,7 @@ On the TEC-1G a single SD card takes the place of a collection of disks. Tecos d
 
 ## The programs on the starter card
 
-The **starter card** contains the Tecos programs, examples and source files. At startup a program called the **shell** displays a prompt and waits for a command. For example, `dir` lists files and `help` opens a guide to the commands.
+The **starter SD card** contains the Tecos programs, examples and source files. At startup a program called the **shell** displays a prompt and waits for a command. For example, `dir` lists files and `help` opens a guide to the commands.
 
 TED is a text editor for creating and revising files. Commander is a file manager with two panels for browsing and copying files between volumes. A video monitor shows both panels side by side. On the four-line LCD the panels appear one at a time.
 
@@ -33,6 +33,6 @@ The shell can also run new commands written on the TEC-1G. A short Z80 program i
 
 [Installing Tecos](install.md) covers the extra RAM, the Tecos ROM and the microSD card. On a machine that displays the `A:WORK>` prompt, Tecos is running and [Help](../help/index.md) is available.
 
-The four-line LCD and matrix keyboard are sufficient for the examples. [Choosing a console](console.md) describes the other displays and the serial terminal.
+[The starter card](starter-card.md) describes how to find a file, read it on the four-line LCD and switch between volumes. [Choosing a console](console.md) covers the optional displays and the serial terminal.
 
-[The starter card](starter-card.md) introduces drives and volumes. Later chapters cover [volume management](../vol/index.md) and the [Commander file manager](../commander/index.md).
+Later chapters cover [volume management](../vol/index.md) and the [Commander file manager](../commander/index.md).

@@ -9,9 +9,9 @@ folio: 17
 
 A volume holds files. The `cd` command mounts an existing volume on a drive, making its files available through that drive. The `vol` command lists the volumes on the card and can create, rename or remove a volume.
 
-At `A:WORK>`, type `vol` and press `Enter`. On the starter card the list shows WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A line with `none` names a volume that is on the card and currently has no drive. Use `Up` and `Down` to look through the list and `Esc` to return to the prompt. The list is for viewing only. Use `cd` to select and mount a volume.
+At `A:WORK>`, type `vol` and press `Enter`. On the starter card the list shows WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A blank drive column means that the volume is unmounted. Use `Up` and `Down` to look through the list and `Esc` to return to the prompt. The list is for viewing only. Use `cd` to select and mount a volume.
 
-The command `vol asm` reports the file count and available space on ASM even when the volume is unmounted. At `A:WORK>`, `dir` lists the files on WORK and `vol work` gives the totals for that volume. A fresh WORK has 2,032 KB free for files, with the rest of its 2 MB reserved for the directory.
+The command `vol asm` reports the file count and available space on ASM even when the volume is unmounted. At `A:WORK>`, `dir` lists the files on WORK and `Esc` closes the list. The command `vol work` gives the totals for that volume. A fresh WORK has 2,032 KB free for files, with the rest of its 2 MB reserved for the directory.
 
 ## Space for a new volume
 
@@ -26,7 +26,7 @@ The next chapter shows how to [prepare a spare card](two-project-volumes.md) wit
 | Command | Result |
 | --- | --- |
 | `vol ?` | Shows the command forms |
-| `vol` | Lists sizes and drives. Press any key to continue or `Esc` to stop |
+| `vol` | Lists sizes and drives. Scroll with `Up` and `Down`. Press `Esc` to close the list |
 | `vol notes` | Shows the drive, size, file count and used and free space for NOTES |
 | `vol /n notes` | Creates an empty 2 MB volume |
 | `vol /n bigwork 8` | Creates an empty 8 MB volume |

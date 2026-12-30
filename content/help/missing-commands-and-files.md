@@ -9,15 +9,15 @@ folio: 6
 
 At `A:WORK>`, the command `drr` gives the message `DRR not found`. The shell could not find a command called `drr`. The Help topic **DIR List files** gives the correct spelling, `dir`.
 
-The command `type sample.asm` gives a similar message, `SAMPLE.ASM not found`. Here the shell recognised the command. The missing item is the file. Drive A still holds WORK, while `SAMPLE.ASM` is on ASM.
+The command `view sample.asm` gives a similar message, `SAMPLE.ASM not found`. Here the shell recognised the command. The missing item is the file. Drive A still holds WORK, while `SAMPLE.ASM` is on ASM.
 
 ## Finding SAMPLE.ASM
 
-Type `cd` to list the volumes. Press a key at each pause. ASM holds the assembly examples. The command `cd c:asm` gives the message `C: SYSTEM is fixed` because drive C is reserved for the system programs. Mount ASM on drive A instead.
+Type `cd` to list the volumes. Use `Down` to find ASM, the volume with the assembly examples. Press `Esc` to close the list without changing drives. The command `cd c:asm` gives the message `C: SYSTEM is fixed` because drive C is reserved for the system programs. Mount ASM on drive A instead.
 
 ```text
 cd asm
-type sample.asm
+view sample.asm
 ```
 
 Look for the prompt `A:ASM>` after the first command. The second prints the opening comments of a program, including the instruction to build it with `TAS SAMPLE`. Press `Esc` to stop the listing. Type `cd work` to return to `A:WORK>`. The file stays on ASM.

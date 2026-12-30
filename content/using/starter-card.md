@@ -1,13 +1,13 @@
 ---
 title: The starter card
 parent: Using Tecos
-nav_order: 4
-folio: 4
+nav_order: 3
+folio: 3
 ---
 
-# 4. The starter card
+# 3. The starter card
 
-A fresh starter SD card contains dozens of programs and examples, yet the first `dir` command at `A:WORK>` reports `0 files`. The listing covers just one part of the card, an empty area called WORK.
+The starter SD card holds the Tecos programs, examples and source files. It also provides an empty work area called WORK for new files.
 
 ## Disks and volumes
 
@@ -39,27 +39,45 @@ The **prompt** `A:WORK>` identifies both the drive and the volume. A is the **cu
 
 <a id="an-empty-work-area"></a>
 
-On a fresh starter card, `dir` gives the following result. The bottom row of the display is a reminder of the keys. Press `Esc` to return to the prompt.
+The command `dir` lists the files on the current drive. On a fresh starter card the four-line LCD shows the empty directory of WORK.
 
-<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir' -->
+<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start dir' -->
 ```text
-0 files, 0 bytes
-2080768 free on A:WORK
+0 files, 0 B
+2080768 free
+
+Up/Dn scroll Esc end
 ```
 
-Both figures refer to WORK. Its directory is empty and it has 2,080,768 bytes free for files.
+The first two lines give the number of files, the space they occupy and the space left on WORK, in bytes. The last line gives the keys for scrolling and closing the list. **Press `Esc` to return to the prompt**, even when the directory is empty.
+
+## Browsing a directory
+
+The command `dir c:` lists the files on SYSTEM. The drive letter applies only to this command. WORK remains the current volume.
+
+<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start dir c:' -->
+```text
+>BASC.RTL      14848
+ CMDR.COM      12416
+ CMDR.EXT        128
+Enter OK    Esc back
+```
+
+Each line gives a filename and its size in bytes. In a list, `>` marks the selected file. Press `Down` to move the marker. When it reaches the third row, the next press scrolls the list up one line. Hold `Down` to keep moving or press `Up` to go back.
+
+`Enter` opens the selected file. If the file is a program, `Enter` runs it. To leave the directory without opening anything, press `Esc`. The prompt is still `A:WORK>`.
 
 ## Changing the current drive
 
-The command `b:` makes B the current drive. The prompt changes to `B:STORE>` and `dir` now lists the files on STORE. Like WORK, STORE is empty on a fresh card.
+The command `b:` makes B the current drive. The prompt changes to `B:STORE>`. Now `dir` lists the files on STORE. Press `Esc` to close the list.
 
-The command `c:` changes the prompt to `C:SYSTEM>`. Here `dir` lists the files supplied with Tecos. The command `a:` returns to `A:WORK>`. All three volumes stay on their original drives.
+The command `c:` changes the prompt to `C:SYSTEM>`. Here `dir` gives the same listing as `dir c:` did on A. Press `Esc`, then enter `a:` to return to WORK. All three volumes stay on their original drives.
 
 ## The other volumes
 
-The command `cd` on its own lists all the volumes on the card.
+The command `cd` on its own opens a list of volumes. The `>` marks the selected volume. On the LCD, the first three entries occupy the rows above the key reminder. The complete list is shown below.
 
-<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start cd' -->
+<!-- Tecos starter 204, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start cd' -->
 ```text
 >WORK        A: 2 MB
  STORE       B: 2 MB
@@ -75,7 +93,7 @@ The command `cd` on its own lists all the volumes on the card.
  TECOS-SRC      2 MB
 ```
 
-`Up` and `Down` select a volume and `Enter` mounts it on the current drive. Press `Esc` to leave the drives as they are.
+`Up` and `Down` select a volume and `Enter` mounts it on the current drive. Press `Esc` to close the list without changing any drive assignments.
 
 The drive letters beside WORK, STORE and SYSTEM show where those volumes are mounted. The remaining nine volumes have no drive letters. To use the files on one of them, mount it on A or B.
 
@@ -115,11 +133,11 @@ The prefix `b:` now refers to files on ASM. The following command lists the file
 dir b:*.asm
 ```
 
-Press `Esc` to close the list. The command `type b:sample.asm` displays the text of the program. Its first line begins `; A first program for Tecos.`
+Press `Esc` to close the directory. Enter `view b:sample.asm` to read the program without running it. The first line begins `; A first program`. Use `Left` and `Right` to read across long lines and `Up` and `Down` to scroll through the file. Press `Esc` to close it.
 
-The command `b:` makes B the current drive, so the drive letter can be left out of subsequent commands. At `B:ASM>`, `type sample.asm` displays the same file.
+Enter `b:` to make B the current drive. At `B:ASM>`, the shorter command `view sample.asm` opens the same file. Press `Esc`, then enter `a:` to return to WORK.
 
-The command `a:` returns to WORK. Then `cd b:store` puts STORE back on B. The file `SAMPLE.ASM` remains on ASM, but the name `B:SAMPLE.ASM` now refers to a file on STORE.
+The command `cd b:store` puts STORE back on B. The file `SAMPLE.ASM` remains on ASM.
 
 Without a drive letter, `cd` mounts the named volume on the current drive. For example, at `A:WORK>` the command `cd asm` puts ASM on A and changes the prompt to `A:ASM>`. The command `cd work` restores the original arrangement.
 
@@ -144,13 +162,13 @@ Free 1864K
 
 Here `none` means that ASM has no drive letter. All 19 files are still there. The `vol` command can report the space on any volume by name, even when the volume is unmounted.
 
-Use `cd` for a quick list of volumes and their drive letters. Use `vol` for a fuller account of the space on the card. [Managing volumes](../vol/index.md) covers creating, renaming and removing volumes.
+The command `vol` on its own lists volumes and drive letters. Unlike `cd`, it only displays information. Press `Esc` to close the list. [Managing volumes](../vol/index.md) covers creating, renaming and removing volumes.
 
 ## The tools on SYSTEM
 
 Tecos programs such as the text editor have filenames ending in `.COM`. The command `dir c:*.com` lists these programs on SYSTEM while A remains the current drive.
 
-<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir c:*.com' -->
+<!-- Tecos starter 204, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir c:*.com' -->
 ```text
 >CMDR.COM      12416
  HELP.COM        768
@@ -169,11 +187,13 @@ Tecos programs such as the text editor have filenames ending in `.COM`. The comm
  8085504 free on C:SYSTEM
 ```
 
-The shell carries out commands such as `dir` and `type` itself. To start the TED editor it must find the program file `TED.COM`. At `A:WORK>`, the command `ted` starts a search on WORK. If the file is absent, the shell looks on SYSTEM.
+Press `Esc` to return to the prompt.
+
+The shell carries out commands such as `dir` and `view` itself. To start the TED editor it must find the program file `TED.COM`. At `A:WORK>`, the command `ted` starts a search on WORK. If the file is absent, the shell looks on SYSTEM.
 
 Keeping SYSTEM on C leaves A and B free for a project and its backup. Neither volume needs a copy of TED. The command `c:ted` always runs the copy on SYSTEM.
 
-The shell itself is `SHELL.COM`. The following commands start other programs from the shell prompt.
+The shell itself is `SHELL.COM`. The following programs are also on SYSTEM.
 
 | Command | Use |
 | --- | --- |
@@ -187,7 +207,7 @@ The shell itself is `SHELL.COM`. The following commands start other programs fro
 | `tas` | Assemble Z80 source into machine code |
 | `livex` | Recover an assembly listing from a saved LIVE project |
 
-The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs that `dir` and Commander use to open different file types. Its menu commands are in `CMDR.MNU`.
+The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs that `dir` and Commander use to open different file types. Commander’s menu commands are in `CMDR.MNU`.
 
 <a id="commander"></a>
 

@@ -9,7 +9,7 @@ folio: 7
 
 A text file is a convenient place to keep a list of programs. The TED editor can add entries or change their order. The shell can display the list without starting the editor.
 
-Start at `A:WORK>` with STORE on B. Type `dir`. The examples use the names `NOTES.TXT`, `COPY.TXT` and `OLD.TXT`. If any of these names are in use, switch to a fresh practice card.
+Start at `A:WORK>` with STORE on B. Type `dir` to check the directory, then press `Esc` to close it. The examples use the names `NOTES.TXT`, `COPY.TXT` and `OLD.TXT`. If any of these names are in use, switch to a fresh practice card.
 
 ## A new file in TED
 
@@ -57,25 +57,25 @@ copy notes.txt copy.txt
 dir *.txt
 ```
 
-Both names should appear. Rename the copy with `move`.
+Both names should appear. Press `Esc` to close the list. Rename the copy with `move`.
 
 ```text
 move copy.txt old.txt
 dir *.txt
 ```
 
-The directory now lists `NOTES.TXT` and `OLD.TXT`. Both contain the same note. The `copy` command left the original in place and `move` renamed the copy.
+The directory now lists `NOTES.TXT` and `OLD.TXT`. Press `Esc` to close the directory. Both files contain the same note. The `copy` command left the original in place and `move` renamed the copy.
 
 
 ## Deleting the spare copy
 
-Enter `view old.txt` and then `view notes.txt`. Check that the two copies agree. Now type the following command.
+Compare the copies with `view old.txt` and `view notes.txt`. Press `Esc` after reading each file. Now type the following command.
 
 ```text
 del old.txt
 ```
 
-The shell shows the drive and file name before it deletes anything. Press `Esc` this time. Run `dir *.txt` to check that both files are still there.
+The shell shows the drive and file name before it deletes anything. Press `Esc` this time. Run `dir *.txt` to check that both files are still there. Close the list with `Esc`.
 
 Repeat `del old.txt`. Check that the name is `A:OLD.TXT`. On the matrix keyboard, release `Enter` and press it again to confirm. On a serial terminal, press `Y` and then `Enter` when prompted. Now `dir *.txt` should list only `NOTES.TXT`.
 
@@ -89,11 +89,11 @@ Type `help` to browse the command list. The [shell reference](../shell/shell-ref
 
 ## A backup on STORE
 
-Open `ted notes.txt` again. Add `Life` on a line below `Seam`. Press `Ctrl+S` to save and `Ctrl+Q` to quit. Check that `cd b:` shows STORE and that `dir b:notes.txt` finds no existing note. Then make a backup and read it back.
+Open `ted notes.txt` again. Add `Life` on a line below `Seam`. Press `Ctrl+S` to save and `Ctrl+Q` to quit. Check that `cd b:` shows STORE and that `dir b:notes.txt` finds no existing note. Press `Esc` to return to the prompt. Then make a backup and read it back.
 
 ```text
 copy notes.txt b:
 view b:notes.txt
 ```
 
-The backup should list Bounce, Seam and Life in that order. Leave both copies on the card.
+The backup should list Bounce, Seam and Life in that order. Press `Esc` to close the file. Leave both copies on the card.

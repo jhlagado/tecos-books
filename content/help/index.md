@@ -7,13 +7,13 @@ folio: 2
 
 # 2. Finding help
 
-The prompt `A:WORK>` means the shell is ready for a command. It accepts upper and lower case. Press `Enter` after each command.
+The shell displays `A:WORK>` at the start of the **command line**. Type a command after the prompt and press `Enter` to run it. The shell accepts upper and lower case.
 
 ## The list of commands
 
-To find the command for listing files, type `help` at `A:WORK>` and press `Enter`. The first four topics fill the LCD.
+The command `help` opens a list of topics. On the built-in LCD the list begins with these four entries.
 
-<!-- Tecos 29ad356e | starter 196 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
+<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start help' -->
 ```text
 >HELP Using Help
  DIR List files
@@ -21,15 +21,25 @@ To find the command for listing files, type `help` at `A:WORK>` and press `Enter
  COPY Copy files
 ```
 
-The `>` marks the current topic. The first topic, `HELP Using Help`, explains how to move through Help.
+The `>` marks the current topic. At first it points to `HELP Using Help`, a guide to the keys.
 
-Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page gives an example using drive B. Tecos uses the letters A, B and C to refer to three separate areas of the SD card. Hold `Ctrl` and press `Down` to read the next page.
+Press `Down` once to select `DIR List files`, then press `Enter` to open the topic.
 
-The second page begins with `DIR *.ASM`, which lists assembly files. The star stands for any name before the dot. The lines after it explain how to choose a file from the listing.
+<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start help dir' -->
+```text
+DIR List files
+DIR lists filenames
+and sizes. DIR B:
+lists files on B.
+```
 
-To reread the first page of Help, press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
+<a id="long-listings"></a>
 
-Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help. At the prompt, `dir` lists the files on drive A. On a fresh card this is an empty work area called WORK. The command `dir c:` lists the files on drive C, where Tecos keeps its programs. Press `Esc` to close the listing.
+The example uses `B:` to specify a drive. [The starter card](../using/starter-card.md) describes the three drives and the files available on each.
+
+`Down` scrolls the text one line at a time. Hold the key down to keep scrolling. `Up` moves back through the text. Hold `Ctrl` with either arrow to move a screen at a time.
+
+Press `Esc` to close the topic. The list reappears with `DIR` selected. Press `Esc` again to return to the shell prompt.
 
 ## Straight to a topic
 
@@ -45,9 +55,3 @@ On the matrix keyboard, hold down `Fn`, press `1` and release both keys. This co
 | TED editor | Use `Left` and `Right` for a page at a time or `Up` and `Down` for one line. Press `Esc` to resume editing. |
 | BASIC editor | Scroll the full key list with `Up` and `Down`. Press `Esc` to return to the listing. |
 | LIVE | Help covers the current prompt or error message. Use `Left` and `Right` to turn pages. |
-
-## Long listings
-
-Use `Up` and `Down` to move through a listing and `Esc` to return to the prompt. In a `dir` list, `Enter` opens the selected file. The [shell reference](../shell/shell-reference.md#keys) gives the other keys.
-
-A [larger display](../using/console.md) shows more of a listing at once.

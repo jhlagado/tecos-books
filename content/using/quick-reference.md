@@ -41,7 +41,7 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 | `dir` list | `Ctrl+Enter` | Edit the command for opening the file |
 | `dir` list | `Shift+Enter` | Type a command in front of the filename |
 | `cd` list | `Up`, `Down`, `Enter` | Select and mount a volume |
-| `dir`, `cd`, `vol` or `type` | `Esc` | Return to the prompt |
+| `dir`, `cd`, `vol` or `view` | `Esc` | Return to the prompt |
 | TED | `Ctrl+S`, `Ctrl+Q` | Save, quit |
 | Commander | `Tab` | Change panels |
 | Commander | `Fn+3`, `Fn+4` | View, edit |

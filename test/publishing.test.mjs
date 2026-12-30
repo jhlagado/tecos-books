@@ -134,7 +134,7 @@ test('the five-book library groups all twelve guides with coherent traversal and
   assert.ok(manual.sidebar.every(item => !item.items));
   const links = flattenSidebar(manual.sidebar);
   assert.deepEqual(links.slice(0, 6), [
-    '/using/', '/using/install.html', '/help/', '/using/console.html', '/using/starter-card.html',
+    '/using/', '/using/install.html', '/help/', '/using/starter-card.html', '/using/console.html',
     '/using/services.html'
   ]);
   assert.ok(links.indexOf('/using/files.html') < links.indexOf('/shell/'));

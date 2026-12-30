@@ -15,7 +15,7 @@ The letters after the dot in a filename indicate the **file type**. The Help pro
 
 ## Services on the card and in memory
 
-The command `dir c:*.svc` lists the service files on SYSTEM. The starter card includes `GLCD.SVC`, `VDP.SVC` and `MON3.SVC` regardless of which displays are fitted.
+The command `dir c:*.svc` lists the service files on SYSTEM. The starter card includes `GLCD.SVC`, `VDP.SVC` and `MON3.SVC` regardless of which displays are fitted. Press `Esc` to close the directory.
 
 The command `services` lists the services in memory. On a fresh start with the built-in LCD, the prompt returns immediately. The list is empty because the Tecos ROM contains all the code needed for that display.
 

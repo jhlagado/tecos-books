@@ -17,7 +17,7 @@ Commands in a script print their results without stopping. On the four-line LCD 
 
 ## A script in TED
 
-Check that `dir start.cmd` finds no file of that name. Then type `ted start.cmd`. Enter these three lines in TED.
+Check that `dir start.cmd` finds no file of that name. Press `Esc` to close the directory, then type `ted start.cmd`. Enter these three lines in TED.
 
 ```text
 type notes.txt
@@ -46,7 +46,7 @@ Ready?
 
 Press `Space` at `Ready?`. The directory prints and the prompt returns. On the LCD the first entries scroll off the top. Enter `dir` at the prompt to look through the list with `Up` and `Down`. It should now include `START.CMD` itself. Press `Esc` to close the list.
 
-The message `NOTES.TXT not found` stops the script before the pause. Check the current drive and the spelling of the filename with `dir *.txt`. Correct the script with `ted start.cmd` if necessary, then enter `start` again.
+The message `NOTES.TXT not found` stops the script before the pause. Check the current drive and the spelling of the filename with `dir *.txt`. Press `Esc` to close the list. Correct the script with `ted start.cmd` if necessary, then enter `start` again.
 
 A script uses the current drive for names without a drive letter. The command `type b:notes.txt` would read the spare copy on STORE instead. Leave the first line as `type notes.txt`.
 

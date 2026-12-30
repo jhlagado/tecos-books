@@ -44,6 +44,6 @@ Disconnect power from the TEC-1G, including any backup supply.
 2. Replace MON-3 with the Tecos ROM in U7. Match [pin 1](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/Assembly/Jumpers%2BSwitches.md#eprom---pin-1) to the socket marking.
 3. Insert the microSD card in the GPIO board. Connect the matrix keyboard and turn on the **Matrix** switch in the CONFIG switch bank.
 
-Switch on the TEC-1G. Look for `A:WORK>` on the four-line LCD. This is the shell prompt.
+Switch on the TEC-1G. Look for `A:WORK>` on the four-line LCD. This is the shell prompt. The shell is ready to accept a command.
 
-The command `help` opens the [list of commands](../help/index.md). If the prompt doesn’t appear, check the [board settings](../tec-os/appendix-g-tec-1g.md) and [startup diagnostics](../tec-os/diagnose-the-machine.md).
+Type `help` and press `Enter` to open the [list of commands](../help/index.md). If the prompt doesn’t appear, check the [board settings](../tec-os/appendix-g-tec-1g.md) and [startup diagnostics](../tec-os/diagnose-the-machine.md).
