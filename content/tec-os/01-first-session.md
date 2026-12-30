@@ -97,7 +97,7 @@ program to the card.
 | Task | Chapter or section |
 | --- | --- |
 | The first lesson on the machine | [Using Tecos](../using/index.md) |
-| Commands, patterns, chains and scripts | [At the Tecos prompt](../shell/index.md) |
+| Commands, patterns, chains and scripts | [Shell reference](../shell/05-reference.md) |
 | Two file panes and function keys | [Working in Commander](../commander/index.md) |
 | The machine in a browser | [Workbench and the SD card](../workbench/index.md) |
 | A MON-3 program under Tecos | [Drives and user areas](05-drives-and-user-areas.md) |

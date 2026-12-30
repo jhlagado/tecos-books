@@ -34,13 +34,13 @@ and again for `LD HL,LEFT`. Find skips `DEC (HL)` because the name `LEFT` never 
 then Up to return to `LD A,(LEFT)`.
 
 Try `Ctrl+F`, `0106`, Enter. You land at `0105h` because the byte at
-`0106h` belongs to that instruction. Press `F2` to hide the addresses
-and give the source 19 columns. Press `F2` again to bring them back.
+`0106h` belongs to that instruction. Press `Fn+2` to hide the addresses
+and give the source 19 columns. Press `Fn+2` again to bring them back.
 
 Find `MSG` and press Down to reach the greeting. Press Right to see
 the end of the string and Left to return. Move down to `DB 0D,0A,24`.
-Press `F3` to read the same bytes in decimal as `DB 13,10,36`.
-Press `F3` again to return to hexadecimal.
+Press `Fn+3` to read the same bytes in decimal as `DB 13,10,36`.
+Press `Fn+3` again to return to hexadecimal.
 
 ## A missing letter
 
@@ -75,7 +75,7 @@ leave the program intact.
 
 Press Esc again to return to the Debugger. Press `Ctrl+S` and wait
 for `Project saved`. Press `P` to find the program counter at `0100h`,
-then `F10` and Enter to quit. Keep both `GREET.COM` and `GREET.TBG`
+then `Fn+0` and Enter to quit. Keep both `GREET.COM` and `GREET.TBG`
 for [Your first stop](03-first-stop.md).
 
 <!-- Checked in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

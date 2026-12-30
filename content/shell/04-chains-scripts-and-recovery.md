@@ -1,11 +1,11 @@
 ---
-title: Chains, scripts and recovery
+title: Commands, scripts and recovery
 parent: Shell
-nav_order: 4
-nav_group: Commands together
+nav_order: 13
+folio: 13
 ---
 
-# 4. Chains, scripts and recovery
+# 13. Commands, scripts and recovery
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
@@ -185,6 +185,6 @@ Check that the destination is `C:SHELL.COM` and the byte count matches the copy 
 
 ## Exercise
 
-Return to the card you used in Chapter 2 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
+Return to the card you used in Chapter 11 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
 
 You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot open file SAMP2.ASM` before it reaches the pause. Give the file its old name back when you have finished.

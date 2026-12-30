@@ -1,15 +1,15 @@
 ---
-title: A safe way back
+title: Checking and recovering copies
 parent: Commander
-nav_order: 3
-nav_group: Changing files
+nav_order: 20
+folio: 20
 ---
 
-# 3. A safe way back
+# 20. Checking and recovering copies
 
 `STORE` holds a changed program that has never been built, and a few files that have served their purpose. In this chapter you build and run the program from the panel, tidy up and leave with the finished work on `WORK`.
 
-Start with `B:STORE` active and the six files from Chapter 2. Leave TED’s session file, `TED.SES`, in place.
+Start with `B:STORE` active and the six files from Chapter 19. Leave TED’s session file, `TED.SES`, in place.
 
 ## A command from the panel
 
@@ -23,7 +23,7 @@ Press `Enter`. The panels give way to the command's output. `TAS` reports `SAMP2
 
 Press `Space`. The panel refreshes with `NOTES.TXT` current. Look below `SAMP2.ASM` for the two new files on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
 
-If `TAS` reports an error instead, note the line number and press a key. Correct `SAMP2.ASM` with `F4`, then type the command again.
+If `TAS` reports an error instead, note the line number and press a key. Correct `SAMP2.ASM` with `Fn+4`, then type the command again.
 
 The prompt takes 39 characters. `Backspace` corrects the line and `Esc` drops it. While you are typing, `Space` puts a space in the command. Everything the [shell](../shell/05-reference.md) accepts will work here, including `!` and `&`.
 
@@ -45,19 +45,19 @@ Some commands don't bring you back. A script leaves you at the shell prompt when
 
 ## A new name
 
-`NOTES.TXT` could describe anything. Press `Ctrl+Left`, then `Down` once to select it. Press `F2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
+`NOTES.TXT` could describe anything. Press `Ctrl+Left`, then `Down` once to select it. Press `Fn+2`. Commander opens a four-row prompt headed `Rename NOTES.TXT`, with `NOTES.TXT_` prefilled on the `to` line, `on B:STORE` on the third row and `Enter OK` and `Esc Cancel` on the fourth.
 
 Press `Backspace` nine times, type `samp2.txt` and press `Enter`. Commander reports `Renamed`.
 
-`F2` won't take a name that is already on the volume. Press it again on `SAMP2.TXT` and change only the type, to `ASM`. The answer is `Exists`, and both files keep their names.
+`Fn+2` won't take a name that is already on the volume. Press it again on `SAMP2.TXT` and change only the type, to `ASM`. The answer is `Exists`, and both files keep their names.
 
 ## One deletion
 
-Deleting can't be undone. Press `Ctrl+Left`, then `Down` six times to reach `SPARE.ASM`. Check that no files are marked and press `F8`. Commander opens a four-row question showing `Delete SPARE.ASM`, `on B:STORE`, `1 file` and `Enter yes  Esc no`.
+Deleting can't be undone. Press `Ctrl+Left`, then `Down` six times to reach `SPARE.ASM`. Check that no files are marked and press `Fn+8`. Commander opens a four-row question showing `Delete SPARE.ASM`, `on B:STORE`, `1 file` and `Enter yes  Esc no`.
 
 Read the name, the volume and the count. Press `Esc` this time. The bottom row says `Cancelled` and covers the current file.
 
-Press `F8` again, check for `Delete SPARE.ASM` and confirm with a fresh `Enter`. Commander reports `Deleted` and the file is gone.
+Press `Fn+8` again, check for `Delete SPARE.ASM` and confirm with a fresh `Enter`. Commander reports `Deleted` and the file is gone.
 
 With several files marked, the first row gives the count (such as `Delete 2 files`), the second names the volume and the third names the first marked file (`First` followed by its name).
 
@@ -67,15 +67,15 @@ If the count is higher than you expect, press `Esc` twice. The first cancels the
 
 ## The finished work
 
-The program and its note belong on `WORK`. Press `Tab` to make `A:ASM` active and press `F7`. Press `Ctrl+Left` for the first volume, which is `WORK`, then `Enter`. The panel now shows `A:WORK`.
+The program and its note belong on `WORK`. Press `Tab` to make `A:ASM` active and press `Fn+7`. Press `Ctrl+Left` for the first volume, which is `WORK`, then `Enter`. The panel now shows `A:WORK`.
 
 Press `Tab` to return to `B:STORE`. Press `Ctrl+Left`, then `Down` twice to reach `SAMP2.COM`. Press `Space` to mark it. The cursor moves to `SAMP2.TBG`. Press `Down` once to reach `SAMP2.TXT` and `Space` to mark it.
 
-Press `Right` to check that the other volume is `A:WORK`, then press `F6`.
+Press `Right` to check that the other volume is `A:WORK`, then press `Fn+6`.
 
-`F6` moves files. Commander copies each one, checks the copy and only then deletes the original. The result is `Moved` with `2/2`.
+`Fn+6` moves files. Commander copies each one, checks the copy and only then deletes the original. The result is `Moved` with `2/2`.
 
-Press `F10` to leave. The prompt reads `B:STORE>` because you ran a command on B. [Which drive?](04-reference.md#which-drive) shows how to check this with `dir`.
+Press `Fn+0` to leave. The prompt reads `B:STORE>` because you ran a command on B. [Which drive?](04-reference.md#which-drive) shows how to check this with `dir`.
 
 ## A check from the prompt
 
@@ -103,10 +103,10 @@ Keep the file until you know what it contains.
 Switch off the TEC-1G and [save and compare a whole-card image](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) as `check.img` in a new folder. Keep any earlier backup separate. Put the original card aside. [Write the image to a spare card](../tec-os/06-cards-on-the-pc.md#writing-the-physical-card) of the same size. Use `check.img` in place of `backup.img` for both the write and the comparison. If they match, put the spare in the board and reset it. Use the spare as your working card.
 
 1. Type `cmdr` at the prompt. Look on both volumes for the original, the destination and any temporary files.
-2. For text, press `F3` and read through to the end. Check the contents against a copy you trust. For a program, use the byte comparison below.
+2. For text, press `Fn+3` and read through to the end. Check the contents against a copy you trust. For a program, use the byte comparison below.
 3. If you can’t identify a complete file, keep all the versions and stop.
-4. On your working card, open another volume in the opposite panel. Select the complete file, press `Ctrl+F5` and give the copy an unused name. Leave Commander, wait for the prompt and restart Tecos. Reopen Commander with `cmdr` and check the new copy again as in step 2.
-5. Only when the new copy matches, use `F8` to remove the unwanted leftovers on the working card. Keep the original card and the backup intact.
+4. On your working card, open another volume in the opposite panel. Select the complete file, press `Ctrl+Fn+5` and give the copy an unused name. Leave Commander, wait for the prompt and restart Tecos. Reopen Commander with `cmdr` and check the new copy again as in step 2.
+5. Only when the new copy matches, use `Fn+8` to remove the unwanted leftovers on the working card. Keep the original card and the backup intact.
 
 ### Comparing programs
 
@@ -124,8 +124,8 @@ Start Commander with a file already chosen:
 cmdr b: a:samp2.txt
 ```
 
-Before you press any keys, predict which panel is active, which file is current and where `F5` would send it. Press `Right` to check.
+Before you press any keys, predict which panel is active, which file is current and where `Fn+5` would send it. Press `Right` to check.
 
-`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `F5` would copy it to `B:STORE`. Press `F5`, then `Tab` to switch to `B:STORE`. From `DIGTONE.INC`, press `Down` three times to select `SAMP2.TXT`. Press `F3` and look for `Old message:` above the copied lines. Press `Esc`, then `F10` to leave.
+`B:STORE` is on the left and `A:WORK` is on the right and active, with `SAMP2.TXT` current. `Fn+5` would copy it to `B:STORE`. Press `Fn+5`, then `Tab` to switch to `B:STORE`. From `DIGTONE.INC`, press `Down` three times to select `SAMP2.TXT`. Press `Fn+3` and look for `Old message:` above the copied lines. Press `Esc`, then `Fn+0` to leave.
 
 <!-- Lesson checked against the starter 164 replay on the emulated four-line LCD and matrix keyboard, 29 December 2026. Earlier checks used starter 161 source and starter 134 on the emulated LCD. -->

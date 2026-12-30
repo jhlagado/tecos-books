@@ -1,11 +1,11 @@
 ---
 title: Two project volumes
 parent: VOL
-nav_order: 2
-nav_group: On the machine
+nav_order: 16
+folio: 16
 ---
 
-# 2. Two project volumes
+# 16. Two project volumes
 
 The twelve volumes on the starter card occupy all the space available to them in the 31 MiB disk image. A larger SD card still has the same layout when you write that image to it. To make room for two more volumes, you’ll prepare a 41 MiB image on your computer and write it to a spare card.
 

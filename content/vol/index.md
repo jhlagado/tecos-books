@@ -1,25 +1,32 @@
 ---
-title: VOL
-has_children: true
+title: Managing volumes
+parent: VOL
 nav_exclude: true
+folio: 15
 ---
 
-# Managing volumes with VOL
+# 15. Managing volumes
 
 A volume holds files. On Tecos, `cd` puts an existing volume on a drive so you can work with those files. Use `vol` to see what the card holds and to create, rename or remove a volume.
 
-Start with a fresh copy of the starter card at `A:WORK>`. Keep a clean copy offline and use only disposable cards or images for the exercises. The first lesson uses the starter image at its original length. The next two need at least 10 MiB beyond the existing volumes. Chapter 2 includes a short Node.js program to make a larger copy on your computer.
+At `A:WORK>`, type `vol` and press `Enter`. Find WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A line with `none` names a volume that is on the card and currently has no drive. Press `Space` to continue when the list pauses or `Esc` to return to the prompt.
 
-1. [Room on the card](01-room-on-the-card.md)
-2. [Two project volumes](02-two-project-volumes.md)
-3. [Removing a scratch volume](03-removing-a-scratch-volume.md)
+Try `vol asm`. You can see how many files ASM holds and how much room it has without mounting it. Then compare `dir` and `vol work`. Both concern the files inside WORK. A fresh WORK has 2,032 KiB free for files, with the rest of its 2 MiB reserved for the directory.
+
+## Space for a new volume
+
+Even an empty `WORK` takes up 2 MiB on the card. You can put files in that space. For a new volume you need a single stretch of unused space outside all the volumes. Run `vol` to see the size of each volume. The list doesn’t show where each volume starts on the card.
+
+The starter image is 31 MiB. Its 12 volumes fill the image from the 1 MiB mark to the end, and the first MiB is reserved for the card layout. On an image at that exact length, try `vol /n notes`. You’ll see `Card is too small` before any confirmation question. Run `vol` again and check that NOTES is absent.
+
+The next chapter shows how to [prepare a spare card](02-two-project-volumes.md) with room for two more volumes. Keep your usual card separate.
 
 ## Commands and limits
 
 | Command | Result |
 | --- | --- |
 | `vol ?` | Show the command forms |
-| `vol` | List sizes and drives. Press `Space` for more or `Esc` to stop |
+| `vol` | List sizes and drives. Press any key to continue or `Esc` to stop |
 | `vol notes` | Show the drive, size, file count and used and free space for NOTES |
 | `vol /n notes` | Create an empty 2 MiB volume |
 | `vol /n bigwork 8` | Create an empty 8 MiB volume |

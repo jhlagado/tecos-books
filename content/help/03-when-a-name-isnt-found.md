@@ -1,11 +1,11 @@
 ---
-title: When a name isn’t found
+title: Missing commands and files
 parent: Help
-nav_order: 3
-nav_group: On the machine
+nav_order: 4
+folio: 4
 ---
 
-# 3. When a name isn’t found
+# 4. Missing commands and files
 
 At `A:WORK>`, type `drr` and press `Enter`. Tecos replies `DRR not found`. The name it couldn’t find is the command itself. You can look up the spelling under **DIR List files** in `help`. The command is `dir`.
 

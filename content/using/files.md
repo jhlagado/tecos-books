@@ -1,11 +1,11 @@
 ---
 title: Commands and files
 parent: Using Tecos
-nav_order: 2
-nav_group: First session
+nav_order: 5
+folio: 5
 ---
 
-# 2. Commands and files
+# 5. Commands and files
 
 Suppose you want to keep a note of the programs you’d like to try. You can make a text file for the note, add to it each time you sit down at the machine and read it straight from the prompt.
 
@@ -27,7 +27,7 @@ Bounce
 Seam
 ```
 
-Use the arrows to move around the note. `Backspace` removes the character to the left of the cursor. Press `F1` to see the editing keys and `Esc` to return to your text.
+Use the arrows to move around the note. `Backspace` removes the character to the left of the cursor. Press `Fn+1` to see the editing keys and `Esc` to return to your text.
 
 So far the note is in memory. Hold `Ctrl` and press `S` (written `Ctrl+S`) to save it on WORK. Wait for TED to finish saving, then press `Ctrl+Q` to return to the shell. If TED asks `Save?`, press `Esc` to go back and check your work.
 
@@ -64,7 +64,6 @@ dir *.txt
 
 You should see `NOTES.TXT` and `OLD.TXT`. Both contain the same note. `copy` left the original in place. `move` gave the second file a new name.
 
-You can also give a drive as the destination. For example, `copy notes.txt b:` would put a file called `NOTES.TXT` on STORE. Leave that copy for the next chapter, when you’ll make it in Commander.
 
 ## Deleting the spare copy
 
@@ -86,4 +85,13 @@ You can use a pattern such as `*.txt` with `del` too. It can match several files
 
 Type `help` to browse the command list. The [shell reference](../shell/05-reference.md) gives the full command forms, including the keys to use when a destination file already exists.
 
-Leave `NOTES.TXT` on WORK. You’ll open it again in [Commander](panels.md).
+## A backup on STORE
+
+Open `ted notes.txt` again. Add `Life` on a line below `Seam`. Press `Ctrl+S` to save and `Ctrl+Q` to quit. Check that `cd b:` shows STORE and that `dir b:notes.txt` finds no existing note. Then make a backup and read it back.
+
+```text
+copy notes.txt b:
+type b:notes.txt
+```
+
+You should see Bounce, Seam and Life in that order. Leave both copies on the card.

@@ -130,6 +130,16 @@ test('the five-book library groups all twelve guides with coherent traversal and
     }
     assert.ok(!flat.some(link => link.startsWith('/tbug/')), 'Unpublished redirect directory in sidebar: ' + book.id);
   }
+  const manual = books.find(book => book.id === 'using');
+  assert.ok(manual.sidebar.every(item => !item.items));
+  const links = flattenSidebar(manual.sidebar);
+  assert.deepEqual(links.slice(0, 4), [
+    '/using/', '/using/install.html', '/help/', '/using/01-where-will-the-next-edit-go.html'
+  ]);
+  assert.ok(links.indexOf('/using/files.html') < links.indexOf('/shell/'));
+  assert.ok(links.indexOf('/shell/') < links.indexOf('/vol/'));
+  assert.equal(links.at(-4), '/commander/');
+  assert.equal(links.at(-1), '/commander/04-reference.html');
   const basic = books.find(book => book.id === 'basic');
   const basicFlat = flattenSidebar(basic.sidebar);
   assert.deepEqual(basicFlat.slice(-4), [

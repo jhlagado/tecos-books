@@ -20,7 +20,7 @@ type `cd work` to return to your files.
 | Browse files in two panels | `cmdr` | [Working in Commander](../commander/index.md) |
 | Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
-| Run a BASIC example | `cd basic` then `basic times`, then press `F5` | [Tecos BASIC](../basic/index.md) |
+| Run a BASIC example | `cd basic` then `basic times`, then press `Fn+5` | [Tecos BASIC](../basic/index.md) |
 | Compile `TRIAL.BAS` after saving it on `B:STORE` | `basc b:trial` | [Build TRIAL.COM](../basc/01-which-version-did-i-build.md) |
 | Open the LIVE example | `cd asm` then `live hello` | [Editing and debugging with LIVE](../live/index.md) |
 | List the volumes | `vol` | [Managing volumes with VOL](../vol/index.md) |

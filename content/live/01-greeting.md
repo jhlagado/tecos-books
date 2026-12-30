@@ -114,9 +114,9 @@ For a non-zero count the program goes on to print the message. `DE` holds its ad
 
 ## The first run
 
-The program counter holds the address of the next instruction to run. If you select another line, `F5` runs until it reaches that line. Press `P` to select the program counter’s own line. Now `F5` runs until a breakpoint or the end of the program.
+The program counter holds the address of the next instruction to run. If you select another line, `Fn+5` runs until it reaches that line. Press `P` to select the program counter’s own line. Now `Fn+5` runs until a breakpoint or the end of the program.
 
-Press `F5` once. You should see three lines of `Hello, Mark!` on the video display, or the same greeting with the name you chose.
+Press `Fn+5` once. You should see three lines of `Hello, Mark!` on the video display, or the same greeting with the name you chose.
 The LCD shows what you can do next.
 
 <!-- live:ended | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | run-f5 -->
@@ -127,8 +127,8 @@ F10 Quit LIVE
 E Edit
 ```
 
-Press `Ctrl+F5`. At `Enter restarts RAM` press Enter. You’re back at
-`0100h`, ready to start again. Press `F10` and confirm with Enter to
+Press `Ctrl+Fn+5`. At `Enter restarts RAM` press Enter. You’re back at
+`0100h`, ready to start again. Press `Fn+0` and confirm with Enter to
 return to Tecos.
 
 Type `dir`. Keep `GREET.COM` and `GREET.TBG` together. The first holds

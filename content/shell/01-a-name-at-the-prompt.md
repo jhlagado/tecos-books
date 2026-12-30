@@ -1,11 +1,11 @@
 ---
-title: A name at the prompt
+title: Drives and file names
 parent: Shell
-nav_order: 1
-nav_group: Files and volumes
+nav_order: 10
+folio: 10
 ---
 
-# 1. A name at the prompt
+# 10. Drives and file names
 
 <!-- Original captures: Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
@@ -13,7 +13,7 @@ In `ted sample.asm`, `ted` names the program and `sample.asm` names the file to 
 
 ## Files on a drive
 
-Use a spare starter card for these lessons. The examples show the four-line LCD. If you have a larger display connected, you can switch to the LCD with `con lcd`.
+Keep the card with your note and HI.COM. Switch off and insert a fresh starter card with empty WORK and STORE volumes. Use this card for the next four chapters. The examples show the four-line LCD. If you have a larger display connected, you can switch to the LCD with `con lcd`.
 
 The prompt `A:WORK>` gives the current drive and the volume on it. `dir` lists that drive, or the one you name:
 
@@ -99,7 +99,7 @@ This time the reply is `B:ASM`.
 
 ## A working copy
 
-The lessons need `SAMPLE.ASM`, a small assembly program, and `DIGTONE.INC`, a file it includes. Copy both to `A:` and put `STORE` back:
+You’ll need `SAMPLE.ASM`, a small assembly program, and `DIGTONE.INC`, a file it includes. Copy both to `A:` and put `STORE` back:
 
 ```text
 copy b:sample.asm a:

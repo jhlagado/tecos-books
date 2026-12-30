@@ -1,17 +1,17 @@
 ---
-title: Two copies, then one new name
+title: Copying and renaming files
 parent: Shell
-nav_order: 2
-nav_group: Files and volumes
+nav_order: 11
+folio: 11
 ---
 
-# 2. Two copies, then one new name
+# 11. Copying and renaming files
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
 Two files on different volumes can have the same name and different contents. In this chapter you make such a pair, find out which is which, rename one of them and copy several files with a single command.
 
-Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC` from Chapter 1 and `STORE` on `B:`.
+Start at `A:WORK>` with `SAMPLE.ASM` and `DIGTONE.INC` from Chapter 10 and `STORE` on `B:`.
 
 ## A second copy
 

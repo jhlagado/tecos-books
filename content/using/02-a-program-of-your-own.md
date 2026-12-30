@@ -1,11 +1,11 @@
 ---
-title: A program of your own
+title: A command script
 parent: Using Tecos
-nav_order: 4
-nav_group: First session
+nav_order: 7
+folio: 7
 ---
 
-# 4. A program of your own
+# 7. A command script
 
 Each time you start work you might like to read your notes and see the files on WORK. You already know the two commands. Save them in a text file with the type `.CMD` and you can run them together by typing the name of the file. A file of commands like this is called a **script**.
 
@@ -50,17 +50,4 @@ If you see `NOTES.TXT not found`, the script stops before the pause. Type `dir *
 
 A script uses the current drive for names without a drive letter. To read the spare copy on STORE instead, change the first line to `type b:notes.txt`. For the recovery exercise, leave the first line as `type notes.txt`.
 
-## A short BASIC program
-
-For a calculation you can use BASIC. This little program converts hours to minutes. The first line stores the number you type under the name `Hours`. The second multiplies it by 60 and prints the result. At `A:WORK>` type `basic`. In the editor, type the following two lines, pressing `Enter` between them.
-
-```basic
-input "Hours";Hours
-print Hours*60
-```
-
-Press `F5`. At the prompt for hours, type `2` and press `Enter`. The result is `120` minutes. Press `Space` at `[Edit]` to return to the program. Press `F5` again, enter `3` and check for `180`. Press `Space` at `[Edit]` to return to the editor.
-
-Press `Ctrl+Q` to quit. If asked to save, choose `N` to discard this little example. Your note and script are already on the card. [Tecos BASIC](../basic/index.md) explains how to save a program, edit it and turn it into a command.
-
-The [next chapter](03-tomorrows-session.md) uses the copy you made in Commander to recover your note after a mistake.
+Keep the script on WORK and the spare note on STORE. You’ll use them to [recover the note](03-tomorrows-session.md).

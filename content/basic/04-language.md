@@ -8,7 +8,7 @@ nav_group: Reference
 
 # BASIC language reference {#_4-basic-language-reference}
 
-For the short programs, start each one in a fresh editor. At the Tecos prompt type `basic`, enter one listing and press `F5`. Press `Space` at `[Edit]` to return to the listing. Before starting the next example, press `F10`, answer `N` at the save prompt to discard the example and type `basic` again. Save first if you want to keep your changes.
+For the short programs, start each one in a fresh editor. At the Tecos prompt type `basic`, enter one listing and press `Fn+5`. Press `Space` at `[Edit]` to return to the listing. Before starting the next example, press `Fn+0`, answer `N` at the save prompt to discard the example and type `basic` again. Save first if you want to keep your changes.
 
 See [Keys, prompts and errors](03-reference.md) for the editor keys. To compile a saved program, use the [BASC command](../basc/03-reference.md).
 
@@ -28,7 +28,7 @@ See [Keys, prompts and errors](03-reference.md) for the editor keys. To compile 
 
 ## Lines, names and values
 
-Line numbers are optional. You can number just the rows you want to refer to. Use numbers from 0 to 63999 in increasing order. Leave gaps for insertions. `F5` checks for repeated numbers and runs the rows from top to bottom. `F9` and `BASC` require each number to be greater than the previous one, skipping unnumbered rows. A line can hold up to 255 bytes. A colon separates statements on the same line. `REM` starts a comment that takes up the rest of the line. An apostrophe can do the same job.
+Line numbers are optional. You can number just the rows you want to refer to. Use numbers from 0 to 63999 in increasing order. Leave gaps for insertions. `Fn+5` checks for repeated numbers and runs the rows from top to bottom. `Fn+9` and `BASC` require each number to be greater than the previous one, skipping unnumbered rows. A line can hold up to 255 bytes. A colon separates statements on the same line. `REM` starts a comment that takes up the rest of the line. An apostrophe can do the same job.
 
 ```basic
 10 let A=3:rem BASE
@@ -56,7 +56,7 @@ Total=COUNT*Cost
 print Total ' takings
 ```
 
-Press `F5`. Three tickets at five dollars each give `15`. Change `Cost` to `6` and run it again for `18`. An apostrophe begins a comment. Inside quotes it’s part of the string. In a `data` statement it can be part of an item. The editor keeps the words of the comment as you typed them.
+Press `Fn+5`. Three tickets at five dollars each give `15`. Change `Cost` to `6` and run it again for `18`. An apostrophe begins a comment. Inside quotes it’s part of the string. In a `data` statement it can be part of an item. The editor keeps the words of the comment as you typed them.
 
 Look at the listing again. BASIC displays the keyword `print` in lower case and uses the first spelling `Count` for both occurrences. Case makes no difference when BASIC looks up a name. A name can have up to 16 characters. Every character counts, so `Count` and `Cost` hold different values even though both start with `Co`. Start with a letter and use letters, digits and underscores. A type suffix such as `%` or `$` comes after the name and is extra.
 
@@ -211,7 +211,7 @@ The first `YIELD` calls line 50 and prints the initial value, `0`. The next one 
 
 Use the matrix keyboard and a 40-column display. On the 20-column LCD change `30` in line 40 to `18`. On serial, `KEY` always returns zero, so even Q won’t quit. Hold `Ctrl+C` to stop the program.
 
-Start a new listing and press `F5` after entering these lines.
+Start a new listing and press `Fn+5` after entering these lines.
 
 ```basic
 10 on change X gosub 100
@@ -275,7 +275,7 @@ con vdp 80
 basic caverns
 ```
 
-Press `F5`. You start in a bark hut. Enter these commands one at a time.
+Press `Fn+5`. You start in a bark hut. Enter these commands one at a time.
 
 ```text
 take compass
@@ -314,7 +314,7 @@ The first number in the file says how many lines describe the hut. The program r
   if Idx%=Room% then print Text$
 ```
 
-Quit the editor with `F10`. Type `type cavernd1.txt` to see the two descriptions in order. Press `Esc` to stop the display and type `cd work` to return to your files. Type `con lcd` if you started on the four-line display.
+Quit the editor with `Fn+0`. Type `type cavernd1.txt` to see the two descriptions in order. Press `Esc` to stop the display and type `cd work` to return to your files. Type `con lcd` if you started on the four-line display.
 
 ## Classic listings
 
@@ -327,7 +327,7 @@ Try classic entry on a small example. Check that `SQUARE.BAS` is free on `WORK`,
 20 PRINTFNS(5)
 ```
 
-Press `F5` and check for `25`. Return to the listing and save as `square.bas`. Quit and open `basic square` without the switch. Look for `def fn S` and `print fn S(5)`. Press `F5` to check for `25` again. Press `Space` at `[Edit]` and `F10` to return to the Tecos prompt.
+Press `Fn+5` and check for `25`. Return to the listing and save as `square.bas`. Quit and open `basic square` without the switch. Look for `def fn S` and `print fn S(5)`. Press `Fn+5` to check for `25` again. Press `Space` at `[Edit]` and `Fn+0` to return to the Tecos prompt.
 
 For an old file, work on a copy. For example, with `GAME.BAS` on `WORK`, check that `dir b:` shows no file of that name on `STORE`. Then enter these commands.
 
@@ -350,7 +350,7 @@ The imported listing opens as `Untitled /C`. If two names were meant to share a 
 50 resume 30
 ```
 
-Line 40 prints `11` for division by zero and `20` for the line that caused it. `resume 30` continues at the numbered line. Give `resume` a destination, either a number or a label. For bare `resume` or `resume next`, `F5` reports `Unfinished line`. With `F9` or `BASC` you get a syntax error.
+Line 40 prints `11` for division by zero and `20` for the line that caused it. `resume 30` continues at the numbered line. Give `resume` a destination, either a number or a label. For bare `resume` or `resume next`, `Fn+5` reports `Unfinished line`. With `Fn+9` or `BASC` you get a syntax error.
 
 Remove the number `20` and run the program again. You get `11` and `64000`. Before the first trapped error, `erl` is zero. After a trap it gives the line number, or `64000` for any unnumbered row. With the handler removed, the message would give the row’s position in the file. Put `20` back for the next example.
 

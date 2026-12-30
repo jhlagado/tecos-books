@@ -26,7 +26,7 @@ At the Tecos prompt type `basc [drive:]name[.bas]`. The square brackets enclose 
 
 Check the destination with `dir` first. A successful build replaces an existing writable command of the same name. Use a fresh name for a trial. Keep `BASC.RTL` on the same drive as `BASC.COM`. On the starter card both are on `C:SYSTEM`.
 
-The shell command reads the saved file. For an older Microsoft BASIC listing, [import a copy in BASIC](../basic/04-language.md#classic-listings) and save the converted program before compiling it. In BASIC, `F9` saves changes first and returns you to the editor after compilation. A source error takes you to the offending row, even if two rows have the same number. Use `Ctrl+Shift+S` before `F9` to build under another name.
+The shell command reads the saved file. For an older Microsoft BASIC listing, [import a copy in BASIC](../basic/04-language.md#classic-listings) and save the converted program before compiling it. In BASIC, `Fn+9` saves changes first and returns you to the editor after compilation. A source error takes you to the offending row, even if two rows have the same number. Use `Ctrl+Shift+S` before `Fn+9` to build under another name.
 
 Wait for `COM written` at the prompt or `COM WRITTEN` in the editor before trying the new command. After a failed build you may still have the previous command. Compare the answers as in [Chapter 2](02-why-did-f5-work.md).
 
@@ -39,7 +39,7 @@ Check that `B:GO.BAS` and `B:GO.COM` are free or choose another name. Open `basi
 20 print 42
 ```
 
-Save it as `b:go.bas` with `Ctrl+S`, quit with `F10` and type `basc b:go`. The message is `?UNDEF'D STATEMENT ERROR IN 10`. The number in the message tells you where the jump starts. The missing line is `30`.
+Save it as `b:go.bas` with `Ctrl+S`, quit with `Fn+0` and type `basc b:go`. The message is `?UNDEF'D STATEMENT ERROR IN 10`. The number in the message tells you where the jump starts. The missing line is `30`.
 
 Open `basic b:go`, change `goto 30` to `goto 20`, save and quit. Repeat `basc b:go`. After `COM written`, run `b:go`. It prints `42`.
 
@@ -54,7 +54,7 @@ For an unnumbered line, `ROW` gives its position counting from 1 at the top of t
 | `?DUPLICATE LABEL` | Define each label once. Capital letters make no difference. |
 | `?NAME TOO LONG` | Shorten the name to 16 characters or fewer throughout the program. |
 | `?TYPE MISMATCH` | A string occurs where a number belongs or vice versa. Use `A$="7"` for text or `A=7` for a number. |
-| `?NOT IMPLEMENTED` | A reserved word such as `RUN` has no operation in this BASIC. Remove it. Use `F5` to run the listing. |
+| `?NOT IMPLEMENTED` | A reserved word such as `RUN` has no operation in this BASIC. Remove it. Use `Fn+5` to run the listing. |
 | `?OVERFLOW` | A number is too large or has too many digits. Check the decimal point and exponent. Use at most nine significant digits and three exponent digits. |
 | `?FORMULA TOO COMPLEX` | The compiler ran out of space for the expression. Calculate part of it on a separate line and use the result in the next calculation. |
 
@@ -76,7 +76,7 @@ For an unnumbered line, `ROW` gives its position counting from 1 at the top of t
 | Message | Cause and remedy |
 | --- | --- |
 | `Build NAME.BAS` | BASIC has saved the listing and is starting BASC. Wait for the result. |
-| `Save as .BAS` | Use `Ctrl+Shift+S` to save the listing with a `.BAS` extension and try `F9` again. |
+| `Save as .BAS` | Use `Ctrl+Shift+S` to save the listing with a `.BAS` extension and try `Fn+9` again. |
 | `No BASC.COM` | BASIC can’t open the compiler. Check for `BASC.COM` on SYSTEM. |
 | `Runtime library BASC.RTL not found` | Put `BASC.RTL` on the same drive as `BASC.COM`. |
 | `Runtime library BASC.RTL does not match` | Restore the compiler and library together from the same starter card. |

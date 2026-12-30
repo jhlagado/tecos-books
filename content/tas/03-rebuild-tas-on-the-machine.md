@@ -50,7 +50,7 @@ For identical copies you’ll see `Checking`, then `Nothing to change` and `Line
 
 ## A change you can see
 
-At `A:TAS-SRC>`, type `ted msg.asm`. Press `Ctrl+G`, type `115` and press `Enter`. On the `DB` line change only `usage` to `USAGE`. The similar line above it is a comment. Save with `Ctrl+S` and leave TED with `F10`.
+At `A:TAS-SRC>`, type `ted msg.asm`. Press `Ctrl+G`, type `115` and press `Enter`. On the `DB` line change only `usage` to `USAGE`. The similar line above it is a comment. Save with `Ctrl+S` and leave TED with `Fn+0`.
 
 Run `build` again. **If the build fails, stop.** An older `TAS.COM` can still be on `A:`. Correct the error and rebuild before continuing.
 

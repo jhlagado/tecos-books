@@ -25,7 +25,7 @@ HELLO:    DB    "Hello from WORK."
 
 TED adds `WORK` to the text in memory. The asterisk beside the name means you have unsaved changes. The file on the card still contains `Hello from Tecos.`
 
-Press `F10` (`Fn+0`) or `Ctrl+Q` to quit. Because the buffer has unsaved changes, TED does not exit. The status row asks:
+Press `Fn+0` or `Ctrl+Q` to quit. Because the buffer has unsaved changes, TED does not exit. The status row asks:
 
 ```text
 Save? Enter/N/Esc
@@ -55,7 +55,7 @@ Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press 
 
 ## Checking both files from the prompt
 
-Quit TED with `F10` or `Ctrl+Q`. Because `SAMP2.ASM` has no unsaved changes, TED returns straight to `A:WORK>` without prompting.
+Quit TED with `Fn+0` or `Ctrl+Q`. Because `SAMP2.ASM` has no unsaved changes, TED returns straight to `A:WORK>` without prompting.
 
 Run `dir` first. On the four-line LCD, press `Space` after the first four names to get the prompt back. Then reopen your edited copy.
 

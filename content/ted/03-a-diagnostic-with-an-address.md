@@ -7,9 +7,9 @@ nav_group: Editing
 
 # 3. A diagnostic with an address
 
-Press `F9` to build a program or `F5` to build and run it. Both keys save your edits first. If the assembler finds an error, TED opens the file at the mistake. You’ll try this with a single extra letter.
+Press `Fn+9` to build a program or `Fn+5` to build and run it. Both keys save your edits first. If the assembler finds an error, TED opens the file at the mistake. You’ll try this with a single extra letter.
 
-## Introducing one error and building with F9
+## Introducing one error and building with Fn+9 {#introducing-one-error-and-building-with-f9}
 
 Open `SAMP2.ASM` on `A:WORK` if it is not already open (`ted samp2.asm`). Press `Ctrl+G`, type `49` and press `Enter` to find the instruction that loads the greeting address:
 
@@ -21,19 +21,19 @@ START:
 
 From column 1 press `Right` four times and type `x` so the line reads `ldx de,HELLO`. The first two spaces count as columns. `ldx` is not a Z80 instruction.
 
-Press `F9` (`Fn+9` on the matrix keyboard). For this first build the status row asks `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
+Press `Fn+9`. For this first build the status row asks `Build: SAMP2.ASM`. Press `Enter` to confirm `SAMP2.ASM` as the root.
 
 The root is the file TAS starts with. Watch for `SAMP2.ASM:49:3: unknown instruction or directive`. The numbers mean line 49, column 3. Wait for TED to reopen the file. The cursor should be on the `l` of `ldx`.
 
-If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column. `F9` still builds `SAMP2.ASM`.
+If the error had occurred inside an included file such as `DIGTONE.INC`, TED would have opened `DIGTONE.INC` at the failing column. `Fn+9` still builds `SAMP2.ASM`.
 
-## Repairing, building and running with F5
+## Repairing, building and running with Fn+5 {#repairing-building-and-running-with-f5}
 
 Press `Right` three times, then `Backspace`. Check that the line reads `ld de,HELLO` again.
 
-`F5` (`Fn+5`) saves the source, builds the root and runs the program only if the build succeeds. A failed build returns to the error even if an older program is on the card.
+`Fn+5` saves the source, builds the root and runs the program only if the build succeeds. A failed build returns to the error even if an older program is on the card.
 
-Press `F5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Watch for these three lines as the output scrolls past. The dimensions describe the active console.
+Press `Fn+5`. Because `SAMP2.ASM` is now the remembered root file, TED builds immediately without prompting. Watch for these three lines as the output scrolls past. The dimensions describe the active console.
 
 <!-- Tecos 42b5396d, starter 134, 20 × 4 LCD and matrix. Follow chapters 1–3 through F5. Console excerpt after A:WORK>SAMP2. -->
 
@@ -47,9 +47,9 @@ The program also writes `Hello from SAMPLE` to the LCD during the run. Further c
 
 <!-- Tecos 9657e636, starter 164, LCD matrix. Follow Chapters 1–3 through the F5 repair, Space, Ctrl+Q, dir, Space. -->
 
-Quit TED with `F10` or `Ctrl+Q`. At `A:WORK>` type `dir`. Look for the two files you copied in Chapter 1, `SAMPLE.ASM` and `DIGTONE.INC`, along with `TED.SES` and `SAMP2.ASM`. Press `Space` at the pause. The build added `SAMP2.TBG` and `SAMP2.COM`, bringing the total to `6 files, 12544 B`. The clean build removed `TED.ERR`.
+Quit TED with `Fn+0` or `Ctrl+Q`. At `A:WORK>` type `dir`. Look for the two files you copied in Chapter 1, `SAMPLE.ASM` and `DIGTONE.INC`, along with `TED.SES` and `SAMP2.ASM`. Press `Space` at the pause. The build added `SAMP2.TBG` and `SAMP2.COM`, bringing the total to `6 files, 12544 B`. The clean build removed `TED.ERR`.
 
-Type `samp2` at the prompt. You should see the same `Hello from WORK.` greeting you saw with `F5`.
+Type `samp2` at the prompt. You should see the same `Hello from WORK.` greeting you saw with `Fn+5`.
 
 ## Selection, indenting and replace
 

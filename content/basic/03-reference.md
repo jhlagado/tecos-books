@@ -28,10 +28,10 @@ At the Tecos prompt, `basic` appends `.BAS` when no file type is given. Inside B
 
 | Keys | Action |
 | --- | --- |
-| `F1` (`Fn+1`) | List every editing key (`Up` and `Down` scroll, `Esc` returns to the listing) |
-| `F5` (`Fn+5`) | Run the current listing. See [Memory and saving on F5](#memory-and-saving-on-f5) for large programs. |
-| `F9` (`Fn+9`) | Save any unsaved edits (leaving an unchanged file untouched) and compile it to `.COM` with `BASC` |
-| `F10` (`Fn+0`) or `Ctrl+Q` | Quit to the Tecos prompt |
+| `Fn+1` | List every editing key (`Up` and `Down` scroll, `Esc` returns to the listing) |
+| `Fn+5` | Run the current listing. See [Memory and saving on Fn+5](#memory-and-saving-on-f5) for large programs. |
+| `Fn+9` | Save any unsaved edits (leaving an unchanged file untouched) and compile it to `.COM` with `BASC` |
+| `Fn+0` or `Ctrl+Q` | Quit to the Tecos prompt |
 | `Ctrl+S` | Save the current file. For `Untitled`, type a name at `File:` |
 | `Ctrl+Shift+S` | Save As under a new name or drive |
 | `Ctrl+O` | Open another file by full name |
@@ -58,7 +58,7 @@ The matrix keyboard has no forward `Delete` key. Press `Right` then `Backspace` 
 | --- | --- |
 | `File:` | Type a file name such as `tri.bas` or `b:test.bas` and press `Enter`. An empty line, `Esc` or `Ctrl+C` cancels |
 | `Open:` | Type a file name with its type and press `Enter`. `Esc` cancels |
-| `Save? Enter/N/Esc` | Shown on `Ctrl+O`, `Ctrl+Q` or `F10` when `*` marks unsaved changes. `Enter` saves first, `N` discards changes and `Esc` returns to editing |
+| `Save? Enter/N/Esc` | Shown on `Ctrl+O`, `Ctrl+Q` or `Fn+0` when `*` marks unsaved changes. `Enter` saves first, `N` discards changes and `Esc` returns to editing |
 | `Replace? Enter/Esc` | Shown when Save As names an existing file. `Enter` replaces it and `Esc` cancels |
 
 Every confirmation prompt discards queued keys before reading your answer. On the matrix keyboard, release `Enter` and press it again to confirm.
@@ -70,7 +70,7 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `*` before the title | The listing in memory differs from the file on the card |
 | `New NAME.BAS` | A new listing was opened in memory (no file is created on the card until you save) and the banner stays on the top row until the next key |
 | `Saved NAME.BAS` | `Ctrl+S` wrote the listing to the card |
-| `Build NAME.BAS` | `F9` is invoking `BASC` to compile the saved `.BAS` file |
+| `Build NAME.BAS` | `Fn+9` is invoking `BASC` to compile the saved `.BAS` file |
 | `[Edit]` | The run has ended. Press a key (other than `Ctrl+C`) to return to the editor |
 | `Break in <line>` | `Ctrl+C` interrupted the run at `<line>`. Returning places the cursor on that line |
 | `?DIVISION BY ZERO ERROR IN <line>` | A division by zero occurred on `<line>`. Returning places the cursor on `<line>` |
@@ -90,7 +90,7 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 | `?EXTRA IGNORED` | You gave `INPUT` more values than it asked for. For `INPUT A,B`, enter two values separated by a comma. |
 | `Unfinished line` | BASIC could not convert the line to its internal form. Check for an incomplete statement such as `RESUME` without a destination |
 | `No match` | Find or Replace found no occurrence of the search text |
-| `Duplicate line` | `F5` checks for a number used on any earlier row or a second definition of a label. `F9` compares each number with the previous numbered row, skipping unnumbered rows. With `10`, `20`, `10`, you get `Duplicate line` on `F5` and `Line numbers must ascend` on `F9`. A repeated label gives `?DUPLICATE LABEL` on Build. |
+| `Duplicate line` | `Fn+5` checks for a number used on any earlier row or a second definition of a label. `Fn+9` compares each number with the previous numbered row, skipping unnumbered rows. With `10`, `20`, `10`, you get `Duplicate line` on `Fn+5` and `Line numbers must ascend` on `Fn+9`. A repeated label gives `?DUPLICATE LABEL` on Build. |
 | `Name too long` | Shorten the name to 16 characters or fewer wherever it occurs. |
 | `Line numbers must ascend` | On Build, a number is lower than the previous numbered line. Skip unnumbered rows when comparing them. [Move the line into place](04-language.md#lines-names-and-values) |
 | `Line too long` | A typed, replaced or pasted line exceeded the 255-character limit |
@@ -100,10 +100,10 @@ Every confirmation prompt discards queued keys before reading your answer. On th
 
 For the numbers returned by `ERR`, see [Run errors](04-language.md#run-errors).
 
-## Memory and saving on F5
+## Memory and saving on Fn+5 {#memory-and-saving-on-f5}
 
-The space available depends on the display and the services in memory. Opening a large listing can discard the interpreter to make room. If the editor can stay in memory during the run, `F5` runs your changes without saving them, even when BASIC has to reload the interpreter.
+The space available depends on the display and the services in memory. Opening a large listing can discard the interpreter to make room. If the editor can stay in memory during the run, `Fn+5` runs your changes without saving them, even when BASIC has to reload the interpreter.
 
-If the editor cannot stay in memory during the run, `F5` saves your changes first. For an untitled program, BASIC asks for a file name. If the save fails, the program won’t run. Keep the card in place so BASIC can bring back the editor.
+If the editor cannot stay in memory during the run, `Fn+5` saves your changes first. For an untitled program, BASIC asks for a file name. If the save fails, the program won’t run. Keep the card in place so BASIC can bring back the editor.
 
 To keep the original, press `Ctrl+Shift+S` for Save As and give the copy a new name before experimenting. Save your changes with `Ctrl+S` before running a large program.

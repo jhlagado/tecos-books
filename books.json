@@ -12,25 +12,30 @@
       },
       {
         "id": "help",
-        "title": "Finding help on the machine",
-        "parent": "Help"
+        "title": "Finding help",
+        "parent": "Help",
+        "order": 2
       },
       {
         "id": "shell",
-        "title": "At the Tecos prompt",
-        "parent": "Shell"
+        "title": "A Z80 program of your own",
+        "parent": "Shell",
+        "order": 6
       },
       {
         "id": "commander",
         "title": "Working in Commander",
-        "parent": "Commander"
+        "parent": "Commander",
+        "order": 18
       },
       {
         "id": "vol",
-        "title": "Managing volumes with VOL",
-        "parent": "VOL"
+        "title": "Managing volumes",
+        "parent": "VOL",
+        "order": 15
       }
-    ]
+    ],
+    "linear": true
   },
   {
     "id": "basic",

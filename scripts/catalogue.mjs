@@ -20,8 +20,9 @@ function loadPart(content, part) {
   const directory = join(content, part.id);
   const index = join(directory, 'index.md');
   readFileSync(index);
-  const chapters = markdownFiles(directory).filter(path => path !== index).map(path => {
+  const chapters = markdownFiles(directory).filter(path => path !== index).flatMap(path => {
     const { data } = matter(readFileSync(path, 'utf8'));
+    if (data.head?.some(([tag, attrs]) => tag === 'meta' && attrs['http-equiv'] === 'refresh')) return [];
     if (data.parent !== part.parent || typeof data.title !== 'string' || !Number.isFinite(Number(data.nav_order))) {
       throw new Error('Invalid chapter front matter: ' + relative(content, path));
     }
@@ -99,7 +100,12 @@ export function catalogue(root = ROOT) {
       return loadPart(content, part);
     });
 
-    const sidebar = parts.length === 1
+    const sidebar = book.linear
+      ? parts.flatMap(part => [
+          { text: part.title, link: part.link, order: part.order ?? 0 },
+          ...part.chapters
+        ]).sort((a, b) => a.order - b.order).map(({ text, link }) => ({ text, link }))
+      : parts.length === 1
       ? [{ text: book.title, link: parts[0].link }, ...groupChapters(parts[0].chapters, book.title)]
       : buildMultiPartSidebar(book, parts);
 

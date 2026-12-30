@@ -1,11 +1,11 @@
 ---
 title: Quick reference
 parent: Using Tecos
-nav_order: 6
-nav_group: Reference
+nav_order: 9
+folio: 9
 ---
 
-# 6. Quick reference
+# 9. Quick reference
 
 At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:notes.txt` refers to a file on whichever volume is on B. Check with `cd b:` before copying or replacing a file.
 
@@ -30,20 +30,19 @@ At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:no
 
 ## Keys
 
-On the matrix keyboard, hold `Fn` and press a digit. Use `0` for `F10`.
+Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 
 | Where | Keys | Action |
 | --- | --- | --- |
 | Shell | `Up`, `Down` | Recall a command |
-| Paused listing | `Space`, `Esc` | Continue or stop |
+| Paused listing | Any key except `Esc`, `Q` and `Ctrl+C` | Continue |
+| Paused listing | `Esc`, `Q` or `Ctrl+C` | Stop |
 | TED | `Ctrl+S`, `Ctrl+Q` | Save, quit |
 | Commander | `Tab` | Change panels |
-| Commander | `F3`, `F4` | View, edit |
-| Commander | `F5`, `F6` | Copy, move |
-| Commander | `F7`, `F8` | Choose a volume, delete files |
-| Commander | `F9`, `F10` | Open the menu, quit |
-| BASIC | `F5` | Run the program |
-| BASIC | `Ctrl+Q` or `F10` | Quit |
+| Commander | `Fn+3`, `Fn+4` | View, edit |
+| Commander | `Fn+5`, `Fn+6` | Copy, move |
+| Commander | `Fn+7`, `Fn+8` | Choose a volume, delete files |
+| Commander | `Fn+9`, `Fn+0` | Open the menu, quit |
 
 ## Messages and repairs
 

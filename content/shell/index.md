@@ -1,30 +1,54 @@
 ---
-title: Shell
-has_children: true
+title: A Z80 program of your own
+parent: Shell
 nav_exclude: true
+folio: 6
 ---
 
-# At the Tecos prompt
+# 6. A Z80 program of your own
 
-The shell prints the prompt `A:WORK>` and reads the commands you type. Some commands, such as `dir`, run inside the shell. Others start a program from the card.
+You can add a command to Tecos by saving a program in a file with the extension `.COM`. You’ll make a command called `hi` that prints the letters `HI` and returns to the shell.
 
-Before you copy a file, check which volume is on each drive. The [first lesson](../using/01-where-will-the-next-edit-go.md) explains how to read the drive letter and volume name in the prompt.
+## The source file
 
-## The machine for these lessons
+Start at `A:WORK>`. Type `dir hi.*` to check that the name is free. If you already have files called HI, use a different name throughout.
 
-Use a separate practice card for these lessons. You’ll delete files and compare directory listings, so start with empty WORK and STORE volumes. Keep this card for the whole section. The screens are from the emulated TEC-1G with its 20 × 4 LCD and matrix keyboard. On a wider display `dir` prints `bytes` in place of `B` and puts the free space and volume on one row.
+Back at the shell, type `ted hi.asm` and enter the following lines. Type two spaces before `ORG`. TED keeps the same indentation when you press `Enter`, so you can type the next instruction straight away.
 
-Two habits from the LCD help throughout:
+```z80
+  ORG $0100
+  ld e,'H'
+  ld c,2
+  call 5
+  ld e,'I'
+  ld c,2
+  call 5
+  ret
+```
 
-- A blinking block in the bottom-right corner means that a listing is waiting. `Space` continues and `Esc` stops.
-- A long command wraps onto a second row and is still one command.
+Press `Ctrl+S` to save the file and `Ctrl+Q` to return to the shell.
 
-The lessons build a supplied assembly program with `TAS` because running it shows at once which copy of a file you have. You don't need to know Z80 assembly to follow them.
+## Printing a character
 
-## Chapters
+The Z80 has small storage locations called registers. The first `ld` instruction puts the character H in register E. The next puts the number 2 in register C.
 
-1. [A name at the prompt](01-a-name-at-the-prompt.md)
-2. [Two copies, then one new name](02-two-copies-then-one-new-name.md)
-3. [Removing the right files](03-removing-the-right-files.md)
-4. [Chains, scripts and recovery](04-chains-scripts-and-recovery.md)
-5. [Commands, keys and messages](05-reference.md)
+Tecos provides a set of services called the Basic Disk Operating System (BDOS). Service 2 displays the character in E. The instruction `call 5` asks BDOS to perform the service whose number is in C.
+
+The next three instructions do the same for I. The last instruction, `ret`, returns control to the shell.
+
+## Assembling and running HI
+
+The text you saved is the **source** of the program. The TAS assembler translates the instructions into bytes the Z80 can execute. The first line, `ORG $0100`, tells TAS where Tecos will load the program in memory. The dollar sign means the address is in hexadecimal.
+
+```text
+tas hi
+dir hi.*
+```
+
+Look for `HI.COM` alongside `HI.ASM`. TAS also writes `HI.TBG` for the debugger. If TAS reports an error, open `ted hi.asm`, correct the line and assemble again.
+
+At the prompt type `hi` and press `Enter`. You should see `HI` followed by the prompt.
+
+Open `ted hi.asm` again. In the fifth line change the letter I between the quotes to O. Save with `Ctrl+S` and quit with `Ctrl+Q`. Run `hi` again. You’ll still see `HI` because the shell runs `HI.COM`. Type `tas hi` to build a new copy, then run `hi` once more. This time it prints `HO`.
+
+In the [assembly language book](../ted/index.md) you can follow a program one instruction at a time with LIVE.

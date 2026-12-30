@@ -26,7 +26,7 @@ AGAIN:             .
 
 The program counter, `PC`, holds the address of the next instruction. An arrow in the first column marks it. The `>` after the address marks your selection. Try moving down a line. The selection moves while the program counter stays at `0100h`. Press `P` to bring the two together again.
 
-Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for Registers. Find the pair `AF`. Its first two digits are `A`, now `03`. The last two digits are `F`, the flags. The letters down the right edge show zero, carry, sign and parity or overflow. A dot means the flag is clear.
+Press `Fn+8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for Registers. Find the pair `AF`. Its first two digits are `A`, now `03`. The last two digits are `F`, the flags. The letters down the right edge show zero, carry, sign and parity or overflow. A dot means the flag is clear.
 
 <!-- live:registers | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | step-0102-regs -->
 ```text
@@ -36,7 +36,7 @@ Press `F8` once. You’ve executed `LD A,03` and reached `0102h`. Press `R` for 
  IX 0000  IY 0000  .
 ```
 
-Press `C` for Code and `F8` once more. The store at `0102h` has copied `03` into `LEFT`. The next instruction at `0105h` will read it back.
+Press `C` for Code and `Fn+8` once more. The store at `0102h` has copied `03` into `LEFT`. The next instruction at `0105h` will read it back.
 
 <!-- live:store | Tecos ba656075, starter 163, Books 7d0b21b | node studies/p11-books/evidence/live-163/greet.mjs | step-0105-store -->
 ```text
@@ -50,7 +50,7 @@ AGAIN:             .
 
 ## The test and the print call
 
-Follow the first pass with `F8`. Each row below describes one keypress, starting at `0105h`.
+Follow the first pass with `Fn+8`. Each row below describes one keypress, starting at `0105h`.
 
 | Instruction executed | Result | Next address |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Before executing `CALL 0005`, press `R`. Check that `DE` holds `011B` and that t
 
 Press `K` for Stack and note the stack pointer, `SP`. The stack is where the Z80 saves the address to return to after a call. On a call the Z80 subtracts two from `SP` and stores the address of the instruction following the call. Here that address is `0113h`. The low byte `13h` goes at the lower address and `01h` goes next. Stack shows the pair as a single word. A return takes that word off the stack and adds two to `SP`.
 
-Press `F7` to step over the call. You should see one greeting on the
+Press `Fn+7` to step over the call. You should see one greeting on the
 video display. The stack pointer has returned to `6DFBh`. Press `C`
 for Code. At `0113h` the next instruction is `LD HL,LEFT`.
 
@@ -94,10 +94,10 @@ The count is still `03`. The call printed the greeting. The program
 has yet to load the address of `LEFT` into `HL` and subtract one with
 `DEC (HL)`. The next byte, `48`, is the H of the greeting.
 
-Use `F8` to step into a routine in your own program. At `CALL 0005`
-the target is outside the program, so `F8` steps over this call too.
+Use `Fn+8` to step into a routine in your own program. At `CALL 0005`
+the target is outside the program, so `Fn+8` steps over this call too.
 
-Press `C`, `P` and `F5`. Two more greetings appear before the LCD
-shows `Program ended`. Press `F10` and confirm with Enter to quit.
+Press `C`, `P` and `Fn+5`. Two more greetings appear before the LCD
+shows `Program ended`. Press `Fn+0` and confirm with Enter to quit.
 
 <!-- Checked after a cold reopen in emulation on starter 163 with the matrix keyboard, 20 × 4 LCD and 40-column VDP. -->

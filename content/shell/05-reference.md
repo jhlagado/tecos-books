@@ -1,11 +1,11 @@
 ---
-title: Commands, keys and messages
+title: Shell reference
 parent: Shell
-nav_order: 5
-nav_group: Reference
+nav_order: 14
+folio: 14
 ---
 
-# 5. Commands, keys and messages
+# 14. Shell reference
 
 Square brackets mark optional parts of a command. For `DIR [pattern]`, type `dir` for the whole directory or `dir *.asm` for assembly files. Leave the brackets out.
 
@@ -86,8 +86,8 @@ A drive letter limits the search to that drive. A type limits it to that kind of
 | --- | --- | --- |
 | The prompt | `Up`, `Down` | Earlier and later commands |
 | The prompt | `Left`, `Right`, `Backspace` | Correct the line |
-| A paused listing | `Space` | Show the next screen |
-| A paused listing | `Esc` | Stop the listing |
+| A paused listing | `Esc` or `Q` | Stop the listing |
+| A paused listing | Any key except `Esc`, `Q` and `Ctrl+C` | Show the next screen |
 | A paused listing | `Ctrl+C` | Stop the listing and the rest of the line |
 | `DEL` | `Enter`, `Esc` | Delete, or cancel |
 | `COPY` and `MOVE` | `Enter`, `N` | Replace this file, or keep it |

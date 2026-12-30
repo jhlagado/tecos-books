@@ -12,7 +12,7 @@ Let GREET store three in `LEFT` before you change the first instruction to load 
 ## The count in memory
 
 Use the saved greeting from [Chapter 4](04-breakpoints.md). At
-`A:WORK>` type `live greet` and press Enter. Press `F8` twice.
+`A:WORK>` type `live greet` and press Enter. Press `Fn+8` twice.
 The arrow stops at `0105h` beside `LD A,(LEFT)`. The first two
 instructions have put `03` in `LEFT`. Nothing has printed yet.
 
@@ -44,11 +44,11 @@ Press Esc to return to the Debugger. Press `Ctrl+S` and wait for
 
 ## Resume and restart
 
-Press `F5`. You’ll see three greetings. Execution continued at
+Press `Fn+5`. You’ll see three greetings. Execution continued at
 `AGAIN`, so the loop used the count you kept.
 
-At `Program ended` press `Ctrl+F5` and confirm `Enter restarts RAM`
-with Enter. The arrow returns to `0100h`. Press `F5` again. This
+At `Program ended` press `Ctrl+Fn+5` and confirm `Enter restarts RAM`
+with Enter. The arrow returns to `0100h`. Press `Fn+5` again. This
 time `LD A,02` runs and the program prints two greetings.
 
 ## The final value of LEFT
@@ -59,7 +59,7 @@ with Enter. Press `Ctrl+F`, type `LEFT` and press Enter. Press Down
 from the label and check for `011A~DB 00`.
 
 Press `Ctrl+S` to save the program and its names together. Press
-`F10` and Enter to quit. At `A:WORK>` type `greet` and press Enter.
+`Fn+0` and Enter to quit. At `A:WORK>` type `greet` and press Enter.
 You’ll see two greetings. Keep `GREET.COM` and `GREET.TBG` for
 [Giving the count a name](06-constants.md).
 

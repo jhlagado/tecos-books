@@ -4,7 +4,7 @@ import { useData } from 'vitepress';
 import books from '../../books.json';
 
 type PartEntry = { id: string; title: string; parent: string };
-type BookEntry = { id: string; title: string; parent?: string; deferReference?: boolean; parts?: PartEntry[] };
+type BookEntry = { id: string; title: string; parent?: string; linear?: boolean; deferReference?: boolean; parts?: PartEntry[] };
 
 const partLookup = new Map<string, { book: BookEntry; part: PartEntry | null }>();
 for (const book of books as BookEntry[]) {
@@ -29,6 +29,7 @@ const volume = computed(() => {
   const entry = location.value;
   if (!entry) return parent;
   const { book, part } = entry;
+  if (book.linear) return book.title;
   const group = String(frontmatter.value.nav_group ?? '').trim();
   if (book.deferReference && group === 'Reference') return `${book.title} · Reference`;
   const section = part && part.id !== book.id

@@ -33,13 +33,13 @@ ted sample.asm
 
 On the 20 × 4 LCD the top three rows show the start of `SAMPLE.ASM` and row 4 is the status row. On a 40-column or 80-column VDP display the status row sits at the bottom of the screen with room for longer hints.
 
-On the LCD, look for the shortened name `SAMPL` on the left and `L1 C1` on the right. The help hint between them shortens from `F1 Help` to `F1` as the line and column numbers grow. When a message appears, the whole row can change. When you see `Found`, the status row has room for only part of the filename. Move the cursor to see the line and column again.
+On the LCD, look for the shortened name `SAMPL` on the left and `L1 C1` on the right. As the line and column numbers grow, there’s less room for the help prompt. When a message appears, the whole row can change. When you see `Found`, the status row has room for only part of the filename. Move the cursor to see the line and column again.
 
 ## The help screen
 
-Press `F1` (`Fn+1` on the matrix keyboard) to open TED's built-in command summary. Each row is formatted to fit the 20-column LCD. Use `Up` and `Down` to scroll one row at a time, and `Left` and `Right` to turn pages.
+Press `Fn+1` to open TED's built-in command summary. Each row is formatted to fit the 20-column LCD. Use `Up` and `Down` to scroll one row at a time, and `Left` and `Right` to turn pages.
 
-Press `Esc` or `F1` to close the help screen. TED returns to `SAMPLE.ASM` with the cursor still at line 1, column 1 and no text changed.
+Press `Esc` or `Fn+1` to close the help screen. TED returns to `SAMPLE.ASM` with the cursor still at line 1, column 1 and no text changed.
 
 ## Searching for the greeting
 

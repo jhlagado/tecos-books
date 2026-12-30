@@ -1,11 +1,11 @@
 ---
-title: Installing Tecos on a TEC-1G
+title: Installing Tecos
 parent: Using Tecos
-nav_order: 7
-nav_group: Installation
+nav_order: 1
+folio: 1
 ---
 
-# Installing Tecos on a TEC-1G
+# 1. Installing Tecos
 
 The Z80 starts Tecos from the ROM in U7. Tecos then reads the shell and programs from a microSD card on the GPIO board. Keep your monitor ROM and your usual card intact. Use a spare ROM and a spare card so you can put the machine back as it was.
 
@@ -51,7 +51,7 @@ Check the [Tecos board settings](../tec-os/appendix-g-tec-1g.md) before reconnec
 
 Set **FAST** with the 4 MHz oscillator and leave the keypad NMI jumper off. With the matrix keyboard and character LCD, switch **Matrix** on. For serial, switch it off and connect a terminal at 4800 baud, eight data bits, no parity and two stop bits. Leave the hex keypad alone at startup.
 
-Switch on. Look for `A:WORK>` on the selected display. Type `cd` and press Enter to list the volumes. Type `dir c:` to see the system programs. You can now follow [Using Tecos](../using/index.md).
+Switch on. Look for `A:WORK>` on the selected display. Type `cd` and press Enter to list the volumes. Type `dir c:` to see the system programs. You’re ready to [look up a command](../help/index.md).
 
 - **Blank LCD.** Check any attached VDP or GLCD and the serial output. Switch off before checking Matrix, U7 seating, pin 1 and the bank selection. If MON-3 starts, check which ROM bank you selected.
 - **`Tecos needs 64K RAM` on serial.** Disconnect power and check U9 and the EXPAND jumpers.

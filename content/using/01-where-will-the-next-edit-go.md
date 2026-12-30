@@ -1,17 +1,17 @@
 ---
 title: The starter card
 parent: Using Tecos
-nav_order: 1
-nav_group: First session
+nav_order: 3
+folio: 3
 ---
 
-# 1. The starter card
+# 3. The starter card
 
-The starter card has twelve volumes. Three are available as soon as you switch on. You’ll start on WORK, look through the examples on BASIC and find the programs on SYSTEM.
+The starter card has twelve volumes. Three are available as soon as you switch on. You’ll start on WORK, look through the examples on ASM and find the programs on SYSTEM.
 
 ## The prompt
 
-Start the TEC-1G with a [new starter card](index.md#the-machine-for-these-lessons). If the four-line LCD is your only display, the shell opens with this greeting.
+If the four-line LCD is your only display, the shell opens with this greeting.
 
 ```text
 Tecos 0.1 HELP
@@ -64,31 +64,18 @@ On the four-line LCD, `BASIC-SRC` scrolls off the top as the prompt returns. You
 
 Try `vol asm`. You can see the file count and free space on ASM even though it has no drive letter. Type `vol` to see the whole card. Use [VOL](../vol/index.md) when you need to create, rename or remove a volume.
 
-## A visit to BASIC
+## The assembly examples
 
-Leave WORK on A and put BASIC on B. Type these commands one at a time.
+You can look through the examples without leaving WORK. Put the ASM volume on drive B and list the assembly language files.
 
 ```text
-cd b:basic
-dir b:*.bas
+cd b:asm
+dir b:*.asm
 ```
 
-The first command replaces STORE on drive B. Everything on STORE stays on the card. The second lists files on B whose names end in `.BAS`. The star stands for any name. The prompt still reads `A:WORK>`.
+The first command changes the volume on B. Your files on STORE stay on the card. In the second command the star matches any name, so you see all the files ending in `.ASM`.
 
-Look for `6 files` at the end of the listing. Here are the six programs in alphabetical order.
-
-| File | Program |
-| --- | --- |
-| `BOUNCE.BAS` | Steer a ship to catch falling balls |
-| `CAVERNS.BAS` | Explore a cave by typing commands |
-| `HELLO.BAS` | Print a greeting |
-| `LIFE.BAS` | Watch successive generations in Conway’s Game of Life |
-| `SEAM.BAS` | Dig for gems before your air runs out |
-| `TIMES.BAS` | Print a multiplication table |
-
-Try `type b:hello.bas` to read the short listing. The [BASIC book](../basic/index.md) explains how to run and change these programs. If you have fewer files, check the volume with `cd b:`. Older editions of the starter card have different examples.
-
-Now try `cd b:asm` and `dir b:*.asm`. When you’ve looked through the assembly examples, type `cd b:store` to put STORE back on B.
+Look for `SAMPLE.ASM`. Type `type b:sample.asm` to read it. Press `Esc` when you’ve seen enough. Type `cd b:store` to put STORE back on B.
 
 ## The tools on SYSTEM
 
@@ -116,12 +103,4 @@ Enter `type c:startup.cmd` to see the commands the shell runs when Tecos starts.
 
 <a id="commander"></a>
 
-You can also run `cmdr` to choose files from a list. In [Chapter 3](panels.md) you’ll use Commander to copy a file. First you’ll need a file of your own.
-
-## Help at the prompt
-
-Type `help cd` to open the topic on volumes. Read it with the arrow keys and press `Esc` to return to the prompt. If you’ve forgotten the name of a command, type `help` alone. Select a topic with the arrows and press `Enter`. Press `Esc` to return to the list and `Esc` again to leave.
-
-## Exercise
-
-List the BASIC examples on B, then return B to STORE. Use `cd` to check that you have WORK, STORE and SYSTEM on A, B and C. If the prompt says `B:STORE>`, type `a:`. You’re ready to [make a file on WORK](files.md).
+Before you go on, check that `cd a:` shows WORK and `cd b:` shows STORE. If the prompt says `B:STORE>`, type `a:`.

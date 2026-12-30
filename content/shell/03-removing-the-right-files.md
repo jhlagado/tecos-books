@@ -1,17 +1,17 @@
 ---
-title: Removing the right files
+title: Deleting files
 parent: Shell
-nav_order: 3
-nav_group: Files and volumes
+nav_order: 12
+folio: 12
 ---
 
-# 3. Removing the right files
+# 12. Deleting files
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. The serial question comes from the same card after CON TTY. -->
 
 One confirmation can delete several files. Check the names with `dir` and compare the count with the one `del` gives you. Files with the system attribute stay hidden in `dir` but can still match a pattern. If the count surprises you, press `Esc`.
 
-Start at `A:WORK>` with the files from Chapter 2, including `GREET.ASM` on `B:`.
+Start at `A:WORK>` with the files from Chapter 11, including `GREET.ASM` on `B:`.
 
 On a serial terminal the question takes two keys, `Y` and then `Enter`. [The serial question](#the-serial-question) shows the difference. The other steps are the same.
 

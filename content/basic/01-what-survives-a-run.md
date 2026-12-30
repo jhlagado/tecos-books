@@ -7,7 +7,7 @@ nav_group: A program worth saving
 
 # 1. Running and saving a first program
 
-You can run the short program in this lesson as often as you like before saving it. Press `F5` to run the version in memory. Press `Ctrl+S` to save it on the card.
+You can run the short program in this chapter as often as you like before saving it. Press `Fn+5` to run the version in memory. Press `Ctrl+S` to save it on the card.
 
 ## A triangle with sides of 3 and 4
 
@@ -25,7 +25,7 @@ The top row of the LCD shows `Untitled F1 Help`. You have three rows below it fo
 
 The first line is wider than the LCD. As you type, the line scrolls to the left so you can see the end of it.
 
-The numbers `10`, `20` and `30` give us a way to refer to each line as we edit it. You can leave them out in your own programs. `F5` runs the lines from top to bottom. When you build a program with `F9`, any numbers you use must be in increasing order.
+The numbers `10`, `20` and `30` give us a way to refer to each line as we edit it. You can leave them out in your own programs. `Fn+5` runs the lines from top to bottom. When you build a program with `Fn+9`, any numbers you use must be in increasing order.
 
 Line `10` defines a function called `H`. Leave a space between `fn` and `H` on lines `10` and `30`. You can type keywords in either case. The editor shows them in lower case.
 
@@ -33,7 +33,7 @@ The function takes the height `X`, squares it (`X^2`) and adds the square of the
 
 Line `20` asks for the height and stores your answer in `A`. On line `30`, `fn H(A)` calls `H` with that value. The function uses it as `X` and `print` displays the result.
 
-Press `F5` (`Fn+5` on the matrix keyboard). At `SIDE?`, type `4` and press `Enter`. You should see `5` above `[Edit]`. The program has finished. Press `Space` to return to the listing.
+Press `Fn+5`. At `SIDE?`, type `4` and press `Enter`. You should see `5` above `[Edit]`. The program has finished. Press `Space` to return to the listing.
 
 ## Trying a change
 
@@ -53,13 +53,13 @@ Here’s the whole line.
 10 def fn H(X)=sqr(X^2+20)
 ```
 
-Run the program again with `F5`. Enter `4` as before. This time the program takes the square root of 36 and prints `6`.
+Run the program again with `Fn+5`. Enter `4` as before. This time the program takes the square root of 36 and prints `6`.
 
 Press `Space`. The star beside `Untitled` is still there. You’ve run the new version, but the only copy is in memory.
 
 ## Saving and reopening the program
 
-Press `F1` (`Fn+1`) to check the keys. The first four rows show `Up/Down Scroll`, `Esc Back`, `F5 Run` and `F9 Build`. Press `Esc` to return to the listing.
+Press `Fn+1` to check the keys. The first four rows explain how to scroll, go back, run and build. Press `Esc` to return to the listing.
 
 Press `Ctrl+S`. At the `File:` prompt, type `tri.bas` and press `Enter`. Include the `.bas` when you name the file in the editor.
 
@@ -81,9 +81,9 @@ The top row again reads `TRI.BAS F1 Help`. Below it you can see only the start o
 
 Try a third version. On line `10`, replace `20` with `48`. Run the program with `4` and make a note of the result. Press `Space` and check for the star beside `TRI.BAS`.
 
-Press `F10` (`Fn+0`) to quit. This time BASIC asks `Save? Enter/N/Esc`. Press `Esc` to cancel. You’re back in the editor with your change still in place.
+Press `Fn+0` to quit. This time BASIC asks `Save? Enter/N/Esc`. Press `Esc` to cancel. You’re back in the editor with your change still in place.
 
-Press `F10` again. This time press `N` to discard the change. Predict which number you’ll find at the end of line `10` when you reopen the file.
+Press `Fn+0` again. This time press `N` to discard the change. Predict which number you’ll find at the end of line `10` when you reopen the file.
 
 At `A:WORK>`, enter `basic tri`. Check the end of line `10` with `Ctrl+Right`, then run the program with `4`.
 

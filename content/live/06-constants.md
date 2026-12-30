@@ -38,7 +38,7 @@ type `COUNT` and press Up.
 
 The blank address beside `COUNT EQU 0004` tells you that the definition occupies no bytes. `LD A,COUNT` still starts at `0100h`. Its second byte now holds `04`.
 
-Press `Ctrl+S` to save. In the Debugger press `P`, check for `LD A,COUNT` and press `F5`. You’ll see four greetings.
+Press `Ctrl+S` to save. In the Debugger press `P`, check for `LD A,COUNT` and press `Fn+5`. You’ll see four greetings.
 
 ## A change in one place
 
@@ -50,8 +50,8 @@ then Up to return to the definition. Press Enter, press Backspace
 once, type `1` and press Down. The definition now reads
 `COUNT EQU 0001`. The instruction still reads `LD A,COUNT`.
 
-Press `Ctrl+S` to save. Press `P` and then `F5`. You’ll get one greeting. Quit with
-`F10` and Enter. Type `greet` at the prompt and press Enter to
+Press `Ctrl+S` to save. Press `P` and then `Fn+5`. You’ll get one greeting. Quit with
+`Fn+0` and Enter. Type `greet` at the prompt and press Enter to
 run the saved program.
 
 ## The saved name after a restart

@@ -8,7 +8,7 @@ nav_group: Programming
 
 # 3. Decisions and loops
 
-Use starter 185 or later for this lesson. Keep the card with your triangle program. At the Tecos prompt type `basic` and press `Enter` to start a new listing.
+Use starter 185 or later for this chapter. Keep the card with your triangle program. At the Tecos prompt type `basic` and press `Enter` to start a new listing.
 
 ## Adding a list of prices
 
@@ -26,7 +26,7 @@ loop
 print "TOTAL";Total
 ```
 
-Press `F5`. Enter `25`, then `60`, pressing `Enter` after each price. At the next prompt enter `0`. The total is 85 cents.
+Press `Fn+5`. Enter `25`, then `60`, pressing `Enter` after each price. At the next prompt enter `0`. The total is 85 cents.
 
 The lines between `do` and `loop` run once for each price. When you enter zero, `exit do` takes you straight to the first line after `loop`. That’s where the program prints the total.
 
@@ -59,7 +59,7 @@ For a negative price, `continue do` skips the rest of this pass through the loop
 
 Remove the line that says `continue do` and enter the same four numbers. The warning still appears, but the total drops to 25 cents. After printing the warning, BASIC continues at the addition below `end if`. Put the line back before saving the program.
 
-Press `F10` to quit. If you want to keep the program, save it under a new name such as `PRICES.BAS`. You can also press `N` at the save prompt to discard this exercise.
+Press `Fn+0` to quit. If you want to keep the program, save it under a new name such as `PRICES.BAS`. You can also press `N` at the save prompt to discard this exercise.
 
 With a video display, try [Bounce and Life](05-examples.md#bounce). On the four-line LCD, go straight to [compiling your triangle program](../basc/01-which-version-did-i-build.md).
 

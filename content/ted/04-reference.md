@@ -28,18 +28,18 @@ Filenames must be valid CP/M 8.3 names. TED reserves `.BAK` and `.$$$` for save 
 
 ## Keyboard reference
 
-On the TEC-1G matrix keyboard hold `Fn` with the digit for function keys (`Fn+1` for `F1`, `Fn+5` for `F5`, `Fn+9` for `F9`, `Fn+0` for `F10`). Use `Right` then `Backspace` for forward delete on the matrix keyboard.
+Use `Right` then `Backspace` for forward delete on the matrix keyboard.
 
 | Key | Action |
 | --- | --- |
-| `F1` | Open the command screen. `Up` and `Down` scroll, `Left` and `Right` page, `Esc` or `F1` returns |
+| `Fn+1` | Open the command screen. `Up` and `Down` scroll, `Left` and `Right` page, `Esc` or `Fn+1` returns |
 | `Ctrl+N` | Start a new empty unnamed document. An asterisk beside the name marks unsaved changes |
 | `Ctrl+O` | Open another file. When a previous filename is offered, `Enter` returns to its saved line. Clear the name with `Backspace` before typing another |
 | `Ctrl+S` | Save the current document (prompts `Save as:` when unnamed) |
 | `Ctrl+Shift+S` | Save As under a new 8.3 filename. Asks before replacing an existing file |
-| `F5` | Build the root with `TAS`, run the program on success, wait for a key and return to TED |
-| `F9` | Build the root with `TAS` and return to the diagnostic or saved edit place |
-| `F10` or `Ctrl+Q` | Quit TED. Prompts `Save? Enter/N/Esc` if the buffer has unsaved changes |
+| `Fn+5` | Build the root with `TAS`, run the program on success, wait for a key and return to TED |
+| `Fn+9` | Build the root with `TAS` and return to the diagnostic or saved edit place |
+| `Fn+0` or `Ctrl+Q` | Quit TED. Prompts `Save? Enter/N/Esc` if the buffer has unsaved changes |
 | `Ctrl+F` | Find text forward. Inside `Find:`, `Up` finds the previous match and `Down` finds the next match |
 | `Ctrl+R` | Replace the current exact match of the active Find query |
 | `Ctrl+G` | Go to a line by number. Numbers past the end jump to the last line |
@@ -59,16 +59,16 @@ Every confirmation prompt drains queued input before reading your answer. Releas
 
 | Prompt | Keys and effect |
 | --- | --- |
-| `Save? Enter/N/Esc` | Shown by `Ctrl+N`, `Ctrl+O`, `F10` or `Ctrl+Q` on a modified buffer. `Enter` saves first, `N` discards changes and `Esc` returns to editing |
+| `Save? Enter/N/Esc` | Shown by `Ctrl+N`, `Ctrl+O`, `Fn+0` or `Ctrl+Q` on a modified buffer. `Enter` saves first, `N` discards changes and `Esc` returns to editing |
 | `Replace NAME.EXT` | Shown by Save As when the target file exists. `Enter` replaces it, `N` or `Esc` cancels and keeps the draft and original name |
-| `Build:` / `Run:` | Shown by `F9` or `F5` when the current buffer is not the valid root. First printable key replaces the offered name, `Backspace` edits it, `Enter` accepts and `Esc` cancels |
+| `Build:` / `Run:` | Shown by `Fn+9` or `Fn+5` when the current buffer is not the valid root. First printable key replaces the offered name, `Backspace` edits it, `Enter` accepts and `Esc` cancels |
 
 ## Status messages
 
 | Message | Meaning |
 | --- | --- |
 | `Saved` | File written, verified and renamed |
-| `Built` | `F9` assembled the root with `TAS` |
+| `Built` | `Fn+9` assembled the root with `TAS` |
 | `Full` | No room for more typed text or all 400 pieces are in use. Save with `Ctrl+S` to reclaim space |
 | `Found` | Search located a match |
 | `Wrapped` | Search wrapped past the start or end of the file to locate a match |

@@ -26,7 +26,7 @@ press Space. The dot beside the address marks the breakpoint.
 BP SET 0105
 ```
 
-Press `C` for Code, then `P` to select the program counter. Press `F5`.
+Press `C` for Code, then `P` to select the program counter. Press `Fn+5`.
 The arrow stops at `LD A,(LEFT)`. The program has stored the count
 but hasn’t printed a greeting yet.
 
@@ -48,7 +48,7 @@ count at `011Ah`.
 Press `C` to see `DB 03` under `LEFT:` in Code. Esc takes you back to
 Memory. Press `C`, then `P` to return to the stopped instruction.
 
-Press `F5` again. This time press Enter on `LD A,(LEFT)` to go
+Press `Fn+5` again. This time press Enter on `LD A,(LEFT)` to go
 straight to the count. Read the byte after `>` and press Esc to
 return. Repeat until the count reaches zero.
 
@@ -59,21 +59,21 @@ return. Repeat until the count reaches zero.
 | Third | 01 | 2 |
 | Fourth | 00 | 3 |
 
-On the fourth visit, step with `F8` three times. `LD A,(LEFT)` loads
+On the fourth visit, step with `Fn+8` three times. `LD A,(LEFT)` loads
 zero, `OR A` sets the zero flag and `JR Z,DONE` takes you to `RET`
 at `0119h`. The first three visits each led to a greeting. The fourth tested the zero left after the last greeting.
 
 ## A single stop
 
-Restart with `Ctrl+F5` and Enter. Press `F5` to reach `AGAIN`.
+Restart with `Ctrl+Fn+5` and Enter. Press `Fn+5` to reach `AGAIN`.
 Press Space once and check for `BP REMOVED 0105`. The program
 counter stays at `0105h`.
 
-Press Down twice to select `JR Z,DONE` at `0109h`. Press `F5`.
+Press Down twice to select `JR Z,DONE` at `0109h`. Press `Fn+5`.
 Execution stops at the selected instruction just this once.
-Press `P`, then `F5` to finish all three greetings.
+Press `P`, then `Fn+5` to finish all three greetings.
 
-Press `F10`. Changing the breakpoint has marked the project as
+Press `Fn+0`. Changing the breakpoint has marked the project as
 changed. If you’ve only followed this exercise, press `N` at `Save?`
 to leave the saved greeting as it was.
 

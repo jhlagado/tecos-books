@@ -153,7 +153,7 @@ LOOPBAD.ASM:23:1: private label not defined before this global label
 
 On the four-line LCD the filename and position may have scrolled away. Line 23 is `PRINTB:`. TAS reached this new global label without finding a definition for `.missing` in the previous routine.
 
-The shell skipped `loopbad` because the build failed. An older `LOOPBAD.COM` would still be on the card. Typing `loopbad` separately would run that older program. Keep the commands together with `&` or use `F5` in TED.
+The shell skipped `loopbad` because the build failed. An older `LOOPBAD.COM` would still be on the card. Typing `loopbad` separately would run that older program. Keep the commands together with `&` or use `Fn+5` in TED.
 
 ![Assembling and running LOOP1, LOOP0 and the failing LOOPBAD with & chaining on a 40-column VDP display.](/images/sessions/tas-loop-err.svg)
 

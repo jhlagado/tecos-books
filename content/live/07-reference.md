@@ -11,10 +11,9 @@ At the Tecos prompt, type `live greet` to open the project from
 [Chapter 1](01-greeting.md). Give the name without an extension.
 The Debugger opens at `0100h`. Press `E` to edit the selected line.
 
-Press `F1` while a question or error is on the screen to read the
+Press `Fn+1` while a question or error is on the screen to read the
 help for it. Left and Right turn the pages. Esc closes help.
-On the matrix keyboard hold Fn and press the digit for the function
-key. Use `Fn+0` for `F10`.
+Hold `Fn` and press the digit shown. For example, `Fn+0` quits LIVE.
 
 ## Confirmation keys
 
@@ -82,8 +81,8 @@ in the project.
 | `Shift+Up`, `Shift+Down` | Extend a selection by whole lines |
 | `Ctrl+C`, `Ctrl+X`, `Ctrl+V` | Copy, cut or paste above the current line |
 | `Ctrl+Up`, `Ctrl+Down` | Move four lines in the listing |
-| `F2` | Hide or show addresses |
-| `F3` | Switch between hexadecimal and decimal display |
+| `Fn+2` | Hide or show addresses |
+| `Fn+3` | Switch between hexadecimal and decimal display |
 | `Ctrl+S` | Save the pair and return to the Debugger |
 | Esc | Cancel a draft or clear a selection first. From the listing, return to the Debugger. |
 
@@ -144,15 +143,15 @@ for the difference between resuming and restarting.
 | Debugger key | Action |
 | --- | --- |
 | `P` | Select the instruction at the program counter |
-| `F5` | Run to the selection. Press `P` first to run freely until a breakpoint or the end. |
-| `F6` | Run out of the current call |
-| `F7` | Step over a call |
-| `F8` | Step into a call within the program |
+| `Fn+5` | Run to the selection. Press `P` first to run freely until a breakpoint or the end. |
+| `Fn+6` | Run out of the current call |
+| `Fn+7` | Step over a call |
+| `Fn+8` | Step into a call within the program |
 | Space in Code or Names | Set or remove a breakpoint at the selected instruction |
-| `Ctrl+F5` | Restart the program in memory after confirmation |
+| `Ctrl+Fn+5` | Restart the program in memory after confirmation |
 | `Ctrl+O` | Reload the saved files after confirmation |
 | `Ctrl+S` | Save the project |
-| `F10` or `Ctrl+Q` | Quit LIVE |
+| `Fn+0` or `Ctrl+Q` | Quit LIVE |
 
 Hold `Ctrl+Esc` to stop at the next BDOS call through `0005h`.
 A call waiting for serial input must receive its byte before the
