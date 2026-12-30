@@ -165,7 +165,7 @@ explains command chains.
 
 | Message | Cause and action |
 | --- | --- |
-| `DIR [/W] [pattern]`, `TYPE file`, `DEL pattern`, `COPY source dest` or `MOVE source dest` | Check the operands against the usage printed by the shell. |
+| `DIR [pattern]`, `TYPE file`, `DEL pattern`, `COPY source dest` or `MOVE source dest` | Check the operands against the usage printed by the shell. |
 | `No matches` | The file pattern matched nothing. Check the drive and pattern. |
 | `Invalid name` or `Same file` | Correct the filename or give a distinct destination. |
 | `Directory full` or `Disk full` | Free directory entries or data space as indicated, or use another destination. |
@@ -316,7 +316,7 @@ These lines report progress or request input.
 | `Tecos 0.1 for TEC-1G` | The cold-boot console banner. | [Chapter 1](first-session.md) |
 | `d: LABEL` | A mounted drive and volume at cold boot, with ` (read-only)` for a protected volume. | |
 | `n files, n bytes` and `n free on d:LABEL` | The count and bytes of the files listed by the shell's DIR, and the drive's free bytes with its volume. The singular is `1 file`. On the character LCD, look for `n files, n B` and `n free`. | [Appendix J](appendix-j-command-reference.md#dir-and-type) |
-| `[Press a key]` | The shell is waiting after a Commander command, a page of serial output or a `pause` command. At a listing pause, Esc, Q and q stop the listing, and Ctrl-C also drops the rest of the command line. An ordinary key continues. | |
+| `[Press a key]` | The shell is waiting after a Commander command or a `pause` command. Press Space to continue. | |
 | `Enter delete` or `Enter replace` | The shell is waiting for confirmation on the matrix keyboard. Check the displayed names before pressing Enter. Esc cancels. At a replacement prompt, N skips the current file and A accepts further replacements in that batch. | [Appendix J](appendix-j-command-reference.md#copy) |
 | `Y then Enter delete` or `Y then Enter replace` | The same question on a serial terminal. Wait for `>` and press Y. `Enter confirms` and a second `>` follow. Press Enter there to proceed. | [Appendix J](appendix-j-command-reference.md#del) |
 | `CON: display` | The effective console reported by the shell, such as `CON: LCD` or `CON: VDP`. | [Chapter 7](choose-a-console.md) |

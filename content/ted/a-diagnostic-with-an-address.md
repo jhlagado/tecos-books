@@ -47,9 +47,9 @@ The program also writes `Hello from SAMPLE` to the LCD during the run. Further c
 
 <!-- Tecos 9657e636, starter 164, LCD matrix. Follow Chapters 1–3 through the F5 repair, Space, Ctrl+Q, dir, Space. -->
 
-Quit TED with `Fn+0` or `Ctrl+Q`. At `A:WORK>` type `dir`. Look for the two files you copied in Chapter 1, `SAMPLE.ASM` and `DIGTONE.INC`, along with `TED.SES` and `SAMP2.ASM`. Press `Space` at the pause. The build added `SAMP2.TBG` and `SAMP2.COM`, bringing the total to `6 files, 12544 B`. The clean build removed `TED.ERR`.
+Quit TED with `Fn+0` or `Ctrl+Q`. At `A:WORK>` type `dir`. Look for the two files you copied in Chapter 1, `SAMPLE.ASM` and `DIGTONE.INC`, along with `TED.SES` and `SAMP2.ASM`. Use `Down` to reach the end of the list. The build added `SAMP2.TBG` and `SAMP2.COM`, bringing the total to `6 files, 12544 B`. The clean build removed `TED.ERR`.
 
-Type `samp2` at the prompt. You should see the same `Hello from WORK.` greeting you saw with `Fn+5`.
+Press `Esc` to close the list and type `samp2` at the prompt. You should see the same `Hello from WORK.` greeting you saw with `Fn+5`.
 
 ## Selection, indenting and replace
 

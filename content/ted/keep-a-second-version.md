@@ -57,7 +57,7 @@ Press `Ctrl+O` again. Now TED offers `SAMP2.ASM`, the file you just left. Press 
 
 Quit TED with `Fn+0` or `Ctrl+Q`. Because `SAMP2.ASM` has no unsaved changes, TED returns straight to `A:WORK>` without prompting.
 
-Run `dir` first. On the four-line LCD, press `Space` after the first four names to get the prompt back. Then reopen your edited copy.
+Run `dir` first. Use `Up` and `Down` to look through the list and press `Esc` to get the prompt back. Then reopen your edited copy.
 
 ```text
 dir

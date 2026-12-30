@@ -31,11 +31,11 @@ TYPE README.TXT
 ```
 
 `ROM.ASM` lists the parts in order and says what each does. `BOOT.ASM` follows
-Tecos as it starts and `SERVICES.ASM` holds the ROM calls. The guide's first
-change is a small one. Only the serial terminal prints `[Press a key]` when a listing
-pauses. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[Press a key]` to `[PRESS A KEY]` on
-line 20. Leave the rest of the line alone. Save with `Ctrl+S`, quit with `F10`
-and type:
+Tecos as it starts and `SERVICES.ASM` holds the ROM calls. The volume selector
+shows `Enter OK` on the bottom row. To change the wording, open
+`CCPTERM.ASM` with `TED CCPTERM.ASM`. Find `vPickKey` and replace
+`Enter OK` with `Enter Go`. Leave the spaces after it in place.
+Save with `Ctrl+S`, quit with `Fn+0` and run the build command.
 
 ```text
 BUILD
@@ -51,22 +51,20 @@ Choose **Load ROM…** and **Boot TECOS.ROM from card**. Workbench saves the
 card and starts a copy. The button now reads **ROM: TECOS.ROM**. You can
 also choose a 16 KiB Tecos `.bin` or `.rom` file from your computer.
 
-Type `CON TTY`. Click the serial terminal and type `TYPE C:HELP.TXT`.
-The first pause should say `[PRESS A KEY]`. Press the space bar for another
-page or `Q` to return to the prompt.
+Type `cd` and press Enter. The bottom row should begin with `Enter Go`.
+Press Esc to close the list.
 
-Reset and Power cycle keep your ROM. Choose **ROM: TECOS.ROM** and
-**Restart this card with the supplied ROM** to try the same command with
-the original ROM. Select `con tty` again if necessary, then type
-`type c:help.txt` in the serial terminal. Look for `[Press a key]` and press
-`Q` to finish. While your ROM runs, use
+Reset and Power cycle keep the modified ROM. Choose **ROM: TECOS.ROM** and
+**Restart this card with the supplied ROM**. Type `cd` again. The bottom
+row now begins with `Enter OK`. Press Esc to return to the prompt.
+While your ROM runs, use
 Tecos to edit files on the copy. The Files page allows changes again
 after you restore the supplied ROM or power off.
 
 Choose the original card to go back to your source. Changing cards or
 reloading Workbench restores the supplied ROM. The copy stays in Cards.
-On the original card, put TECOS-SRC on A: again. Open `ted text.asm`,
-restore `[Press a key]` on line 20, save with `Ctrl+S` and quit with `F10`.
+On the original card, put TECOS-SRC on A: again. Open `ted ccpterm.asm`,
+restore `Enter OK`, save with `Ctrl+S` and quit with `Fn+0`.
 Run `build` again. The build then ends with `Same as this ROM`.
 
 ### The ROM chip

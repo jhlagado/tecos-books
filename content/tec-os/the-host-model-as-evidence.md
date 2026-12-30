@@ -194,75 +194,24 @@ registers, CPU registers or pending input.
 
 <a id="a-complete-pagination-fixture"></a>
 
-## Page breaks in TYPE
+## Scrolling a file on the LCD
 
-To check where `TYPE` pauses, use a file with two lines wider than
-the screen. You’ll need the host tools and starter image from Chapter 6.
-
-```sh
-printf 'The graphics LCD has 8 rows of 21 characters.\nA line wider than that goes on in the next row.\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen\n' > lines.txt
-cp dist/starter.img long.img
-node tools/tecvol.mjs put long.img A lines.txt --text
-```
-
-Run the command below to see the eight rows of the graphics LCD.
+The command below opens the help file and sends one Down arrow to the viewer.
+The capture records the four rows visible after the text moves up one line.
 
 ```sh
-node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'
+node tools/capture.mjs --board lcd --screen '@start type c:help.txt' '@arrow D'
 ```
 
-Replace `--screen` with `--serial` and repeat the command. With the GLCD
-selected you’ll see no listing on the serial line. On screen, look for
-the pause after `Four`.
-
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT'. Full screen; trailing empty rows omitted. -->
 ```text
-The graphics LCD has
-8 rows of 21 characte
-rs.
-A line wider than tha
-t goes on in the next
- row.
-Three
-Four
+Up and Down scroll.
+Ctrl with Up or Down
+moves one page.
+Up/Dn scroll Esc end
 ```
 
-Each of the first two file lines wraps across three rows. Counting starts at
-the listing's first row, so the command has scrolled away before the pause.
-Press `x` to continue. The next page should start with `Five`.
-Append `'@key x'` to the capture command to send that key at the pause.
-
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key x'. Full screen; trailing empty rows omitted. -->
-```text
-Five
-Six
-Seven
-Eight
-Nine
-Ten
-
-A:WORK>
-```
-
-At the pause, Ctrl-C, Esc or case-insensitive Q stops output. Ctrl-C
-also cancels later command pieces. Esc and Q preserve them, following
-Chapter 13. Run `type lines.txt` again and press `q` at the first pause.
-This time the prompt follows `Four`.
-
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card long.img --board glcd --screen 'TYPE LINES.TXT' '@key q'. Full screen; trailing empty rows omitted. -->
-```text
-8 rows of 21 characte
-rs.
-A line wider than tha
-t goes on in the next
- row.
-Three
-Four
-A:WORK>
-```
-
-The ROM's pager defines the dimensions and stop paths. A serial console shows
-`[Press a key]` at each pause instead of the block.
+The bottom row stays in place as the text scrolls. A log of characters sent
+to the console alone cannot show which lines remain on the display.
 
 <a id="fixtures-assertions-and-pinned-inputs"></a>
 

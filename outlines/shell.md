@@ -22,11 +22,11 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`programs/s
 - **Starting file** · Fresh starter 114 card at `A:WORK>` (`B:STORE` empty, `C:SYSTEM` fixed).
 - **Reader knows** · How to type commands and press Enter on the matrix keyboard or serial terminal.
 - **Question** · What does `dir` count, how does `cd` show every volume on the card and why does `C:` refuse to move?
-- **Action** · Run `dir`, `dir c:`, `dir /w c:`, `cd` (0.1 target KD-546, where starter 114 uses `cd ?`) and `cd c:asm`.
-- **Evidence** · `dir` prints one 20-column row per file with decimal record-rounded size and a free-space summary, `dir /w c:` packs names across rows without a summary, `cd` lists all 11 volumes with drive letters `A:`, `B:` and `C:` and `cd c:asm` prints `C: SYSTEM is fixed`.
+- **Action** · Run `dir`, `dir c:`, `cd` (0.1 target KD-546, where starter 114 uses `cd ?`) and `cd c:asm`.
+- **Evidence** · `dir` prints one 20-column row per file with decimal record-rounded size and a free-space summary, `cd` lists all 11 volumes with drive letters `A:`, `B:` and `C:` and `cd c:asm` prints `C: SYSTEM is fixed`.
 - **Paragraph beats** ·
-  1. Read `A:WORK>` as drive letter plus volume label. Run `dir` on empty `A:WORK` (`0 files, 0 bytes`) and `dir c:` on `SYSTEM`, noting the 20-column row layout and pager pause.
-  2. Contrast `dir c:` with `dir /w c:`, explaining that `/W` skips the size scan and summary for a fast compact listing.
+  1. Read `A:WORK>` as drive letter plus volume label. Run `dir` on empty `A:WORK` (`0 files, 0 bytes`) and `dir c:` on `SYSTEM`, noting the 20-column row layout and the scrolling list.
+  2. Select a file in the `dir c:` list with the arrows. Enter opens it through `CMDR.EXT`, Ctrl+Enter edits the command, Shift+Enter edits the filename and Esc exits. Serial output, scripts and command chains print plain text.
   3. List every volume on the card with bare `cd` (0.1 target KD-546 with four-row paging, whereas starter 114 uses `cd ?` unpaged while bare `cd` prints `A:WORK`).
   4. Test `cd c:asm` to observe `C: SYSTEM is fixed`, establishing that `A:` and `B:` are the two working drive slots.
 - **Figure S1** · Paired 20 × 4 LCD frames of `dir c:` (20-column rows with decimal sizes) and `cd` volume list (0.1 target paged, noting starter 114 `cd ?`). Record build id, image, inputs and cursor.

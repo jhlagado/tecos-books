@@ -22,20 +22,33 @@ dir
 dir c:
 ```
 
-`WORK` is empty. `C:` holds the `SYSTEM` volume with the tools, and its listing fills several screens. Press `Space` at each pause to see the next screen. Each row is a file name and a size in bytes. The end of a full listing gives the number of files, their total size and the free space.
+`WORK` is empty. `C:` holds the `SYSTEM` volume with the tools. Each row is a file name and a size in bytes. The end of the listing gives the number of files, their total size and the free space.
 
-`dir /w c:` packs the names together and leaves out the sizes and the summary. On the four-line LCD the listing still fills several screens. This is the first:
+On the LCD, graphics LCD or video display the listing opens in a window. This is the first screen of `dir c:` on the LCD:
 
-<!-- Tecos 9657e636, starter 164, intro-164/replay.mjs, dir /w c: page 1 -->
+<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board lcd --screen '@start dir c:' -->
 
 ```text
-BASC.COM BASC.RTL
-BASIC.COM CMDR.COM
-CMDR.EXT CMDR.MNU
-CMDRHELP.HLP
+>BASC.RTL      14848
+ CMDR.COM      12416
+ CMDR.EXT        128
+Enter OK    Esc back
 ```
 
-Press `Esc` at the pause to return to the prompt. The `/w` form is useful for checking which files are present. A file name after `dir` checks for one particular file:
+The bottom row is a reminder of two keys. The `>` marks the selected file. `Up` and `Down` move it and scroll the list at the edge of the screen. `Ctrl+Down` moves a screen at a time. Four keys act on the selection:
+
+| Key | Action |
+| --- | --- |
+| `Enter` | Open the file |
+| `Ctrl+Enter` | Put the command for opening the file on the command line for editing |
+| `Shift+Enter` | Put the drive and file name on the command line with the cursor in front, ready for a command |
+| `Esc` | Return to the prompt |
+
+`Enter` runs a program or script. For other files it uses the command listed for the file type in `C:CMDR.EXT`. On the starter card `.ASM`, `.INC` and `.TXT` files open in TED and `.BAS` files open in BASIC. A type without an entry is shown as text. After `Ctrl+Enter` or `Shift+Enter`, press `Enter` to run the finished line or `Esc` to cancel it.
+
+On a serial terminal, in a script or in a chain of commands, `dir` prints the whole listing as plain text without stopping.
+
+A file name after `dir` checks for one particular file:
 
 ```text
 dir c:ted.com
@@ -51,6 +64,8 @@ The command `cd` lists all the volumes on the card, including their sizes and an
 | STORE | B: | 2 MB |
 | SYSTEM | C: | 8 MB |
 | ASM | Unmounted | 2 MB |
+
+On the LCD, graphics LCD or video display, `Up` and `Down` select a volume. `Enter` mounts it on the current drive and `Esc` leaves the drives unchanged.
 
 A drive letter after `cd` limits the reply to that drive. For example, `cd b:` gives the name and size of STORE.
 
@@ -151,4 +166,4 @@ The first names `NOSUCH` as the command the shell could not find. The second pri
 
 Mounting BASIC on B makes it possible to read `TIMES.BAS` while WORK remains the current volume.
 
-Enter `cd b:basic` followed by `type b:times.bas`. The first line is `10 REM TIMES.BAS, a first BASIC program`. Press `Esc` at the pause and enter `cd b:store`. Type `cd` and check the first three rows for `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.
+Enter `cd b:basic` followed by `type b:times.bas`. The first line is `10 REM TIMES.BAS, a first BASIC program`. Press `Esc` to close the text and enter `cd b:store`. Type `cd` and check the first three rows for `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.

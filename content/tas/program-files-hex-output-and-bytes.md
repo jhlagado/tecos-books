@@ -36,7 +36,7 @@ DIGTONE.INC     1024
 
 `SAMPLE.ASM` ends with `%INCLUDE "DIGTONE.INC"`. TAS looks for includes on the drive holding the main source file. Keep `DIGTONE.INC` beside `SAMPLE.ASM`, even when you run TAS from another drive.
 
-Now assemble `SAMPLE.ASM` and check `dir` again. On the LCD, press `Space` after the four filenames to see the totals.
+Now assemble `SAMPLE.ASM` and check `dir` again. On the LCD, use `Down` to reach the totals and `Esc` to close the list.
 
 ```text
 tas sample

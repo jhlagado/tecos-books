@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix B. The ROM table and hardware services
 
-_Tecos 0.1, ABI 6.14._
+_Tecos 0.1, ABI 6.17._
 
 For ordinary file and console operations use the [BDOS functions](appendix-a-bdos-functions.md).
 For a BIOS operation call its jump in RAM. For a Tecos service check the ROM
@@ -133,7 +133,7 @@ and BLOCK outside BDOS. Never print from an interrupt handler.
 | 13 | TN_FIND | DE points to eight space-padded name bytes, B = minimum version. Carry clear gives the table in HL and removal generation in A. Carry set means no match. | 8 |
 | 17 | TN_GLYPH | B = character, HL points to eight writable bytes. Returns eight rows, top first. Advances HL by eight and keeps DE. | 4 |
 | 18 | TN_PARSE | HL points to a filename, DE to a 36-byte FCB. HL stops at the delimiter. Carry means a bad name or drive. Keeps C. | 10 |
-| 19 | TN_PAGE | Send E through the pager. Carry means stop listing. | — |
+| 19 | TN_PAGE | Print E without pausing. Carry returns clear. | — |
 | 20 | TN_PRMPT | E = drive number. Print the drive and volume label, for example `A:WORK`. | — |
 | 21 | TN_ASCII | E = matrix row × 8 + bit, D = 0 or 1 for Shift. Carry clear gives printable ASCII in A and changes D. Other input gives TN_EBAD. | 2 |
 | 22 | TN_LCMD | B = LCD command. Zero and function-set commands 20h to 3Fh are refused. | — |
@@ -147,6 +147,8 @@ and BLOCK outside BDOS. Never print from an interrupt handler.
 | 32 | TN_LINE | Begin a new output row. On the LCD stay at column zero if the row is already blank. Changes AF, BC, DE and HL. | — |
 | 33 | TN_UC1 | B = 1 for the ROM LCD or 0 for the GLCD driver. Select UC1 at the next output. Changes AF, BC and HL. | — |
 | 34 | TN_BLOCK | B = 0 to read or 1 to write. DE points to a four-byte little-endian absolute block number, HL to 512 bytes in [program RAM](appendix-c-memory-map.md) below C000h, with EXPAND 0 selected. | 24 |
+| 35 | TN_VIEW | HL points to the text, DE just past it. B = 0 for text or 1 for a selection. | — |
+| 36 | TN_EDIT | B holds the key. HL points to the text buffer and DE to the display buffer. | 8 |
 
 ### Compatibility
 
@@ -161,8 +163,11 @@ and BLOCK outside BDOS. Never print from an interrupt handler.
 | 6.12 | ROW with a zero count |
 | 6.13 | LINE and UC1 |
 | 6.14 | BLOCK |
+| 6.15 | VIEW and continuous output from PAGE |
+| 6.16 | Shift and Ctrl with Enter in VIEW |
+| 6.17 | EDIT |
 
-The following selectors and all numbers from 35 to 255 return
+The following selectors and all numbers from 37 to 255 return
 `TN_EBAD` with NZ and carry set. BC, DE and HL stay unchanged.
 
 | Retired in | Selectors | What to use now |
@@ -205,10 +210,15 @@ GLYPH puts five pixels in bits 7 to 3 of each row. A character below
 whole row. ASCII applies Caps Lock without scanning or consuming input.
 Handle shortcuts and control keys before translating printable keys.
 
-PAGE uses every row on a display. A block in the last cell marks the
-pause. Serial pauses after 23 rows with `[Press a key]`. Q, Esc and Ctrl-C
-stop the listing. Ctrl-C also drops the rest of the command line.
-Any other key continues. Each prompt starts a fresh page.
+VIEW displays a scrollable window on the LCD, GLCD or VDP. Enter returns the
+line number in BC and its address in HL. A is 0 for Enter, 1 for Shift+Enter
+or 2 for Ctrl+Enter. Esc sets carry. An unavailable display also sets carry.
+
+EDIT handles one key at a time. The first three bytes at HL hold the capacity,
+length and cursor position. The text follows. Put the field width in the first
+byte at DE before each call. EDIT fills that many cells with the visible text,
+an underscore at the cursor and any trailing spaces. The program displays the
+result and handles Enter and Esc.
 
 ### Character LCD
 

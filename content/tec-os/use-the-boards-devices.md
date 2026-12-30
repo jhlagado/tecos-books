@@ -127,7 +127,7 @@ lists every bound.
 The four hardware services make no BDOS calls. They can therefore run inside a
 BDOS operation, for example from a BIOS-table hook. That rule does not cover
 every numbered service. MOUNT calls BDOS function 37 and requires a caller
-outside an active BDOS call, and the pager and prompt calls print
+outside an active BDOS call, and PAGE and PRMPT print
 through the BDOS. Appendix B also records their register-preservation
 exceptions.
 
@@ -369,7 +369,7 @@ character LCD the bits are `09h` and the size is `14h` by `04h`, or 20 by 4.
 
 Use INFO's returned dimensions for screen layout. Both are zero for serial
 because Tecos cannot read the remote terminal's size. A program may then
-assume 80 by 24 as the ROM's pager does. Read the dimensions again
+assume 80 columns and 24 rows. Read the dimensions again
 after changing consoles.
 
 ## The LCD and the speaker

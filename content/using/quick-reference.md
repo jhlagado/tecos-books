@@ -19,7 +19,6 @@ At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:no
 | Put ASM on B, then put STORE back | `cd b:asm` then `cd b:store` |
 | Switch to drive B | `b:` |
 | List files and their sizes | `dir` |
-| List filenames only | `dir /w` |
 | List files with the extension `.TXT` | `dir *.txt` |
 | Read a file on B | `type b:notes.txt` |
 | Create or edit a file | `ted notes.txt` |
@@ -37,8 +36,12 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 | Where | Keys | Action |
 | --- | --- | --- |
 | Shell | `Up`, `Down` | Recall a command |
-| Paused listing | Any key except `Esc`, `Q` and `Ctrl+C` | Continue |
-| Paused listing | `Esc`, `Q` or `Ctrl+C` | Stop |
+| `dir` list | `Up`, `Down` | Select a file |
+| `dir` list | `Enter` | Open the file |
+| `dir` list | `Ctrl+Enter` | Edit the command for opening the file |
+| `dir` list | `Shift+Enter` | Type a command in front of the filename |
+| `cd` list | `Up`, `Down`, `Enter` | Select and mount a volume |
+| `dir`, `cd`, `vol` or `type` | `Esc` | Return to the prompt |
 | TED | `Ctrl+S`, `Ctrl+Q` | Save, quit |
 | Commander | `Tab` | Change panels |
 | Commander | `Fn+3`, `Fn+4` | View, edit |
@@ -50,7 +53,7 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 
 If `dir` reports `0 files, 0 B`, check the volume name in the prompt. To find an example program, put BASIC on B with `cd b:basic` and type `dir b:*.bas`. If Tecos says `BASIC is on A:`, use `dir a:*.bas` instead.
 
-`No matches` means that no filename matched the pattern on the specified drive. Check the name with `dir`. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
+`No matches` means that `copy`, `move` or `del` found no filename matching the pattern on the specified drive. Check the name with `dir`. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
 
 `NOTES.TXT not found` followed by `Line 1 failed` means the shell stopped at the first command in the script. Check the name with `dir` and read the script with `type start.cmd`.
 

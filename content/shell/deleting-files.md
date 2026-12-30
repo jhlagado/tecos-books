@@ -97,7 +97,7 @@ The question shows the count and the drive but does not list the individual name
 dir b:samp*.*
 ```
 
-Check the four names on the first screen. Press `Space` to see the totals.
+Check the four names. On the LCD, use `Down` to reach the totals and `Esc` to close the list.
 
 ```text
 SAMPLE.TBG      2048

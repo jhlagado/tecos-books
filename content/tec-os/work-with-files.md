@@ -58,19 +58,21 @@ larger units when the card allocates or releases a block.
 
 Try `dir *.asm` to see the other assembly sources. The star matches
 the rest of a name or type. A question mark matches a single position.
-`dir /w` packs names across the screen and leaves out the sizes.
 
-## Read a screenful
+## Read a longer file
 
 Type `type a:sample.asm`. The first comments tell you how to assemble
-and run the program. When the listing pauses, look for `[Press a key]` on
-a serial terminal. On the video display or either LCD, look in the
-bottom right corner for the page marker.
+and run the program. The serial terminal prints the whole file without
+stopping. Scroll back in the terminal program to read the start.
 
-Press `Q` to stop here. Space continues to the next page. Esc stops
-the listing too. Ctrl+C also cancels any later commands on the same
-line. `TYPE` expects one filename. Use `DIR` first if you need to
-choose from several matches.
+On the video display or either LCD the text opens in a window. Use
+`Up` and `Down` to scroll and `Esc` to return to the prompt. A file
+longer than 16 KB ends with `[Enter for more]`. Press `Enter` there to
+read the next part.
+
+`TYPE` expects one filename. Use `DIR` first if you need to choose
+from several matches. On a display you can select a file in the `DIR`
+list and press `Shift+Enter` to type a command in front of its name.
 
 ## Copy, rename and selectively erase
 

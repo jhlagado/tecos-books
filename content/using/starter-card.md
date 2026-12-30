@@ -39,11 +39,10 @@ The **prompt** `A:WORK>` identifies both the drive and the volume. A is the **cu
 
 <a id="an-empty-work-area"></a>
 
-On a fresh starter card, `dir` gives the following result.
+On a fresh starter card, `dir` gives the following result. The bottom row of the display is a reminder of the keys. Press `Esc` to return to the prompt.
 
-<!-- Tecos 80709e2c, starter 197. node tools/capture.mjs --board vdp 'con vdp 40' dir cd 'cd b:' 'dir /w c:*.com' 'vol asm' 'cd b:asm' -->
+<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir' -->
 ```text
-A:WORK>dir
 0 files, 0 bytes
 2080768 free on A:WORK
 ```
@@ -60,22 +59,23 @@ The command `c:` changes the prompt to `C:SYSTEM>`. Here `dir` lists the files s
 
 The command `cd` on its own lists all the volumes on the card.
 
+<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start cd' -->
 ```text
-A:WORK>cd
-
-WORK        A: 2 MB
-STORE       B: 2 MB
-SYSTEM      C: 8 MB
-ASM         2 MB
-BASIC       2 MB
-CMDR-SRC    2 MB
-TED-SRC     2 MB
-TAS-SRC     2 MB
-BASIC-SRC   2 MB
-UTIL-SRC    2 MB
-LIVE-SRC    2 MB
-TECOS-SRC   2 MB
+>WORK        A: 2 MB
+ STORE       B: 2 MB
+ SYSTEM      C: 8 MB
+ ASM            2 MB
+ BASIC          2 MB
+ CMDR-SRC       2 MB
+ TED-SRC        2 MB
+ TAS-SRC        2 MB
+ BASIC-SRC      2 MB
+ UTIL-SRC       2 MB
+ LIVE-SRC       2 MB
+ TECOS-SRC      2 MB
 ```
+
+`Up` and `Down` select a volume and `Enter` mounts it on the current drive. Press `Esc` to leave the drives as they are.
 
 The drive letters beside WORK, STORE and SYSTEM show where those volumes are mounted. The remaining nine volumes have no drive letters. To use the files on one of them, mount it on A or B.
 
@@ -109,13 +109,13 @@ A:WORK>
 
 The letters `CD` stand for *change directory*. In Tecos the command changes the directory available on a drive by mounting another volume. In `cd b:asm`, `b:` names the drive and `asm` names the volume. The prompt remains `A:WORK>` because A is still the current drive.
 
-The prefix `b:` now refers to files on ASM. The following command lists the filenames on B that end in `.ASM`. The star stands for any name before the dot. The `/w` option omits file sizes.
+The prefix `b:` now refers to files on ASM. The following command lists the filenames on B that end in `.ASM`. The star stands for any name before the dot.
 
 ```text
-dir /w b:*.asm
+dir b:*.asm
 ```
 
-The command `type b:sample.asm` displays the text of the program. Its first line begins `; A first program for Tecos.`
+Press `Esc` to close the list. The command `type b:sample.asm` displays the text of the program. Its first line begins `; A first program for Tecos.`
 
 The command `b:` makes B the current drive, so the drive letter can be left out of subsequent commands. At `B:ASM>`, `type sample.asm` displays the same file.
 
@@ -148,14 +148,25 @@ Use `cd` for a quick list of volumes and their drive letters. Use `vol` for a fu
 
 ## The tools on SYSTEM
 
-Tecos programs such as the text editor have filenames ending in `.COM`. The command `dir /w c:*.com` lists these programs on SYSTEM while A remains the current drive.
+Tecos programs such as the text editor have filenames ending in `.COM`. The command `dir c:*.com` lists these programs on SYSTEM while A remains the current drive.
 
+<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir c:*.com' -->
 ```text
-A:WORK>dir /w c:*.com
-BASC.COM BASIC.COM CMDR.COM HELP.COM
-HEX.COM LIVEX.COM SHELL.COM TAS.COM
-TED.COM UNZIP.COM VOL.COM XFER.COM
-ZIP.COM
+>CMDR.COM      12416
+ HELP.COM        768
+ HEX.COM        1024
+ LIVEX.COM     12928
+ SHELL.COM      7424
+ TAS.COM       12032
+ TED.COM       14464
+ UNZIP.COM      3968
+ VOL.COM        2688
+ XFER.COM       1408
+ ZIP.COM        2176
+ BASC.COM      25984
+ BASIC.COM     27904
+ 13 files, 125184 bytes
+ 8085504 free on C:SYSTEM
 ```
 
 The shell carries out commands such as `dir` and `type` itself. To start the TED editor it must find the program file `TED.COM`. At `A:WORK>`, the command `ted` starts a search on WORK. If the file is absent, the shell looks on SYSTEM.
@@ -176,7 +187,7 @@ The shell itself is `SHELL.COM`. The following commands start other programs fro
 | `tas` | Assemble Z80 source into machine code |
 | `livex` | Recover an assembly listing from a saved LIVE project |
 
-The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs Commander opens for different file types. Its menu commands are in `CMDR.MNU`.
+The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs that `dir` and Commander use to open different file types. Its menu commands are in `CMDR.MNU`.
 
 <a id="commander"></a>
 

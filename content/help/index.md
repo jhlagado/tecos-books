@@ -25,19 +25,11 @@ The `>` marks the current topic. The first topic, `HELP Using Help`, explains ho
 
 Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page gives an example using drive B. Tecos uses the letters A, B and C to refer to three separate areas of the SD card. Hold `Ctrl` and press `Down` to read the next page.
 
-<!-- Tecos 29ad356e | starter 196 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
-```text
-DIR *.ASM lists
-assembly files.
-DIR /W lists
-filenames only.
-```
-
-The star in `*.ASM` stands for any name before the dot. The command `dir /w *.asm` combines the two options to list assembly filenames without file sizes.
+The second page begins with `DIR *.ASM`, which lists assembly files. The star stands for any name before the dot. The lines after it explain how to choose a file from the listing.
 
 To reread the first page of Help, press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
 
-Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help. At the prompt, `dir` lists the files on drive A. On a fresh card this is an empty work area called WORK. The command `dir c:` lists the files on drive C, where Tecos keeps its programs. Press `Esc` to stop the listing at a pause.
+Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help. At the prompt, `dir` lists the files on drive A. On a fresh card this is an empty work area called WORK. The command `dir c:` lists the files on drive C, where Tecos keeps its programs. Press `Esc` to close the listing.
 
 ## Straight to a topic
 
@@ -56,6 +48,6 @@ On the matrix keyboard, hold down `Fn`, press `1` and release both keys. This co
 
 ## Long listings
 
-When a blinking block appears in the bottom right corner of a shell listing, press any key to continue or `Esc` to stop. The [shell reference](../shell/shell-reference.md) also covers `Q` and `Ctrl+C`, which stop a listing.
+Use `Up` and `Down` to move through a listing and `Esc` to return to the prompt. In a `dir` list, `Enter` opens the selected file. The [shell reference](../shell/shell-reference.md#keys) gives the other keys.
 
-A [larger display](../using/console.md) shows more of a listing between pauses.
+A [larger display](../using/console.md) shows more of a listing at once.

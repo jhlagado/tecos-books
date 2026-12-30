@@ -52,7 +52,7 @@ copy b:notes.txt a:
 start
 ```
 
-The last two entries above the pause should be `Seam` and `Life`. Press `Space`. The directory should contain both `NOTES.TXT` and `OLD.TXT`. Compare them with `type`. If they match, remove the extra copy with `del old.txt`. Confirm only if the shell shows `A:OLD.TXT`.
+The last two entries above the pause should be `Seam` and `Life`. Press `Space`. When the prompt returns, use `dir *.txt` to check for both `NOTES.TXT` and `OLD.TXT`. Press `Esc` to close the list. Compare them with `type`. If they match, remove the extra copy with `del old.txt`. Confirm only if the shell shows `A:OLD.TXT`.
 
 ## Keeping a copy of the card {#your-next-book}
 

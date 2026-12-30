@@ -179,11 +179,10 @@ and returns to the prompt.
 ## Cancellation instead of continuation
 
 `CHDROP` in the BDOS sets event bit 1 and warm boots. The next shell clears the
-position, so the rest of the line is dropped. Four things lead there or set the same
+position, so the rest of the line is dropped. Three things lead there or set the same
 bit:
 
 - `^C` on an empty input line ends the program
-- `^C` at the pager's pause stops the listing
 - The key after a default-mode disk error ends the program. Chapter 20 explains the
   four causes
 - Warm boot could not write every waiting block

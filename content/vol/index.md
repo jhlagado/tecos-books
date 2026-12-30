@@ -9,7 +9,7 @@ folio: 17
 
 A volume holds files. The `cd` command mounts an existing volume on a drive, making its files available through that drive. The `vol` command lists the volumes on the card and can create, rename or remove a volume.
 
-At `A:WORK>`, type `vol` and press `Enter`. On the starter card the list shows WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A line with `none` names a volume that is on the card and currently has no drive. Press `Space` to continue when the list pauses or `Esc` to return to the prompt.
+At `A:WORK>`, type `vol` and press `Enter`. On the starter card the list shows WORK on `A:`, STORE on `B:` and SYSTEM on `C:`. A line with `none` names a volume that is on the card and currently has no drive. Use `Up` and `Down` to look through the list and `Esc` to return to the prompt. The list is for viewing only. Use `cd` to select and mount a volume.
 
 The command `vol asm` reports the file count and available space on ASM even when the volume is unmounted. At `A:WORK>`, `dir` lists the files on WORK and `vol work` gives the totals for that volume. A fresh WORK has 2,032 KB free for files, with the rest of its 2 MB reserved for the directory.
 

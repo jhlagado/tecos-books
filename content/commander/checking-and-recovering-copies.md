@@ -79,7 +79,7 @@ Press `Fn+0` to leave. The prompt reads `B:STORE>` because the last command ran 
 
 ## A check from the prompt
 
-Type `dir a:` and press `Enter`. The listing finishes in one go. Type `dir b:` and press `Enter`. The LCD fills with four names ending with `SAMP2.ASM`. Press `Space` to see `SAMP2.TBG` and the total.
+Type `dir a:` and press `Enter`. Press `Esc` to close the list. Type `dir b:` and press `Enter`. Use `Down` to reach `SAMP2.TBG` and the total, then press `Esc`.
 
 | Drive | Files in directory order | Total |
 | --- | --- | --- |

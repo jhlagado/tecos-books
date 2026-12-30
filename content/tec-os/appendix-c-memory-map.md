@@ -220,7 +220,7 @@ warm clearing range.
 | `BF5Bh–BF5Fh` | 5 | `SVCBSY` to `SVCGEN` | Loader busy flag, registry head, lowest service page and removal generation | Cold boot |
 | `BF60h–BF61h` | 2 | | Reserved | Cold boot |
 | `BF62h–BF63h` | 2 | `CVSLOT` | The armed COM launch, published as `COMVEC` | Cold boot |
-| `BF64h–BF66h` | 3 | `PGLINE`, `PGCOL`, `HISTPOS` | Pager row, column and history position | Cold boot |
+| `BF64h–BF66h` | 3 | `PGLINE`, `HISTPOS` | Two reserved bytes and the history position | Cold boot |
 | `BF67h–BF84h` | 30 | `HKQ` | Cache lines in the order they first changed | Cold boot |
 | `BF85h–BFA2h` | 30 | `HKROUND` | Copy of the queue for the current write pass | Cold boot |
 | `BFA3h` | 1 | `HKCNT` | Dirty queue count | Cold boot |

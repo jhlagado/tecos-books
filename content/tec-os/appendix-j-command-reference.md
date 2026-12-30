@@ -100,12 +100,20 @@ A running script cannot change the volume on the drive holding its file.
 The four-line LCD uses shorter summary labels. Sizes count 128-byte records through the last
 logical record, including padding and any gaps in a sparse file.
 
-`DIR /W [pattern]` fits as many names as possible on each row and
-omits the summary. An empty wide listing gives `No matches`.
+At a prompt on the LCD, graphics LCD or video display, `DIR` opens a
+list of files. Enter opens the selected file. Programs and scripts run
+directly. Other types use their entry in `C:CMDR.EXT` and a type
+without an entry opens as text. Ctrl+Enter offers the whole command for
+editing. Shift+Enter offers the drive and filename with the cursor in
+front. Esc cancels. The totals at the end of the list have no action.
 
-`TYPE file` displays text up to Ctrl+Z or the end of the file.
+`TYPE file` displays text up to Ctrl+Z or the end of the file. On a
+display it loads up to 16 KB at a time. Enter at `[Enter for more]`
+replaces the text with the next part.
+
 Both commands use the [listing keys](../shell/shell-reference.md#keys).
-Ctrl+C also discards later commands on the same line.
+On serial, in scripts and in command chains they print plain text
+without stopping.
 
 ### COPY
 

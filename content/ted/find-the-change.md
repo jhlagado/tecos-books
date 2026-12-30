@@ -11,7 +11,7 @@ The sample program prints two greetings. You’ll find both in a working copy an
 
 ## A working copy on WORK
 
-Start from a fresh starter card at the `A:WORK>` prompt. Check which volumes are mounted with bare `cd`, then mount `ASM` on drive `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`. On the four-line LCD, `cd` fills three screens. Press `Space` at each pause until you see `A:WORK>` again.
+Start from a fresh starter card at the `A:WORK>` prompt. Check which volumes are mounted with bare `cd`, then mount `ASM` on drive `B:` and copy `SAMPLE.ASM` and its include file `DIGTONE.INC` onto `A:WORK`. Press `Esc` to close the volume list.
 
 ```text
 cd

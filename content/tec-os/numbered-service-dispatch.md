@@ -40,15 +40,17 @@ context and stack and preserves the operation's results.
 
 A console callback mustn’t call the BDOS again, even on its own stack.
 
-The table has 35 entries, 0–34. `SVGO` compares `C` through `A` with the
-exclusive bound `TN_COUNT`, 35. Numbers 35 and above reach `HWBAD`, which
+The viewer (35) takes a direct branch before the table lookup so the keyboard remains available while the window is open.
+
+The table has 37 entries, 0–36. `SVGO` compares `C` through `A` with the
+exclusive bound `TN_COUNT`, 37. Numbers 37 and above reach `HWBAD`, which
 loads `TN_EBAD` and falls into `HWERR` without altering `B`, `DE` or `HL`. The
 result is status 1 with carry set and Z clear. Unused slots lead to the same routine.
 
 A lookup through `SVTAB` needs four temporary stack bytes. It pushes `HL` and
 `DE`, doubles the service number in `DE` and adds that offset to `SVTAB`.
 For LCD, doubling 2 gives offset 4, the third word in the table.
-The 35 address words occupy 70 bytes of ROM. This routine table is separate from the table at
+The 37 address words occupy 74 bytes of ROM. This routine table is separate from the table at
 `C003h`.
 
 The selected address replaces a saved word rather than requiring another
@@ -82,11 +84,12 @@ Use the service number to find its routine in the source.
 | 12 | `DRVR`, a display driver's table | `src/services.asm`, [Chapter 17](console-paths.md) |
 | 13 | `FIND`, the service registry | `src/registry.asm`, [Chapter 25](loading-and-removing-services.md) |
 | 17 | `GLYPH`, the ROM font | `src/services.asm` |
-| 18, 19, 20 | `PARSE`, `PAGE` and `PRMPT`, the CCP's name parser, pager and prompt | the CCP and console sources |
+| 18, 19, 20 | `PARSE`, `PAGE` and `PRMPT`, the CCP's name parser, character output and prompt | the CCP and console sources |
 | 29 | `RES`, load or remove a resident service from a program | `src/registry.asm` |
 | 30, 31, 33 | `FRESH`, `ROW` and `UC1`, for screen programs | `src/services.asm` |
 | 32 | `LINE`, a new row for a command's output | `src/cpm/ccp.asm` |
 | 34 | `BLOCK`, one 512-byte card block read or written directly | `src/volsvc.asm` |
+| 35, 36 | `VIEW` and `EDIT`, the scrolling viewer and single-line editor | `src/cpm/ccpterm.asm` |
 
 [Appendix B](appendix-b-rom-services.md) gives the arguments, results and
 stack bound of each.

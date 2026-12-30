@@ -179,9 +179,9 @@ during output. Tecos leaves them for the program to read. There is room for
 one key only, so a stream typed while the program is busy is lost after the
 first character.
 
-If your program prints more than a screenful, pause between pages. The ROM's pager,
-services 19 and 20 in [Appendix B](appendix-b-rom-services.md), stops at each
-screenful and works on every display.
+For a long listing on the LCD, GLCD or VDP, collect the text in a buffer
+and call [TN_VIEW](appendix-b-rom-services.md). The arrow keys scroll
+through the text. On a serial terminal, print the listing directly.
 
 ## Direct input and the console functions
 

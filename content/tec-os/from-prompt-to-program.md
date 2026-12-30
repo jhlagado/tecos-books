@@ -54,7 +54,7 @@ the program ends, then continues at `STARTED`.
 
 ## Loading the shell
 
-`MAINLOOP` resets the stack, starts a new page for the pager and stores the
+`MAINLOOP` resets the stack and stores the
 current drive at `0004h`. Bit 0 of `STPOS` says whether the shell is selected.
 Cold boot sets it, and EXIT clears it.
 
@@ -334,7 +334,7 @@ files, under `programs` in the Tecos repository:
 | CON, UNLOAD | `shellcon.asm` |
 | SERVICES, TYPE and file-name parsing | `shellcmd.asm` |
 | COPY, MOVE, DEL | `shellops.asm` |
-| DIR | `shelldir.asm`, with its table in `shelltab.asm` and `/W` in `shelldw.asm` |
+| DIR | `shelldir.asm`, with its table in `shelltab.asm` |
 
 DIR reads the directory twice. The first pass builds a table of names and sizes in
 the program area. A file with several extents then appears once with its full size.
@@ -346,10 +346,11 @@ target is renamed first and removed last, so a failure leaves one complete file.
 DEL and a replacement ask before they start. [Appendix
 J](appendix-j-command-reference.md) gives the questions and their keys.
 
-TYPE and DIR print through the ROM's pager, service 19. On serial it stops at
-`[Press a key]` after 23 rows. On a display it uses every row and marks the wait in the
-bottom-right cell. `^C` there stops the listing and drops the rest of the line. Esc
-or Q stops only the listing. Any other key continues.
+At a prompt on a display, DIR, TYPE and CD collect their text in memory and pass it to
+the ROM viewer, service 35. The viewer returns the selected line, or carry set for Esc.
+DIR then looks up the file type in `C:CMDR.EXT` and runs the command or offers it for
+editing. CD mounts the selected volume. On serial, in scripts and in command chains
+the text prints without stopping.
 
 CON writes the console field of IOBYTE and reports the display the BIOS then
 selected. `CON VDP` and `CON GLCD` load the driver from SYSTEM if it is absent. A
@@ -396,7 +397,7 @@ The CCP uses the same CP/M interface as programs. Its code stays in ROM:
 | `ccpload.asm` | Reading a program into the TPA with its size check |
 | `ccpdir.asm` | The volume labels shown in the prompt |
 | `ccpcmd.asm` | File-name parsing and page-zero preparation |
-| `ccpterm.asm` | The pager |
+| `ccpterm.asm` | The viewer and shell input field |
 
 The CCP’s RAM state spans `BC4Bh–BDBDh`. `CMDFCB` comes first, then the drives' labels
 for the prompt and the command history. `CPMINIT` clears from `CCPCLR` at `BCF3h`
