@@ -7,15 +7,17 @@ folio: 3
 
 # 3. Choosing a console
 
-You’ve already used the TEC-1G’s matrix keyboard to type `help` and the four-line LCD to read the list of commands. Together, the keyboard and display form the **console**.
+Tecos has a text-based interface. Commands are entered on a keyboard and the results appear on a display. Together, the keyboard and display form the **console**.
 
-The program that displays the `A:WORK>` prompt and carries out your commands is the **shell**. The line where you type a command is the **command line**. You can use the same shell on a larger screen and see more of the results of each command at once.
+The **shell** is the program that reads and carries out commands. It displays a prompt such as `A:WORK>` at the start of the **command line**. Pressing `Enter` submits the line to the shell.
+
+The standard TEC-1G console consists of the matrix keyboard and the built-in four-line LCD. Four lines are enough for short commands and replies. A larger display makes it easier to scan a long list of files or edit several lines of a program.
 
 ## The four-line LCD
 
-With the Matrix switch on and a fresh starter card, Tecos starts on the built-in LCD. Each of its four rows holds 20 characters. A short command fits easily, but even a modest list of files takes several screens.
+The built-in LCD has four lines of 20 characters. Each entry in a directory listing takes one line.
 
-Try finding `HELP.COM`, the program you ran in the last chapter. Tecos keeps its programs on a part of the SD card called SYSTEM. You can refer to it by the drive letter `C:`. The `dir` command lists the files on a drive. At the prompt, type `dir c:` and press `Enter`.
+Tecos keeps its programs in an area of the SD card called SYSTEM, available as drive `C:`. The command `dir c:` lists the files on that drive. Each line gives a filename and the size of the file in bytes.
 
 <!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board lcd 'dir c:' '@key  ' $'@key \033' con -->
 ```text
@@ -25,7 +27,7 @@ CMDR.EXT         128
 CMDR.MNU         256
 ```
 
-Each line gives the filename and the size of the file in bytes. When the block blinks in the bottom right corner, press any key to continue.
+A blinking block in the bottom right corner indicates a pause in the listing. Press any key to continue or `Esc` to stop. The next four files fill a second screen.
 
 ```text
 CMDRHELP.HLP     768
@@ -34,21 +36,23 @@ HELP.COM         768
 HEX.COM         1024
 ```
 
-There’s `HELP.COM` on the third line. Press `Esc` at this pause to stop the listing.
+The seventh file, `HELP.COM`, appears on the second screen.
 
 <a id="the-display-at-startup"></a>
 
 ## The console command
 
-Type `con` to find out which console you’re using. On the four-line LCD you’ll see `CON: LCD`. To select another console, add its name after `con`. Choose the section below that matches your equipment.
+The `con` command identifies the current console. For example, `CON: LCD` means that the built-in LCD and matrix keyboard are in use.
 
-If you have only the built-in LCD, you can continue with [The starter card](01-where-will-the-next-edit-go.md). The commands are the same whichever display you use.
+A console name after `con` selects a different console. The command `con glcd` switches the display to the graphics LCD and leaves the matrix keyboard in use. The command `con tty` transfers both keyboard input and screen output to a serial terminal. The shell accepts the same commands on every console.
+
+If Tecos reports `GLCD unavailable` or `VDP unavailable`, the current console stays in use. Enter `con` to check the setting.
 
 ## The graphics LCD
 
-The optional graphics LCD (GLCD) has eight rows of 21 characters. You keep using the matrix keyboard. Type `con glcd` and look for `CON: GLCD` and the next prompt on the graphics LCD.
+The optional graphics LCD (GLCD) displays eight lines of 21 characters. A directory listing shows twice as many files at a time.
 
-Try `dir c:` again. The two screens you saw earlier now fit on one.
+After `con glcd`, the message `CON: GLCD` and the next prompt appear on the graphics LCD. The first screen of `dir c:` now includes `HELP.COM`.
 
 <!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board glcd 'con glcd' con 'dir c:' -->
 ```text
@@ -62,27 +66,25 @@ HELP.COM         768
 HEX.COM         1024
 ```
 
-Press `Esc` to return to the prompt. You can leave the graphics LCD selected while you explore the card.
-
 ## The serial terminal
 
-If you have a laptop handy, you can use its keyboard and screen as the console. Connect it to the TEC-1G’s serial port and run a terminal program on the laptop. A separate serial terminal works the same way. Tecos calls this console `TTY`.
+A serial terminal provides a larger screen and a keyboard of its own. A laptop running a terminal program can serve the same purpose. Both connect to the TEC-1G through its serial port. Tecos calls this console `TTY`.
 
-With the TEC-1G running at 4 MHz, set the terminal to 4800 baud, eight data bits, no parity and two stop bits. Type `con tty` on the matrix keyboard. The next prompt appears on the terminal.
+For a TEC-1G running at 4 MHz, set the terminal to 4800 baud, eight data bits, no parity and two stop bits. At this speed there is a noticeable delay as a full screen of text arrives.
 
-Now use the terminal keyboard. Type `con` to check for `CON: TTY`, then try `dir c:`. You have more room for the listing, though you may notice a delay as the text arrives over the serial line.
+To switch from the LCD to a connected terminal, enter `con tty` on the matrix keyboard. The next prompt appears on the terminal. Enter `con` on the terminal keyboard to confirm the setting. Tecos replies `CON: TTY`.
 
-You can work at the shell prompt and run the TAS assembler this way. The TED editor needs a terminal that understands ANSI cursor commands. Some programs, including the Commander file manager, need a display connected directly to the TEC-1G.
+The shell and the TAS assembler both work over a serial connection. The TED editor requires a terminal that supports ANSI cursor commands. The Commander file manager requires an LCD, GLCD or video display connected directly to the TEC-1G.
 
-Type `con lcd` on the terminal to return to the built-in LCD and matrix keyboard. To start on the terminal next time, switch **Matrix** off before switching on the TEC-1G. If you lose contact with the terminal, switch **Matrix** on and reset the TEC-1G.
+With the Matrix switch on, enter `con lcd` on the terminal to return to the built-in LCD and matrix keyboard. If the connection fails, switch **Matrix** on and reset the TEC-1G.
 
 ## A video display
 
-A video display processor (VDP) lets you connect a monitor to the TEC-1G. Tecos supports boards compatible with the TMS9918A. You use the matrix keyboard and have 24 rows of text to work with.
+A video display processor (VDP) connects the TEC-1G to a video monitor. Tecos supports VDP boards compatible with the TMS9918A. The matrix keyboard remains in use.
 
-I recommend starting with `con vdp 40`. Look for `CON: VDP` on the monitor. Type `dir c:` again. This time you can see all the way down to `TED.COM` before the first pause. Press `Esc` to stop.
+The command `con vdp 40` selects a screen 40 columns wide and 24 lines high. The monitor displays `CON: VDP` followed by the shell prompt. The first screen of `dir c:` lists 24 files, from `BASC.RTL` to `TED.COM`.
 
-If you only need the filenames, add `/w` to the command. Type `dir /w c:`. At 40 columns the whole list fits in nine rows.
+The `/w` option omits the file sizes so that several filenames fit on each line. At 40 columns, `dir /w c:` lists the entire contents of SYSTEM on the starter card in nine lines.
 
 <!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board vdp 'con vdp 40' 'dir /w c:' -->
 ```text
@@ -97,12 +99,14 @@ STARTUP.CMD TAS.COM TED.COM UNZIP.COM
 VDP.SVC VOL.COM XFER.COM ZIP.COM
 ```
 
-Try `con vdp 32` for larger characters. If your board supports 80 columns, try `con vdp 80` and repeat `dir /w c:`. The same list takes just five rows. Use `con vdp 40` to return to 40 columns.
+The command `con vdp 32` selects larger characters. Boards with an 80-column mode also accept `con vdp 80`. At that width the same list occupies five lines. All three modes display 24 lines.
 
-## Keeping your choice
+<a id="keeping-your-choice"></a>
 
-When you leave a program, the shell prompt returns to the console you chose. You can keep using it throughout [the tour of the starter card](01-where-will-the-next-edit-go.md).
+## The console at startup
 
-If Tecos reports `GLCD unavailable` or `VDP unavailable`, type `con` to check which console is still in use. With the matrix keyboard enabled, you can return to the four-line LCD at any time from the prompt with `con lcd`.
+When a program ends, the shell prompt returns to the same console.
 
-On a fresh starter card, a reset takes you back to the LCD if the Matrix switch is on. Later you can [save your choice of display](../shell/04-chains-scripts-and-recovery.md#the-startup-script) so Tecos selects it each time you switch on.
+On a fresh starter card, the position of the **Matrix** switch determines which console Tecos uses at power-up or reset. With the switch on, Tecos starts on the built-in LCD. With it off, Tecos starts on the serial terminal.
+
+For regular use with a graphics LCD or video monitor, a [console command in the startup file](../shell/04-chains-scripts-and-recovery.md#the-startup-script) selects the larger display automatically.
