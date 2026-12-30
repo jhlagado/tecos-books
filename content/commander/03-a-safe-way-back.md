@@ -19,7 +19,7 @@ You can type a shell command without leaving Commander. Begin typing and the bot
 tas samp2
 ```
 
-Press `Enter`. The panels give way to the command's output. `TAS` reports `SAMP2.COM written`, and because the command produced output Commander prints `[key]` and waits so you can read it. Commands that finish cleanly with no output return to Commander at once.
+Press `Enter`. You’ll see `SAMP2.COM written` followed by `[Press a key]`. The shell waits so you have time to read the result. Commands that finish cleanly with no output return to Commander at once.
 
 Press `Space`. The panel refreshes with `NOTES.TXT` current. Look below `SAMP2.ASM` for the two new files on `STORE`. `SAMP2.COM` is the program and `SAMP2.TBG` holds its symbols for a debugger.
 
@@ -35,9 +35,9 @@ Type the program's name as a command:
 samp2
 ```
 
-Look for `Hello from Tecos.`, `Screen: 20 by 4` and `Built in Commander.` above `[key]`. The new message tells you that TAS used your edited source. Press `Space` to return to `B:STORE`.
+Look for `Hello from Tecos.`, `Screen: 20 by 4` and `Built in Commander.` above `[Press a key]`. The new message tells you that TAS used your edited source. Press `Space` to return to `B:STORE`.
 
-Now run the same program from the file list. Press `Ctrl+Left`, then `Down` three times to select `SAMP2.COM`. Press `Enter`. You’ll see the same three lines and `[key]`. Press `Space` to return to the panel.
+Now run the same program from the file list. Press `Ctrl+Left`, then `Down` three times to select `SAMP2.COM`. Press `Enter`. You’ll see the same three lines and `[Press a key]`. Press `Space` to return to the panel.
 
 `Enter` depends on the type of the file. It runs a program or a script. On `SAMP2.ASM` it opens the editor.
 

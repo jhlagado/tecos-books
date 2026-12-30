@@ -279,7 +279,7 @@ warm boot. The following events cancel them:
 
 - `^C` is typed while a line read with function 10 is empty. At the
   shell's prompt there is already no remaining piece.
-- `^C` ends the `[more]` pause in a TYPE or DIR listing.
+- `^C` ends the `[Press a key]` pause in a TYPE or DIR listing.
 - A key ends a BDOS error in the default error mode.
 - A write fails at warm boot. The data stays queued for another attempt.
 - A reset clears the pending commands.
@@ -305,7 +305,7 @@ A:WORK>
 The shell's own commands handle a missing drive themselves. `DIR D: !CD` prints
 `No such drive D:` and CD still runs.
 
-At `[more]`, Esc or `Q` stops the current listing while allowing its next
+At `[Press a key]`, Esc or `Q` stops the current listing while allowing its next
 piece to run. `^C` instead cancels the remainder of the line.
 
 ## A program that supplies the next command

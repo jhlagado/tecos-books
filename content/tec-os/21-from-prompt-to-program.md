@@ -347,7 +347,7 @@ DEL and a replacement ask before they start. [Appendix
 J](appendix-j-command-reference.md) gives the questions and their keys.
 
 TYPE and DIR print through the ROM's pager, service 19. On serial it stops at
-`[more]` after 23 rows. On a display it uses every row and marks the wait in the
+`[Press a key]` after 23 rows. On a display it uses every row and marks the wait in the
 bottom-right cell. `^C` there stops the listing and drops the rest of the line. Esc
 or Q stops only the listing. Any other key continues.
 

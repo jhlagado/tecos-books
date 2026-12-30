@@ -32,8 +32,8 @@ TYPE README.TXT
 
 `ROM.ASM` lists the parts in order and says what each does. `BOOT.ASM` follows
 Tecos as it starts and `SERVICES.ASM` holds the ROM calls. The guide's first
-change is a small one. Only the serial terminal prints `[more]` when a listing
-pauses. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[more]` to `[MORE]` on
+change is a small one. Only the serial terminal prints `[Press a key]` when a listing
+pauses. Open `TEXT.ASM` with `TED TEXT.ASM` and change `[Press a key]` to `[PRESS A KEY]` on
 line 20. Leave the rest of the line alone. Save with `Ctrl+S`, quit with `F10`
 and type:
 
@@ -52,13 +52,13 @@ card and starts a copy. The button now reads **ROM: TECOS.ROM**. You can
 also choose a 16 KiB Tecos `.bin` or `.rom` file from your computer.
 
 Type `CON TTY`. Click the serial terminal and type `TYPE C:HELP.TXT`.
-The first pause should say `[MORE]`. Press the space bar for another
+The first pause should say `[PRESS A KEY]`. Press the space bar for another
 page or `Q` to return to the prompt.
 
 Reset and Power cycle keep your ROM. Choose **ROM: TECOS.ROM** and
 **Restart this card with the supplied ROM** to try the same command with
 the original ROM. Select `con tty` again if necessary, then type
-`type c:help.txt` in the serial terminal. Look for `[more]` and press
+`type c:help.txt` in the serial terminal. Look for `[Press a key]` and press
 `Q` to finish. While your ROM runs, use
 Tecos to edit files on the copy. The Files page allows changes again
 after you restore the supplied ROM or power off.
@@ -66,7 +66,7 @@ after you restore the supplied ROM or power off.
 Choose the original card to go back to your source. Changing cards or
 reloading Workbench restores the supplied ROM. The copy stays in Cards.
 On the original card, put TECOS-SRC on A: again. Open `ted text.asm`,
-restore `[more]` on line 20, save with `Ctrl+S` and quit with `F10`.
+restore `[Press a key]` on line 20, save with `Ctrl+S` and quit with `F10`.
 Run `build` again. The build then ends with `Same as this ROM`.
 
 ### The ROM chip
@@ -237,12 +237,12 @@ The ROM has a fixed 16 KiB extent at `C000h–FFFFh`:
 | --- | ---: | --- |
 | `C000h–C002h` | 3 | Reset jump |
 | `C003h–C00Ah` | 8 | ROM interface |
-| `C00Bh–C425h` | 1,051 | Read-only data |
-| `C426h–FB25h` | 14,080 | Code |
-| `FB26h–FFFFh` | 1,242 | Free, filled with `FFh` |
+| `C00Bh–C433h` | 1,065 | Read-only data |
+| `C434h–FB33h` | 14,080 | Code |
+| `FB34h–FFFFh` | 1,228 | Free, filled with `FFh` |
 
-The first four regions use 15,142 of 16,384 bytes. The complete hash is
-`b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be`.
+The first four regions use 15,156 of 16,384 bytes. The complete hash is
+`469a2edc5d11e96ead2eb5e392aa6c6b141ef88c7eb4a03554d391fe86b1f494`.
 
 `JP RSTENT` at `C000h` transfers control into the code. The interface at
 `C003h` contains `TNA`, major 6 and minor 14. At boot Tecos sets up
@@ -318,7 +318,7 @@ than the starter's:
 
 <!-- Tecos 9657e636, starter 164: npm run -s build, final line. -->
 ```text
-tecos: ROM 15142/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 b5edbc11b35ac204
+tecos: ROM 15156/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 469a2edc5d11e96e
 ```
 
 The difference between 47,318 and 47,062 bytes is the 256-byte

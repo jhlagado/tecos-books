@@ -66,7 +66,7 @@ the rest of a name or type. A question mark matches a single position.
 ## Read a screenful
 
 Type `type a:sample.asm`. The first comments tell you how to assemble
-and run the program. When the listing pauses, look for `[more]` on
+and run the program. When the listing pauses, look for `[Press a key]` on
 a serial terminal. On the video display or either LCD, look in the
 bottom right corner for the page marker.
 

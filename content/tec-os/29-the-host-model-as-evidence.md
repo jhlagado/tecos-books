@@ -262,7 +262,7 @@ A:WORK>
 ```
 
 The ROM's pager defines the dimensions and stop paths. A serial console shows
-`[more]` at each pause instead of the block.
+`[Press a key]` at each pause instead of the block.
 
 <a id="fixtures-assertions-and-pinned-inputs"></a>
 

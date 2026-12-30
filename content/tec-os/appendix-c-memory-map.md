@@ -56,12 +56,12 @@ vectors for the mounted drives. The two-volume reference card has
 | --- | ---: | --- |
 | C000h–C002h | 3 | Reset jump |
 | C003h–C00Ah | 8 | [ROM table](appendix-b-rom-services.md) |
-| C00Bh–C425h | 1,051 | Data including the packed font at C143h–C2C2h |
-| C426h–FB25h | 14,080 | Code |
-| FB26h–FFFFh | 1,242 | Unused |
+| C00Bh–C433h | 1,065 | Data including the packed font at C143h–C2C2h |
+| C434h–FB33h | 14,080 | Code |
+| FB34h–FFFFh | 1,228 | Unused |
 
-The ROM uses 15,142 of 16,384 bytes. Its SHA-256 is
-`b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be`.
+The ROM uses 15,156 of 16,384 bytes. Its SHA-256 is
+`469a2edc5d11e96ead2eb5e392aa6c6b141ef88c7eb4a03554d391fe86b1f494`.
 
 ## Page zero
 

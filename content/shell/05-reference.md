@@ -60,7 +60,7 @@ Volumes are 2 MiB or 8 MiB. `A:` and `B:` take either size. `C:` holds `SYSTEM`.
 | `one !two` | At the prompt, run `two` even if `one` failed. In a script, failure stops the script |
 | `one &two` | Run `two` only if `one` succeeded. The space before `&` is required |
 | `ECHO text` | Print the text |
-| `PAUSE [text]` | Print the text, or `[more]`, and wait for a key |
+| `PAUSE [text]` | Print the text, or `[Press a key]`, and wait for a key |
 | `; text` | A comment, at the start of a script line |
 | `name` or `name.CMD` | Run a script from the current drive |
 | `EXIT` | Leave the shell for the ROM prompt |

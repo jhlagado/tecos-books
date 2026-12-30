@@ -21,7 +21,7 @@ If one of the drives you name has no volume, Commander starts as if you had type
 
 ## Panel keys
 
-Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing `samp2` and pressing `Enter`. Both ways leave the output on screen. Press `Space` at `[key]` to return to the panel.
+Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing `samp2` and pressing `Enter`. Both ways leave the output on screen. When you see `[Press a key]`, press `Space` to return to the panel.
 
 | Keys | Action |
 | --- | --- |
@@ -60,7 +60,7 @@ With the same volume in both panels, `Fn+5` asks for a new name and plain `Fn+6`
 
 ### Which drive?
 
-Start Commander from `A:WORK>`. Press `Tab` to select `B:STORE` and then `Fn+0`. You’re back at `A:WORK>` because selecting a panel leaves the shell drive alone. Start Commander again, press `Tab`, type `dir` and press `Enter`. Press a key at `[key]` and then `Fn+0`. Running the command made B the current drive, so the prompt is `B:STORE>`.
+Start Commander from `A:WORK>`. Press `Tab` to select `B:STORE` and then `Fn+0`. You’re back at `A:WORK>` because selecting a panel leaves the shell drive alone. Start Commander again, press `Tab`, type `dir` and press `Enter`. When you see `[Press a key]`, press `Space` and then `Fn+0`. Running the command made B the current drive, so the prompt is `B:STORE>`.
 
 ### Choosing a filename
 

@@ -206,7 +206,7 @@ whole row. ASCII applies Caps Lock without scanning or consuming input.
 Handle shortcuts and control keys before translating printable keys.
 
 PAGE uses every row on a display. A block in the last cell marks the
-pause. Serial pauses after 23 rows with `[more]`. Q, Esc and Ctrl-C
+pause. Serial pauses after 23 rows with `[Press a key]`. Q, Esc and Ctrl-C
 stop the listing. Ctrl-C also drops the rest of the command line.
 Any other key continues. Each prompt starts a fresh page.
 
