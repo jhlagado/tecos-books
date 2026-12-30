@@ -9,6 +9,14 @@ folio: 4
 
 The keyboard you type on and the display where you see the reply form the **console**. You can change consoles at the shell prompt without losing your place on the card.
 
+## The display at startup
+
+With the Matrix switch on, the Tecos ROM starts on the four-line LCD. The shell then reads a file of commands called `STARTUP.CMD` on the SYSTEM volume. On the starter card, the first two commands try the VDP and then the graphics LCD. The first display that responds takes over from the LCD. If neither responds, the prompt stays on the LCD.
+
+The VDP starts in 40 columns. You only need to type `con vdp 40` if you want to switch back to that setting.
+
+When you return to the shell after running a program, you keep the console and screen width you chose with `con`. When you switch the machine on again or press RESET, the shell runs [the startup script](../shell/04-chains-scripts-and-recovery.md#the-startup-script) again.
+
 ## The four-line LCD
 
 Type `con` and press `Enter`. If you’re using the character LCD, Tecos replies `CON: LCD`. To return to this display from another console, type `con lcd` on the keyboard you’re using now. Look for the next prompt on the LCD.
@@ -60,8 +68,6 @@ ZIP.COM
 ```
 
 Try `con vdp 32` for larger characters. If your VDP supports 80 columns, `con vdp 80` gives you twice the width of the 40-column screen. Use `con vdp 40` to return to the usual setting.
-
-With the matrix keyboard enabled, the starter card selects the VDP at 40 columns on startup. If there’s no VDP, Tecos uses the GLCD when fitted. Otherwise it uses the character LCD.
 
 If Tecos reports `GLCD unavailable` or `VDP unavailable`, type `con` to check which display is still in use. Check that the display is fitted and that `dir c:*.svc` lists its driver, `GLCD.SVC` or `VDP.SVC`.
 

@@ -111,13 +111,44 @@ Three limits are useful to know. One script can't start another. A script can't 
 
 ## The startup script
 
-When you switch on, the shell runs a script of its own. Read it:
+The shell runs `C:STARTUP.CMD` each time you switch on the TEC-1G or press RESET. Returning to the shell from a program is a **warm boot**. The shell skips the script on a warm boot, so you keep your current console.
+
+To see the commands on your card, type:
 
 ```text
 type c:startup.cmd
 ```
 
-On the starter card, `VDP.SVC` and `GLCD.SVC` load the optional display drivers. A board without one of those displays passes over its line. The command `WELCOME` prints the startup message. Tecos runs the script at a cold start and after a reset. Returning from a program doesn’t run it.
+On a fresh starter card you’ll see three lines.
+
+```text
+VDP.SVC
+GLCD.SVC
+WELCOME
+```
+
+Each of the first two lines loads a display driver if the display is present and the four-line LCD is still in use. With both displays fitted, the VDP comes first and you get a 40-column screen. `WELCOME` prints the greeting on the selected display.
+
+### A different display at startup
+
+Suppose you normally use the graphics LCD even though you have a VDP. Typing `con glcd` at the prompt changes the display for this session. To make the same choice every time you switch on, open the script in TED.
+
+```text
+ted c:startup.cmd
+```
+
+Insert `CON GLCD` on a line of its own just before `WELCOME`. Leave the other lines in place.
+
+```text
+VDP.SVC
+GLCD.SVC
+CON GLCD
+WELCOME
+```
+
+Save with `Ctrl+S` and quit with `Ctrl+Q`. Type `type c:startup.cmd` to check the saved file. Press RESET. You should see the greeting and `A:WORK>` on the graphics LCD.
+
+For the four-line LCD, use `CON LCD` in place of `CON GLCD`. For a 32-column VDP screen, use `CON VDP 32`. To restore the original behaviour, remove the line you added and save the file.
 
 ## Displays and loaded services
 

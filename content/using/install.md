@@ -44,12 +44,6 @@ Disconnect power from the TEC-1G, including any backup supply.
 2. Replace MON-3 with the Tecos ROM in U7. Match [pin 1](https://github.com/MarkJelic/TEC-1G/blob/main/Documentation/Assembly/Jumpers%2BSwitches.md#eprom---pin-1) to the socket marking.
 3. Insert the microSD card in the GPIO board. Connect the matrix keyboard and turn on the **Matrix** switch in the CONFIG switch bank.
 
-Switch on the TEC-1G. When you see this prompt on the LCD, Tecos is ready.
-
-```text
-A:WORK>
-```
-
-If you have a VDP or a graphics LCD, look there first. To use the four-line LCD, type `con lcd` and press `Enter`.
+Switch on the TEC-1G. Tecos starts on the four-line LCD. If you have a VDP or a graphics LCD, the [startup commands](console.md#the-display-at-startup) on the card can move the prompt to that display. Tecos is ready when you see the prompt `A:WORK>`.
 
 You can now [look up a command](../help/index.md). If the prompt doesn’t appear, check the [board settings](../tec-os/appendix-g-tec-1g.md) and [startup diagnostics](../tec-os/28-diagnose-the-machine.md).
