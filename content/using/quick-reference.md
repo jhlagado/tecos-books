@@ -20,7 +20,7 @@ At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:no
 | Switch to drive B | `b:` |
 | List files and their sizes | `dir` |
 | List files with the extension `.TXT` | `dir *.txt` |
-| Read a file on B | `type b:notes.txt` |
+| Read a file on B | `view b:notes.txt` |
 | Create or edit a file | `ted notes.txt` |
 | Make a copy on B | `copy notes.txt b:` |
 | Rename a file | `move notes.txt old.txt` |
@@ -55,6 +55,6 @@ If `dir` reports `0 files, 0 B`, check the volume name in the prompt. To find an
 
 `No matches` means that `copy`, `move` or `del` found no filename matching the pattern on the specified drive. Check the name with `dir`. At a replacement or deletion prompt, press `Esc` to cancel and check both drives before trying again.
 
-`NOTES.TXT not found` followed by `Line 1 failed` means the shell stopped at the first command in the script. Check the name with `dir` and read the script with `type start.cmd`.
+`NOTES.TXT not found` followed by `Line 1 failed` means the shell stopped at the first command in the script. Check the name with `dir` and read the script with `view start.cmd`.
 
 See the [shell reference](../shell/shell-reference.md) for patterns, scripts and error messages, or the [Commander reference](../commander/commander-reference.md) for file operations and shortcuts.

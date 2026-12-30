@@ -35,16 +35,18 @@ The note exists only in memory until TED saves it. Hold `Ctrl` and press `S` (wr
 
 ```text
 dir *.txt
-type notes.txt
+view notes.txt
 ```
 
-The first command lists the text files on WORK. The second displays all three lines of the note.
+The first command lists the text files on WORK. Press `Esc` to close the list. The second command displays all three lines of the note. Press `Esc` to return to the prompt.
+
+The older command `type notes.txt` does the same thing as `view notes.txt`. Both forms work in command scripts.
 
 The directory shows 128 bytes for this short note. Tecos measures file lengths in units of 128 bytes, called records. Even part of a record counts as a whole one.
 
 The command `dir` without a pattern may also list `TED.SES`. TED records the last editing position in this file.
 
-At the prompt, `Up` recalls the previous command, `type notes.txt`. Press `Enter` to repeat it. The `Up` and `Down` keys move through earlier commands. Use `Left`, `Right` and `Backspace` to edit a command before pressing `Enter`.
+At the prompt, `Up` recalls the previous command, `view notes.txt`. Press `Enter` to display the note again, then `Esc` to close it. The `Up` and `Down` keys move through earlier commands. Use `Left`, `Right` and `Backspace` to edit a command before pressing `Enter`.
 
 ## A copy and a new name
 
@@ -67,7 +69,7 @@ The directory now lists `NOTES.TXT` and `OLD.TXT`. Both contain the same note. T
 
 ## Deleting the spare copy
 
-Enter `type old.txt` and then `type notes.txt`. Check that the two copies agree. Now type the following command.
+Enter `view old.txt` and then `view notes.txt`. Check that the two copies agree. Now type the following command.
 
 ```text
 del old.txt
@@ -91,7 +93,7 @@ Open `ted notes.txt` again. Add `Life` on a line below `Seam`. Press `Ctrl+S` to
 
 ```text
 copy notes.txt b:
-type b:notes.txt
+view b:notes.txt
 ```
 
 The backup should list Bounce, Seam and Life in that order. Leave both copies on the card.

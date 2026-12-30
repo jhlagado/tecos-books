@@ -155,10 +155,10 @@ An error message shows which name could not be found. These two commands fail fo
 
 ```text
 nosuch
-type b:sample.asm
+view b:sample.asm
 ```
 
-The first names `NOSUCH` as the command the shell could not find. The second prints `B:SAMPLE.ASM` on one line and `Not found` on the next. Here `TYPE` ran and could not open the file on drive B.
+The first names `NOSUCH` as the command the shell could not find. The second prints `B:SAMPLE.ASM` on one line and `Not found` on the next. Here `VIEW` ran and could not open the file on drive B.
 
 <a id="exercise"></a>
 
@@ -166,4 +166,4 @@ The first names `NOSUCH` as the command the shell could not find. The second pri
 
 Mounting BASIC on B makes it possible to read `TIMES.BAS` while WORK remains the current volume.
 
-Enter `cd b:basic` followed by `type b:times.bas`. The first line is `10 REM TIMES.BAS, a first BASIC program`. Press `Esc` to close the text and enter `cd b:store`. Type `cd` and check the first three rows for `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.
+Enter `cd b:basic` followed by `view b:times.bas`. The first line is `10 REM TIMES.BAS, a first BASIC program`. Press `Esc` to close the text and enter `cd b:store`. Type `cd` and check the first three rows for `WORK` on `A:`, `STORE` on `B:` and `SYSTEM` on `C:`.

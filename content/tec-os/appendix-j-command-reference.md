@@ -63,7 +63,7 @@ name and a named destination each require a single name.
 ## Command forms
 
 The shell recognises `CD`, `CLS`, `CON`, `COPY`, `DEL`, `DIR`,
-`ECHO`, `EXIT`, `MOVE`, `PAUSE`, `SERVICES`, `TYPE`, `UNLOAD` and
+`ECHO`, `EXIT`, `MOVE`, `PAUSE`, `SERVICES`, `TYPE`, `UNLOAD`, `VIEW` and
 `WELCOME`. A built-in takes precedence over a file of the same name.
 The shell folds ordinary command words and arguments to upper case.
 `ECHO` and `PAUSE` keep the case of their text. The ROM folds the
@@ -95,7 +95,9 @@ A failure before the change leaves the old volume in place. A read
 error while selecting the new volume can occur after the change.
 A running script cannot change the volume on the drive holding its file.
 
-### DIR and TYPE
+<a id="dir-and-type"></a>
+
+### DIR and VIEW
 
 The four-line LCD uses shorter summary labels. Sizes count 128-byte records through the last
 logical record, including padding and any gaps in a sparse file.
@@ -107,7 +109,7 @@ without an entry opens as text. Ctrl+Enter offers the whole command for
 editing. Shift+Enter offers the drive and filename with the cursor in
 front. Esc cancels. The totals at the end of the list have no action.
 
-`TYPE file` displays text up to Ctrl+Z or the end of the file. On a
+`VIEW file` and its alias `TYPE file` display text up to Ctrl+Z or the end of the file. On a
 display it loads up to 16 KB at a time. Enter at `[Enter for more]`
 replaces the text with the next part.
 

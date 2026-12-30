@@ -14,7 +14,7 @@ Square brackets mark optional parts of a command and are not typed. For `DIR [pa
 | Command | Result |
 | --- | --- |
 | `DIR [pattern]` | List files with sizes, the total and the free space |
-| `TYPE file` | Show a text file |
+| `VIEW file` | Read a text file. `TYPE file` does the same thing. |
 | `COPY file destination` | Copy one file to a drive or to a new name |
 | `COPY pattern drive` | Copy every matching file, keeping the filenames |
 | `MOVE file destination` | Rename a file, or move it to another drive |
@@ -90,15 +90,15 @@ A drive letter limits the search to that drive. A type limits it to that kind of
 | `DIR` | `Ctrl+Enter` | Edit that command before running it |
 | `DIR` | `Shift+Enter` | Type a command in front of the drive and filename |
 | `CD` | `Up`, `Down`, `Enter` | Select a volume and mount it on the current drive |
-| `TYPE` | `Up`, `Down` | Scroll the text |
-| `TYPE` | `Enter` at `[Enter for more]` | Show the next part of a long file |
-| `DIR`, `CD`, `TYPE` | `Ctrl+Up`, `Ctrl+Down` | Move one screen |
-| `DIR`, `CD`, `TYPE` | `Esc` | Return to the prompt |
+| `VIEW` | `Up`, `Down` | Scroll the text |
+| `VIEW` | `Enter` at `[Enter for more]` | Show the next part of a long file |
+| `DIR`, `CD`, `VIEW` | `Ctrl+Up`, `Ctrl+Down` | Move one screen |
+| `DIR`, `CD`, `VIEW` | `Esc` | Return to the prompt |
 | `DEL` | `Enter`, `Esc` | Delete, or cancel |
 | `COPY` and `MOVE` | `Enter`, `N` | Replace this file, or keep it |
 | `COPY` and `MOVE` | `A`, `Esc` | Replace all from here, or stop |
 
-The keys for `DIR`, `CD` and `TYPE` apply on the LCD, graphics LCD and video display. On a serial terminal, in scripts and in command chains these commands print plain text without stopping.
+The keys for `DIR`, `CD` and `VIEW` apply on the LCD, graphics LCD and video display. On a serial terminal, in scripts and in command chains these commands print plain text without stopping.
 
 To confirm a deletion or replacement on the matrix keyboard, release `Enter` and press it again.
 
@@ -124,8 +124,8 @@ On a serial terminal, wait for each `>` before answering:
 | `Script drive in use` | A script tried to change the volume it is running from |
 | `ASM is on A:` | The volume is on another drive |
 | `C: SYSTEM is fixed` | `C:` can't take another volume |
-| `SAMPLE.ASM not found` | `type sample.asm` couldn't find the file on the current drive |
-| `B:SAMPLE.ASM` followed by `Not found` | `TYPE` could not open the named file on drive B |
+| `SAMPLE.ASM not found` | `view sample.asm` couldn't find the file on the current drive |
+| `B:SAMPLE.ASM` followed by `Not found` | `VIEW` could not open the named file on drive B |
 | `No matches` | `COPY`, `MOVE` or `DEL` found nothing |
 | `COPY source dest` | The command needs a file and a destination. With a pattern the destination must be a drive |
 | `MOVE source dest` | As for `COPY` |
