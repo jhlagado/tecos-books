@@ -23,7 +23,7 @@ To find the command for listing files, type `help` at `A:WORK>` and press `Enter
 
 The `>` marks the current topic. The first topic, `HELP Using Help`, explains how to move through Help.
 
-Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
+Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page gives an example using drive B. Tecos uses the letters A, B and C to refer to three separate areas of the SD card. Hold `Ctrl` and press `Down` to read the next page.
 
 <!-- Tecos 29ad356e | starter 196 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text
@@ -37,7 +37,7 @@ The star in `*.ASM` stands for any name before the dot. You can combine the two 
 
 To reread the first page of Help, press `Ctrl+Up`. The `Up` and `Down` keys on their own move one line at a time.
 
-Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help, then type `dir` at the prompt. On a fresh card, `WORK` is empty. Try `dir c:` to list the files on SYSTEM. Press `Esc` to stop the listing when it pauses.
+Press `Esc` once to return to the topic list with `DIR` still selected. Press `Esc` again to leave Help, then type `dir` at the prompt. On a fresh card, drive A gives you an empty work area called WORK. Try `dir c:` to list the files on drive C, where Tecos keeps its programs. Press `Esc` to stop the listing when it pauses.
 
 ## Straight to a topic
 
