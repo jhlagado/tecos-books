@@ -11,9 +11,9 @@ The keyboard you type on and the display where you see the reply form the **cons
 
 ## The display at startup
 
-With the Matrix switch on and a fresh starter card, the prompt appears on the four-line LCD, even if you have a larger display connected. Try the commands below for the displays you have.
+With the Matrix switch on and a fresh starter card, the prompt appears on the four-line LCD, even if you have a larger display connected. For each of the larger displays, Tecos needs a small program called a **driver**. The driver translates requests such as “put this character on the screen” into instructions for that display. The first time you select the display, Tecos loads its driver from SYSTEM. It stays in memory so that every program you run can use it. Tecos calls a program that stays available this way a **service**.
 
-When you return to the shell from a program, you keep the console you chose. A reset or a power cycle brings the prompt back to the LCD. Once you’ve tried a display, you can put the same command in [the startup script](../shell/04-chains-scripts-and-recovery.md#the-startup-script) to use it every time.
+When you return to the shell from a program, you keep the console you chose. A reset or a power cycle brings the prompt back to the LCD. You can [set your preferred display](../shell/04-chains-scripts-and-recovery.md#the-startup-script) by saving the command in a file that Tecos reads at startup.
 
 ## The four-line LCD
 
@@ -27,7 +27,7 @@ dir /w c:*.com
 
 The LCD has room for 20 characters on each of four rows. The first four rows take up the whole screen. When the block blinks in the corner, press a key to see the remaining three rows and the prompt.
 
-If this is your only display, you can carry on with [the next chapter](../help/03-when-a-name-isnt-found.md). You can use the matrix keyboard with all three displays.
+If this is your only display, you can carry on with [Programs and services](services.md). You can use the matrix keyboard with all three displays.
 
 ## The graphics LCD
 

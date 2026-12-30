@@ -2,10 +2,10 @@
 title: A Z80 program of your own
 parent: Shell
 nav_exclude: true
-folio: 7
+folio: 8
 ---
 
-# 7. A Z80 program of your own
+# 8. A Z80 program of your own
 
 You can add a command to Tecos by saving a program in a file with the extension `.COM`. You’ll make a command called `hi` that prints the letters `HI` and returns to the shell.
 
@@ -32,7 +32,7 @@ Press `Ctrl+S` to save the file and `Ctrl+Q` to return to the shell.
 
 The Z80 has small storage locations called registers. The first `ld` instruction puts the character H in register E. The next puts the number 2 in register C.
 
-Tecos provides a set of services called the Basic Disk Operating System (BDOS). Service 2 displays the character in E. The instruction `call 5` asks BDOS to perform the service whose number is in C.
+A program can ask the Basic Disk Operating System (BDOS) to do jobs such as displaying a character. Each job has a number. Put 2 in C and the character in E, then use `call 5` to ask BDOS to display it.
 
 The next three instructions do the same for I. The last instruction, `ret`, returns control to the shell.
 

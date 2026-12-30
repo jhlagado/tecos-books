@@ -139,7 +139,7 @@ Use `cd` for a quick list of volumes and their drive letters. Use `vol` for a fu
 
 ## The tools on SYSTEM
 
-At `A:WORK>`, type `dir /w c:*.com` to list the filenames of the programs on SYSTEM. Look for `TED.COM`, the text editor.
+Tecos programs such as the editor have filenames ending in `.COM`. At `A:WORK>`, type `dir /w c:*.com` to list the filenames of the programs on SYSTEM. Look for `TED.COM`, the text editor.
 
 The shell carries out commands such as `dir` and `type` itself. To start TED, it needs to find the program file. When you type `ted` at `A:WORK>`, the shell looks for `TED.COM` on WORK first. If it can’t find it there, it looks on SYSTEM.
 
@@ -160,8 +160,6 @@ You’re already running `SHELL.COM`. Here are the main tools you can start from
 | `livex` | Recover an assembly listing from a saved LIVE project |
 
 Type `dir c:` for the full directory. You’ll also see files that the programs use. For example, `CMDR.EXT` lists the programs Commander opens for different file types. The commands in its menu are in `CMDR.MNU`.
-
-Enter `type c:startup.cmd` to see the commands the shell runs when Tecos starts. The `.SVC` files provide services such as support for the video display. Type `services` to list the services in memory. On a machine with just the character LCD you may go straight back to the prompt.
 
 <a id="commander"></a>
 

@@ -1,11 +1,11 @@
 ---
 title: Saving and recovering files
 parent: Using Tecos
-nav_order: 9
-folio: 9
+nav_order: 10
+folio: 10
 ---
 
-# 9. Saving and recovering files
+# 10. Saving and recovering files
 
 You now have `NOTES.TXT` on WORK and a spare copy on STORE. Both volumes are on the same card. The spare copy can save you a lot of typing if you make a mistake. To protect your work if you lose the card, you’ll also need a copy somewhere else.
 

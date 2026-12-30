@@ -1,11 +1,11 @@
 ---
 title: A command script
 parent: Using Tecos
-nav_order: 8
-folio: 8
+nav_order: 9
+folio: 9
 ---
 
-# 8. A command script
+# 9. A command script
 
 Each time you start work you might like to read your notes and see the files on WORK. You already know the two commands. Save them in a text file with the type `.CMD` and you can run them together by typing the name of the file. A file of commands like this is called a **script**.
 

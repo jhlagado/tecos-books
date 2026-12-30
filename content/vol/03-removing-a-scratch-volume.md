@@ -1,13 +1,13 @@
 ---
 title: Removing a volume
 parent: VOL
-nav_order: 18
-folio: 18
+nav_order: 19
+folio: 19
 ---
 
-# 18. Removing a volume
+# 19. Removing a volume
 
-Switch off and [back up the practice card](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) from Chapter 17. Save the image as `backup.img` in a new folder. Keep this copy because it contains DRAFT and BIGWORK. The original practice image has neither.
+Switch off and [back up the practice card](../tec-os/06-cards-on-the-pc.md#a-copy-before-a-change) from Chapter 18. Save the image as `backup.img` in a new folder. Keep this copy because it contains DRAFT and BIGWORK. The original practice image has neither.
 
 Put the practice card back in the TEC-1G and switch on. Enter `cd draft` and `cd b:bigwork`. Check that `cd a:` shows DRAFT and `dir a:` lists `SAMPLE.ASM`. Enter the commands below one at a time. Expect all three deletion attempts to fail. If you see a deletion prompt, press `Esc` to cancel.
 

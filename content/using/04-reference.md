@@ -1,11 +1,11 @@
 ---
 title: Quick reference
 parent: Using Tecos
-nav_order: 10
-folio: 10
+nav_order: 11
+folio: 11
 ---
 
-# 10. Quick reference
+# 11. Quick reference
 
 At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:notes.txt` refers to a file on whichever volume is on B. Check with `cd b:` before copying or replacing a file.
 

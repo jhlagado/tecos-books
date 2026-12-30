@@ -1,11 +1,11 @@
 ---
 title: Commands, scripts and recovery
 parent: Shell
-nav_order: 14
-folio: 14
+nav_order: 15
+folio: 15
 ---
 
-# 14. Commands, scripts and recovery
+# 15. Commands, scripts and recovery
 
 <!-- Tecos 42b5396d, starter 134, emulated 20 × 4 LCD and matrix keyboard. -->
 
@@ -141,24 +141,30 @@ Press RESET. The greeting and `A:WORK>` should appear on the graphics LCD.
 
 For a VDP, try `con vdp 40` first, then use `CON VDP 40` in place of `CON GLCD`. To start on the four-line LCD again, remove the line you added and save the file.
 
-## Displays and loaded services
+<a id="displays-and-loaded-services"></a>
 
-The [console commands](../using/console.md) let you move the prompt to another display. The first time you select a GLCD or VDP, the shell needs its driver on SYSTEM.
+## A MON-3 program
 
-A **service** is a program that stays in memory while others run. The display drivers are services, and so is `MON3`, which runs programs written for MON 3. Type `services` to check what’s already loaded. If `MON3` is already there, leave it in place and skip to [the ROM prompt](#the-prompt-without-the-shell). Otherwise load it and list the services again.
+You can now try the [MON3 service](../using/services.md#the-mon-3-monitor) with HELLO3, one of the examples on the starter card. It uses the four-line LCD and the six digits on the TEC-1G.
+
+Use the matrix keyboard and the four-line LCD for this example. Start at `A:WORK>` with STORE on B. Check that `dir hello3.*` finds no files on WORK. Copy the source from ASM and put STORE back on B.
 
 ```text
+cd b:asm
+copy b:hello3.asm a:
+cd b:store
+```
+
+Give TAS the output name `HELLO3.MN3` so that Tecos will run the program with MON-3. Load the service and start the program.
+
+<!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board lcd 'cd b:asm' 'copy b:hello3.asm a:' 'cd b:store' 'tas hello3 hello3.mn3' 'mon3.svc' '@start hello3.mn3' $'@key \033' 'services' -->
+```text
+tas hello3 hello3.mn3
 mon3.svc
-services
+hello3.mn3
 ```
 
-```text
-MON3 12
-```
-
-The number is the memory it occupies in pages of 256 bytes, so `MON3` takes 3,072 bytes. On a GLCD or VDP the display's own service is listed too. `unload` removes the service loaded last.
-
-Type `unload` to remove `MON3`. Type `services` again and compare the list with the one you started with.
+Watch the digits count up. Press a digit on the hexadecimal keypad to see its code on the two rightmost digits. Press `Esc` to return to the shell. Type `services` and you’ll see that MON3 is still in memory. You can run `hello3.mn3` again without loading the service a second time.
 
 ## The prompt without the shell
 
@@ -203,6 +209,6 @@ Check that the destination is `C:SHELL.COM` and the byte count matches the copy 
 
 ## Exercise
 
-Return to the card you used in Chapter 12 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
+Return to the card you used in Chapter 13 and check for `A:WORK>`. Use `dir samp*.asm` to check that both source files are there. Write a script called `BOTH.CMD` on `WORK` that builds and runs `SAMP2`, waits for a key and then builds and runs `SAMPLE`. Predict the greetings and their order before you run it.
 
 You should see `Hello again from Tecos.` before the pause and `Hello from Tecos.` after it. Then rename `SAMP2.ASM` to `SAMP3.ASM` and run `both` again. The script should stop with `cannot open file SAMP2.ASM` before it reaches the pause. Give the file its old name back when you have finished.

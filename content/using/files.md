@@ -1,11 +1,11 @@
 ---
 title: Commands and files
 parent: Using Tecos
-nav_order: 6
-folio: 6
+nav_order: 7
+folio: 7
 ---
 
-# 6. Commands and files
+# 7. Commands and files
 
 Suppose you want to keep a note of the programs you’d like to try. You can make a text file for the note, add to it each time you sit down at the machine and read it straight from the prompt.
 
