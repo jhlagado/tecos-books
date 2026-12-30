@@ -21,7 +21,7 @@ type `cd work` to return to your files.
 | Edit a text file | `ted notes.txt` | [Editing with TED](../ted/index.md) |
 | Assemble a program | `cd asm` then `tas sample` | [Assembling with TAS](../tas/index.md) |
 | Run a BASIC example | `cd basic` then `basic times`, then press `Fn+5` | [Tecos BASIC](../basic/index.md) |
-| Compile `TRIAL.BAS` after saving it on `B:STORE` | `basc b:trial` | [Build TRIAL.COM](../basc/01-which-version-did-i-build.md) |
+| Compile `TRIAL.BAS` after saving it on `B:STORE` | `basc b:trial` | [Build TRIAL.COM](../basc/compiling-a-listing-into-a-command.md) |
 | Open the LIVE example | `cd asm` then `live hello` | [Editing and debugging with LIVE](../live/index.md) |
 | List the volumes | `vol` | [Managing volumes with VOL](../vol/index.md) |
 | Copy the files on `A:` into a ZIP archive on `B:` | `zip b:work.zip a:` | [ZIP and UNZIP](#copying-a-volume) |
@@ -65,7 +65,7 @@ and then `type readme.txt`. The first example shows you how to change one
 word with TED. Type `build` to assemble the ROM. After about three minutes
 you’ll find `TECOS.ROM` on the same volume.
 
-You can [try the new ROM in Workbench](../tec-os/27-build-the-rom-and-media.md#try-the-change-in-workbench).
+You can [try the new ROM in Workbench](../tec-os/build-the-rom-and-media.md#try-the-change-in-workbench).
 Building the file leaves the ROM chip in your TEC-1G unchanged.
 
 Tecos is free software. You can change it and share it with its source

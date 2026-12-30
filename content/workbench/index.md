@@ -10,9 +10,9 @@ has_children: true
 
 Start with a fresh card or open one you’ve used before. You’ll find a file, enter a command and save a copy of the card on your computer.
 
-1. [Cards, displays and the keyboard](01-which-machine-am-i-using.md)
-2. [Exporting and importing a card image](02-what-travels-in-an-image.md)
-3. [Power cycles and saved cards](03-what-survives-power-on.md)
-4. [ROM and starter card downloads](04-install-tecos.md)
+1. [Cards, displays and the keyboard](cards-displays-and-the-keyboard.md)
+2. [Exporting and importing a card image](exporting-and-importing-a-card-image.md)
+3. [Power cycles and saved cards](power-cycles-and-saved-cards.md)
+4. [ROM and starter card downloads](rom-and-starter-card-downloads.md)
 
-[Keyboard and display problems](03-what-survives-power-on.md#keyboard-and-display-problems)
+[Keyboard and display problems](power-cycles-and-saved-cards.md#keyboard-and-display-problems)

@@ -43,7 +43,7 @@ services
 ```
 
 <!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board lcd 'services' 'mon3.svc' 'services' 'unload' 'services' -->
-The entry `MON3 12` means that MON3 occupies 12 pages, or 3,072 bytes. Other programs have 3,072 fewer bytes available until MON3 is unloaded. MON-3 programs have the file type `.MN3`. The service stays in memory between programs, so it only needs to be loaded once. [HELLO3](../shell/04-chains-scripts-and-recovery.md#a-mon-3-program) is an example of a MON-3 program.
+The entry `MON3 12` means that MON3 occupies 12 pages, or 3,072 bytes. Other programs have 3,072 fewer bytes available until MON3 is unloaded. MON-3 programs have the file type `.MN3`. The service stays in memory between programs, so it only needs to be loaded once. [HELLO3](../shell/commands-scripts-and-recovery.md#a-mon-3-program) is an example of a MON-3 program.
 
 The command `unload` removes the most recently loaded service. To remove MON3, first check that it heads the list. Enter `unload`, then `services` to confirm its removal. The file `MON3.SVC` remains on SYSTEM.
 
@@ -51,7 +51,7 @@ The command `unload` removes the most recently loaded service. To remove MON3, f
 
 A **script** is a text file containing a sequence of commands for the shell to carry out in order. Scripts have the type `.CMD`. At startup the shell reads a script called `STARTUP.CMD` on SYSTEM.
 
-The command `type c:startup.cmd` displays the script. On a fresh starter card it contains one command, `WELCOME`, which displays the greeting. [Adding a line](../shell/04-chains-scripts-and-recovery.md#the-startup-script) containing `con glcd` before `WELCOME` moves the greeting to the graphics LCD.
+The command `type c:startup.cmd` displays the script. On a fresh starter card it contains one command, `WELCOME`, which displays the greeting. [Adding a line](../shell/commands-scripts-and-recovery.md#the-startup-script) containing `con glcd` before `WELCOME` moves the greeting to the graphics LCD.
 
 ## Running a file by name
 

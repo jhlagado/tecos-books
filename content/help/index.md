@@ -56,6 +56,6 @@ On the matrix keyboard, hold down `Fn`, press `1` and release both keys. This co
 
 ## Long listings
 
-When a blinking block appears in the bottom right corner of a shell listing, press any key to continue or `Esc` to stop. The [shell reference](../shell/05-reference.md) also covers `Q` and `Ctrl+C`, which stop a listing.
+When a blinking block appears in the bottom right corner of a shell listing, press any key to continue or `Esc` to stop. The [shell reference](../shell/shell-reference.md) also covers `Q` and `Ctrl+C`, which stop a listing.
 
 A [larger display](../using/console.md) shows more of a listing between pauses.

@@ -11,8 +11,8 @@ Start at block 0 to locate a volume in a card image. Read the volume
 count from the header, then find the volume’s descriptor. It gives
 the starting block, length and geometry. For a rejected card, look up
 the mount error under [The checks and their codes](#the-checks-and-their-codes).
-[Cards on the PC](06-cards-on-the-pc.md) explains image operations and
-[Card blocks and volumes](18-card-blocks-and-volumes.md) follows mounting.
+[Cards on the PC](cards-on-the-pc.md) explains image operations and
+[Card blocks and volumes](card-blocks-and-volumes.md) follows mounting.
 
 `format/format.json` defines the fields and geometries. The build generates
 `src/gen/format.asm` and `src/gen/geom.asm` from it. These are build outputs,
@@ -111,7 +111,7 @@ The label is independent of the system role. On a card without a fixed
 C:, the system search uses A:. A G2M volume on C: leaves that search on A:.
 
 Writers set reserved byte 15 to zero. The ROM and host validator ignore
-it. [Chapter 19](19-cache-and-persistence.md) describes the write policy.
+it. [Chapter 19](cache-and-persistence.md) describes the write policy.
 
 `tecvol create` starts the first volume at block 2,048, 1 MiB into the
 card. Each later volume starts at the first multiple of 2,048 at or after
@@ -149,7 +149,7 @@ The ROM's `MOUNT` checks the header before walking the descriptors in
 table order. It mounts each assigned volume as its descriptor passes.
 The first failure stops the walk and unmounts every drive mounted so far.
 Cold boot prints the error code at the diagnostic
-prompt described in [Chapter 28](28-diagnose-the-machine.md). The table
+prompt described in [Chapter 28](diagnose-the-machine.md). The table
 below follows the check order so the same code appears more than once.
 
 | Code | Check |

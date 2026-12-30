@@ -46,4 +46,4 @@ Disconnect power from the TEC-1G, including any backup supply.
 
 Switch on the TEC-1G. Look for `A:WORK>` on the four-line LCD. This is the shell prompt.
 
-The command `help` opens the [list of commands](../help/index.md). If the prompt doesn’t appear, check the [board settings](../tec-os/appendix-g-tec-1g.md) and [startup diagnostics](../tec-os/28-diagnose-the-machine.md).
+The command `help` opens the [list of commands](../help/index.md). If the prompt doesn’t appear, check the [board settings](../tec-os/appendix-g-tec-1g.md) and [startup diagnostics](../tec-os/diagnose-the-machine.md).

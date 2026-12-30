@@ -174,21 +174,21 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 
 | Existing file in `content/` | Disposition | Target book or entry |
 | --- | --- | --- |
-| `tec-os/01-first-session.md` | Revised | [using-tecos.md](using-tecos.md) |
-| `tec-os/02-make-a-small-program.md` | Revised (split) | [ted.md](ted.md) and [tas.md](tas.md) |
-| `tec-os/03-build-a-basic-program.md` | Retired | Replaced by [basic.md](basic.md) and [basc.md](basc.md) |
-| `tec-os/04-work-with-files.md` | Revised | [shell.md](shell.md) (paired with [commander.md](commander.md)) |
-| `tec-os/05-drives-and-user-areas.md` | Revised | [shell.md](shell.md) (user areas reduced to compatibility note) |
-| `tec-os/06-cards-on-the-pc.md` | Revised | [workbench.md](workbench.md) |
-| `tec-os/07-choose-a-console.md` | Revised | [shell.md](shell.md) Ch 4 and Appendix G |
-| `tec-os/08-commands-at-startup.md` | Revised | [shell.md](shell.md) Ch 4 |
-| `tec-os/09-call-tec-os.md` | Revised | [system-programming.md](system-programming.md) Ch 1 |
-| `tec-os/10-read-and-write-a-file.md` | Revised | [system-programming.md](system-programming.md) Ch 2 |
-| `tec-os/11-memory-for-programs.md` | Revised | [system-programming.md](system-programming.md) Ch 3 |
-| `tec-os/12-use-the-boards-devices.md` | Revised | [system-programming.md](system-programming.md) Ch 4 |
-| `tec-os/13-results-and-command-chains.md` | Revised | [system-programming.md](system-programming.md) Ch 5 |
-| `tec-os/14-write-a-resident-service.md` | Revised | [system-programming.md](system-programming.md) Ch 6 |
-| `tec-os/15-state-and-memory.md` to `29-the-host-model-as-evidence.md` | Revised (consolidated) | [internals.md](internals.md) |
+| `tec-os/first-session.md` | Revised | [using-tecos.md](using-tecos.md) |
+| `tec-os/make-a-small-program.md` | Revised (split) | [ted.md](ted.md) and [tas.md](tas.md) |
+| `tec-os/build-a-basic-program.md` | Retired | Replaced by [basic.md](basic.md) and [basc.md](basc.md) |
+| `tec-os/work-with-files.md` | Revised | [shell.md](shell.md) (paired with [commander.md](commander.md)) |
+| `tec-os/drives-and-user-areas.md` | Revised | [shell.md](shell.md) (user areas reduced to compatibility note) |
+| `tec-os/cards-on-the-pc.md` | Revised | [workbench.md](workbench.md) |
+| `tec-os/choose-a-console.md` | Revised | [shell.md](shell.md) Ch 4 and Appendix G |
+| `tec-os/commands-at-startup.md` | Revised | [shell.md](shell.md) Ch 4 |
+| `tec-os/call-tecos.md` | Revised | [system-programming.md](system-programming.md) Ch 1 |
+| `tec-os/read-and-write-a-file.md` | Revised | [system-programming.md](system-programming.md) Ch 2 |
+| `tec-os/memory-for-programs.md` | Revised | [system-programming.md](system-programming.md) Ch 3 |
+| `tec-os/use-the-boards-devices.md` | Revised | [system-programming.md](system-programming.md) Ch 4 |
+| `tec-os/results-and-command-chains.md` | Revised | [system-programming.md](system-programming.md) Ch 5 |
+| `tec-os/write-a-resident-service.md` | Revised | [system-programming.md](system-programming.md) Ch 6 |
+| `tec-os/state-and-memory-inside-tecos.md` to `29-the-host-model-as-evidence.md` | Revised (consolidated) | [internals.md](internals.md) |
 | `tec-os/appendix-a-bdos-functions.md` | Revised | Section 1.2 (authoritative BDOS table) |
 | `tec-os/appendix-b-rom-services.md` | Revised | Section 1.3 (authoritative BIOS/ROM/driver table) |
 | `tec-os/appendix-c-memory-map.md` | Revised | Section 2.1 (authoritative memory and stack table) |
@@ -199,7 +199,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (Tecos ABI 6
 | `tec-os/appendix-h-service-file-format.md` | Kept and revised | Section 2.3 (authoritative `.SVC` format table) |
 | `tec-os/appendix-i-web-page.md` | Retired (replaced) | Section 3.3 (authoritative Workbench table) |
 | `tec-os/appendix-j-command-reference.md` | Revised | Section 1.1 (authoritative command, `VOL` and key table) |
-| `live/01-greeting.md` to `07-reference.md` | Revised (recaptured) | [live.md](live.md) (common starter card, replacing old `GREET.ENV`) |
+| `live/a-greeting-for-mark.md` to `07-reference.md` | Revised (recaptured) | [live.md](live.md) (common starter card, replacing old `GREET.ENV`) |
 | `tbug/*` | Kept as redirects (or retired at G1) | Legacy forwarding stubs to `live/` |
 | `tools/index.md` | Retired | Replaced by library index, [help.md](help.md) and Section 1.1 |
 

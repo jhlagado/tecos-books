@@ -19,7 +19,7 @@ Even an empty `WORK` takes up 2 MB on the card. That space is reserved for the d
 
 The starter image is 31 MB. Its 12 volumes fill the image from the 1 MB mark to the end, and the first MB is reserved for the card layout. On an image of exactly that size, `vol /n notes` reports `Card is too small` before asking for confirmation. NOTES remains absent from the `vol` listing.
 
-The next chapter shows how to [prepare a spare card](02-two-project-volumes.md) with room for two more volumes. Keep the usual card separate from the practice card.
+The next chapter shows how to [prepare a spare card](two-project-volumes.md) with room for two more volumes. Keep the usual card separate from the practice card.
 
 ## Commands and limits
 
@@ -43,7 +43,7 @@ For a change, check the name, release the keys and press `Enter` again to confir
 | --- | --- |
 | `Not a volume name` | Check the length and characters above |
 | `is not on the card` or `already exists` | Use `vol` to check names |
-| `Card is too small` | A new volume needs one continuous gap outside the existing volumes. Deleting files inside a volume won’t help. [Make a larger practice image](02-two-project-volumes.md) |
+| `Card is too small` | A new volume needs one continuous gap outside the existing volumes. Deleting files inside a volume won’t help. [Make a larger practice image](two-project-volumes.md) |
 | `Volume table is full` | VOL can create up to 15 volumes, or eight on format 1.0 cards |
 | `Over 15 volumes` | The card format allows up to 127. On a card with more than 15, VOL can list and inspect all of them and rename the first 15 |
 | `is protected` | SYSTEM and any fixed system volume on C: are protected |
@@ -51,4 +51,4 @@ For a change, check the name, release the keys and press `Enter` again to confir
 | `starts on drive` | VOL protects the startup volumes, WORK and STORE on the starter card |
 | `still holds files` | Mount the volume and check its directory. Save any files worth keeping before emptying it |
 
-After a failed write, the next line gives the state of the volume table. `Old table kept` means the change didn’t take effect. `New table is on card` means it did. If VOL reports damage, follow [An interrupted change](03-removing-a-scratch-volume.md#an-interrupted-change).
+After a failed write, the next line gives the state of the volume table. `Old table kept` means the change didn’t take effect. `New table is on card` means it did. If VOL reports damage, follow [An interrupted change](removing-a-volume.md#an-interrupted-change).

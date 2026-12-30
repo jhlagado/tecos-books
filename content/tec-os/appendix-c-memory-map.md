@@ -277,7 +277,7 @@ into the ROM at `C000h`. `RSTENT` distinguishes that entry from reset and
 warm boot selects EXPAND 0 before setting its stack. Modified bank contents
 can break that route. A program using the inherited stack also loses access
 to its return word while EXPAND 1 is visible.
-[Chapter 16](16-reset-and-boot.md) explains the exit paths and their limits.
+[Chapter 16](reset-and-boot.md) explains the exit paths and their limits.
 
 ## The stacks
 

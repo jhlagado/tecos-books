@@ -7,9 +7,9 @@ nav_exclude: true
 
 # Inside Tecos {#tecos-on-the-tec-1g}
 
-To print a character, a Z80 program calls Tecos. Tecos sends the character to the current display. The same program can then run on a four-line LCD or a serial terminal. [Chapter 9](09-call-tec-os.md) shows the instructions for making that call. Start there if you can already read a short Z80 program.
+To print a character, a Z80 program calls Tecos. Tecos sends the character to the current display. The same program can then run on a four-line LCD or a serial terminal. [Chapter 9](call-tecos.md) shows the instructions for making that call. Start there if you can already read a short Z80 program.
 
-To follow the call through the operating system, keep the [memory map](appendix-c-memory-map.md) handy. [Chapter 15](15-state-and-memory.md) shows you how to find the routines in the source. [Chapter 27](27-build-the-rom-and-media.md) explains how to build the ROM from the files on the starter card.
+To follow the call through the operating system, keep the [memory map](appendix-c-memory-map.md) handy. [Chapter 15](state-and-memory-inside-tecos.md) shows you how to find the routines in the source. [Chapter 27](build-the-rom-and-media.md) explains how to build the ROM from the files on the starter card.
 
 If you’re new to the machine, start with [Using Tecos](../using/index.md). For practice with the editor and assembler, see [Assembly language programming](../ted/index.md).
 
@@ -19,32 +19,32 @@ The first eight chapters cover [machine setup and exercises](#using-the-machine)
 
 | Chapter | Use |
 | --- | --- |
-| [9. Call Tecos](09-call-tec-os.md) | Read keys and print through the BDOS |
-| [10. Read and write a file](10-read-and-write-a-file.md) | Use file control blocks and record buffers |
-| [11. Memory for programs](11-memory-for-programs.md) | Allocate program space and stacks and use raw BIOS calls |
-| [12. Use the board's devices](12-use-the-boards-devices.md) | Call hardware services and share the display |
-| [13. Results and command chains](13-results-and-command-chains.md) | Report a result and start the next command |
-| [14. Write a resident service](14-write-a-resident-service.md) | Install a hook, publish routines and remove the service |
+| [9. Call Tecos](call-tecos.md) | Read keys and print through the BDOS |
+| [10. Read and write a file](read-and-write-a-file.md) | Use file control blocks and record buffers |
+| [11. Memory for programs](memory-for-programs.md) | Allocate program space and stacks and use raw BIOS calls |
+| [12. Use the board's devices](use-the-boards-devices.md) | Call hardware services and share the display |
+| [13. Results and command chains](results-and-command-chains.md) | Report a result and start the next command |
+| [14. Write a resident service](write-a-resident-service.md) | Install a hook, publish routines and remove the service |
 
 ## Operating system internals {#inside-tecos}
 
 | Chapter | Mechanism |
 | --- | --- |
-| [15. State and memory](15-state-and-memory.md) | Workspace, banks, stacks and state lifetimes |
-| [16. Reset and boot](16-reset-and-boot.md) | Reset recognition, cold boot and warm boot |
-| [17. Console paths](17-console-paths.md) | BIOS routing, keyboard, serial and terminal code |
-| [18. Card blocks and volumes](18-card-blocks-and-volumes.md) | Card commands, container checks and record mapping |
-| [19. Cache and persistence](19-cache-and-persistence.md) | Read reuse, write ordering and failed writes |
-| [20. A file through the BDOS](20-a-file-through-the-bdos.md) | Directory entries, allocation and file operations |
-| [21. From prompt to program](21-from-prompt-to-program.md) | Parsing, lookup and program launch |
-| [22. Chains across a warm boot](22-chains-across-warm-boot.md) | Retained command text and conditional continuation |
-| [23. Command history](23-the-history-ring.md) | Bounded storage and recall of command lines |
-| [24. Numbered-service dispatch](24-numbered-service-dispatch.md) | Register handling and the code behind each service |
-| [25. Loading and removing services](25-loading-and-removing-services.md) | Reading, relocation, publication and rollback |
-| [26. Startup and displays](26-startup-inside-the-ccp.md) | Reading lines and handling absent displays |
-| [27. Build the ROM and media](27-build-the-rom-and-media.md) | Build the ROM on the card or on a PC |
-| [28. Diagnose the machine](28-diagnose-the-machine.md) | Card errors and the board diagnostics loaded by MON-3 |
-| [29. The host model as evidence](29-the-host-model-as-evidence.md) | Host machine, captures, tests and their limits |
+| [15. State and memory](state-and-memory-inside-tecos.md) | Workspace, banks, stacks and state lifetimes |
+| [16. Reset and boot](reset-and-boot.md) | Reset recognition, cold boot and warm boot |
+| [17. Console paths](console-paths.md) | BIOS routing, keyboard, serial and terminal code |
+| [18. Card blocks and volumes](card-blocks-and-volumes.md) | Card commands, container checks and record mapping |
+| [19. Cache and persistence](cache-and-persistence.md) | Read reuse, write ordering and failed writes |
+| [20. A file through the BDOS](a-file-through-the-bdos.md) | Directory entries, allocation and file operations |
+| [21. From prompt to program](from-prompt-to-program.md) | Parsing, lookup and program launch |
+| [22. Chains across a warm boot](chains-across-a-warm-boot.md) | Retained command text and conditional continuation |
+| [23. Command history](command-history.md) | Bounded storage and recall of command lines |
+| [24. Numbered-service dispatch](numbered-service-dispatch.md) | Register handling and the code behind each service |
+| [25. Loading and removing services](loading-and-removing-services.md) | Reading, relocation, publication and rollback |
+| [26. Startup and displays](startup-and-displays.md) | Reading lines and handling absent displays |
+| [27. Build the ROM and media](build-the-rom-and-media.md) | Build the ROM on the card or on a PC |
+| [28. Diagnose the machine](diagnose-the-machine.md) | Card errors and the board diagnostics loaded by MON-3 |
+| [29. The host model as evidence](the-host-model-as-evidence.md) | Host machine, captures, tests and their limits |
 
 ## Starting with a prepared machine
 
@@ -65,14 +65,14 @@ startup changes see [Appendix I](appendix-i-web-page.md).
 
 | Chapter | Use |
 | --- | --- |
-| [1. First session](01-first-session.md) | Find and run SAMPLE and switch off safely |
-| [2. Make a small program](02-make-a-small-program.md) | Enter, save, build, change and run a banner |
-| [3. Build a BASIC program](03-build-a-basic-program.md) | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
-| [4. Work with files](04-work-with-files.md) | Read, copy, rename and erase files and control long listings |
-| [5. Drives and user areas](05-drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
-| [6. Cards on the PC](06-cards-on-the-pc.md) | Copy, check, recover and prepare card images |
-| [7. Choose a console](07-choose-a-console.md) | Select a display or serial terminal and its settings |
-| [8. Commands at startup](08-commands-at-startup.md) | Set up a startup file and bypass it when necessary |
+| [1. First session](first-session.md) | Find and run SAMPLE and switch off safely |
+| [2. Make a small program](make-a-small-program.md) | Enter, save, build, change and run a banner |
+| [3. Build a BASIC program](build-a-basic-program.md) | [Edit and run a listing in BASIC](../basic/index.md) and [build a command with BASC](../basc/index.md) |
+| [4. Work with files](work-with-files.md) | Read, copy, rename and erase files and control long listings |
+| [5. Drives and user areas](drives-and-user-areas.md) | Locate programs, select volumes, use resident services and run MON-3 programs |
+| [6. Cards on the PC](cards-on-the-pc.md) | Copy, check, recover and prepare card images |
+| [7. Choose a console](choose-a-console.md) | Select a display or serial terminal and its settings |
+| [8. Commands at startup](commands-at-startup.md) | Set up a startup file and bypass it when necessary |
 
 ## Reference
 
@@ -99,7 +99,7 @@ collected on a particular board.
 A transcript shows the prompt, the command typed after it and the output.
 The startup greeting clears the screen, so most transcripts begin with it. Any other omitted output is
 identified beside the example. A caret denotes a control key: `^C` means
-Ctrl and C together. [The host model as evidence](29-the-host-model-as-evidence.md)
+Ctrl and C together. [The host model as evidence](the-host-model-as-evidence.md)
 describes the PC setup and tools for reproducing the runs.
 
 Addresses and bytes use hexadecimal with a trailing `h`, as in `0100h`.

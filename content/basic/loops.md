@@ -61,6 +61,6 @@ Remove the line that says `continue do` and enter the same four numbers. The war
 
 Press `Fn+0` to quit. If you want to keep the program, save it under a new name such as `PRICES.BAS`. You can also press `N` at the save prompt to discard this exercise.
 
-With a video display, try [Bounce and Life](05-examples.md#bounce). On the four-line LCD, go straight to [compiling your triangle program](../basc/01-which-version-did-i-build.md).
+With a video display, try [Bounce and Life](programs-on-the-basic-volume.md#bounce). On the four-line LCD, go straight to [compiling your triangle program](../basc/compiling-a-listing-into-a-command.md).
 
 <!-- Starter 188 bd04f6da. F5 and F9, both listings and the variant without continue do. Totals 85, 85 and 25. -->

@@ -26,28 +26,28 @@ Every confirmation prompt discards queued input before reading your answer. On t
 
 ## TED chapters and reference
 
-1. [Find the change](01-find-the-change.md)
-2. [Keep a second version](02-keep-a-second-version.md)
-3. [A diagnostic with an address](03-a-diagnostic-with-an-address.md)
-4. [Keys, limits and error codes](04-reference.md)
+1. [Find the change](find-the-change.md)
+2. [Keep a second version](keep-a-second-version.md)
+3. [A diagnostic with an address](a-diagnostic-with-an-address.md)
+4. [Keys, limits and error codes](keys-limits-and-error-codes.md)
 
 ## Assembling with TAS
 
 The [TAS chapters](../tas/index.md) start at the Tecos prompt. You’ll assemble the sample program there and trace a change in the source to the bytes in the program. You can then use the same tools to rebuild the assembler.
 
-1. [Program files, HEX output and bytes](../tas/01-what-did-tas-make.md)
-2. [Labels, branches and build switches](../tas/02-where-does-a-label-point.md)
-3. [Rebuild TAS on the machine](../tas/03-rebuild-tas-on-the-machine.md)
-4. [Directives, operators, limits and errors](../tas/04-reference.md)
+1. [Program files, HEX output and bytes](../tas/program-files-hex-output-and-bytes.md)
+2. [Labels, branches and build switches](../tas/labels-branches-and-build-switches.md)
+3. [Rebuild TAS on the machine](../tas/rebuild-tas-on-the-machine.md)
+4. [Directives, operators, limits and errors](../tas/directives-operators-limits-and-errors.md)
 
 ## Editing and debugging with LIVE
 
 In the [LIVE chapters](../live/index.md) you’ll write a new program that prints a greeting three times. You’ll stop it inside the loop and watch the counter change. Then you’ll change the instruction that sets the counter and see when the new value takes effect.
 
-1. [A greeting for Mark](../live/01-greeting.md)
-2. [The Editor](../live/02-editor.md)
-3. [Your first stop](../live/03-first-stop.md)
-4. [Breakpoints and the loop counter](../live/04-breakpoints.md)
-5. [A change during a run](../live/05-changes.md)
-6. [Giving the count a name](../live/06-constants.md)
-7. [Keys, limits and fault finding](../live/07-reference.md)
+1. [A greeting for Mark](../live/a-greeting-for-mark.md)
+2. [The Editor](../live/the-editor.md)
+3. [Your first stop](../live/your-first-stop.md)
+4. [Breakpoints and the loop counter](../live/breakpoints-and-the-loop-counter.md)
+5. [A change during a run](../live/a-change-during-a-run.md)
+6. [Giving the count a name](../live/giving-the-count-a-name.md)
+7. [Keys, limits and fault finding](../live/keys-limits-and-fault-finding.md)

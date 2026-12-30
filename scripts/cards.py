@@ -77,7 +77,7 @@ def main():
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    banner = listing('tec-os/02-make-a-small-program.md', 'BANNER.ASM')
+    banner = listing('tec-os/make-a-small-program.md', 'BANNER.ASM')
     build(a.tecos, a.out, 'banner-plain.img', {'BANNER.ASM': banner})
     build(a.tecos, a.out, 'banner-broken.img', {'BANNER.ASM': banner + 'BROKEN\n'})
     build(a.tecos, a.out, 'banner-edited.img', {'BANNER.ASM': banner.replace('"Hello from Tecos"', '"Hello from Tecos!"')})
@@ -86,7 +86,7 @@ def main():
     rows.insert(9, '95 PRINT (')
     build(a.tecos, a.out, 'times-broken.img', {'TIMES.BAS': '\n'.join(rows)})
     build(a.tecos, a.out, 'area.img', {'NOTES.TXT': 'A note in user area 3.\n'}, user=3)
-    line = listing('tec-os/09-call-tec-os.md', 'LINE.ASM')
+    line = listing('tec-os/call-tecos.md', 'LINE.ASM')
     build(a.tecos, a.out, 'line.img', {'LINE.ASM': line})
     saved(a.tecos, a.out)
 

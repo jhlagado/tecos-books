@@ -1,0 +1,505 @@
+---
+title: Card blocks and volumes
+parent: Tecos
+nav_order: 18
+nav_group: "Operating system internals"
+---
+
+# 18. Card blocks and volumes
+
+A file read must reach the right volume and the right bytes within that
+volume. The BIOS starts with CP/M's 128-byte records and maps each to a
+quarter of a 512-byte SD block. It then adds the volume's start block.
+The same track and sector can therefore identify different card blocks on
+A and B.
+
+The BIOS exposes eight disk entries: `HOME`, `SELDSK`, `SETTRK`, `SETSEC`,
+`SETDMA`, `READ`, `WRITE` and `SECTRAN`. These convert the BDOS's record
+operations into card transfers. The volume descriptor bounds each permitted
+range and the cache stores the 512-byte blocks used for records and container
+tables.
+
+## Container blocks and validation
+
+The BIOS needs a range for each volume before it can locate any file
+record. Tecos obtains those ranges from a single container on the card.
+Block 0 begins with `TECOSVOL`, major and minor versions, header and
+descriptor sizes, volume count, container length in blocks and a checksum.
+Format 1.1 adds a drives field and an extra-table sum. Each descriptor uses
+32 bytes. Block 0 has room for fifteen after the header and blocks 1–7 hold
+sixteen each, giving a maximum of 127.
+
+The shared format definition is `format/format.json`. The build generates
+ROM offsets in `src/gen/format.asm` and geometry definitions in `src/gen/geom.asm`
+from it. [Appendix E](appendix-e-container-format.md)
+gives the byte layout and compares host and ROM validation. Mounting must
+read this metadata afresh so a previous mount's cached bytes cannot determine
+the new assignment.
+
+The byte `MNTCB` in `src/ram.asm` holds the number of the last table block
+read. At cold boot `MOUNT` sets it to `FFh`, outside the range 0 to 7.
+The service entry `VSIN` does the same. The first call to `MNBLK` therefore
+reads from the card even if the cache holds a copy. The next descriptor
+can reuse that block if its number matches `MNTCB`.
+
+A fresh read may first need to evict a dirty cache line. `CWRITE`
+remaps the BIOS record and changes `SDLBA`. `MNBLK` therefore invokes
+`MNLBA` again to restore the requested table address. Eviction or read failure returns NZ.
+The field checks then run
+on a 32-byte copy in resident `MNBUF`, transferred by `MNCPH` through
+`MVCOPY`. `MNSUM` processes a whole block in those pieces, avoiding stack
+use under EXPAND 1.
+
+`MOUNT` empties the drives before validating the container. It tests the
+header in the order below and returns the hexadecimal code for the first
+failure:
+
+| Check | Failure |
+| --- | --- |
+| Block 0 can be read | `20h` |
+| The eight magic bytes are `TECOSVOL` | `21h` |
+| Major version is 1 | `22h` |
+| Header size is 512 and descriptor size is 32 | `23h` |
+| Volume count is 1–8 for minor 0, otherwise 1–127 | `24h` |
+| Header checksum equals the 16-bit sum of the other 510 bytes | `25h` |
+| For a nonzero minor version, drives is 0–3 | `23h` |
+
+The minor version determines the remaining validation path. Minor 0 uses
+format 1.0 checks. Every nonzero minor selects the 1.1-style checks,
+including versions above 1. The host creator chooses 1.1 for more than eight
+volumes or a nonzero drives field.
+
+The 1.1-style path checks `floor(volumeCount / 16)` table blocks after
+block 0. `MOUNT` sums every byte of each whole 512-byte block modulo
+65,536, including unused descriptor bytes. An unreadable block returns
+`20h` and a sum mismatch returns `25h`.
+
+Up to fifteen descriptors fit in block 0. With no extra blocks to
+read, the ROM skips the extra checksum comparison.
+The ROM therefore accepts a nonzero stored `tableSum` if the other checks
+pass. The host parser calculates an empty sum of zero and rejects that
+value. For block
+0, `HDRSUM` uses the same byte-summing path then subtracts the two checksum
+bytes before comparison.
+
+After the header checks, the walk validates each descriptor and installs
+its assigned drive. Any later failure calls `UNMOUNT`. The returned result
+therefore has all assignments mounted or all drives empty.
+
+Each descriptor must describe a supported payload. A zero volume id,
+unsupported flag bits, unsupported geometry, wrong payload length or invalid
+start returns `26h`. Only the read-only flag bit is permitted. Length must
+match the geometry with a zero upper word. The start must be nonzero and
+aligned to eight blocks, placing the first possible payload at block 8.
+
+The walk also prevents payload overlap. Each start must be at least the
+previous volume's exclusive end, otherwise it returns `28h`. It calculates
+`end = start + length` in 32 bits and returns `27h` on carry or an end above
+`containerBlocks`. The exclusive end names the first block beyond the
+volume. In standard-capacity mode it can equal `00800000h`, leaving
+`007FFFFFh` as the last block. Larger ends are rejected. High-capacity mode
+has no corresponding byte-address ceiling.
+
+Drive assignment is checked separately from payload placement. `FFh` means
+unmounted and 0–2 mean A–C. A nonzero header drives count further bounds
+the assignment. An 8 MiB volume may be assigned to C only when that count is
+three. A repeated drive returns `29h` and an empty A after the walk returns
+`2Ah`. Volume ids must be nonzero but need not be unique. Descriptor byte 15 is
+reserved. Write policy follows the logged drive, as Chapter 19 explains.
+
+Host validation differs at several of these boundaries. It checks duplicate ids
+and, for nonzero minor versions, duplicate labels.
+By default it also compares the declared extent with the image's byte length.
+The host parser has no `SDBYTE` card-mode input for the standard-capacity
+ceiling, so neither validator includes every check performed by the other.
+Neither checks every reserved byte. Appendix E gives the field-by-field
+comparison.
+
+## Declared length and physical capacity
+
+A valid declared range can still extend beyond the physical card.
+`MOUNT` compares payloads with the declared container length and reads no
+card CSD to measure capacity. An out-of-range transfer then depends on the
+card's response. Nonzero R1 from `CMD17` produces SD error 5. A failed BIOS
+read reaches the BDOS `Bad Sector` path.
+
+A short image and an address beyond the card’s limit fail at different
+points. Standard-capacity volumes starting at
+`800800h` or straddling the ceiling from `7FF000h` return `27h`. A volume
+ending exactly at `800000h` mounts. The straddling volume also mounts in
+high-capacity mode. A transfer beyond the image returns error 5.
+
+To see a card mount successfully and fail on a later read, make a
+practice image with SYSTEM first. Copy SYSTEM from `dist/starter.img`
+and cut the image short partway through STORE.
+
+```sh
+node tools/tecvol.mjs create build/short.img --drives 3 \
+  --volume G8M:SYSTEM:C --volume G2M:WORK:A --volume G2M:STORE:B
+dd if=dist/starter.img of=build/short.img bs=512 skip=10240 seek=2048 \
+  count=16384 conv=notrunc
+truncate -s 11542528 build/short.img
+```
+
+STORE starts at block 22,528 and the image holds 22,544, so only sixteen of B's
+thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
+block and reports an error. Press a key to return to the prompt, then
+type `dir c:*.cmd` to check that you can still read SYSTEM.
+
+<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
+```text
+Tecos 0.1
+For help, type HELP.
+47062 bytes free
+A:WORK>DIR B:
+
+Bdos Err On B: Bad Sector
+A:WORK>DIR C:*.CMD
+STARTUP.CMD      128
+1 file, 128 bytes
+8089600 free on C:SYSTEM
+A:WORK>
+```
+
+A damaged header fails earlier, before a drive is available. Cold boot
+enters its diagnostic prompt when `SDINIT` or `MOUNT` fails.
+This capture uses a starter-image copy whose first
+`T` is changed to `X`:
+
+```sh
+cp dist/starter.img build/bad.img
+printf X | dd of=build/bad.img bs=1 seek=0 conv=notrunc
+```
+
+The `H` key produced another diagnostic prompt:
+
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/bad.img H. Complete captured console transcript. -->
+```text
+Tecos 0.1 for TEC-1G
+No volume mounted, error 21
+R retry> H
+R retry>
+```
+
+The reported `21h` is `MEMAGIC`. At this prompt, `R` or `r` retries card
+initialisation and mounting. Every other key repeats the prompt.
+Appendix E also covers
+host-side header inspection.
+
+## Drive entries and disk parameters
+
+Successful validation produces the resident information used for later
+record transfers. Each drive has an eight-byte `DRVTAB` entry: four bytes
+of start block, two of length, a geometry byte and a flags byte. `MNFILL`
+copies the contiguous start and low length fields with `LDIR`. Flag bit 0
+is read-only. A separate `DRVIDX` byte stores
+the container index plus one or zero for an empty drive.
+
+The geometry byte also identifies an empty entry: zero means no volume.
+For an empty drive or a number past C, `SELDSK` returns `HL` = 0 and leaves
+`DSKCUR` unchanged. Otherwise it sets `DSKCUR` and returns the disk parameter
+header, or DPH. `DPHADR` locates it at `DPHTAB + 16 × drive`.
+`MNDPH` fills its sixteen bytes as follows:
+
+| Offset | Contents |
+| ---: | --- |
+| 0 | Zero sector-translation pointer, meaning no skew |
+| 2–7 | Three BDOS scratch words, initially zero |
+| 8 | Shared 128-byte `DIRBUF` |
+| 10 | Pointer to the geometry's disk parameter block (DPB) |
+| 12 | `CSVDUM`, unused because `CKS` is zero |
+| 14 | Allocation-vector pointer set by `ALVINIT`, left intact by `MNDPH` |
+
+The two supported geometries have 64 records per track, no reserved tracks
+and four directory allocation blocks. The remaining parameters determine
+their payload sizes and allocation layout:
+
+| Parameter | G2M (`DPB`) | G8M (`DPB8M`) |
+| --- | ---: | ---: |
+| Geometry id | 3 | 4 |
+| Payload in SD blocks | 4,096 | 16,384 |
+| Allocation-block size | 4 KiB | 4 KiB |
+| Allocation blocks | 512 | 2,048 |
+| Directory entries | 512 | 512 |
+| Tracks | 256 | 1,024 |
+| `SPT` / `BSH` / `BLM` | 64 / 5 / 31 | 64 / 5 / 31 |
+| `EXM` / `DSM` / `DRM` | 1 / 511 / 511 | 1 / 2047 / 511 |
+| `AL0` / `AL1` | `F0h` / 0 | `F0h` / 0 |
+| `CKS` / `OFF` | 0 / 0 | 0 / 0 |
+
+Fixed-media handling leaves `CKS` zero. CP/M uses that check vector to
+detect disk changes on removable floppy drives. Tecos uses the DPH scratch
+words for directory state retained across warm boot. Their changed flag and
+scan mark determine how much of the allocation vector needs rebuilding.
+Cold-boot placement is described under
+[Allocation vectors below the workspace](state-and-memory-inside-tecos.md#allocation-vectors-below-the-workspace).
+
+## From a record to a card block
+
+The BDOS supplies the position through `SETTRK` and `SETSEC` and the memory
+address through `SETDMA`. Each saves its argument from `BC`. `HOME` selects
+track zero and `SECTRAN` returns the sector unchanged. These are logical
+positions: there is no head movement or sector-skew adjustment.
+
+`MAPREC` converts that position into a bounded card address. It accepts
+sectors 0–63 and tracks 0–1,023 then computes
+`record = track × 64 + sector`. The low two record bits give `BLKSLOT`,
+the quarter-block position. Division by four gives `BLKOFF`, the offset
+within the volume. That offset must be below the `DRVTAB` length. The
+32-bit sum of offset and volume start becomes `SDLBA`. Rejection leaves
+`SDLBA` unchanged, although intermediate `BLKSLOT` or `BLKOFF` stores may
+have occurred.
+
+For track 2 and sector 5, multiply 2 by 64 and add 5 to get record
+133. Divide by four. The quotient, 33, is the block offset and the
+remainder, 1, selects the second 128-byte slot. A volume starting at card block 2,048 maps the record to
+block 2,081, bytes 128–255.
+
+`READ` uses this mapping to transfer the selected record. It masks
+interrupts, calls `CREAD` and copies 128 bytes from a cache line to the DMA
+address. It then restores the preceding interrupt state and returns
+`A` = 0 for success or 1 for error.
+
+![Four 128-byte records share a 512-byte SD block. Record 133 uses slot 1 of block offset 33.](/images/tec-os/record-to-block.svg)
+
+## Merging a write
+
+A record write changes only a quarter of an SD block. The other quarters
+must survive unless the allocation block is new. The BDOS identifies the
+case in `C`: type 0 is data, type 1 is directory and type 2 starts a newly
+allocated allocation block. `WRITE` saves this in `CWTYPE` then maps the
+record. The WRITE handler rejects a read-only drive with BIOS error 1 before
+changing the requested record's directory marks or cached bytes. An earlier
+waiting block may already have been written on entry. Mapping and type workspace may also have changed.
+
+File callers normally encounter the BDOS `R/O` check before a write
+reaches that BIOS boundary. Function 16, close, differs: on read-only media
+it succeeds without writing. A direct BIOS write returns a read-only error.
+
+Directory changes also affect the next allocation-vector rebuild. Marking
+uses the mapped address, regardless of whether the caller supplied type 1.
+The directory occupies the first thirty-two SD blocks. A write there sets the DPH word at byte offset 4 to 1. It raises the
+word at byte offset 6 to at least
+`(BLKOFF + 1) × 16`. This covers all sixteen directory entries in the block.
+The next warm reset schedules a changed logged-in drive for rebuilding
+through that scan mark on selection.
+
+`CWRBH` merges the record into a cache line. On an ordinary miss it first
+reads the block, preserving its other records. Type 2 permits a different
+path: `WRITE` skips the pre-read and `CWRBH` zeroes the whole line before
+copying the record. It zeroes even a line already present in the cache.
+
+Sequential writes can extend that saving to the next SD block within the
+same allocation block. `GETKEY` stores the cleared block's drive and offset
+in `BUFDRV` and `BUFBLK` with `BUFOK` = 2. `WRITE` permits another no-pre-read
+only for the immediately following block on that drive. The optimisation
+stops at an allocation-block boundary.
+
+A preserving write retains the sequential key only for the key's own block
+and drive. Other writes clear `BUFOK`. Correct BDOS write types therefore
+prevent an out-of-order write from using stale state to clear a filled
+block. This safety depends on the type-2 contract.
+A direct BIOS caller must not label existing data as newly allocated.
+
+Data always reaches the card before the directory that names it. If a data
+block fails, the directory image is dropped and never written later. The data
+itself stays in the cache. On drives other than the logged one a single pending
+block collects its records. Chapter 19 explains the full policy.
+
+Sequential new allocation therefore avoids pre-reads, and four records written
+in order to one block normally cost one card write. The block being filled is
+held back from [writes on entry to a call](cache-and-persistence.md#when-blocks-are-written) until its last record arrives or a flush
+point writes it.
+
+## Bytes on the card interface
+
+At the physical boundary, each block travels through port `FDh` on the
+TEC-1G's SD adaptor. Output bit 0 is MOSI, carrying data to the card.
+Bit 1 is the clock and bit 2 is active-low chip select. Input bit 7 is
+MISO, carrying data from the card. The driver sets outgoing data while
+the clock is low then raises the clock for sampling.
+
+The byte helpers implement that clock sequence. `SPIW` sends the top bit
+first by shifting each bit from `C` into carry and writing it with the clock
+low then high. `SPIR` holds MOSI high while clocking incoming bits into its
+result. `SPIEND` raises chip select and supplies eight more clocks. It
+preserves the preceding operation's result.
+
+Card commands use the same byte transfers. `SDCMD` sends an idle `FFh`
+followed by six command bytes. These contain the command number with bit 6
+set, four `SDARG` argument bytes in most-significant-first order and CRC.
+It uses `95h` for `CMD0`, `87h` for `CMD8` with argument `1AAh` and `01h`
+for other commands. Only `CMD0` and `CMD8` require valid CRC bytes in the
+default SPI CRC mode. The remaining commands receive the end bit alone.
+`SDCMD` then reads at most sixteen bytes for R1, a response with bit 7 clear.
+
+Callers of `SDINIT`, `SDREAD` and `SDWRITE` test Z for success. Success
+also clears `A` and `SDERR`. Failure returns NZ with the error code in both.
+The raw byte helpers have different contracts and `LBAARG` reports its range
+failure through carry.
+
+## Initialisation and block addresses
+
+The card's capacity mode determines the address sent with a transfer.
+`SDINIT` starts with `SDBYTE` clear and establishes that mode through the
+following sequence:
+
+1. Supply 80 clocks with chip select high, exceeding the power-up minimum
+   of 74, then send `CMD0`. R1 must be `01h`, the idle state. Each of up to
+   ten attempts includes those clocks. Exhaustion returns error 1,
+   `SDENOCD`, also the usual empty-socket result.
+2. Send `CMD8` with argument `1AAh`. Only R1 = `01h` enters the four-byte
+   echo check. The third byte's low nibble must be 1 for the 2.7–3.6 V
+   range and the fourth byte must be `AAh`. A mismatch returns `0Bh`,
+   `SDEVOLT`. Any other R1 skips this check. That branch accommodates older
+   cards which reject `CMD8`, though the code does not restrict it to an
+   illegal-command response.
+3. Send `CMD55` followed by `ACMD41` with HCS, bit 30, set. R1 = 0 from
+   `ACMD41` ends the loop. Otherwise the driver makes up to 256 attempts
+   with a short 256-turn pause between them. A `CMD55` response with any
+   bit except idle bit 0 set returns error 2, `SDEINIT`, immediately and
+   sends no `ACMD41`. Exhausting the attempts gives the same error.
+4. Send `CMD58` and require R1 = 0, otherwise return error 3, `SDEOCR`.
+   Read the four-byte operating conditions register. CCS, bit 6 of its
+   first byte, selects block addressing when set.
+5. With CCS clear set `SDBYTE` to 1 and send `CMD16` to set a 512-byte
+   block length. Failure returns error 4, `SDEBLEN`.
+
+After initialisation, callers always supply a four-byte block number in
+`SDLBA`, least significant byte first. `LBAARG` converts it into the
+big-endian command argument in `SDARG`. High-capacity cards use the block
+number directly. Standard-capacity cards use byte addresses so the driver
+multiplies the block number by 512.
+
+That multiplication limits standard-capacity addressing to 32 bits.
+The last addressable block is `7FFFFFh`, giving byte address `FFFFFE00h`.
+A block number of `800000h` or more would overflow. `LBAARG` returns carry
+before changing `SDARG` and either transfer routine returns error 9,
+`SDERNG`, before sending a command. The resulting 4 GiB ceiling describes
+the address representation. It says nothing about the inserted card's
+physical capacity.
+
+## Reading and writing a block
+
+A read begins with `SDREAD` sending `CMD17`. Nonzero R1 returns error 5,
+`SDECMD`. With R1 zero, the driver waits for the data token: `FFh` continues
+the wait and `FEh` begins the block. The limit is 65,536 polls before error 6,
+`SDETOK`. Any other byte immediately returns error `0Ah`, `SDEDTOK`, including
+the card's `000xxxxx` data-error tokens. After `FEh`, the driver receives
+512 bytes and consumes two CRC bytes without checking them.
+
+Checking for error tokens adds 11 T-states to an ordinary `FFh` wait:
+`INC A` and the untaken `JR NZ,SDRERR`. This figure
+covers only the added check.
+
+A write has a second completion stage after data acceptance. `SDWRITE`
+sends `CMD24` and requires R1 zero, otherwise returning error 5. It sends
+an idle byte, `FEh`, 512 data bytes and two `FFh` CRC bytes. It then reads
+up to sixteen bytes for a non-`FFh` response. The low five bits must be
+`05h`, meaning data accepted. Any other response or exhaustion returns
+error 7, `SDEWRSP`.
+
+Acceptance begins the busy wait. The driver permits 65,536 reads of `00h`
+and completes successfully on any nonzero byte. Exhaustion returns error 8,
+`SDEBUSY`. A successful return therefore follows the end of reported busy.
+
+Most transfer time is spent clocking the block's 4,096 bits individually.
+Both loops write out all eight bit operations for each byte. `SDRBLK` counts
+256 two-byte passes in `I`. This ROM uses interrupt mode 1 so `I` supplies no
+interrupt-vector address. `SDWBLK` uses two passes of
+256 bytes. The routines clobber their declared registers, including `I`
+on reads. A slow card can extend either transfer by keeping the driver waiting.
+
+Cache transfers also change the memory mapping. Setting `SDXB` to `LATEXP`
+makes the block loop select EXPAND 1 for its buffer and restore `LATCHV`
+before returning. The loop uses no stack while EXPAND 1 is visible.
+BIOS transfer paths and descriptor
+service cache walks mask interrupts around this work. The SD transfer alone
+supplies no general interrupt guard. The
+[EXPAND 1 stack rule](state-and-memory-inside-tecos.md#expand-1-and-the-stack-boundary)
+explains the constraint. [Appendix D](appendix-d-error-messages.md) links
+SD errors to likely causes and recovery.
+
+## Volume services and publication
+
+Runtime volume changes must preserve pending file writes before replacing
+a drive's address range. The shell's `CD` uses the numbered ROM service
+interface, calling `TEC_SVC` at `BF40h` with the service number in `C`.
+Two services expose the container:
+
+| Service | Arguments and effect |
+| --- | --- |
+| 9, `MOUNT` | `B` = drive 0 or 1, `E` = container index. Mount that volume on A or B. |
+| 11, `DESC` | `E` = index, `HL` = 32-byte destination. Copy the descriptor and substitute the current drive byte or `FFh` for unmounted. |
+
+Both handlers, `VSMNT` and
+`VSDSC`, begin through `VSIN`. It copies the drive argument into `C` and
+invalidates `MNTCB`. Descriptor reads
+therefore start afresh. Completion returns `A` = 0 with carry clear.
+Rejection returns `TN_EBAD`, 1, with carry set.
+
+Validation precedes an assignment change. Mount rejects drives past C, indices
+past the table, volumes already mounted and payloads too large for the drive's
+allocation-vector slot. On a card with a SYSTEM volume C is fixed and also
+rejected. So is the drive holding an open `.CMD` script. Mounting a volume on its
+existing drive counts as already mounted. An 8 MiB volume requires a 256-byte
+slot and a 2 MiB volume at least 64 bytes. An 8 MiB volume whose default drive
+is C goes only there. Describe rejects an invalid index or failed table read.
+
+The register contracts are in [Appendix B](appendix-b-rom-services.md).
+Each service uses at most 24 stack bytes below its return address, including
+dispatch.
+
+The assignment changes only after `VFLUSH` succeeds. It calls `CFLUSH`
+with no excluded line, masks interrupts and restores their preceding state
+afterwards. Drive, index and descriptor arguments survive the call.
+`CFLUSH` attempts every dirty line. A failed line stays dirty for retry
+while the remaining lines are attempted. Any failed write makes the final
+result a failure.
+
+Validation or flush failure preserves the old drive assignment. Card
+writes already completed remain in effect. Even a descriptor read can first
+write a dirty victim. This boundary protects the assignment rather than
+all storage and workspace bytes.
+
+After flushing, mount changes the copied descriptor's drive field and
+clears the old entry. `MNONE` installs the entry and DPH then `DRVIDX`
+receives index plus one. The operation clears the sequential no-pre-read key
+and calls BDOS function 37 to reset the drive. Its next use logs it in from the directory.
+
+Replacing the default drive also requires BDOS function 14 to select it
+again. Functions 27 and 31 then refer to the new allocation vector and DPB.
+This happens after publication, so a directory that then fails to read does not
+bring the old volume back. In returned-error mode the service returns
+`TN_EBAD`. These calls use the BDOS private stack.
+Programs must invoke mount outside an ongoing BDOS call.
+
+The new assignment exists in RAM. Mount leaves the header's
+drive fields unchanged even though flushing can write pending data. A
+recognised reset can retain the assignment. Power-on, an unrecognised reset
+or failed reselection reloads the card defaults through boot mounting.
+
+The starter card reserves room for runtime changes. Its format 1.1 header has
+drives = 3. A and B each receive a 64-byte slot, which fits every 2 MiB volume on
+the card, and C receives 256 for the 8 MiB SYSTEM. Type `cd` to list volumes. In the capture, `CD ?` shows the command
+syntax instead. Service 9 mounts ASM on A for `CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
+
+<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
+```text
+Tecos 0.1
+For help, type HELP.
+47062 bytes free
+A:WORK>CD ?
+CD [d:][volume]
+
+A:WORK>CD ASM
+A:ASM>CD B:ASM
+ASM is on A:
+
+A:ASM>
+```
+
+Reserving those slots reduces program memory. The three slots use 384 bytes. An
+8 MiB volume that could go on A or B would make those two slots 256 bytes each,
+768 in all. The starter's program area with no service loaded is 47,062 bytes,
+`0100h–B8D5h`. Format 1.0 reserves slots only for drives mounted at cold boot.

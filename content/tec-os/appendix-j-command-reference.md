@@ -7,7 +7,7 @@ nav_group: "Reference"
 
 # Appendix J. Command reference
 
-Use the [Shell reference](../shell/05-reference.md) for command forms,
+Use the [Shell reference](../shell/shell-reference.md) for command forms,
 keys and messages. This appendix explains how the shell parses a name,
 selects a program and handles a failure partway through a command.
 
@@ -72,7 +72,7 @@ whole command tail to upper case, including a command passed to
 
 ### Drives and program lookup
 
-Follow the [shell search order](../shell/05-reference.md#the-search-order)
+Follow the [shell search order](../shell/shell-reference.md#the-search-order)
 when two files share a name. If the service is already loaded, Tecos doesn’t need to read its file.
 
 A COM file on SYSTEM takes precedence over a script of the same name
@@ -88,7 +88,7 @@ and contents of the named file.
 
 ### CD
 
-See [Drives and volumes](../shell/05-reference.md#drives-and-volumes) for the forms of `CD`.
+See [Drives and volumes](../shell/shell-reference.md#drives-and-volumes) for the forms of `CD`.
 Selecting the volume already on a drive does nothing. If a change
 fails, check the drive with `cd b:` for B: or `cd a:` for A:.
 A failure before the change leaves the old volume in place. A read
@@ -104,12 +104,12 @@ logical record, including padding and any gaps in a sparse file.
 omits the summary. An empty wide listing gives `No matches`.
 
 `TYPE file` displays text up to Ctrl+Z or the end of the file.
-Both commands use the [listing keys](../shell/05-reference.md#keys).
+Both commands use the [listing keys](../shell/shell-reference.md#keys).
 Ctrl+C also discards later commands on the same line.
 
 ### COPY
 
-For the source and destination forms see [Files](../shell/05-reference.md#files).
+For the source and destination forms see [Files](../shell/shell-reference.md#files).
 A destination such as `B:.TXT` lacks a name. Supply the full name or
 just `B:`. A file cannot replace itself. Each successful transfer
 reports the destination and decimal byte count including record padding.
@@ -118,7 +118,7 @@ reports the destination and decimal byte count including record padding.
 the matching names before they start. `DIR` omits files with the system
 attribute, so its listing can be shorter than the set the command acts on.
 
-Use the [replacement keys](../shell/05-reference.md#keys) to accept, skip
+Use the [replacement keys](../shell/shell-reference.md#keys) to accept, skip
 or stop. A batch keeps the changes it has already made.
 
 On a serial terminal, wait for each `>` before typing. The shell discards
@@ -142,7 +142,7 @@ or deleted. The same restrictions apply to the running script.
 ### DEL
 
 One confirmation covers every match, including hidden files.
-Check the count before using the [delete keys](../shell/05-reference.md#keys).
+Check the count before using the [delete keys](../shell/shell-reference.md#keys).
 A failure stops the batch. The shell reports how many files it deleted
 and how many remain.
 
@@ -151,13 +151,13 @@ failure. In a script `No matches` lets optional cleanup continue.
 
 ### CLS, ECHO and PAUSE
 
-See [Lines and scripts](../shell/05-reference.md#lines-and-scripts) for
+See [Lines and scripts](../shell/shell-reference.md#lines-and-scripts) for
 the command forms. At `PAUSE`, Esc signals failure. Ctrl+C also
 drops the rest of the line.
 
 ### CON
 
-[Displays and services](../shell/05-reference.md#displays-and-services) lists the console names and widths.
+[Displays and services](../shell/shell-reference.md#displays-and-services) lists the console names and widths.
 
 `CRT` selects the VDP. `UC1` uses the graphics LCD or the character
 LCD. `BAT` reads from serial and discards output. To see a prompt
@@ -167,7 +167,7 @@ the VDP and GLCD services from SYSTEM when first needed.
 
 ### Resident services
 
-Use the [shell service commands](../shell/05-reference.md#displays-and-services) to inspect or remove installed services. The loader releases them in reverse installation order. [Chapter 25](25-loading-and-removing-services.md) explains when removal can fail.
+Use the [shell service commands](../shell/shell-reference.md#displays-and-services) to inspect or remove installed services. The loader releases them in reverse installation order. [Chapter 25](loading-and-removing-services.md) explains when removal can fail.
 
 `MON3.SVC` installs the MON-3 service. `LIVE.SVC` also enters the
 application when installed. A unique, ready service with an entry
@@ -202,14 +202,14 @@ line warm boots. Once you have typed text the line editor ignores Ctrl+C.
 conditional `&`. Inside a word, `&` is text. A group of adjacent
 separators counts as one. Any `!` in the group makes the next command
 unconditional. A leading `&` gives `command &command`.
-[Chapter 22](22-chains-across-warm-boot.md#finding-and-taking-a-piece)
+[Chapter 22](chains-across-a-warm-boot.md#finding-and-taking-a-piece)
 shows how the shell splits the line.
 
 The shell tests the result returned through BDOS function 108.
 `FF00h` through `FFFEh` indicate failure. A skipped command leaves the
 result unchanged. In `A &B &C`, failure of A skips both B and C.
 In `A &B !C`, C still runs. A new typed line starts independently.
-See [Results and command chains](13-results-and-command-chains.md).
+See [Results and command chains](results-and-command-chains.md).
 
 ## Scripts
 
@@ -232,5 +232,5 @@ Esc at a replacement or deletion question stops the script too.
 Starting a second script gives `Script already open`. Changing the
 volume holding the running script gives `Script drive in use`.
 
-[Chapter 22](22-chains-across-warm-boot.md) explains how the shell
+[Chapter 22](chains-across-a-warm-boot.md) explains how the shell
 finds its place again after a program ends.

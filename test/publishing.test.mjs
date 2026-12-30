@@ -134,27 +134,27 @@ test('the five-book library groups all twelve guides with coherent traversal and
   assert.ok(manual.sidebar.every(item => !item.items));
   const links = flattenSidebar(manual.sidebar);
   assert.deepEqual(links.slice(0, 6), [
-    '/using/', '/using/install.html', '/help/', '/using/console.html', '/using/01-where-will-the-next-edit-go.html',
+    '/using/', '/using/install.html', '/help/', '/using/console.html', '/using/starter-card.html',
     '/using/services.html'
   ]);
   assert.ok(links.indexOf('/using/files.html') < links.indexOf('/shell/'));
   assert.ok(links.indexOf('/shell/') < links.indexOf('/vol/'));
   assert.equal(links.at(-4), '/commander/');
-  assert.equal(links.at(-1), '/commander/04-reference.html');
+  assert.equal(links.at(-1), '/commander/commander-reference.html');
   const basic = books.find(book => book.id === 'basic');
   const basicFlat = flattenSidebar(basic.sidebar);
   assert.deepEqual(basicFlat.slice(-4), [
-    '/basc/02-why-did-f5-work.html',
-    '/basic/03-reference.html',
-    '/basic/04-language.html',
-    '/basc/03-reference.html'
+    '/basc/compiler-errors-and-run-time-errors.html',
+    '/basic/keys-prompts-and-errors.html',
+    '/basic/basic-language-reference.html',
+    '/basc/commands-and-error-messages.html'
   ]);
   const ted = books.find(book => book.id === 'ted');
   assert.equal(ted.sidebar.at(-1).text, 'Editing and debugging with LIVE');
   const assembly = flattenSidebar(ted.sidebar);
   const live = assembly.indexOf('/live/');
   assert.deepEqual(assembly.slice(live - 1, live + 2), [
-    '/tas/04-reference.html', '/live/', '/live/01-greeting.html'
+    '/tas/directives-operators-limits-and-errors.html', '/live/', '/live/a-greeting-for-mark.html'
   ]);
 });
 

@@ -16,8 +16,8 @@ keyboard, displays and file transfers.
 
 For a physical board, [install Tecos on a TEC-1G](../using/install.md) using **Tecos ROM (.bin)** and **Starter card (.img)** on **Cards**. You can also choose **Card → Download Tecos ROM** for the supplied ROM as
 `tecos.bin`. You can do this with no card open. The starter card has
-the assembly source on [TECOS-SRC](27-build-the-rom-and-media.md).
-To [try your own build](27-build-the-rom-and-media.md#try-the-change-in-workbench),
+the assembly source on [TECOS-SRC](build-the-rom-and-media.md).
+To [try your own build](build-the-rom-and-media.md#try-the-change-in-workbench),
 choose **Load ROM…** in the emulator. It runs on a copy of the card.
 The download still gives you the supplied ROM.
 
@@ -27,12 +27,12 @@ programs already on it.
 
 ## Controls and displayed state
 
-The screen shows the active Tecos console. [Chapter 7](07-choose-a-console.md)
+The screen shows the active Tecos console. [Chapter 7](choose-a-console.md)
 explains how to get the display back after a console change.
 
 ## Typing
 
-See [The console and the keyboard](../workbench/01-which-machine-am-i-using.md#the-console-and-the-keyboard) for the keys to use in the emulator.
+See [The console and the keyboard](../workbench/cards-displays-and-the-keyboard.md#the-console-and-the-keyboard) for the keys to use in the emulator.
 
 ## Saving the card
 
@@ -69,8 +69,8 @@ changing protection or making space.
 
 The Tecos repository includes a separate development page. Its controls
 and defaults differ from the public Workbench. To run it locally, follow
-[Chapter 6](06-cards-on-the-pc.md) and prepare the ROM and media as in
-[Chapter 27](27-build-the-rom-and-media.md). In the Tecos directory run
+[Chapter 6](cards-on-the-pc.md) and prepare the ROM and media as in
+[Chapter 27](build-the-rom-and-media.md). In the Tecos directory run
 
 ```sh
 npm run web

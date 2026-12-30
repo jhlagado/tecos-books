@@ -117,7 +117,7 @@ and drivers. Set up a private stack before using more space.
 
 An outer call can write a queued card block on a separate worker
 stack. A nested call doesn’t start a second pass. GLYPH, PARSE and ASCII
-skip this [queued write](19-cache-and-persistence.md#when-blocks-are-written).
+skip this [queued write](cache-and-persistence.md#when-blocks-are-written).
 Use these calls in foreground code. Keep MOUNT, PAGE, PRMPT, RES, LINE
 and BLOCK outside BDOS. Never print from an interrupt handler.
 

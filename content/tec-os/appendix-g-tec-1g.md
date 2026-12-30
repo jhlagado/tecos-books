@@ -34,7 +34,7 @@ check the signals on your board before relying on the model.
 | `BEh`, `BFh` | in, out | PICO9918 data and control | ROM probe, warm boot, `VDP.SVC` and `VIDEO` |
 | `FCh` | in, out | DS1302 clock | No ROM use. Programs assemble in `RTC.INC` |
 | `FDh` | in, out | SD card adaptor | The SD card driver |
-| `FEh` | in | Matrix keyboard | [Service 6, KEYS](12-use-the-boards-devices.md#the-keys-and-the-joystick), reads eight rows. The MON-3 diagnostic also has the name `KEYS`. |
+| `FEh` | in | Matrix keyboard | [Service 6, KEYS](use-the-boards-devices.md#the-keys-and-the-joystick), reads eight rows. The MON-3 diagnostic also has the name `KEYS`. |
 | `FFh` | out | System latch | Boot overlay, RAM banks and Caps lamp |
 
 Reading `00h` does not supply a Tecos keypad character. In the Debug80 model
@@ -236,7 +236,7 @@ validation with `27h`. A direct transfer beyond the bound returns driver
 error 9 before sending a command.
 
 Every card wait has a finite limit. A missing or unsuitable response returns
-one of the driver codes in Appendix D. [Chapter 18](18-card-blocks-and-volumes.md) follows initialisation,
+one of the driver codes in Appendix D. [Chapter 18](card-blocks-and-volumes.md) follows initialisation,
 block transfers and the container checks.
 
 For cache transfers the block loop selects EXPAND 1 and restores the recorded

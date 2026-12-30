@@ -6,7 +6,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (three drive
 
 **Outcome** · Start from a blank working volume, locate and copy a supplied BASIC program (`TIMES.BAS`), run and modify it, save the change, prove it survives a cold start and recover it from a backup volume on `B:STORE`.
 
-**Existing material** · Revises [01-first-session.md](../content/tec-os/01-first-session.md) to replace the old two-drive `A:SYSTEM` / `B:WORK` layout and 40-column VDP starting assumption with the three-drive layout and 20 × 4 LCD baseline. Retires [03-build-a-basic-program.md](../content/tec-os/03-build-a-basic-program.md) in favour of [basic.md](basic.md) and [basc.md](basc.md), and retires [tools/index.md](../content/tools/index.md) as a stale route page. Authoritative command and key tables live in [reference.md](reference.md).
+**Existing material** · Revises [01-first-session.md](../content/tec-os/first-session.md) to replace the old two-drive `A:SYSTEM` / `B:WORK` layout and 40-column VDP starting assumption with the three-drive layout and 20 × 4 LCD baseline. Retires [03-build-a-basic-program.md](../content/tec-os/build-a-basic-program.md) in favour of [basic.md](basic.md) and [basc.md](basc.md), and retires [tools/index.md](../content/tools/index.md) as a stale route page. Authoritative command and key tables live in [reference.md](reference.md).
 
 ## Chapter sequence
 

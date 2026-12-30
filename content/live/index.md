@@ -16,10 +16,10 @@ The program prints a greeting three times. Once it has stored the number 3 in me
 
 ## Chapters
 
-1. [A greeting for Mark](01-greeting.md)
-2. [The Editor](02-editor.md)
-3. [Your first stop](03-first-stop.md)
-4. [Breakpoints and the loop counter](04-breakpoints.md)
-5. [A change during a run](05-changes.md)
-6. [Giving the count a name](06-constants.md)
-7. [Keys, limits and fault finding](07-reference.md)
+1. [A greeting for Mark](a-greeting-for-mark.md)
+2. [The Editor](the-editor.md)
+3. [Your first stop](your-first-stop.md)
+4. [Breakpoints and the loop counter](breakpoints-and-the-loop-counter.md)
+5. [A change during a run](a-change-during-a-run.md)
+6. [Giving the count a name](giving-the-count-a-name.md)
+7. [Keys, limits and fault finding](keys-limits-and-fault-finding.md)

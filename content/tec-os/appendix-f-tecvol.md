@@ -329,7 +329,7 @@ are applied after the files are written. The web page uses the same recipe funct
 for New starter card.
 
 `npm run media` prepares `dist/starter.recipe.json` and its image.
-[Chapter 27](27-build-the-rom-and-media.md) explains how to build them.
+[Chapter 27](build-the-rom-and-media.md) explains how to build them.
 To check a reconstructed image, compare its SHA-256 with the original.
 
 ```sh
@@ -347,7 +347,7 @@ recipe and all its input files came from the same build.
 **Check the device name and back up the card before running this command.**
 `/dev/rdiskN` stands for the removable card on a Mac. On Linux the name
 may be `/dev/sdX`. Check its capacity and unmount its filesystems first.
-For [device permissions and a backup](06-cards-on-the-pc.md#a-copy-before-a-change), see Chapter 6. `--yes` authorises the overwrite
+For [device permissions and a backup](cards-on-the-pc.md#a-copy-before-a-change), see Chapter 6. `--yes` authorises the overwrite
 without checking which device you chose. Naming the PC’s disk overwrites it.
 
 `install IMAGE DEVICE --yes` validates the image as a container, opens the

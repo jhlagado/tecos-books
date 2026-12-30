@@ -72,9 +72,9 @@ READER_CARDS = ('saved-banner-card.img',)
 READS = re.compile(r'tecvol\.mjs (dir|info|verify|get)|^(od|sha256sum|wc|cat|cmp) ', re.M)
 HOST = re.compile(r'^<!--\s*(.*?)[:,]\s*[Hh]ost-tool output\b.*-->\s*$')
 PRELUDE = {  # a heading of None runs the whole chapter's setup
-    '10-read-and-write-a-file.md': ('27-build-the-rom-and-media.md', '## HELLO through TED and TAS'),
-    'appendix-b-rom-services.md': ('14-write-a-resident-service.md', None),
-    'appendix-h-service-file-format.md': ('14-write-a-resident-service.md', None),
+    'read-and-write-a-file.md': ('build-the-rom-and-media.md', '## HELLO through TED and TAS'),
+    'appendix-b-rom-services.md': ('write-a-resident-service.md', None),
+    'appendix-h-service-file-format.md': ('write-a-resident-service.md', None),
 }
 NEVER = re.compile(r'\binstall\b|/dev/|\bnpm\b|\bgit\b|\brm\b')
 

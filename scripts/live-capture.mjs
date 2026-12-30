@@ -71,7 +71,7 @@ try {
   const capture = async name => log(name, JSON.stringify(await lcd()));
   await capture("empty");
   await key("Enter");
-  const chapter = readFileSync(new URL("../content/live/01-greeting.md", import.meta.url), "utf8");
+  const chapter = readFileSync(new URL("../content/live/a-greeting-for-mark.md", import.meta.url), "utf8");
   const listing = chapter.split("```asm\n")[1].split("\n```")[0].split("\n").map(line => line.trim());
   await type("LD A,100");
   await step("Enter", "Error out of range");

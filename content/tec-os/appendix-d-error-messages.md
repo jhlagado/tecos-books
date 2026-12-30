@@ -11,19 +11,19 @@ A failed command can leave part of a file written. Find the message in the
 section for the operation that failed. In the tables, `d` is a drive letter,
 `n` a decimal number, `NAME` a command or file name, `LABEL` a volume label
 and `nn` a hexadecimal code. [Appendix F](appendix-f-tecvol.md) describes
-`tecvol` on a PC. [Chapter 28](28-diagnose-the-machine.md) covers the
+`tecvol` on a PC. [Chapter 28](diagnose-the-machine.md) covers the
 separate board diagnostics loaded by MON-3.
 
 ## Program messages
 
 | Message | Where to look |
 | --- | --- |
-| `Save failed 16` | The target is read-only. Keep TED open and save under a different name. See [TED save codes](../ted/04-reference.md#startup-and-save-error-codes). |
-| `Too big` | Check whether Commander was comparing free space, handling a file or expanding a menu command. See [Commander messages](../commander/04-reference.md#messages). |
-| `relative jump out of range` | Count from the instruction after the jump. The displacement must fit in −128 to +127 bytes. See [TAS errors](../tas/04-reference.md#error-messages). |
+| `Save failed 16` | The target is read-only. Keep TED open and save under a different name. See [TED save codes](../ted/keys-limits-and-error-codes.md#startup-and-save-error-codes). |
+| `Too big` | Check whether Commander was comparing free space, handling a file or expanding a menu command. See [Commander messages](../commander/commander-reference.md#messages). |
+| `relative jump out of range` | Count from the instruction after the jump. The displacement must fit in −128 to +127 bytes. See [TAS errors](../tas/directives-operators-limits-and-errors.md#error-messages). |
 
-For a BASIC program, look up [editor and runtime messages](../basic/03-reference.md#messages-during-editing-and-running)
-or [BASC compiler errors](../basc/03-reference.md#errors-with-a-basic-line-number).
+For a BASIC program, look up [editor and runtime messages](../basic/keys-prompts-and-errors.md#messages-during-editing-and-running)
+or [BASC compiler errors](../basc/commands-and-error-messages.md#errors-with-a-basic-line-number).
 
 ## Cold boot
 
@@ -43,14 +43,14 @@ banner and prints `No volume mounted, error nn` followed by `R retry>`.
 With the matrix keyboard enabled, look for the prompt on the character LCD. Otherwise use the serial terminal. Press `r` to
 initialise the card and try mounting it again. The key is echoed as typed
 and uppercase R also works. Any other key repeats the prompt.
-[Chapter 28](28-diagnose-the-machine.md) explains the prompt.
+[Chapter 28](diagnose-the-machine.md) explains the prompt.
 
 Codes `01h` to `04h` and `0Bh` identify failures during card initialisation.
 
 | Code | Cause | Remedy | See |
 | --- | --- | --- | --- |
-| `01` | `CMD0` did not return idle reply `01h` in 10 tries. An empty socket gives this code. | Insert a card and press `R`. | [Chapter 18](18-card-blocks-and-volumes.md) |
-| `02` | `ACMD41` did not return ready in 256 tries or `CMD55` returned an error bit. | Retry with `R`. If the fault persists, use another card. | [Chapter 18](18-card-blocks-and-volumes.md) |
+| `01` | `CMD0` did not return idle reply `01h` in 10 tries. An empty socket gives this code. | Insert a card and press `R`. | [Chapter 18](card-blocks-and-volumes.md) |
+| `02` | `ACMD41` did not return ready in 256 tries or `CMD55` returned an error bit. | Retry with `R`. If the fault persists, use another card. | [Chapter 18](card-blocks-and-volumes.md) |
 | `03` | `CMD58`, which reads the addressing type from the OCR, failed. | Retry, then use another card if it still fails. |  |
 | `04` | `CMD16` failed to set a standard-capacity card's block length to 512 bytes. | Retry, then use another card if it still fails. |  |
 | `0B` | The `CMD8` reply echoed a voltage range other than 2.7 to 3.6 V or a check pattern other than `AAh`. | Use another card. |  |
@@ -80,7 +80,7 @@ Codes `20h` to `2Ah` come from the ROM's `MOUNT` routine, its check of the
 container. The first check to fail stops the mount and no drive stays mounted.
 [Appendix E](appendix-e-container-format.md#the-checks-and-their-codes) gives
 every check in order and
-[Chapter 18](18-card-blocks-and-volumes.md) explains them.
+[Chapter 18](card-blocks-and-volumes.md) explains them.
 
 | Code | Cause |
 | --- | --- |
@@ -99,7 +99,7 @@ every check in order and
 `R` retries a read that failed with `20h`. A repeated read failure or a
 structural fault requires inspection of the card. Preserve a copy before
 changing it, following the procedure in
-[Chapter 6](06-cards-on-the-pc.md#recovery-after-a-power-cut).
+[Chapter 6](cards-on-the-pc.md#recovery-after-a-power-cut).
 
 `tecvol verify` checks both container and directory faults. `get` validates
 the container before extracting anything, so a failed container check
@@ -158,7 +158,7 @@ disk error can instead take the disk error path described below.
 
 A shell failure normally sets `FF00h`. A following `&` piece is skipped
 when the return code signals failure. A `!` piece can still run if the
-command line survives. [Chapter 13](13-results-and-command-chains.md)
+command line survives. [Chapter 13](results-and-command-chains.md)
 explains command chains.
 
 ### Files and services
@@ -182,7 +182,7 @@ relocation or stack check. A format accepted by this ROM begins with
 `D` and format byte 4. INIT can also refuse installation, and the loader
 checks the records published by INIT before accepting the service.
 Failed cleanup can retain reserved pages. Check `services` before
-retrying. [Chapter 25](25-loading-and-removing-services.md) explains the
+retrying. [Chapter 25](loading-and-removing-services.md) explains the
 loader.
 
 ### Console selection
@@ -195,7 +195,7 @@ loader.
 An unavailable display on a script or startup `con` line passes quietly.
 A startup service line also passes quietly when INIT reports an absent
 device and cleanup leaves nothing resident. Syntax and width refusals
-still report an error. See [Chapter 7](07-choose-a-console.md) for console
+still report an error. See [Chapter 7](choose-a-console.md) for console
 selection.
 
 <a id="a-card-from-an-older-tecos"></a>
@@ -220,18 +220,18 @@ Returning an error preserves the remaining chain. A sequential read or write
 that returns an error leaves
 the FCB on the record it didn't read or write. Every warm boot puts the default
 back.
-[Chapter 20](20-a-file-through-the-bdos.md#errors-returned-or-reported) explains them and
+[Chapter 20](a-file-through-the-bdos.md#errors-returned-or-reported) explains them and
 [Appendix A](appendix-a-bdos-functions.md#the-errors) lists them by function.
 
 | Message | Code | Cause | Remedy | See |
 | --- | ---: | --- | --- | --- |
-| `Bdos Err On d: Select` | 4 | No volume on the drive, a drive past C or `?` in an FCB drive byte outside function 17. On warm entry the CCP falls back to A if the saved drive has no volume. | Mount a volume on a usable drive or select another. | [Chapter 5](05-drives-and-user-areas.md) |
+| `Bdos Err On d: Select` | 4 | No volume on the drive, a drive past C or `?` in an FCB drive byte outside function 17. On warm entry the CCP falls back to A if the saved drive has no volume. | Mount a volume on a usable drive or select another. | [Chapter 5](drives-and-user-areas.md) |
 | `Bdos Err On d: R/O` | 2 | A write, make, delete, rename or attribute change on a drive protected by function 28. Close instead succeeds without writing. | Warm boot clears temporary protection. Correct a program that protects a drive before changing it. |  |
 | `Bdos Err On d: R/O` | 2 | A change to a volume marked read-only, including changes attempted by file commands. That volume is not written. | Use a writable volume. Its protection is an on-card property, reapplied at login. |  |
 | `Bdos Err On d: File R/O` | 3 | Delete, rename or sequential/random write reached a read-only file. Earlier successfully deleted entries can remain erased. | Set attributes with BDOS 30 or extract the file with tecvol and put it back with --force and without --ro. The CCP has no attribute-setting command. |  |
-| `Bdos Err On d: Bad Sector` | 1 | A data or directory transfer failed. Earlier successful directory writes remain applied, including entries of the same file or earlier wildcard matches. The failing entry and later entries are not confirmed erased. A physical partial write can damage the failing card block. | Copy first and run tecvol verify on the copy. Inspect recoverable files and replace a persistently failing card. | [Chapter 6](06-cards-on-the-pc.md#recovery-after-a-power-cut) |
-| `Bdos Err On d: Bad Sector` | 1 | A volume extends beyond the card and the card rejects the command. The ROM reports that rejection before transferring block data. | Use a card large enough for the container or build a smaller container with create. | [Chapter 18](18-card-blocks-and-volumes.md) |
-| `Bdos Err On d: Bad Sector` | 1 | A file's allocation map names a block beyond the volume. Login and delete skip that invalid reference rather than indexing outside the vector. Access to the block fails. | A delete can remove the damaged entry if the required directory writes succeed. Verify a copy before further changes. | [Chapter 20](20-a-file-through-the-bdos.md) |
+| `Bdos Err On d: Bad Sector` | 1 | A data or directory transfer failed. Earlier successful directory writes remain applied, including entries of the same file or earlier wildcard matches. The failing entry and later entries are not confirmed erased. A physical partial write can damage the failing card block. | Copy first and run tecvol verify on the copy. Inspect recoverable files and replace a persistently failing card. | [Chapter 6](cards-on-the-pc.md#recovery-after-a-power-cut) |
+| `Bdos Err On d: Bad Sector` | 1 | A volume extends beyond the card and the card rejects the command. The ROM reports that rejection before transferring block data. | Use a card large enough for the container or build a smaller container with create. | [Chapter 18](card-blocks-and-volumes.md) |
+| `Bdos Err On d: Bad Sector` | 1 | A file's allocation map names a block beyond the volume. Login and delete skip that invalid reference rather than indexing outside the vector. Access to the block fails. | A delete can remove the damaged entry if the required directory writes succeed. Verify a copy before further changes. | [Chapter 20](a-file-through-the-bdos.md) |
 
 <a id="write-lost"></a>
 
@@ -273,7 +273,7 @@ the card again. Use `R` only at the cold boot diagnostic prompt.
 `cd` lists the card's volumes and sizes, `cd b:` displays the volume and
 size on B, and `cd b:LABEL` attempts to mount a volume there. CD is a shell
 command. A syntax, lookup or pre-mount refusal leaves the drive's volume in place.
-A following conditional `&` piece is skipped on failure. [Chapter 5](05-drives-and-user-areas.md#changing-a-drive-s-volume)
+A following conditional `&` piece is skipped on failure. [Chapter 5](drives-and-user-areas.md#changing-a-drive-s-volume)
 describes changing volumes.
 
 | Message | Cause and action |
@@ -299,7 +299,7 @@ TED reports a load error and returns to the prompt when it cannot open the text 
 
 Run an `.MN3` program by name after installing `MON3.SVC`. The ROM
 loads it at `4000h` and asks the service to activate `RST 10h`.
-[Chapter 5](05-drives-and-user-areas.md#a-mon-3-session) describes the
+[Chapter 5](drives-and-user-areas.md#a-mon-3-session) describes the
 service.
 
 | Message | Cause and action |
@@ -313,13 +313,13 @@ These lines report progress or request input.
 
 | Line | Meaning | See |
 | --- | --- | --- |
-| `Tecos 0.1 for TEC-1G` | The cold-boot console banner. | [Chapter 1](01-first-session.md) |
+| `Tecos 0.1 for TEC-1G` | The cold-boot console banner. | [Chapter 1](first-session.md) |
 | `d: LABEL` | A mounted drive and volume at cold boot, with ` (read-only)` for a protected volume. | |
 | `n files, n bytes` and `n free on d:LABEL` | The count and bytes of the files listed by the shell's DIR, and the drive's free bytes with its volume. The singular is `1 file`. On the character LCD, look for `n files, n B` and `n free`. | [Appendix J](appendix-j-command-reference.md#dir-and-type) |
 | `[Press a key]` | The shell is waiting after a Commander command, a page of serial output or a `pause` command. At a listing pause, Esc, Q and q stop the listing, and Ctrl-C also drops the rest of the command line. An ordinary key continues. | |
 | `Enter delete` or `Enter replace` | The shell is waiting for confirmation on the matrix keyboard. Check the displayed names before pressing Enter. Esc cancels. At a replacement prompt, N skips the current file and A accepts further replacements in that batch. | [Appendix J](appendix-j-command-reference.md#copy) |
 | `Y then Enter delete` or `Y then Enter replace` | The same question on a serial terminal. Wait for `>` and press Y. `Enter confirms` and a second `>` follow. Press Enter there to proceed. | [Appendix J](appendix-j-command-reference.md#del) |
-| `CON: display` | The effective console reported by the shell, such as `CON: LCD` or `CON: VDP`. | [Chapter 7](07-choose-a-console.md) |
-| `NAME n` | SERVICES lists names and resident pages, newest first. Type `services` at the shell prompt. | [Chapter 5](05-drives-and-user-areas.md) |
+| `CON: display` | The effective console reported by the shell, such as `CON: LCD` or `CON: VDP`. | [Chapter 7](choose-a-console.md) |
+| `NAME n` | SERVICES lists names and resident pages, newest first. Type `services` at the shell prompt. | [Chapter 5](drives-and-user-areas.md) |
 | `d:LABEL` from CD | The drive and the volume now on it, also when it was already there. `cd LABEL` for the current drive prints nothing, since the prompt shows the volume. |  |
 | `LABEL d:` from `cd` | One of the card's volumes and its mounted drive, if any. The listing also prints the volume size. |  |

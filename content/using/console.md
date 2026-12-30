@@ -113,4 +113,4 @@ When a program ends, the shell prompt returns to the same console.
 
 On a fresh starter card, the position of the **Matrix** switch determines which console Tecos uses at power-up or reset. With the switch on, Tecos starts on the built-in LCD. With it off, Tecos starts on the serial terminal.
 
-For regular use with a graphics LCD or video monitor, a [console command in the startup file](../shell/04-chains-scripts-and-recovery.md#the-startup-script) selects the larger display automatically.
+For regular use with a graphics LCD or video monitor, a [console command in the startup file](../shell/commands-scripts-and-recovery.md#the-startup-script) selects the larger display automatically.

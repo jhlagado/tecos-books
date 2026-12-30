@@ -5,9 +5,9 @@ aside: false
 search: false
 head:
   - [meta, {name: robots, content: noindex}]
-  - [meta, {http-equiv: refresh, content: "0; url=/live/07-reference.html"}]
+  - [meta, {http-equiv: refresh, content: "0; url=/live/keys-limits-and-fault-finding.html"}]
 ---
 
 # Editing and debugging with LIVE
 
-[Continue to the LIVE manual](../live/07-reference.md).
+[Continue to the LIVE manual](../live/keys-limits-and-fault-finding.md).

@@ -15,7 +15,7 @@ address of the item. Look up the same number below for the effects
 and error results. Tecos implements the
 CP/M 2.2 interface with selected additions numbered 44 to 48, 99 and 108.
 Those additions do not establish general CP/M 3 compatibility.
-[Chapter 20](20-a-file-through-the-bdos.md) explains the file machinery and
+[Chapter 20](a-file-through-the-bdos.md) explains the file machinery and
 the file control block (FCB) used by these calls.
 
 | `C` | Name | In | Out |
@@ -90,7 +90,7 @@ own 64-byte stack allocation.
 A function that takes an FCB uses its first byte to select a drive: 0 for
 the default drive, 1 to 16 for A to P. The standard Tecos BIOS accepts
 only mounted drives A to C. The FCB is a 36-byte file control
-block, laid out in [Chapter 20](20-a-file-through-the-bdos.md). Selection
+block, laid out in [Chapter 20](a-file-through-the-bdos.md). Selection
 precedes functions 15, 16, 17, 19 to 23, 30, 33 to 35 and 40.
 A `?` in the drive byte
 is allowed only for function 17. An explicit FCB drive changes the selected
@@ -185,7 +185,7 @@ With text on the line it has no effect. Function 10 ignores `^U`, `^R`,
 
 At the command prompt, Up and Down recall older and newer commands.
 Recall replaces partial input. Down past the newest entry gives an empty
-line. The ROM enables [history](23-the-history-ring.md) for a prompt
+line. The ROM enables [history](command-history.md) for a prompt
 read, including the recovery prompt. A program’s ordinary function 10
 call ignores Up and Down.
 
@@ -277,7 +277,7 @@ block. An outer call can write a completed block on entry. Functions
 21, 34 and 40 preserve neighbouring records, but you can’t assume that
 successive calls will share one card write. Directory writes, console
 reads and explicit flushes still trigger the usual write attempts.
-[Chapter 19](19-cache-and-persistence.md) explains the queue.
+[Chapter 19](cache-and-persistence.md) explains the queue.
 
 **22 Make file.** Creates an empty entry for the FCB's name in the current
 user area, writes it to the directory and opens it.
@@ -372,7 +372,7 @@ Returns 0.
 
 **38 Access drive** and **39 Free drive.** MP/M's functions, which CP/M 2.2
 does not define. Both return 0. Like other BDOS calls, they can still
-[write a queued card block on entry](19-cache-and-persistence.md#when-blocks-are-written).
+[write a queued card block on entry](cache-and-persistence.md#when-blocks-are-written).
 
 **40 Write random with zero fill.** Function 34, with each allocation block the
 write newly allocates filled with zeros before the record is written.
@@ -405,7 +405,7 @@ unmounted drive, gives the `Select` error.
 **47 Chain to program.** Replaces what is left of the CCP's command line with
 the command at the DMA address, which ends with a 0 within its first 128
 bytes. It ends the program by warm boot and the CCP runs the command next.
-The call ignores `E`. See [Chapter 13](13-results-and-command-chains.md)
+The call ignores `E`. See [Chapter 13](results-and-command-chains.md)
 for the rules that apply to the replacement line.
 Warm boot attempts pending records before the next command. A failed write cancels
 the chain. The cache retains the acknowledged data for retry. Does not return on success.
@@ -463,4 +463,4 @@ encounter the following differences.
 - Neither geometry uses the check vector: both set CKS to 0. This mechanism
   therefore does not detect a card exchanged while Tecos is running.
   Follow the card-change procedure in
-  [Chapter 6](06-cards-on-the-pc.md#writing-the-physical-card).
+  [Chapter 6](cards-on-the-pc.md#writing-the-physical-card).

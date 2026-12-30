@@ -16,11 +16,18 @@ for (const file of sourcePages) readFileSync(join(out, relative(CONTENT, file).r
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
 assert.ok(sitemap.includes(SITE + '/'), 'Canonical origin in sitemap');
 assert.ok(!sitemap.includes('debug80.com'), 'No reference-site sitemap origin');
+const redirects = JSON.parse(readFileSync(join(ROOT, 'scripts/chapter-redirects.json'), 'utf8'));
+for (const [from, to] of Object.entries(redirects)) {
+  const page = readFileSync(join(out, from), 'utf8');
+  assert.ok(page.includes(`location.replace('${to}' + location.search + location.hash)`), from);
+  assert.ok(page.includes('content="noindex"') && !sitemap.includes(SITE + from), from);
+}
 for (const file of htmlFiles(out)) {
   const path = relative(out, file);
   assert.ok(!/(?:^|\/)(editorial|_internal|archive|scripts|test)(?:\/|$)/.test(path), 'Private page: ' + path);
   const html = readFileSync(file, 'utf8');
-  assert.deepEqual(checkBranding(html, { requireMark: path !== '404.html' }), [], 'Site branding: ' + path);
+  const target = redirects['/' + path];
+  assert.deepEqual(checkBranding(html, { requireMark: !target && path !== '404.html' }), [], 'Site branding: ' + path);
   assert.ok(!html.includes('Debug80 Docs'), 'Stale site branding: ' + path);
   const canonicals = [], urls = [];
   function inspect(node) {
@@ -30,7 +37,7 @@ for (const file of htmlFiles(out)) {
     for (const child of node.childNodes ?? []) inspect(child);
   }
   inspect(parse(html));
-  const expected = SITE + '/' + path.replaceAll('\\', '/').replace(/index\.html$/, '');
+  const expected = SITE + (target ?? '/' + path.replaceAll('\\', '/').replace(/index\.html$/, ''));
   assert.deepEqual(canonicals, path === '404.html' ? [] : [expected], 'Canonical URL: ' + path);
   assert.deepEqual(urls, path === '404.html' ? [] : [expected], 'Open Graph URL: ' + path);
 }

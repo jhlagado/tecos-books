@@ -9,9 +9,9 @@ function listing(chapter, filename) {
 }
 
 test('the capture cards use the complete lesson programs', () => {
-  const banner = listing('tec-os/02-make-a-small-program.md', 'BANNER.ASM');
+  const banner = listing('tec-os/make-a-small-program.md', 'BANNER.ASM');
   assert.match(banner, /"Hello from Tecos"/);
-  const line = listing('tec-os/09-call-tec-os.md', 'LINE.ASM');
+  const line = listing('tec-os/call-tecos.md', 'LINE.ASM');
   assert.match(line, /ld de,BUF\b[\s\S]*ld c,10\b[\s\S]*ld de,GOT\b/);
   assert.match(line, /^GOT:.*"GOT"/m);
   assert.match(line, /^BUF: db 20,0/m);

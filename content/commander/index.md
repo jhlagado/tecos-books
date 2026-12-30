@@ -118,7 +118,7 @@ their own Help lists.
 
 Press `Fn+7`, then `Down` once and `Enter` to choose `BASIC`. Use `Down` to select `CAVERNS.BAS`. Check the size, 25,728 bytes, before opening the viewer.
 
-Press `Fn+3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. Press `Fn+4` to read the [game in BASIC](../basic/04-language.md#caverns). Press `Ctrl+Q` to return to Commander.
+Press `Fn+3` and check for `HEX RO A:CAVERNS.BAS`. Press `Esc` to leave HEX. Press `Fn+4` to read the [game in BASIC](../basic/basic-language-reference.md#caverns). Press `Ctrl+Q` to return to Commander.
 
 Press `Fn+7`. The list starts at `BASIC`, with `ASM` just above the visible rows. Press `Up` once, then `Enter`. Press `Left` to check that `A:ASM` is active and `B:STORE` is on the right.
 

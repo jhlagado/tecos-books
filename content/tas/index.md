@@ -14,7 +14,7 @@ If you’ve just finished [editing with TED](../ted/index.md), you’ve already 
 
 ## Chapters
 
-1. [Program files, HEX output and bytes](01-what-did-tas-make.md)
-2. [Labels, branches and build switches](02-where-does-a-label-point.md)
-3. [Rebuild TAS on the machine](03-rebuild-tas-on-the-machine.md)
-4. [Directives, operators, limits and errors](04-reference.md)
+1. [Program files, HEX output and bytes](program-files-hex-output-and-bytes.md)
+2. [Labels, branches and build switches](labels-branches-and-build-switches.md)
+3. [Rebuild TAS on the machine](rebuild-tas-on-the-machine.md)
+4. [Directives, operators, limits and errors](directives-operators-limits-and-errors.md)

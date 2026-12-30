@@ -35,4 +35,4 @@ The shell can also run new commands written on the TEC-1G. A short Z80 program i
 
 The four-line LCD and matrix keyboard are sufficient for the examples. [Choosing a console](console.md) describes the other displays and the serial terminal.
 
-[The starter card](01-where-will-the-next-edit-go.md) introduces drives and volumes. Later chapters cover [volume management](../vol/index.md) and the [Commander file manager](../commander/index.md).
+[The starter card](starter-card.md) introduces drives and volumes. Later chapters cover [volume management](../vol/index.md) and the [Commander file manager](../commander/index.md).

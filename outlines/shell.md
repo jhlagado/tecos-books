@@ -6,7 +6,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`programs/s
 
 **Outcome** · Map volumes onto `A:` and `B:`, list, inspect, copy, move and delete files safely, chain commands with `!` and `&`, run `.CMD` scripts, switch consoles with `CON` and recover when `SHELL.COM` or `STARTUP.CMD` fails.
 
-**Existing material** · Revises [04-work-with-files.md](../content/tec-os/04-work-with-files.md), [05-drives-and-user-areas.md](../content/tec-os/05-drives-and-user-areas.md), [07-choose-a-console.md](../content/tec-os/07-choose-a-console.md) and [08-commands-at-startup.md](../content/tec-os/08-commands-at-startup.md) for the three-drive layout (`A:WORK`, `B:STORE`, `C:SYSTEM`), transient `SHELL.COM`, `MOVE`, wildcard `COPY`, confirmed `DEL` and retired `REN`/`ERA`. Reduces user areas to a brief CP/M compatibility note because volumes carry project organisation. Exact command syntax, device and error tables stay in [reference.md](reference.md) (Appendices D, G and J).
+**Existing material** · Revises [04-work-with-files.md](../content/tec-os/work-with-files.md), [05-drives-and-user-areas.md](../content/tec-os/drives-and-user-areas.md), [07-choose-a-console.md](../content/tec-os/choose-a-console.md) and [08-commands-at-startup.md](../content/tec-os/commands-at-startup.md) for the three-drive layout (`A:WORK`, `B:STORE`, `C:SYSTEM`), transient `SHELL.COM`, `MOVE`, wildcard `COPY`, confirmed `DEL` and retired `REN`/`ERA`. Reduces user areas to a brief CP/M compatibility note because volumes carry project organisation. Exact command syntax, device and error tables stay in [reference.md](reference.md) (Appendices D, G and J).
 
 ## Chapter sequence
 

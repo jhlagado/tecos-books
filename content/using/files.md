@@ -83,7 +83,7 @@ A command such as `del *.txt` can delete several files at once. Always check the
 
 `cls` clears the display. `welcome` repeats the startup message. The `con` command identifies the current console. On a machine with a video display processor, `con vdp 40` selects a 40-column screen. Use `con lcd` to return to the four-line LCD.
 
-Type `help` to browse the command list. The [shell reference](../shell/05-reference.md) gives the full command forms, including the keys to use when a destination file already exists.
+Type `help` to browse the command list. The [shell reference](../shell/shell-reference.md) gives the full command forms, including the keys to use when a destination file already exists.
 
 ## A backup on STORE
 

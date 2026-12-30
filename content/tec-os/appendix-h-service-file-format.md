@@ -11,8 +11,8 @@ Use the tables below when inspecting a `.SVC` file on the card.
 The loader replaces some header fields as it installs the service.
 For a dump of memory after installation, use the resident header in
 Chapter 25.
-[Write a resident service](14-write-a-resident-service.md) explains authoring.
-[Loading and removing services](25-loading-and-removing-services.md) follows
+[Write a resident service](write-a-resident-service.md) explains authoring.
+[Loading and removing services](loading-and-removing-services.md) follows
 installation and describes the resident header. The GLCD.SVC dump below
 connects the file fields to their relocation encoding.
 
