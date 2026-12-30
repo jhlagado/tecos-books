@@ -15,8 +15,6 @@ To run Tecos on a standard TEC-1G, you’ll need another 32 KiB of RAM in the EX
 2. Choose **Tecos ROM (.bin)** to save [`tecos.bin`](https://workbench.tec-os.org/roms/tecos.bin) (16,384 bytes). This is the file for your EEPROM programmer.
 3. Choose **Starter card (.img)** and wait for Workbench to prepare `starter.img`. This is the image you’ll write to the microSD card.
 
-If you already have a programmed Tecos ROM, you only need `starter.img`. Go straight to [Writing the starter card](#writing-the-starter-card).
-
 ## Programming the Tecos ROM
 
 Use a spare EEPROM compatible with U7 so you can keep your MON-3 ROM.
