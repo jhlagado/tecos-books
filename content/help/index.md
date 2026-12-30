@@ -58,4 +58,4 @@ In a program such as TED, hold down `Fn` on the matrix keyboard, press `1` and r
 
 When a blinking block appears in the bottom right corner of a shell listing, press any key to continue or `Esc` to stop. The [shell reference](../shell/05-reference.md) also covers `Q` and `Ctrl+C`, which stop a listing.
 
-Try `cd` to see the [volumes on the starter card](../using/01-where-will-the-next-edit-go.md).
+If you have a larger display, you can [switch to it now](../using/console.md) before you explore the starter card.

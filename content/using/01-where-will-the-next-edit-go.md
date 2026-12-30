@@ -1,13 +1,13 @@
 ---
 title: The starter card
 parent: Using Tecos
-nav_order: 3
-folio: 3
+nav_order: 4
+folio: 4
 ---
 
-# 3. The starter card
+# 4. The starter card
 
-The first time you type `dir` on a fresh starter card, Tecos reports `0 files`. The part of the card you’re looking at is empty so you can use it for your own work. The card also holds the Tecos programs and a collection of examples. We’ll find one of those examples and read it on the LCD.
+The first time you type `dir` on a fresh starter card, Tecos reports `0 files`. The part of the card you’re looking at is empty so you can use it for your own work. The card also holds the Tecos programs and a collection of examples. We’ll find one of those examples and read it on the display you chose.
 
 ## Disks and volumes
 
@@ -35,7 +35,7 @@ Drive C always holds SYSTEM so that you can reach your tools at any time. You ca
 
 ## The prompt
 
-With the matrix keyboard enabled, a fresh starter card opens with this greeting on the four-line LCD.
+When you first switched on, you saw this greeting on the four-line LCD.
 
 ```text
 Tecos 0.1
@@ -44,7 +44,7 @@ For help, type HELP.
 A:WORK>
 ```
 
-The last line is the **prompt**. `A:` tells you which drive you’re using. This is the **current drive**. `WORK` is the name of the volume on that drive. The `>` means the shell is ready for a command.
+The last line is the **prompt**. It reads the same on all three displays. `A:` tells you which drive you’re using. This is the **current drive**. `WORK` is the name of the volume on that drive. The `>` means the shell is ready for a command.
 
 Type `dir` and press `Enter`. You can leave out the drive letter because `dir` lists the files on the current drive. At `A:WORK>` you’ll see the directory of WORK.
 
@@ -66,7 +66,25 @@ You’ve used all three drives. Each still holds the same volume.
 
 Type `cd` on its own to see every volume on the card. Look at the first four rows. WORK, STORE and SYSTEM each have a drive letter beside them. ASM has a size but no drive letter. Its files are on the card, ready for you to mount ASM on A or B.
 
-On the four-line LCD the list fills three screens. Press `Space` twice to see the two remaining screens.
+On a 40-column video display you can see the whole list at once.
+
+<!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board both 'con vdp 40' con cd 'dir /w c:*.com' -->
+```text
+WORK        A: 2 MiB
+STORE       B: 2 MiB
+SYSTEM      C: 8 MiB
+ASM         2 MiB
+BASIC       2 MiB
+CMDR-SRC    2 MiB
+TED-SRC     2 MiB
+TAS-SRC     2 MiB
+BASIC-SRC   2 MiB
+UTIL-SRC    2 MiB
+LIVE-SRC    2 MiB
+TECOS-SRC   2 MiB
+```
+
+On the graphics LCD the list takes two screens. On the four-line LCD it takes three. Press any key at each pause to see the next screen.
 
 ![Three screens from the CD command on the four-line LCD.](/images/sessions/using-cd.svg)
 
@@ -106,9 +124,9 @@ You can now refer to a file on ASM by putting `b:` before its name. Type this co
 dir /w b:*.asm
 ```
 
-Look for `SAMPLE.ASM`. The `type` command displays a text file on the screen. Enter `type b:sample.asm` to read the program. The first line begins `; A first program for Tecos.` Press `Esc` when the listing pauses.
+Look for `SAMPLE.ASM`. The `type` command displays a text file on the screen. Enter `type b:sample.asm` to read the program. The first line begins `; A first program for Tecos.` If the listing pauses, press `Esc`.
 
-If you’re going to work with several files on ASM, it’s easier to make B the current drive. Type `b:`. At `B:ASM>`, enter `type sample.asm`. You’ll see the same file again. Press `Esc` at a pause, then type `a:`.
+If you’re going to work with several files on ASM, it’s easier to make B the current drive. Type `b:`. At `B:ASM>`, enter `type sample.asm`. You’ll see the same file again. If it pauses, press `Esc`. At the prompt, type `a:`.
 
 Type `cd b:store` to put STORE back on B. The file `SAMPLE.ASM` is still on ASM. If you ask for `B:SAMPLE.ASM` now, Tecos will look on STORE.
 
@@ -139,7 +157,20 @@ Use `cd` for a quick list of volumes and their drive letters. Use `vol` for a fu
 
 ## The tools on SYSTEM
 
-Tecos programs such as the editor have filenames ending in `.COM`. At `A:WORK>`, type `dir /w c:*.com` to list the filenames of the programs on SYSTEM. Look for `TED.COM`, the text editor.
+Tecos programs such as the editor have filenames ending in `.COM`. At `A:WORK>`, type `dir /w c:*.com` to list the filenames of the programs on SYSTEM. On the graphics LCD all thirteen filenames fit on one screen.
+
+<!-- Tecos 29ad356e, starter 196. node tools/capture.mjs --board glcd 'con glcd' con cd '@key  ' 'dir /w c:*.com' -->
+```text
+BASC.COM BASIC.COM
+CMDR.COM HELP.COM
+HEX.COM LIVEX.COM
+SHELL.COM TAS.COM
+TED.COM UNZIP.COM
+VOL.COM XFER.COM
+ZIP.COM
+```
+
+On the 40-column display you’ll see four filenames across. On the four-line LCD press a key at the pause to finish the list. Look for `TED.COM`, the text editor.
 
 The shell carries out commands such as `dir` and `type` itself. To start TED, it needs to find the program file. When you type `ted` at `A:WORK>`, the shell looks for `TED.COM` on WORK first. If it can’t find it there, it looks on SYSTEM.
 

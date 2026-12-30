@@ -7,13 +7,15 @@ folio: 5
 
 # 5. Programs and services
 
-When you leave Help, Tecos can use the memory that Help occupied for the next program you run. If you were reading Help on the graphics LCD, you’ll still see the shell prompt on that display. Tecos keeps the display driver in memory after Help finishes.
+When you type `con glcd`, Tecos loads a small program from SYSTEM to control the graphics LCD. A program that controls a device like this is called a **driver**. The video display has its own driver, which Tecos loads when you first select the VDP.
+
+Suppose you open Help on the graphics LCD. When you leave Help, Tecos can use the memory that Help occupied for the next program you run. It keeps the driver in memory so the shell and the next program can use the same display.
 
 You can see the difference on the starter card. The letters after the dot in a filename tell you the **file type**. In `HELP.COM`, the type `.COM` tells Tecos that the file contains a program it can run. The graphics LCD driver is in `GLCD.SVC`. The type `.SVC` identifies a **service**, a program that stays in memory for other programs to use.
 
 ## Services on the card and in memory
 
-Type `dir /w c:*.svc` to list the service files on SYSTEM. Look for `GLCD.SVC`, `VDP.SVC` and `MON3.SVC`. You’ll see the same files whatever display you have connected.
+Type `dir /w c:*.svc` to list the service files on SYSTEM. Look for `GLCD.SVC`, `VDP.SVC` and `MON3.SVC`. You’ll see the same files whatever display you have connected. If Tecos reported `GLCD unavailable` or `VDP unavailable` earlier, check that the corresponding driver file is here.
 
 Now type `services` to see which services Tecos has loaded into memory. If you’ve used only the four-line LCD since switching on, you’ll probably see the prompt again straight away. The Tecos ROM already contains the code for that display.
 
@@ -27,7 +29,7 @@ GLCD 4
 
 The most recently loaded service comes first. Tecos measures memory in units of 256 bytes called **pages**. The VDP driver takes three pages, or 768 bytes. The graphics LCD driver takes four pages, or 1,024 bytes.
 
-Type `con lcd` to return to the four-line LCD and try `services` again. The list stays the same. Changing the display leaves the drivers in memory, ready for the next time you select either display.
+If you’d like to check, type `con lcd` and try `services` again. The list stays the same. Changing the display leaves the drivers in memory, ready for the next time you select either display. You can switch back to your preferred display now.
 
 ## The MON-3 monitor
 
