@@ -20,8 +20,8 @@ runs only `WELCOME`. Workbench can
 [adjust the display commands](appendix-i-web-page.md#startup-preparation).
 
 A warm boot reloads the selected shell and resumes pending work.
-It skips the startup file. Type `WELCOME` to see the version, drive
-assignments and available program space again.
+It skips the startup file. Type `WELCOME` to see the Tecos version and available program space again.
+Type `CD` to see which volume is on each drive.
 
 `EXIT` abandons the rest of the line and returns to the ROM prompt.
 Installed services stay in memory. The prompt still shows the drive

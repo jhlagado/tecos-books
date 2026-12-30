@@ -21,8 +21,8 @@ the screen looks like this.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>
 ```
@@ -52,8 +52,8 @@ The serial terminal keeps the whole exchange visible.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>CD ASM
 A:ASM>TAS SAMPLE

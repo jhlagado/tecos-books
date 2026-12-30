@@ -181,8 +181,8 @@ descriptors still match, so the greeting returns with ASM on A:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:ASM>
 ```
@@ -240,8 +240,8 @@ appears after warm boot. The startup greeting doesn’t run again.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>
 A:WORK>

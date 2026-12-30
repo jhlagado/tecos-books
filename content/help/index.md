@@ -21,7 +21,9 @@ To find the command for listing files, type `help` at `A:WORK>` and press `Enter
  COPY Copy files
 ```
 
-The `>` points to the topic you’ll open with `Enter`. Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
+The `>` marks the current topic. The first topic, `HELP Keys`, explains how to move through Help.
+
+Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
 
 <!-- Tecos 5c6b8d15 | starter 194 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text

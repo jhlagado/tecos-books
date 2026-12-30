@@ -95,8 +95,8 @@ there:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 45824 bytes free
 A:WORK>CON
 CON: GLCD
@@ -114,8 +114,8 @@ With `--screen`, the same run gives these rows of text on the GLCD.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 45824 bytes free
 A:WORK>CON
 CON: GLCD

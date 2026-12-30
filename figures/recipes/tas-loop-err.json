@@ -1,7 +1,7 @@
 {
   "title": "Conditional builds and a skipped & chain on error",
-  "rom": "b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be",
-  "starter": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+  "rom": "9e21d0262acaf2c243a9eefb3e68dc98126b88839de3a5e1890d66d99ae04390",
+  "starter": "5a3c727a2179f69504f208d8d19a7d0ecc459630397bd16f8365d8730c04404f",
   "files": [
     { "volume": "WORK", "name": "LOOP1.ASM", "path": "tas/loop1.asm", "text": true },
     { "volume": "WORK", "name": "LOOP0.ASM", "path": "tas/loop0.asm", "text": true },
@@ -9,6 +9,8 @@
   ],
   "sessions": [
     { "display": "vdp40", "steps": [
+      {"text":"con vdp 40\r","cycles":12000000},
+      {"text":"welcome\r","cycles":4000000},
       {"text":"tas loop1 &loop1\r","cycles":25000000},
       {"text":"tas loop0 &loop0\r","cycles":25000000},
       {"text":"tas loopbad &loopbad\r","cycles":25000000},

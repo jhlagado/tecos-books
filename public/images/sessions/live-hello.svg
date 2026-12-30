@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="264" height="302" viewBox="0 0 264 302" role="img" aria-labelledby="title description">
 <title id="title">Opening HELLO in LIVE</title>
 <desc id="description">Tecos emulator.
-Before Return · 20 × 4 LCD. B:STORE C:SYSTEM
+Before Return · 20 × 4 LCD. For help, type HELP.
 47062 bytes free
 A:WORK&gt;cd asm
 A:ASM&gt;live hello
@@ -29,21 +29,23 @@ The arrow marks the program counter at 0100h.</desc>
 <rect class="paper" x="0" y="0" width="264" height="302"/>
 <text class="label" x="12" y="21">Before Return · 20 × 4 LCD</text>
 <rect class="panel" x="12" y="29" width="204" height="88"/>
-<text class="cell" x="24" y="53">B</text>
-<text class="cell" x="33" y="53">:</text>
-<text class="cell" x="42" y="53">S</text>
-<text class="cell" x="51" y="53">T</text>
-<text class="cell" x="60" y="53">O</text>
-<text class="cell" x="69" y="53">R</text>
-<text class="cell" x="78" y="53">E</text>
-<text class="cell" x="96" y="53">C</text>
-<text class="cell" x="105" y="53">:</text>
-<text class="cell" x="114" y="53">S</text>
-<text class="cell" x="123" y="53">Y</text>
-<text class="cell" x="132" y="53">S</text>
-<text class="cell" x="141" y="53">T</text>
-<text class="cell" x="150" y="53">E</text>
-<text class="cell" x="159" y="53">M</text>
+<text class="cell" x="24" y="53">F</text>
+<text class="cell" x="33" y="53">o</text>
+<text class="cell" x="42" y="53">r</text>
+<text class="cell" x="60" y="53">h</text>
+<text class="cell" x="69" y="53">e</text>
+<text class="cell" x="78" y="53">l</text>
+<text class="cell" x="87" y="53">p</text>
+<text class="cell" x="96" y="53">,</text>
+<text class="cell" x="114" y="53">t</text>
+<text class="cell" x="123" y="53">y</text>
+<text class="cell" x="132" y="53">p</text>
+<text class="cell" x="141" y="53">e</text>
+<text class="cell" x="159" y="53">H</text>
+<text class="cell" x="168" y="53">E</text>
+<text class="cell" x="177" y="53">L</text>
+<text class="cell" x="186" y="53">P</text>
+<text class="cell" x="195" y="53">.</text>
 <text class="cell" x="24" y="69">4</text>
 <text class="cell" x="33" y="69">7</text>
 <text class="cell" x="42" y="69">0</text>

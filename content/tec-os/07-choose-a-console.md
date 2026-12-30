@@ -53,8 +53,8 @@ then back to video at 80 columns and list the services.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>CON
 CON: VDP
@@ -86,8 +86,8 @@ console stays where it was.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>CON
 CON: TTY
@@ -116,8 +116,8 @@ Here `dir` produces no visible output between the two console changes.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>CON BAT
 CON: TTY

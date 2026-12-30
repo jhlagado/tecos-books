@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="493" viewBox="0 0 408 493" role="img" aria-labelledby="title description">
 <title id="title">Intel HEX output for ONE.ASM and ONEB.ASM</title>
 <desc id="description">Tecos emulator.
-ONE.HEX and ONEB.HEX · 40-column VDP. Tecos 0.1 HELP
-B:STORE C:SYSTEM
+ONE.HEX and ONEB.HEX · 40-column VDP. Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK&gt;tas one one.hex
 ONE.HEX written
@@ -43,25 +43,23 @@ Byte 0101h changes from 41 to 42 and the checksum drops from ED to EC.</desc>
 <text class="cell" x="78" y="53">0</text>
 <text class="cell" x="87" y="53">.</text>
 <text class="cell" x="96" y="53">1</text>
-<text class="cell" x="114" y="53">H</text>
-<text class="cell" x="123" y="53">E</text>
-<text class="cell" x="132" y="53">L</text>
-<text class="cell" x="141" y="53">P</text>
-<text class="cell" x="24" y="69">B</text>
-<text class="cell" x="33" y="69">:</text>
-<text class="cell" x="42" y="69">S</text>
-<text class="cell" x="51" y="69">T</text>
-<text class="cell" x="60" y="69">O</text>
-<text class="cell" x="69" y="69">R</text>
-<text class="cell" x="78" y="69">E</text>
-<text class="cell" x="96" y="69">C</text>
-<text class="cell" x="105" y="69">:</text>
-<text class="cell" x="114" y="69">S</text>
-<text class="cell" x="123" y="69">Y</text>
-<text class="cell" x="132" y="69">S</text>
-<text class="cell" x="141" y="69">T</text>
-<text class="cell" x="150" y="69">E</text>
-<text class="cell" x="159" y="69">M</text>
+<text class="cell" x="24" y="69">F</text>
+<text class="cell" x="33" y="69">o</text>
+<text class="cell" x="42" y="69">r</text>
+<text class="cell" x="60" y="69">h</text>
+<text class="cell" x="69" y="69">e</text>
+<text class="cell" x="78" y="69">l</text>
+<text class="cell" x="87" y="69">p</text>
+<text class="cell" x="96" y="69">,</text>
+<text class="cell" x="114" y="69">t</text>
+<text class="cell" x="123" y="69">y</text>
+<text class="cell" x="132" y="69">p</text>
+<text class="cell" x="141" y="69">e</text>
+<text class="cell" x="159" y="69">H</text>
+<text class="cell" x="168" y="69">E</text>
+<text class="cell" x="177" y="69">L</text>
+<text class="cell" x="186" y="69">P</text>
+<text class="cell" x="195" y="69">.</text>
 <text class="cell" x="24" y="85">4</text>
 <text class="cell" x="33" y="85">6</text>
 <text class="cell" x="42" y="85">0</text>

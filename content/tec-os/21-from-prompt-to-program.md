@@ -125,8 +125,8 @@ plain TAS finds SYSTEM's tool and prints its usage line. `B:TAS` searches B alon
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS
@@ -244,8 +244,8 @@ FITS returned to the prompt and BIG was refused:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>FITS
@@ -276,8 +276,8 @@ bytes and `TAIL` follows the length at `0080h`:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>args one.txt a:*.c
@@ -358,8 +358,8 @@ record. This capture shows accepted and refused forms:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>CON VDP 40
 CON: VDP

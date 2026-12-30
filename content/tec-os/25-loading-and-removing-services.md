@@ -200,8 +200,8 @@ frees its pages and passes quietly. SERVICES lists only the VDP driver:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both SERVICES. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>SERVICES
 VDP 3

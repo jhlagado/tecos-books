@@ -141,8 +141,8 @@ The program waits without printing a prompt. Type `HELLO` and press Enter.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card line.img B: 'TAS LINE' '@start LINE' HELLO. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS LINE

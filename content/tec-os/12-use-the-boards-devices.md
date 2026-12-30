@@ -321,8 +321,8 @@ console dimensions:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS BOARD
@@ -346,8 +346,8 @@ keyboard enabled).
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>B:
 B:STORE>TAS BOARD
@@ -409,8 +409,8 @@ The capture's `--lcd` option includes the character-LCD rows:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS LCDMSG
@@ -609,8 +609,8 @@ captured build and run produced:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS NOW
@@ -710,8 +710,8 @@ In the `--board vdp` model the `@key` operation held `x`, located in row 7:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>B:
 B:STORE>TAS ROWS
@@ -732,8 +732,8 @@ held therefore ends differently:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>B:
 B:STORE>TAS ROWS
@@ -815,8 +815,8 @@ appear alike:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>B:
 B:STORE>TAS PLACE
@@ -856,8 +856,8 @@ volume as source rather than DEMO.COM, with `DIGTONE.INC` and `RTC.INC`.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>CD ASM
 A:ASM>TAS DEMO

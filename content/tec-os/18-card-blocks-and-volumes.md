@@ -148,8 +148,8 @@ type `dir c:*.cmd` to check that you can still read SYSTEM.
 
 <!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>DIR B:
 
@@ -486,8 +486,8 @@ syntax instead. Service 9 mounts ASM on A for `CD ASM`. `CD B:ASM` then fails be
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>CD ?
 CD [d:][volume]

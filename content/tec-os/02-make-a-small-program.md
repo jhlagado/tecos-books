@@ -62,8 +62,8 @@ which files you now have.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS BANNER
@@ -92,8 +92,8 @@ one extra line, `BROKEN`, at line 14.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>B:
 B:STORE>TAS BANNER

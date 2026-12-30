@@ -11,11 +11,11 @@ The starter card has twelve volumes. Three are available as soon as you switch o
 
 ## The prompt
 
-If the four-line LCD is your only display, the shell opens with this greeting.
+With the matrix keyboard enabled, a fresh starter card opens with this greeting on the four-line LCD.
 
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>
 ```

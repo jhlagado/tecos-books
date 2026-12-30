@@ -2,33 +2,33 @@
 <title id="title">TIMES.BAS in BASIC on LCD and VDP</title>
 <desc id="description">Tecos emulator.
 BASIC on the LCD · 20 × 4 LCD.  TIMES.BAS F1 Help
-10 REM TIMES.BAS, a
-20 REM Build it wit
-30 REM then type TI
+10 rem TIMES.BAS, a
+20 rem Build it wit
+30 rem then type TI
 Cursor at row 2, column 1.
 BASIC on the VDP · 40-column VDP.  TIMES.BAS F1 Help F5 Run F9 Build
-10 REM TIMES.BAS, a first BASIC program
-20 REM Build it with BASC TIMES,
-30 REM then type TIMES to run it.
-40 PRINT "HELLO FROM BASIC ON Tecos."
-50 INPUT "WHAT IS YOUR NAME"; n$
-60 PRINT "HI, "; n$; "."
-70 INPUT "PICK A NUMBER, 1 TO 12"; n
-80 IF n&lt;1 OR n&gt;12 THEN 100
-90 IF n=INT(n) THEN 120
-100 PRINT "PLEASE PICK 1 TO 12."
-110 GOTO 70
-120 PRINT "THE"; n; "TIMES TABLE:"
+10 rem TIMES.BAS, a first BASIC program
+20 rem Build it with BASC TIMES,
+30 rem then type TIMES to run it.
+40 print "HELLO FROM BASIC ON Tecos."
+50 input "WHAT IS YOUR NAME"; n$
+60 print "HI, "; n$; "."
+70 input "PICK A NUMBER, 1 TO 12"; n
+80 if n&lt;1 or n&gt;12 then 100
+90 if n=int(n) then 120
+100 print "PLEASE PICK 1 TO 12."
+110 goto 70
+120 print "THE"; n; "TIMES TABLE:"
 130 t=0
-140 FOR i=1 TO 12
+140 for i=1 to 12
 150 p=i*n
-160 PRINT i;TAB(4);"X";n;TAB(9);"=";p
+160 print i;tab(4);"X";n;tab(9);"=";p
 170 t=t+p
-180 NEXT i
-190 PRINT "THEY ADD UP TO"; t
-200 PRINT "THAT IS"; t/12; "ON AVERAGE.
-210 PRINT "GOODBYE, "; n$; "!"
-220 END
+180 next i
+190 print "THEY ADD UP TO"; t
+200 print "THAT IS"; t/12; "ON AVERAGE.
+210 print "GOODBYE, "; n$; "!"
+220 end
 Cursor at row 2, column 1.</desc>
 <style>
   .paper { fill: #f8f8f4; }
@@ -66,9 +66,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="69">1</text>
 <rect class="pixel" x="24" y="71" width="9" height="2"/>
 <text class="cell" x="33" y="69">0</text>
-<text class="cell" x="51" y="69">R</text>
-<text class="cell" x="60" y="69">E</text>
-<text class="cell" x="69" y="69">M</text>
+<text class="cell" x="51" y="69">r</text>
+<text class="cell" x="60" y="69">e</text>
+<text class="cell" x="69" y="69">m</text>
 <text class="cell" x="87" y="69">T</text>
 <text class="cell" x="96" y="69">I</text>
 <text class="cell" x="105" y="69">M</text>
@@ -82,9 +82,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="186" y="69">a</text>
 <text class="cell" x="24" y="85">2</text>
 <text class="cell" x="33" y="85">0</text>
-<text class="cell" x="51" y="85">R</text>
-<text class="cell" x="60" y="85">E</text>
-<text class="cell" x="69" y="85">M</text>
+<text class="cell" x="51" y="85">r</text>
+<text class="cell" x="60" y="85">e</text>
+<text class="cell" x="69" y="85">m</text>
 <text class="cell" x="87" y="85">B</text>
 <text class="cell" x="96" y="85">u</text>
 <text class="cell" x="105" y="85">i</text>
@@ -97,9 +97,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="186" y="85">t</text>
 <text class="cell" x="24" y="101">3</text>
 <text class="cell" x="33" y="101">0</text>
-<text class="cell" x="51" y="101">R</text>
-<text class="cell" x="60" y="101">E</text>
-<text class="cell" x="69" y="101">M</text>
+<text class="cell" x="51" y="101">r</text>
+<text class="cell" x="60" y="101">e</text>
+<text class="cell" x="69" y="101">m</text>
 <text class="cell" x="87" y="101">t</text>
 <text class="cell" x="96" y="101">h</text>
 <text class="cell" x="105" y="101">e</text>
@@ -142,9 +142,9 @@ Cursor at row 2, column 1.</desc>
 <rect class="reverse" x="24" y="186" width="9" height="16"/>
 <text class="cell inverted" x="24" y="198">1</text>
 <text class="cell" x="33" y="198">0</text>
-<text class="cell" x="51" y="198">R</text>
-<text class="cell" x="60" y="198">E</text>
-<text class="cell" x="69" y="198">M</text>
+<text class="cell" x="51" y="198">r</text>
+<text class="cell" x="60" y="198">e</text>
+<text class="cell" x="69" y="198">m</text>
 <text class="cell" x="87" y="198">T</text>
 <text class="cell" x="96" y="198">I</text>
 <text class="cell" x="105" y="198">M</text>
@@ -175,9 +175,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="366" y="198">m</text>
 <text class="cell" x="24" y="214">2</text>
 <text class="cell" x="33" y="214">0</text>
-<text class="cell" x="51" y="214">R</text>
-<text class="cell" x="60" y="214">E</text>
-<text class="cell" x="69" y="214">M</text>
+<text class="cell" x="51" y="214">r</text>
+<text class="cell" x="60" y="214">e</text>
+<text class="cell" x="69" y="214">m</text>
 <text class="cell" x="87" y="214">B</text>
 <text class="cell" x="96" y="214">u</text>
 <text class="cell" x="105" y="214">i</text>
@@ -201,9 +201,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="303" y="214">,</text>
 <text class="cell" x="24" y="230">3</text>
 <text class="cell" x="33" y="230">0</text>
-<text class="cell" x="51" y="230">R</text>
-<text class="cell" x="60" y="230">E</text>
-<text class="cell" x="69" y="230">M</text>
+<text class="cell" x="51" y="230">r</text>
+<text class="cell" x="60" y="230">e</text>
+<text class="cell" x="69" y="230">m</text>
 <text class="cell" x="87" y="230">t</text>
 <text class="cell" x="96" y="230">h</text>
 <text class="cell" x="105" y="230">e</text>
@@ -227,11 +227,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="312" y="230">.</text>
 <text class="cell" x="24" y="246">4</text>
 <text class="cell" x="33" y="246">0</text>
-<text class="cell" x="51" y="246">P</text>
-<text class="cell" x="60" y="246">R</text>
-<text class="cell" x="69" y="246">I</text>
-<text class="cell" x="78" y="246">N</text>
-<text class="cell" x="87" y="246">T</text>
+<text class="cell" x="51" y="246">p</text>
+<text class="cell" x="60" y="246">r</text>
+<text class="cell" x="69" y="246">i</text>
+<text class="cell" x="78" y="246">n</text>
+<text class="cell" x="87" y="246">t</text>
 <text class="cell" x="105" y="246">"</text>
 <text class="cell" x="114" y="246">H</text>
 <text class="cell" x="123" y="246">E</text>
@@ -258,11 +258,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="348" y="246">"</text>
 <text class="cell" x="24" y="262">5</text>
 <text class="cell" x="33" y="262">0</text>
-<text class="cell" x="51" y="262">I</text>
-<text class="cell" x="60" y="262">N</text>
-<text class="cell" x="69" y="262">P</text>
-<text class="cell" x="78" y="262">U</text>
-<text class="cell" x="87" y="262">T</text>
+<text class="cell" x="51" y="262">i</text>
+<text class="cell" x="60" y="262">n</text>
+<text class="cell" x="69" y="262">p</text>
+<text class="cell" x="78" y="262">u</text>
+<text class="cell" x="87" y="262">t</text>
 <text class="cell" x="105" y="262">"</text>
 <text class="cell" x="114" y="262">W</text>
 <text class="cell" x="123" y="262">H</text>
@@ -284,11 +284,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="303" y="262">$</text>
 <text class="cell" x="24" y="278">6</text>
 <text class="cell" x="33" y="278">0</text>
-<text class="cell" x="51" y="278">P</text>
-<text class="cell" x="60" y="278">R</text>
-<text class="cell" x="69" y="278">I</text>
-<text class="cell" x="78" y="278">N</text>
-<text class="cell" x="87" y="278">T</text>
+<text class="cell" x="51" y="278">p</text>
+<text class="cell" x="60" y="278">r</text>
+<text class="cell" x="69" y="278">i</text>
+<text class="cell" x="78" y="278">n</text>
+<text class="cell" x="87" y="278">t</text>
 <text class="cell" x="105" y="278">"</text>
 <text class="cell" x="114" y="278">H</text>
 <text class="cell" x="123" y="278">I</text>
@@ -303,11 +303,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="231" y="278">"</text>
 <text class="cell" x="24" y="294">7</text>
 <text class="cell" x="33" y="294">0</text>
-<text class="cell" x="51" y="294">I</text>
-<text class="cell" x="60" y="294">N</text>
-<text class="cell" x="69" y="294">P</text>
-<text class="cell" x="78" y="294">U</text>
-<text class="cell" x="87" y="294">T</text>
+<text class="cell" x="51" y="294">i</text>
+<text class="cell" x="60" y="294">n</text>
+<text class="cell" x="69" y="294">p</text>
+<text class="cell" x="78" y="294">u</text>
+<text class="cell" x="87" y="294">t</text>
 <text class="cell" x="105" y="294">"</text>
 <text class="cell" x="114" y="294">P</text>
 <text class="cell" x="123" y="294">I</text>
@@ -331,51 +331,51 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="339" y="294">n</text>
 <text class="cell" x="24" y="310">8</text>
 <text class="cell" x="33" y="310">0</text>
-<text class="cell" x="51" y="310">I</text>
-<text class="cell" x="60" y="310">F</text>
+<text class="cell" x="51" y="310">i</text>
+<text class="cell" x="60" y="310">f</text>
 <text class="cell" x="78" y="310">n</text>
 <text class="cell" x="87" y="310">&lt;</text>
 <text class="cell" x="96" y="310">1</text>
-<text class="cell" x="114" y="310">O</text>
-<text class="cell" x="123" y="310">R</text>
+<text class="cell" x="114" y="310">o</text>
+<text class="cell" x="123" y="310">r</text>
 <text class="cell" x="141" y="310">n</text>
 <text class="cell" x="150" y="310">&gt;</text>
 <text class="cell" x="159" y="310">1</text>
 <text class="cell" x="168" y="310">2</text>
-<text class="cell" x="186" y="310">T</text>
-<text class="cell" x="195" y="310">H</text>
-<text class="cell" x="204" y="310">E</text>
-<text class="cell" x="213" y="310">N</text>
+<text class="cell" x="186" y="310">t</text>
+<text class="cell" x="195" y="310">h</text>
+<text class="cell" x="204" y="310">e</text>
+<text class="cell" x="213" y="310">n</text>
 <text class="cell" x="231" y="310">1</text>
 <text class="cell" x="240" y="310">0</text>
 <text class="cell" x="249" y="310">0</text>
 <text class="cell" x="24" y="326">9</text>
 <text class="cell" x="33" y="326">0</text>
-<text class="cell" x="51" y="326">I</text>
-<text class="cell" x="60" y="326">F</text>
+<text class="cell" x="51" y="326">i</text>
+<text class="cell" x="60" y="326">f</text>
 <text class="cell" x="78" y="326">n</text>
 <text class="cell" x="87" y="326">=</text>
-<text class="cell" x="96" y="326">I</text>
-<text class="cell" x="105" y="326">N</text>
-<text class="cell" x="114" y="326">T</text>
+<text class="cell" x="96" y="326">i</text>
+<text class="cell" x="105" y="326">n</text>
+<text class="cell" x="114" y="326">t</text>
 <text class="cell" x="123" y="326">(</text>
 <text class="cell" x="132" y="326">n</text>
 <text class="cell" x="141" y="326">)</text>
-<text class="cell" x="159" y="326">T</text>
-<text class="cell" x="168" y="326">H</text>
-<text class="cell" x="177" y="326">E</text>
-<text class="cell" x="186" y="326">N</text>
+<text class="cell" x="159" y="326">t</text>
+<text class="cell" x="168" y="326">h</text>
+<text class="cell" x="177" y="326">e</text>
+<text class="cell" x="186" y="326">n</text>
 <text class="cell" x="204" y="326">1</text>
 <text class="cell" x="213" y="326">2</text>
 <text class="cell" x="222" y="326">0</text>
 <text class="cell" x="24" y="342">1</text>
 <text class="cell" x="33" y="342">0</text>
 <text class="cell" x="42" y="342">0</text>
-<text class="cell" x="60" y="342">P</text>
-<text class="cell" x="69" y="342">R</text>
-<text class="cell" x="78" y="342">I</text>
-<text class="cell" x="87" y="342">N</text>
-<text class="cell" x="96" y="342">T</text>
+<text class="cell" x="60" y="342">p</text>
+<text class="cell" x="69" y="342">r</text>
+<text class="cell" x="78" y="342">i</text>
+<text class="cell" x="87" y="342">n</text>
+<text class="cell" x="96" y="342">t</text>
 <text class="cell" x="114" y="342">"</text>
 <text class="cell" x="123" y="342">P</text>
 <text class="cell" x="132" y="342">L</text>
@@ -397,20 +397,20 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="358">1</text>
 <text class="cell" x="33" y="358">1</text>
 <text class="cell" x="42" y="358">0</text>
-<text class="cell" x="60" y="358">G</text>
-<text class="cell" x="69" y="358">O</text>
-<text class="cell" x="78" y="358">T</text>
-<text class="cell" x="87" y="358">O</text>
+<text class="cell" x="60" y="358">g</text>
+<text class="cell" x="69" y="358">o</text>
+<text class="cell" x="78" y="358">t</text>
+<text class="cell" x="87" y="358">o</text>
 <text class="cell" x="105" y="358">7</text>
 <text class="cell" x="114" y="358">0</text>
 <text class="cell" x="24" y="374">1</text>
 <text class="cell" x="33" y="374">2</text>
 <text class="cell" x="42" y="374">0</text>
-<text class="cell" x="60" y="374">P</text>
-<text class="cell" x="69" y="374">R</text>
-<text class="cell" x="78" y="374">I</text>
-<text class="cell" x="87" y="374">N</text>
-<text class="cell" x="96" y="374">T</text>
+<text class="cell" x="60" y="374">p</text>
+<text class="cell" x="69" y="374">r</text>
+<text class="cell" x="78" y="374">i</text>
+<text class="cell" x="87" y="374">n</text>
+<text class="cell" x="96" y="374">t</text>
 <text class="cell" x="114" y="374">"</text>
 <text class="cell" x="123" y="374">T</text>
 <text class="cell" x="132" y="374">H</text>
@@ -441,14 +441,14 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="406">1</text>
 <text class="cell" x="33" y="406">4</text>
 <text class="cell" x="42" y="406">0</text>
-<text class="cell" x="60" y="406">F</text>
-<text class="cell" x="69" y="406">O</text>
-<text class="cell" x="78" y="406">R</text>
+<text class="cell" x="60" y="406">f</text>
+<text class="cell" x="69" y="406">o</text>
+<text class="cell" x="78" y="406">r</text>
 <text class="cell" x="96" y="406">i</text>
 <text class="cell" x="105" y="406">=</text>
 <text class="cell" x="114" y="406">1</text>
-<text class="cell" x="132" y="406">T</text>
-<text class="cell" x="141" y="406">O</text>
+<text class="cell" x="132" y="406">t</text>
+<text class="cell" x="141" y="406">o</text>
 <text class="cell" x="159" y="406">1</text>
 <text class="cell" x="168" y="406">2</text>
 <text class="cell" x="24" y="422">1</text>
@@ -462,16 +462,16 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="438">1</text>
 <text class="cell" x="33" y="438">6</text>
 <text class="cell" x="42" y="438">0</text>
-<text class="cell" x="60" y="438">P</text>
-<text class="cell" x="69" y="438">R</text>
-<text class="cell" x="78" y="438">I</text>
-<text class="cell" x="87" y="438">N</text>
-<text class="cell" x="96" y="438">T</text>
+<text class="cell" x="60" y="438">p</text>
+<text class="cell" x="69" y="438">r</text>
+<text class="cell" x="78" y="438">i</text>
+<text class="cell" x="87" y="438">n</text>
+<text class="cell" x="96" y="438">t</text>
 <text class="cell" x="114" y="438">i</text>
 <text class="cell" x="123" y="438">;</text>
-<text class="cell" x="132" y="438">T</text>
-<text class="cell" x="141" y="438">A</text>
-<text class="cell" x="150" y="438">B</text>
+<text class="cell" x="132" y="438">t</text>
+<text class="cell" x="141" y="438">a</text>
+<text class="cell" x="150" y="438">b</text>
 <text class="cell" x="159" y="438">(</text>
 <text class="cell" x="168" y="438">4</text>
 <text class="cell" x="177" y="438">)</text>
@@ -482,9 +482,9 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="222" y="438">;</text>
 <text class="cell" x="231" y="438">n</text>
 <text class="cell" x="240" y="438">;</text>
-<text class="cell" x="249" y="438">T</text>
-<text class="cell" x="258" y="438">A</text>
-<text class="cell" x="267" y="438">B</text>
+<text class="cell" x="249" y="438">t</text>
+<text class="cell" x="258" y="438">a</text>
+<text class="cell" x="267" y="438">b</text>
 <text class="cell" x="276" y="438">(</text>
 <text class="cell" x="285" y="438">9</text>
 <text class="cell" x="294" y="438">)</text>
@@ -505,19 +505,19 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="470">1</text>
 <text class="cell" x="33" y="470">8</text>
 <text class="cell" x="42" y="470">0</text>
-<text class="cell" x="60" y="470">N</text>
-<text class="cell" x="69" y="470">E</text>
-<text class="cell" x="78" y="470">X</text>
-<text class="cell" x="87" y="470">T</text>
+<text class="cell" x="60" y="470">n</text>
+<text class="cell" x="69" y="470">e</text>
+<text class="cell" x="78" y="470">x</text>
+<text class="cell" x="87" y="470">t</text>
 <text class="cell" x="105" y="470">i</text>
 <text class="cell" x="24" y="486">1</text>
 <text class="cell" x="33" y="486">9</text>
 <text class="cell" x="42" y="486">0</text>
-<text class="cell" x="60" y="486">P</text>
-<text class="cell" x="69" y="486">R</text>
-<text class="cell" x="78" y="486">I</text>
-<text class="cell" x="87" y="486">N</text>
-<text class="cell" x="96" y="486">T</text>
+<text class="cell" x="60" y="486">p</text>
+<text class="cell" x="69" y="486">r</text>
+<text class="cell" x="78" y="486">i</text>
+<text class="cell" x="87" y="486">n</text>
+<text class="cell" x="96" y="486">t</text>
 <text class="cell" x="114" y="486">"</text>
 <text class="cell" x="123" y="486">T</text>
 <text class="cell" x="132" y="486">H</text>
@@ -536,11 +536,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="502">2</text>
 <text class="cell" x="33" y="502">0</text>
 <text class="cell" x="42" y="502">0</text>
-<text class="cell" x="60" y="502">P</text>
-<text class="cell" x="69" y="502">R</text>
-<text class="cell" x="78" y="502">I</text>
-<text class="cell" x="87" y="502">N</text>
-<text class="cell" x="96" y="502">T</text>
+<text class="cell" x="60" y="502">p</text>
+<text class="cell" x="69" y="502">r</text>
+<text class="cell" x="78" y="502">i</text>
+<text class="cell" x="87" y="502">n</text>
+<text class="cell" x="96" y="502">t</text>
 <text class="cell" x="114" y="502">"</text>
 <text class="cell" x="123" y="502">T</text>
 <text class="cell" x="132" y="502">H</text>
@@ -569,11 +569,11 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="518">2</text>
 <text class="cell" x="33" y="518">1</text>
 <text class="cell" x="42" y="518">0</text>
-<text class="cell" x="60" y="518">P</text>
-<text class="cell" x="69" y="518">R</text>
-<text class="cell" x="78" y="518">I</text>
-<text class="cell" x="87" y="518">N</text>
-<text class="cell" x="96" y="518">T</text>
+<text class="cell" x="60" y="518">p</text>
+<text class="cell" x="69" y="518">r</text>
+<text class="cell" x="78" y="518">i</text>
+<text class="cell" x="87" y="518">n</text>
+<text class="cell" x="96" y="518">t</text>
 <text class="cell" x="114" y="518">"</text>
 <text class="cell" x="123" y="518">G</text>
 <text class="cell" x="132" y="518">O</text>
@@ -594,7 +594,7 @@ Cursor at row 2, column 1.</desc>
 <text class="cell" x="24" y="534">2</text>
 <text class="cell" x="33" y="534">2</text>
 <text class="cell" x="42" y="534">0</text>
-<text class="cell" x="60" y="534">E</text>
-<text class="cell" x="69" y="534">N</text>
-<text class="cell" x="78" y="534">D</text>
+<text class="cell" x="60" y="534">e</text>
+<text class="cell" x="69" y="534">n</text>
+<text class="cell" x="78" y="534">d</text>
 </svg>

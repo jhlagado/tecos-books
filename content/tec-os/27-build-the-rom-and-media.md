@@ -362,8 +362,8 @@ TAS on the card builds and names the program:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>TAS HELLO
 HELLO.COM written

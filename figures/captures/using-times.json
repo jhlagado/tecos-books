@@ -3,23 +3,23 @@
   "title": "The total from twelve rows and from six",
   "provenance": {
     "source": "Tecos emulator",
-    "build": "ba65607583ad591d330038b7fbc6ff1f72eb3428",
+    "build": "deef3e28b55d7cb9de3202d5cb13dc968b020ecb",
     "clock": "2026-11-01T12:00:00Z",
-    "rom": "b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be",
-    "symbols": "9c631d6558e9d6a1615ee08634a83fd23c44f79e61088ec03c039755f2cec443",
-    "starter": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
-    "starterRevision": "163",
-    "card": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
-    "preparedSha256": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+    "rom": "9e21d0262acaf2c243a9eefb3e68dc98126b88839de3a5e1890d66d99ae04390",
+    "symbols": "f12d1066df99e7ea95d4686378929556cf05ae84cbaecc06586dac8b4e247684",
+    "starter": "5a3c727a2179f69504f208d8d19a7d0ecc459630397bd16f8365d8730c04404f",
+    "starterRevision": "195",
+    "card": "5a3c727a2179f69504f208d8d19a7d0ecc459630397bd16f8365d8730c04404f",
+    "preparedSha256": "5a3c727a2179f69504f208d8d19a7d0ecc459630397bd16f8365d8730c04404f",
     "files": [],
     "font": "5d732cefca4013fe6082728a00cae5e3aceaf3e6eb99aaa31e0289c0b3efe1d8",
-    "recipe": "3b08e9a9677c85a67343b4090ff508d83914c260d8b1aba9b191caf02f889759"
+    "recipe": "d41bc9bdd1c9479b70653639ee32295d4f8f5cd639258be5249df865dc15efd8"
   },
   "frames": [
     {
       "label": "Twelve rows",
       "display": "lcd",
-      "cycles": 162821267,
+      "cycles": 159768940,
       "cols": 20,
       "rows": 4,
       "chars": [
@@ -39,7 +39,7 @@
     {
       "label": "Six rows",
       "display": "lcd",
-      "cycles": 225050301,
+      "cycles": 222049384,
       "cols": 20,
       "rows": 4,
       "chars": [

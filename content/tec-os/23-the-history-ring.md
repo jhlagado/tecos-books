@@ -43,8 +43,8 @@ before the shell converts it to capitals.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>con
 CON: VDP
@@ -86,8 +86,8 @@ Select `CON VDP 40` first. After two more commands, two presses of Up and Return
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 46080 bytes free
 A:WORK>CON
 CON: VDP
@@ -109,8 +109,8 @@ use it. Here Up after `^C` still recalls CON:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>CON
 CON: TTY
@@ -125,8 +125,8 @@ assignments. In this capture Up and Return after reset give an empty line:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
-Tecos 0.1 HELP
-B:STORE C:SYSTEM
+Tecos 0.1
+For help, type HELP.
 47062 bytes free
 A:WORK>
 A:WORK>

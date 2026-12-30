@@ -1,7 +1,7 @@
 {
   "title": "The total from twelve rows and from six",
-  "rom": "b5edbc11b35ac204b114ad7ed8747526efb0e50a82a91395aa13ed90a3bf23be",
-  "starter": "a92cbc37b5f7123e1219b8b7871d62df62c113bab2a4fd19f3131fe3012b3b0e",
+  "rom": "9e21d0262acaf2c243a9eefb3e68dc98126b88839de3a5e1890d66d99ae04390",
+  "starter": "5a3c727a2179f69504f208d8d19a7d0ecc459630397bd16f8365d8730c04404f",
   "sessions": [
     { "display": "lcd", "steps": [
       {"text":"cd b:basic\r","cycles":30000000},

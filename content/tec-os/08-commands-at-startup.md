@@ -17,7 +17,7 @@ The ROM starts `C:SHELL.COM`. The shell reads
 `STARTUP.CMD` in user area 0 on SYSTEM, even when A: holds a volume
 other than WORK. At `A:WORK>` type `type c:startup.cmd` to read the file
 without running it. On a fresh card the only command is `WELCOME`.
-It clears the console and shows the version, drive assignments and free program space.
+It clears the console and shows the Tecos version, how to open Help and how much memory is available for programs.
 
 ## Display commands in the file
 
