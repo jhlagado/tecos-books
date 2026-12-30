@@ -13,19 +13,19 @@ When you see `A:WORK>`, the shell is ready. You can type commands in upper or lo
 
 To find the command for listing files, type `help` at `A:WORK>` and press `Enter`. The first four topics fill the LCD.
 
-<!-- Tecos 5c6b8d15 | starter 194 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
+<!-- Tecos 29ad356e | starter 196 | 20 × 4 LCD, matrix at A:WORK> | help Enter -->
 ```text
->HELP Keys
+>HELP Using Help
  DIR List files
  CD Volumes
  COPY Copy files
 ```
 
-The `>` marks the current topic. The first topic, `HELP Keys`, explains how to move through Help.
+The `>` marks the current topic. The first topic, `HELP Using Help`, explains how to move through Help.
 
 Press `Down` once. The list scrolls and `>DIR List files` appears on the top row. Press `Enter`. The first page tells you how to list the files on drive B. Hold `Ctrl` and press `Down` to read the next page.
 
-<!-- Tecos 5c6b8d15 | starter 194 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
+<!-- Tecos 29ad356e | starter 196 | 20 × 4 LCD, matrix at A:WORK> | help Enter Down Enter Ctrl+Down -->
 ```text
 DIR *.ASM lists
 assembly files.
