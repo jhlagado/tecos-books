@@ -70,13 +70,17 @@ HEX.COM         1024
 
 A serial terminal provides a larger screen and a keyboard of its own. A laptop running a terminal program can serve the same purpose. Both connect to the TEC-1G through its serial port. Tecos calls this console `TTY`.
 
-For a TEC-1G running at 4 MHz, set the terminal to 4800 baud, eight data bits, no parity and two stop bits. At this speed there is a noticeable delay as a full screen of text arrives.
+For a TEC-1G running at 4 MHz, set the terminal to 4800 baud, eight data bits, no parity and two stop bits.
 
 To switch from the LCD to a connected terminal, enter `con tty` on the matrix keyboard. The next prompt appears on the terminal. Enter `con` on the terminal keyboard to confirm the setting. Tecos replies `CON: TTY`.
 
-The shell and the TAS assembler both work over a serial connection. The TED editor requires a terminal that supports ANSI cursor commands. The Commander file manager requires an LCD, GLCD or video display connected directly to the TEC-1G.
+A serial terminal is well suited to shell commands and long directory listings. A full-screen program often needs to change text in several places at once. ANSI cursor commands let the program position the cursor anywhere on the screen, but each command and each character still has to travel over the serial line. At 4800 baud, redrawing a full screen can take several seconds.
 
-With the Matrix switch on, enter `con lcd` on the terminal to return to the built-in LCD and matrix keyboard. If the connection fails, switch **Matrix** on and reset the TEC-1G.
+Some full-screen programs require direct access to a display on the TEC-1G. They refuse to run on `TTY` and return to the shell prompt.
+
+With the **Matrix** switch on, enter `con lcd` on the terminal to return to the built-in LCD and matrix keyboard, or `con glcd` for a graphics LCD. Start the program again from the matrix keyboard.
+
+If the serial connection fails, switch **Matrix** on and reset the TEC-1G.
 
 ## A video display
 
