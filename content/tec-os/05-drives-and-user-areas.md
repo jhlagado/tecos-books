@@ -104,9 +104,8 @@ has finished. Type `services` to see the newest service first and
 its size in 256-byte pages. `unload` removes the newest one. Check
 the name at the top before removing it.
 
-On the starter card, STARTUP.CMD tries VDP.SVC and then GLCD.SVC
-before running WELCOME. With neither display fitted, the ROM handles
-the character LCD. The shell itself takes no resident pages.
+The starter card runs WELCOME on the console selected by the Matrix switch.
+The shell itself takes no resident pages.
 `exit` returns to the ROM prompt with the services still in memory.
 Type `C:SHELL.COM` there to start the shell again.
 

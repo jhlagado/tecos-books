@@ -181,7 +181,7 @@ whether the graphics LCD is in use.
 | Bit | Meaning when set |
 | ---: | --- |
 | 0 | Matrix keyboard enabled |
-| 1 | VDP detected at cold boot |
+| 1 | VDP verified on request since reset |
 | 2 | GLCD console |
 | 3 | Character LCD console |
 | 4 | VDP claimed |

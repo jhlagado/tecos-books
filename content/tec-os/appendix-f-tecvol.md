@@ -201,8 +201,8 @@ node tools/tecvol.mjs dir dist/starter.img C
 ```
 
 Divide the size of `SHELL.COM` by 128 to get its length in records.
-Here 6,656 bytes occupy 52 records. `STARTUP.CMD` contains
-`VDP.SVC`, `GLCD.SVC` and `WELCOME`, one per line.
+Here 6,656 bytes occupy 52 records. On the current starter card,
+`STARTUP.CMD` contains just `WELCOME`.
 
 ## put
 

@@ -413,7 +413,7 @@ releases them.
 
 The following run has a VDP and the Matrix switch on. A separate starter-card
 copy holds fail.asm, Chapter 11's area.asm and matching abi.inc on B. AREA
-needs no HWLIB. Startup has installed `VDP.SVC`:
+needs no HWLIB. In this example, `CON VDP 40` has installed `VDP.SVC`:
 
 ```sh
 cp dist/starter.img svc2.img
@@ -666,7 +666,7 @@ Save FINDS as `finds.asm` and copy it to B with the same `--text` operation:
 node tools/tecvol.mjs put svc.img B finds.asm --text
 ```
 
-This run has a VDP. Startup installed its driver, which leaves room for COUNT:
+This run has a VDP. `CON VDP 40` loaded its driver, which leaves room for COUNT:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card svc.img --board vdp B: 'TAS COUNT COUNT.SVC' 'TAS FINDS' FINDS COUNT.SVC FINDS SERVICES. Complete captured console transcript. -->
 ```text

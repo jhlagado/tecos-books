@@ -16,7 +16,7 @@ selects a program and handles a failure partway through a command.
 The ROM loads `C:SHELL.COM`. The shell runs as a
 transient program and takes no resident service pages. At cold startup
 it reads `C:STARTUP.CMD` without echoing the commands. The stock file
-tries `VDP.SVC`, then `GLCD.SVC`, then runs `WELCOME`. Workbench can
+runs only `WELCOME`. Workbench can
 [adjust the display commands](appendix-i-web-page.md#startup-preparation).
 
 A warm boot reloads the selected shell and resumes pending work.

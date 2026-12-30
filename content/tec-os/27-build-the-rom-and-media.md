@@ -238,11 +238,11 @@ The ROM has a fixed 16 KiB extent at `C000h–FFFFh`:
 | `C000h–C002h` | 3 | Reset jump |
 | `C003h–C00Ah` | 8 | ROM interface |
 | `C00Bh–C433h` | 1,065 | Read-only data |
-| `C434h–FB33h` | 14,080 | Code |
-| `FB34h–FFFFh` | 1,228 | Free, filled with `FFh` |
+| `C434h–FB64h` | 14,129 | Code |
+| `FB65h–FFFFh` | 1,179 | Free, filled with `FFh` |
 
-The first four regions use 15,156 of 16,384 bytes. The complete hash is
-`469a2edc5d11e96ead2eb5e392aa6c6b141ef88c7eb4a03554d391fe86b1f494`.
+The first four regions use 15,205 of 16,384 bytes. The complete hash is
+`9e21d0262acaf2c243a9eefb3e68dc98126b88839de3a5e1890d66d99ae04390`.
 
 `JP RSTENT` at `C000h` transfers control into the code. The interface at
 `C003h` contains `TNA`, major 6 and minor 14. At boot Tecos sets up
@@ -308,9 +308,8 @@ Commander and LIVE. Nine more G2M volumes have no drive. ASM and BASIC hold
 examples and the seven whose names end in `-SRC` hold sources.
 [Chapter 5](05-drives-and-user-areas.md) shows how to put one on a drive.
 
-STARTUP.CMD names `VDP.SVC`, `GLCD.SVC` and `WELCOME`. One card therefore
-serves every display. [Chapter 26](26-startup-inside-the-ccp.md) explains how
-a driver for an absent display is passed over.
+The starter card’s `STARTUP.CMD` contains only `WELCOME`.
+[Chapter 26](26-startup-inside-the-ccp.md) explains how to load a display driver at startup.
 
 The final build line reports the reference TPA as well as ROM use. The
 reference card has two G2M drives and no G8M SYSTEM, so its figure is larger
@@ -318,7 +317,7 @@ than the starter's:
 
 <!-- Tecos 9657e636, starter 164: npm run -s build, final line. -->
 ```text
-tecos: ROM 15156/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 469a2edc5d11e96e
+tecos: ROM 15205/16384 bytes, TPA $0100-$B9D5 (47318 bytes), sha256 9e21d0262acaf2c2
 ```
 
 The difference between 47,318 and 47,062 bytes is the 256-byte

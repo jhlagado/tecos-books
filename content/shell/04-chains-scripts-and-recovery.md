@@ -119,36 +119,27 @@ To see the commands on your card, type:
 type c:startup.cmd
 ```
 
-On a fresh starter card you’ll see three lines.
+On a fresh starter card the file contains one command, `WELCOME`. It prints the greeting on the four-line LCD when the Matrix switch is on.
 
-```text
-VDP.SVC
-GLCD.SVC
-WELCOME
-```
-
-Each of the first two lines loads a display driver if the display is present and the four-line LCD is still in use. With both displays fitted, the VDP comes first and you get a 40-column screen. `WELCOME` prints the greeting on the selected display.
+If you’re using an older card, you may also see `VDP.SVC` and `GLCD.SVC`. These lines load display drivers at startup. To start on the four-line LCD, remove those two lines in TED and keep `WELCOME`. Leave any other commands you’ve added in place.
 
 ### A different display at startup
 
-Suppose you normally use the graphics LCD even though you have a VDP. Typing `con glcd` at the prompt changes the display for this session. To make the same choice every time you switch on, open the script in TED.
+If you have a graphics LCD, try `con glcd` at the prompt. Once you see the prompt on the graphics LCD, you can make Tecos start there every time.
+
+1. Type `ted c:startup.cmd` to open the file in TED.
+2. Insert `CON GLCD` on a line of its own before `WELCOME`.
+3. Press `Ctrl+S` to save and `Ctrl+Q` to quit.
+4. Type `type c:startup.cmd` and check the two lines.
 
 ```text
-ted c:startup.cmd
-```
-
-Insert `CON GLCD` on a line of its own just before `WELCOME`. Leave the other lines in place.
-
-```text
-VDP.SVC
-GLCD.SVC
 CON GLCD
 WELCOME
 ```
 
-Save with `Ctrl+S` and quit with `Ctrl+Q`. Type `type c:startup.cmd` to check the saved file. Press RESET. You should see the greeting and `A:WORK>` on the graphics LCD.
+Press RESET. The greeting and `A:WORK>` should appear on the graphics LCD.
 
-For the four-line LCD, use `CON LCD` in place of `CON GLCD`. For a 32-column VDP screen, use `CON VDP 32`. To restore the original behaviour, remove the line you added and save the file.
+For a VDP, try `con vdp 40` first, then use `CON VDP 40` in place of `CON GLCD`. To start on the four-line LCD again, remove the line you added and save the file.
 
 ## Displays and loaded services
 

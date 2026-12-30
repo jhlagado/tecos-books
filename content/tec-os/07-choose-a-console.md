@@ -24,12 +24,8 @@ in the browser.
 | GLCD | Matrix keyboard | 21 × 8 | `C:GLCD.SVC` |
 | Serial | Serial terminal | 80 × 24 for paging | In the ROM |
 
-With the Matrix switch on, the ROM starts on the character LCD. The shell
-runs `VDP.SVC` and then `GLCD.SVC` during startup. If a VDP answers,
-it takes the console at 40 columns, even with a graphics LCD fitted. With only a
-graphics LCD, the console moves there. With neither, the character
-LCD stays in use. With the Matrix switch off, Tecos
-uses the serial terminal.
+With the Matrix switch on, Tecos starts on the character LCD. With it off,
+Tecos uses the serial terminal. Use `CON` to select another display.
 
 The VDP here is a TMS9918A-compatible card such as the PICO9918. Both
 drivers are resident services and take program space while they are
@@ -51,8 +47,9 @@ After `con tty`, use the serial terminal to select your display again.
 If you have no terminal, switch Matrix on and reset the board.
 
 The shell loads `VDP.SVC` or `GLCD.SVC` from SYSTEM when you first ask
-for one. This run starts on the VDP, moves to the graphics LCD and back,
-and lists the services.
+for one. For this example, put `CON VDP 40` before `WELCOME` in
+`C:STARTUP.CMD` and reset the machine. Switch to the graphics LCD,
+then back to video at 80 columns and list the services.
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
 ```text

@@ -19,12 +19,12 @@ Read the name on the card selector at the top of **Emulator**. It might be **Sta
 
 ## The console and the keyboard
 
-The **console** is the display where Tecos prints the prompt and your commands. Look for `A:WORK>` on one of three displays. The **LCD** shows four lines of 20 characters. The **GLCD** is a small graphics screen. The **VDP** is the larger video display where the prompt first appears. If you see only a display’s name and the **console** badge, click the name to open it.
+The **console** is the display where Tecos prints the prompt and your commands. On your first visit, look for `A:WORK>` on the **LCD**. It shows four lines of 20 characters. The **GLCD** is a small graphics screen. The **VDP** is the larger video display. If you’ve used Workbench before, the prompt may appear on the display you last chose. If you see only a display’s name and the **console** badge, click the name to open it.
 
 Click inside the display. On a wide screen, check for **Keys: TEC-1G**. If you see **Keys: page** after using a menu, click inside the display again before typing. On a phone, tap the display to bring up the keyboard. The touch keypad supplies extra keys, including arrows, function keys, **Ctrl** and **Shift**.
 
-Clicking a display sends keystrokes to the machine. To move the prompt, type `con lcd` and press `Enter`. Look for `A:WORK>` on the four-line LCD. Type `dir c:ted.com` and press `Enter` to check for `TED.COM` on the **SYSTEM** volume.
+Clicking a display sends keystrokes to the machine. Type `dir c:ted.com` and press `Enter` to check for `TED.COM` on the **SYSTEM** volume.
 
-Try `con vdp` to move the prompt to the video display, then `con glcd` to move it to the graphics screen. Finish with `con lcd`. Press `Enter` after each command.
+Try `con vdp 40` to move the prompt to the video display, then `con glcd` to move it to the graphics screen. Finish with `con lcd`. Press `Enter` after each command.
 
 Next, [export a copy of the card and bring it back](02-what-travels-in-an-image.md).

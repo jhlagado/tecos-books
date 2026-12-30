@@ -91,28 +91,20 @@ driver and skips CD.
 
 ## Loading display drivers
 
-The starter's startup file names both drivers and then WELCOME:
+The starter card runs only `WELCOME`. With Matrix on, the ROM drives
+the 20 × 4 LCD. With Matrix off, the console is serial.
 
-```text
-VDP.SVC
-GLCD.SVC
-WELCOME
-```
-
-With the matrix keyboard enabled, the board begins on the 20 × 4 LCD, which the ROM
-drives itself. With it disabled, the console is serial and both drivers pass quietly.
-
-`VDP.SVC` needs a VDP that answered the ROM's cold-boot probe. `GLCD.SVC` needs the
-panel's busy flag to clear. If the device is absent, its driver returns `TN_ENODV`. If the
+On a request to load `VDP.SVC` or claim video, the ROM checks video RAM
+unless a previous check has succeeded since reset. `GLCD.SVC` checks
+the panel’s busy flag when loaded. If the device is absent, its driver
+returns `TN_ENODV`. If the
 check succeeds, the driver tries to register its table of display
 routines through service 12. [Chapter
 17](17-console-paths.md#display-registration-and-claims) describes the table.
 
 The first driver to register successfully takes the console. When the second
 driver tries to register from a startup line, the ROM sees that another display's
-table is in use and refuses. The second driver is then not resident. With both
-displays fitted the starter therefore uses the VDP. Put `GLCD.SVC` first to use the
-graphics LCD instead.
+table is in use and refuses. The second driver is then not resident. This order matters on older cards that list both drivers.
 
 After a typed installation the ROM checks whether the new service holds a display
 table. If the LCD is the console it moves to the new display. If the VDP is already
@@ -126,7 +118,7 @@ selects it later.
 | Bit | Name | Meaning |
 | --- | --- | --- |
 | 0 | `CDMTX` | The Matrix switch is on, so the matrix keyboard is read |
-| 1 | `CDTMS` | A VDP answered at cold boot |
+| 1 | `CDTMS` | A VDP has responded since reset |
 | 2 | `CDGLC` | The graphics LCD is the console |
 | 3 | `CDLCD` | The 20 × 4 LCD is the console |
 | 5 | `CDLCW` | CON LCD has chosen the 20 × 4 LCD for UC1 |

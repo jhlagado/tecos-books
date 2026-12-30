@@ -11,11 +11,9 @@ The keyboard you type on and the display where you see the reply form the **cons
 
 ## The display at startup
 
-With the Matrix switch on, the Tecos ROM starts on the four-line LCD. The shell then reads a file of commands called `STARTUP.CMD` on the SYSTEM volume. On the starter card, the first two commands try the VDP and then the graphics LCD. The first display that responds takes over from the LCD. If neither responds, the prompt stays on the LCD.
+With the Matrix switch on and a fresh starter card, the prompt appears on the four-line LCD, even if you have a larger display connected. Try the commands below for the displays you have.
 
-The VDP starts in 40 columns. You only need to type `con vdp 40` if you want to switch back to that setting.
-
-When you return to the shell after running a program, you keep the console and screen width you chose with `con`. When you switch the machine on again or press RESET, the shell runs [the startup script](../shell/04-chains-scripts-and-recovery.md#the-startup-script) again.
+When you return to the shell from a program, you keep the console you chose. A reset or a power cycle brings the prompt back to the LCD. Once you’ve tried a display, you can put the same command in [the startup script](../shell/04-chains-scripts-and-recovery.md#the-startup-script) to use it every time.
 
 ## The four-line LCD
 
@@ -81,4 +79,4 @@ The next prompt appears on the terminal. **Use the terminal keyboard now.** Type
 
 You can use the shell and run TAS from the terminal. TED needs a terminal that understands ANSI cursor commands. Commander needs the LCD, GLCD or VDP. On a terminal you can use the shell commands `dir`, `copy` and `move` to manage files.
 
-If you started with the matrix keyboard enabled, type `con lcd` on the terminal to return to the LCD and matrix keyboard. If you lose contact with the terminal, switch **Matrix** on and reset the TEC-1G. Check the video display or GLCD first if you have one fitted.
+If you started with the matrix keyboard enabled, type `con lcd` on the terminal to return to the LCD and matrix keyboard. If you lose contact with the terminal, switch **Matrix** on and reset the TEC-1G.

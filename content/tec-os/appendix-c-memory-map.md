@@ -30,8 +30,8 @@ the boot overlay comes off, the CPU sees the following regions.
 
 The starter mounts WORK on A and STORE on B, both 2 MiB. SYSTEM on C
 is fixed at 8 MiB. The command shell, `SHELL.COM`, uses no resident
-pages. The startup file tries `VDP.SVC` and `GLCD.SVC` before
-`WELCOME`. A resident driver lowers the program limit to a page boundary.
+pages. The starter card runs only `WELCOME`. Loading a display driver
+lowers the program limit to a page boundary.
 
 | Card | Resident display driver | Word at `0006h` | TPA bytes |
 | --- | --- | --- | ---: |
@@ -57,11 +57,11 @@ vectors for the mounted drives. The two-volume reference card has
 | C000h–C002h | 3 | Reset jump |
 | C003h–C00Ah | 8 | [ROM table](appendix-b-rom-services.md) |
 | C00Bh–C433h | 1,065 | Data including the packed font at C143h–C2C2h |
-| C434h–FB33h | 14,080 | Code |
-| FB34h–FFFFh | 1,228 | Unused |
+| C434h–FB64h | 14,129 | Code |
+| FB65h–FFFFh | 1,179 | Unused |
 
-The ROM uses 15,156 of 16,384 bytes. Its SHA-256 is
-`469a2edc5d11e96ead2eb5e392aa6c6b141ef88c7eb4a03554d391fe86b1f494`.
+The ROM uses 15,205 of 16,384 bytes. Its SHA-256 is
+`9e21d0262acaf2c243a9eefb3e68dc98126b88839de3a5e1890d66d99ae04390`.
 
 ## Page zero
 

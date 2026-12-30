@@ -60,10 +60,9 @@ banks before using either one for a stack.
    behind it. It returns only after both checks pass.
 5. The workspace clear runs from `WSBASE` to `WSEND`. `SP` then moves
    to `STKTOP`, the BDOS stack. No program is using that stack yet.
-6. `CONINIT` starts serial input/output, reads the Matrix switch and probes
-   the VDP. With that switch on the ROM's 20 × 4 LCD becomes the console.
-   Otherwise serial remains selected. A VDP that answers is only recorded
-   here. Its console needs `VDP.SVC`, which startup loads later.
+6. `CONINIT` starts serial input/output and reads the Matrix switch.
+   With Matrix on, the ROM selects the 20 × 4 LCD and matrix keyboard.
+   With Matrix off, the serial terminal remains selected.
    The banner goes to the selected console.
 7. `MEMINIT` clears EXPAND 1 and marks every cache line empty before
    mounting needs a cache line.

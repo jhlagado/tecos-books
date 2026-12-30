@@ -88,7 +88,7 @@ decoding forms `serial`. Hooks before BCONOUT and drawing that bypasses
 it are outside the console-byte record.
 
 The distinction is visible on a board with a GLCD and no VDP. The matrix
-keyboard is on, so the ROM starts on the character LCD. `GLCD.SVC` in the startup
+keyboard is on, so the ROM starts on the character LCD. In this example, `GLCD.SVC` in a custom startup
 file then moves the console to the graphics display. Console bytes include
 output for both. The greeting clears the screen, so this transcript starts
 there:

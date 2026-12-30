@@ -226,7 +226,7 @@ these bits:
 | `B` bit | Value | Set when |
 | ---: | ---: | --- |
 | 0 | `01h` | the matrix keyboard is enabled by the board's Matrix switch |
-| 1 | `02h` | a VDP answered at cold boot |
+| 1 | `02h` | a VDP has responded since reset |
 | 2 | `04h` | the graphics LCD is the console |
 | 3 | `08h` | the character LCD is the console |
 | 4 | `10h` | the VDP is claimed |
@@ -338,8 +338,8 @@ Number 35: status 01, carry set
 B:STORE>
 ```
 
-The `--board vdp` model has a VDP and the matrix keyboard. The startup file
-loaded `VDP.SVC` and selected it at 40 columns. INFO reported device byte
+The `--board vdp` model has a VDP and the matrix keyboard. For this
+example, select `CON VDP 40` before running BOARD. INFO reported device byte
 `43h` and dimensions `28h` by `18h`, or 40 by 24. Read `43h` as
 `40h` (VDP console) plus `02h` (VDP present) plus `01h` (matrix
 keyboard enabled).

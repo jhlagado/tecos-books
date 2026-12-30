@@ -42,12 +42,9 @@ that read starts the next queued serial input byte. On the board it reads the
 keypad encoder and the ROM discards the value. It is a model input trigger,
 not a hardware serial buffer.
 
-Cold boot probes the PICO9918 by writing and reading two patterns at
-video memory address `3FFFh`. The ROM records a successful response.
-With Matrix enabled, the ROM starts on the 20 × 4 LCD.
-`STARTUP.CMD` tries `VDP.SVC` first. A detected VDP takes the console
-at 40 columns. Otherwise `GLCD.SVC` tries the graphics LCD. If neither
-display is available, the console stays on the character LCD.
+With Matrix enabled, the ROM starts on the 20 × 4 LCD. A request to
+load the VDP driver or claim video checks two patterns at video memory
+address `3FFFh`. The ROM remembers a successful check until reset.
 
 With Matrix off, Tecos uses serial and refuses display driver registration.
 A program can still claim a detected VDP through `VIDEO`. At warm boot,

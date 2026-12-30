@@ -16,27 +16,21 @@ line and then restore the original file.
 The ROM starts `C:SHELL.COM`. The shell reads
 `STARTUP.CMD` in user area 0 on SYSTEM, even when A: holds a volume
 other than WORK. At `A:WORK>` type `type c:startup.cmd` to read the file
-without running it. On an unmodified card you’ll see the three lines
-shown in [Chapter 4](04-work-with-files.md#read-a-text-file).
-
-`VDP.SVC` tries the video display first. `GLCD.SVC` gives way if the
-VDP is already in use. An absent display can be passed over quietly
-during startup. `WELCOME` clears the console and shows the version,
-drive assignments and free program space.
+without running it. On a fresh card the only command is `WELCOME`.
+It clears the console and shows the version, drive assignments and free program space.
 
 ## Display commands in the file
 
-Workbench prepares a copy of the card for your chosen screen. You may
-see `CON VDP 40` or `CON GLCD` in place of the service lines. The
-character LCD needs no display line. See
-[Appendix I](appendix-i-web-page.md#startup-preparation) before
-changing the display commands yourself.
+To start on a video display, try `con vdp 40` at the prompt. Once you
+can see the prompt on that display, add `CON VDP 40` before `WELCOME`.
+For a graphics LCD use `CON GLCD`. The character LCD needs no display line.
+Workbench can also [set the display in this file](appendix-i-web-page.md#startup-preparation).
 
 ## An extra line on the machine
 
 On a practice card, type `ted c:startup.cmd`. Go to the end of the file
 and add `echo Ready` on a line of its own after `WELCOME`. Press Enter,
-save with Ctrl+S and leave with F10. Type `type c:startup.cmd` to check
+save with Ctrl+S and leave with Ctrl+Q. Type `type c:startup.cmd` to check
 the last line. On the next cold start, look for `Ready` below the greeting.
 To undo the change, delete that line in TED and save again.
 

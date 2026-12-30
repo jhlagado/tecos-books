@@ -82,7 +82,7 @@ entry is copied to the caller's buffer and drawn, and the cursor moves to its en
 line longer than the buffer is cut to fit. You can edit the recalled line before
 Return. The stored copy does not change.
 
-After two typed commands, two presses of Up and Return select CON in this capture:
+Select `CON VDP 40` first. After two more commands, two presses of Up and Return select CON in this capture:
 
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
@@ -92,8 +92,6 @@ B:STORE C:SYSTEM
 A:WORK>CON
 CON: VDP
 A:WORK>TYPE C:STARTUP.CMD
-VDP.SVC
-GLCD.SVC
 WELCOME
 
 A:WORK>CON

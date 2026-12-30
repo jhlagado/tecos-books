@@ -26,16 +26,13 @@ examples use the serial terminal.
 <!-- Tecos 9657e636, ROM b5edbc11, starter 164, serial. Replayed files-startup-135/replay.mjs with starter 164 hashes | short -->
 ```text
 type c:startup.cmd
-VDP.SVC
-GLCD.SVC
 WELCOME
 
 A:WORK>
 ```
 
 The drive prefix lets you read a file on SYSTEM while you’re still
-on WORK. [Chapter 8](08-commands-at-startup.md) explains the three
-commands. Workbench may have changed the display lines on your card.
+on WORK. [Chapter 8](08-commands-at-startup.md) explains how to add commands to this file.
 
 ## Names in a listing
 
