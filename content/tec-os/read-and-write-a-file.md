@@ -217,11 +217,11 @@ node tools/tecvol.mjs put show.img B hello.txt --text
 TAS on the card produces a 72-byte program. Build SHOW with `tas show`, then try `show hello.txt` and
 `show nosuch.txt` to compare a successful read with a missing file.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card show.img B: 'TAS SHOW' 'SHOW HELLO.TXT' 'SHOW NOSUCH.TXT'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS SHOW
 SHOW.COM written

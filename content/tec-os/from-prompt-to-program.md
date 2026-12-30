@@ -123,11 +123,11 @@ drive byte for that second attempt. The file needs no system attribute.
 An explicit drive suppresses the second attempt. In this starter-card capture,
 plain TAS finds SYSTEM's tool and prints its usage line. `B:TAS` searches B alone:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs B: TAS B:TAS. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS
 usage: TAS INPUT.ASM [OUTPUT.TYP]
@@ -242,11 +242,11 @@ node tools/tecvol.mjs put build/ccp.img B build/big.com
 
 FITS returned to the prompt and BIG was refused:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card build/ccp.img B: FITS BIG. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>FITS
 
@@ -274,11 +274,11 @@ The output routine preserves the registers needed to traverse those buffers.
 `PUT` saves BC and HL around function 2. `SHOWFCB` prints eleven name and type
 bytes and `TAIL` follows the length at `0080h`:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card build/ccp.img B: 'args one.txt a:*.c' 'ARGS X Y ! ARGS'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>args one.txt a:*.c
 0 ONE     TXT
@@ -356,11 +356,11 @@ selected. `CON VDP` and `CON GLCD` load the driver from SYSTEM if it is absent. 
 width after VDP goes to the driver's own width routine, found through its registry
 record. This capture shows accepted and refused forms:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board vdp 'CON VDP 40' WELCOME 'CON VDP 40' 'CON VDP80' 'CON VDP 50' 'CON TTY 80' 'CON CRT: 32'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>CON VDP 40
 CON: VDP
 A:WORK>CON VDP80

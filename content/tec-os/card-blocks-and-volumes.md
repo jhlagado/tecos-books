@@ -146,18 +146,18 @@ thirty-two directory blocks remain. Logging B in reaches the missing seventeenth
 block and reports an error. Press a key to return to the prompt, then
 type `dir c:*.cmd` to check that you can still read SYSTEM.
 
-<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card build/short.img '@start DIR B:' '@key x' 'DIR C:*.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>DIR B:
 
 Bdos Err On B: Bad Sector
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8089600 free on C:SYSTEM
+8085504 free on C:SYSTEM
 A:WORK>
 ```
 
@@ -484,11 +484,11 @@ drives = 3. A and B each receive a 64-byte slot, which fits every 2 MiB volume o
 the card, and C receives 256 for the 8 MiB SYSTEM. Type `cd` to list volumes. In the capture, `CD ?` shows the command
 syntax instead. Service 9 mounts ASM on A for `CD ASM`. `CD B:ASM` then fails because ASM is already mounted on A:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'CD ?' 'CD ASM' 'CD B:ASM'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>CD ?
 CD [d:][volume]
 

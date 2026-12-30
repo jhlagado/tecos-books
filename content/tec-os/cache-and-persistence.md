@@ -309,11 +309,11 @@ truncate -s 11550720 nodata.img
 
 The capture copies a file to B and then lists B. No further key is supplied:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card nodata.img 'COPY C:STARTUP.CMD B:X.CMD' '@start DIR B:' '@run 300'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card nodata.img 'COPY C:STARTUP.CMD B:X.CMD' '@start DIR B:' '@run 300'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>COPY C:STARTUP.CMD B:X.CMD
 B:X.CMD
 Delete failed

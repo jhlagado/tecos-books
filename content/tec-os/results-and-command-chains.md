@@ -20,15 +20,15 @@ prompt and echoes each later command before running it. This is CP/M 3's
 command-chain form. The first captured line runs two commands and the second
 includes empty pieces:
 
-<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'DIR C:*.CMD!TYPE C:STARTUP.CMD' 'dir!!  ! dir b:!'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>DIR C:*.CMD!TYPE C:STARTUP.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8089600 free on C:SYSTEM
+8085504 free on C:SYSTEM
 A:WORK>TYPE C:STARTUP.CMD
 WELCOME
 
@@ -50,11 +50,11 @@ before capitalising them. The displayed `dir b:` therefore executes as
 Each piece executes as a complete command. A drive change carries
 into later pieces. Here `B:` makes B current before COPY creates `NOTES.TXT`:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'B:!COPY C:STARTUP.CMD NOTES.TXT!DIR'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:!COPY C:STARTUP.CMD NOTES.TXT!DIR
 B:STORE>COPY C:STARTUP.CMD NOTES.TXT
 B:NOTES.TXT
@@ -83,26 +83,26 @@ Failure skips that piece without echoing it. Skipping preserves the failure
 result so another `&` also skips. On a typed line a following `!` runs the next command even after
 failure. In a script, failure stops the script before the next piece.
 
-<!-- Tecos d6aea85b, ROM b5edbc11, starter 173: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'NOSUCH &DIR C:*.CMD !DIR C:*.RTL' 'DIR C:*.RTL &DIR C:*.CMD' 'NOSUCH &DIR C:*.CMD &DIR C:*.RTL'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>NOSUCH &DIR C:*.CMD !DIR C:*.RTL
 NOSUCH not found
 
 A:WORK>DIR C:*.RTL
-BASC.RTL       15744
-1 file, 15744 bytes
-8089600 free on C:SYSTEM
+BASC.RTL       14848
+1 file, 14848 bytes
+8085504 free on C:SYSTEM
 A:WORK>DIR C:*.RTL &DIR C:*.CMD
-BASC.RTL       15744
-1 file, 15744 bytes
-8089600 free on C:SYSTEM
+BASC.RTL       14848
+1 file, 14848 bytes
+8085504 free on C:SYSTEM
 A:WORK>DIR C:*.CMD
 STARTUP.CMD      128
 1 file, 128 bytes
-8089600 free on C:SYSTEM
+8085504 free on C:SYSTEM
 A:WORK>NOSUCH &DIR C:*.CMD &DIR C:*.RTL
 NOSUCH not found
 
@@ -125,11 +125,11 @@ A new line starts independently of the preceding result. It cannot begin with
 line in full and prints the form it expects. Tecos also omits CP/M 3's `:` conditional prefix and rejects a first
 piece beginning with `:`:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs '&DIR *.CMD' ':DIR *.CMD'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>&DIR *.CMD
 command &command
 
@@ -206,11 +206,11 @@ At `B:STORE>`, `TAS EXISTS` and `TAS RUN` create `EXISTS.COM` and
 and lists only when the file exists. The capture repeats it before and after
 COPY creates the file:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card chain.img B: 'TAS EXISTS' 'TAS RUN' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'COPY C:STARTUP.CMD NOTES.TXT' 'EXISTS NOTES.TXT &TYPE NOTES.TXT &DIR *.COM' 'EXISTS NONE.TXT !DIR *.COM' 'EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS EXISTS
 EXISTS.COM written
@@ -243,7 +243,7 @@ RUN.COM          128
 B:STORE>EXISTS NONE.TXT &DIR *.COM !CD B: &DIR *.COM
 
 B:STORE>CD B:
-B:STORE 2 MiB
+B:STORE 2 MB
 B:STORE>DIR *.COM
 EXISTS.COM       128
 RUN.COM          128
@@ -287,11 +287,11 @@ success. Otherwise the script stops, and the shell waits for typed input.
 Tecos has no drive D. TAS cannot open a file there. The key `x` ends the default
 BDOS error and the following CD is cancelled:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs '@start TAS D:X !CD' '@key x'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>TAS D:X !CD
 
 Bdos Err On D: Select
@@ -351,11 +351,11 @@ Here RUN.COM is the only program on B:. Your listing includes any other
 COM files you’ve built there. Watch which commands run after `CD B:`
 and `NOSUCH`. Neither should produce a second listing.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card chain.img B: 'TAS RUN' 'RUN DIR *.COM' 'RUN CD B:!DIR *.COM' 'RUN NOSUCH!DIR *.COM' RUN. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS RUN
 RUN.COM written
@@ -369,7 +369,7 @@ RUN.COM          128
 B:STORE>RUN CD B:!DIR *.COM
 
 B:STORE>CD B:
-B:STORE 2 MiB
+B:STORE 2 MB
 B:STORE>RUN NOSUCH!DIR *.COM
 
 B:STORE>NOSUCH

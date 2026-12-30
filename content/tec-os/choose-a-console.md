@@ -51,11 +51,11 @@ for one. For this example, put `CON VDP 40` before `WELCOME` in
 `C:STARTUP.CMD` and reset the machine. Switch to the graphics LCD,
 then back to video at 80 columns and list the services.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board both 'CON VDP 40' WELCOME CON 'CON GLCD' 'CON VDP 80' SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>CON
 CON: VDP
 A:WORK>CON GLCD
@@ -84,11 +84,11 @@ names are stored.
 On a serial-only board both drivers refuse to load. `CON` says so and the
 console stays where it was.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs CON 'CON VDP' 'CON GLCD' 'CON VDP 50' CON. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>CON
 CON: TTY
 A:WORK>CON VDP
@@ -114,11 +114,11 @@ After `con bat`, the console is silent. On the serial terminal, type
 `con tty` and press Enter even though you can’t see the command.
 Here `dir` produces no visible output between the two console changes.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --serial '@start CON BAT' '@start DIR' 'CON TTY'. Complete serial transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>CON BAT
 CON: TTY
 A:WORK>

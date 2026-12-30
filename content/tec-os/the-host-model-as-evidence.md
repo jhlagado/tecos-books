@@ -88,16 +88,16 @@ decoding forms `serial`. Hooks before BCONOUT and drawing that bypasses
 it are outside the console-byte record.
 
 The distinction is visible on a board with a GLCD and no VDP. The matrix
-keyboard is on, so the ROM starts on the character LCD. In this example, `GLCD.SVC` in a custom startup
-file then moves the console to the graphics display. Console bytes include
+keyboard is on, so the ROM starts on the character LCD. Type `CON GLCD` to move the console
+to the graphics display, then `WELCOME` to repeat the greeting. Console bytes include
 output for both. The greeting clears the screen, so this transcript starts
 there:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd CON. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board glcd 'CON GLCD' WELCOME CON. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-45824 bytes free
+45824 bytes RAM free
 A:WORK>CON
 CON: GLCD
 A:WORK>
@@ -106,17 +106,17 @@ A:WORK>
 The empty capture below is intentional. Neither display uses the serial
 port, so `--serial` records no bytes.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd --serial CON. Complete serial transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board glcd 'CON GLCD' WELCOME --serial CON. Complete serial transcript. -->
 ```text
 ```
 
 With `--screen`, the same run gives these rows of text on the GLCD.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board glcd --screen CON. Full screen; trailing empty rows omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board glcd 'CON GLCD' WELCOME --screen CON. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-45824 bytes free
+45824 bytes RAM free
 A:WORK>CON
 CON: GLCD
 A:WORK>

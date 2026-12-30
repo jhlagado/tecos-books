@@ -198,11 +198,11 @@ VDP and a GLCD, `VDP.SVC` installs first and takes the console. DRVR then reject
 the table from GLCD's INIT with `TN_ENODV`. The failed load returns `SVCRC` 1,
 frees its pages and passes quietly. SERVICES lists only the VDP driver:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both SERVICES. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board both 'CON VDP 40' WELCOME SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>SERVICES
 VDP 3
 A:WORK>

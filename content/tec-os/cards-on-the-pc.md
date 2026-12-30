@@ -137,11 +137,11 @@ volume that has no drive. `put`, `get` and `era` use area 0 unless you add `--us
 Start Tecos with the edited image and type `type b:note.txt`. Check
 that both lines appear.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card card.img 'TYPE B:NOTE.TXT'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>TYPE B:NOTE.TXT
 A note from the PC.
 Second line.
@@ -230,17 +230,17 @@ volume costs 384 bytes of program space, even while it has no drive.
 Compare the serial greetings. With the larger WORK volume you have
 46,678 bytes free instead of 47,062.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card my.img CD 'DIR C:'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46678 bytes free
+46678 bytes RAM free
 A:WORK>CD
 
-WORK        A: 8 MiB
-STORE       B: 2 MiB
-SYSTEM      C: 8 MiB
-SPARE       2 MiB
+WORK        A: 8 MB
+STORE       B: 2 MB
+SYSTEM      C: 8 MB
+SPARE       2 MB
 A:WORK>DIR C:
 SHELL.COM       6656
 TAS.COM        12032

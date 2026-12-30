@@ -37,15 +37,16 @@ A typed chain is stored whole, including `!` and `&`. Taking its pieces from the
 buffer stores nothing more. Function 47, script and startup lines never pass through
 the marked read. Cold boot clears the history.
 
+Type `CON VDP 40` and then `WELCOME` to show the greeting on the VDP.
 Type `con` and press Enter. Press Up and then Enter again. Both
 commands appear in lower case because function 10 saves the line
 before the shell converts it to capitals.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board vdp 'CON VDP 40' WELCOME --screen con $'@start \x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>con
 CON: VDP
 A:WORK>con
@@ -84,11 +85,11 @@ Return. The stored copy does not change.
 
 Select `CON VDP 40` first. After two more commands, two presses of Up and Return select CON in this capture:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board vdp 'CON VDP 40' WELCOME --screen CON 'TYPE C:STARTUP.CMD' $'@start \x1b[A\x1b[A'. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>CON
 CON: VDP
 A:WORK>TYPE C:STARTUP.CMD
@@ -107,11 +108,11 @@ the bytes of the Up key.
 Warm boot keeps the history. A normal exit, function 0 and `^C` at an empty prompt all
 use it. Here Up after `^C` still recalls CON:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs CON '^C' $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>CON
 CON: TTY
 A:WORK>
@@ -123,11 +124,11 @@ A:WORK>
 Reset clears the workspace, history included. A recognised reset keeps only the drive
 assignments. In this capture Up and Return after reset give an empty line:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs CON @reset $'@start \x1b[A'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>
 A:WORK>
 ```

@@ -319,11 +319,11 @@ On B, `TAS BOARD` writes BOARD.COM beside BOARD.ASM. Chapter 5's search finds
 TAS.COM on C. In this serial-model run INFO reported no devices and zero
 console dimensions:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS BOARD
 BOARD.COM written
@@ -344,11 +344,11 @@ example, select `CON VDP 40` before running BOARD. INFO reported device byte
 `40h` (VDP console) plus `02h` (VDP present) plus `01h` (matrix
 keyboard enabled).
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img --board vdp 'CON VDP 40' WELCOME B: 'TAS BOARD' BOARD. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>B:
 B:STORE>TAS BOARD
 BOARD.COM written
@@ -407,11 +407,11 @@ DONE: db "Written and beeped",13,10,"$"
 
 The capture's `--lcd` option includes the character-LCD rows:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img --lcd B: 'TAS LCDMSG' LCDMSG. Complete captured console transcript and LCD rows. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS LCDMSG
 LCDMSG.COM written
@@ -607,17 +607,17 @@ PLAN pairs each buffer offset with an output separator. NOW selects the BCD
 byte at that offset, prints it through HEX and prints the separator. The
 captured build and run produced:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img B: 'TAS NOW' NOW. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS NOW
 NOW.COM written
 
 B:STORE>NOW
-2026-11-01 12:00:19 07
+2026-11-01 12:00:18 07
 
 B:STORE>
 ```
@@ -708,11 +708,11 @@ STICK: ds 1      ; the joystick's byte
 
 In the `--board vdp` model the `@key` operation held `x`, located in row 7:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img --board vdp 'CON VDP 40' WELCOME B: 'TAS ROWS' '@start ROWS' '@key x'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>B:
 B:STORE>TAS ROWS
 ROWS.COM written
@@ -730,11 +730,11 @@ The joystick and matrix share inputs. The joystick read uses port `FEh` with
 address line 11 low, the same selection as KEYS row 3. The same run with `5`
 held therefore ends differently:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img --board vdp 'CON VDP 40' WELCOME B: 'TAS ROWS' '@start ROWS' '@key 5'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>B:
 B:STORE>TAS ROWS
 ROWS.COM written
@@ -813,11 +813,11 @@ TEXT: db ESC,"[11;31H" ; row 11, column 31, counted from 1
 The text decoder used for this VDP capture omits attributes so both copies
 appear alike:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card hw.img --board vdp --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card hw.img --board vdp 'CON VDP 40' WELCOME --screen B: 'TAS PLACE' PLACE. Full screen; trailing empty rows omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>B:
 B:STORE>TAS PLACE
 PLACE.COM written
@@ -854,11 +854,11 @@ volume as source rather than DEMO.COM, with `DIGTONE.INC` and `RTC.INC`.
 `CD ASM` puts that volume on A, `TAS DEMO` builds the executable there and
 `DEMO` runs it. `TED DEMO.ASM` opens the source. This capture builds and runs it there:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board vdp 'CON VDP 40' WELCOME --screen 'CD ASM' 'TAS DEMO' '@start DEMO' '@key x'. Complete console transcript; the separate trailing raw screen is omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>CD ASM
 A:ASM>TAS DEMO
 DEMO.COM written

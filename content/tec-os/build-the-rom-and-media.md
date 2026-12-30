@@ -360,11 +360,11 @@ node tools/tecvol.mjs put work.img A hello.asm --text
 
 TAS on the card builds and names the program:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card work.img 'TAS HELLO' HELLO DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>TAS HELLO
 HELLO.COM written
 

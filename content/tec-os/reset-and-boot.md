@@ -179,11 +179,11 @@ empty even if the card assigns it a volume by default.
 Here `cd asm` at `A:WORK>` puts ASM on drive A in place of WORK. After reset the
 descriptors still match, so the greeting returns with ASM on A:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'CD ASM' @reset. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:ASM>
 ```
 
@@ -238,11 +238,11 @@ before cancellation.
 The shell and the ROM's own prompt both read a line with function 10. Press `Ctrl+C` before typing anything. The second prompt below
 appears after warm boot. The startup greeting doesn’t run again.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs '^C'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs '^C'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>
 A:WORK>
 ```

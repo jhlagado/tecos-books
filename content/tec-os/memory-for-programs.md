@@ -132,11 +132,11 @@ node tools/tecvol.mjs put mem.img B area.asm --text
 On the serial-only host model no driver loads and TOP prints the starter
 card's bare limit:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card mem.img B: 'TAS TOP' TOP. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS TOP
 TOP.COM written
@@ -149,15 +149,15 @@ B:STORE>
 
 `B8D6h` is the address of the BDOS entry jump. Subtract `0100h`
 and you get `B7D6h`, the 47,062 bytes shown in the greeting. The shell is not in memory while a program
-runs, so it takes nothing. A board with both displays starts with `VDP.SVC`
-loaded. Adding `GLCD.SVC` lowers the limit again. This listing follows the
+runs, so it takes nothing. On a board with both displays, type `CON VDP 40` to load
+`VDP.SVC`, then `WELCOME` to see how much RAM remains. Adding `GLCD.SVC` lowers the limit again. This listing follows the
 output from one display to the other:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board both --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board both 'CON VDP 40' WELCOME --card mem.img B: 'TAS TOP' TOP 'CON GLCD' TOP SERVICES. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+46080 bytes RAM free
 A:WORK>B:
 B:STORE>TAS TOP
 TOP.COM written
@@ -273,11 +273,11 @@ addition clears the carry flag. It then uses SBC to reverse the last subtraction
 and leave the remainder. Saving HL across function 2 preserves that remainder
 for the next digit.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card mem.img B: 'TAS AREA' AREA. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS AREA
 AREA.COM written
@@ -479,11 +479,11 @@ node tools/tecvol.mjs put con.img B key.asm --text
 
 The serial capture builds KEY, then supplies `a`, `Z`, `^C`, Esc and Return:
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card con.img B: 'TAS KEY' '@start KEY' $'@key aZ\x03\x1b\x0d'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS KEY
 KEY.COM written

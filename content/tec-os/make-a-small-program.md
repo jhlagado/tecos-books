@@ -60,11 +60,11 @@ Save with `Ctrl+S` and leave with `F10`. At `B:STORE>` type `tas banner`. Once T
 `BANNER.COM written`, type `banner` to run it. Type `dir` to see
 which files you now have.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card banner-plain.img B: 'TAS BANNER' BANNER DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS BANNER
 BANNER.COM written
@@ -90,11 +90,11 @@ builds and runs. Both save the file first.
 This separate run starts with only the source file on STORE. It has
 one extra line, `BROKEN`, at line 14.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --card banner-broken.img B: 'TAS BANNER' DIR. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>B:
 B:STORE>TAS BANNER
 BANNER.ASM:14:1: unknown instruction or directive

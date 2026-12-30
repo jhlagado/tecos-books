@@ -16,14 +16,13 @@ use the prompt to find and run a program already on the card.
 Power on with the Tecos ROM fitted and a starter card in the socket.
 The ROM starts its own console, mounts the card's volumes and loads
 `C:SHELL.COM`. The shell runs the card's startup file, prints a greeting
-and waits for a command. With a video display processor (VDP) and the Matrix switch on,
-the screen looks like this.
+and waits for a command. With the Matrix switch on, the four rows of the LCD look like this.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs --board vdp --screen. The VDP's 40-column screen; empty bottom rows omitted. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs --board lcd --lcd. The four rows of the LCD; empty bottom rows omitted. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-46080 bytes free
+47062 bytes RAM free
 A:WORK>
 ```
 
@@ -50,11 +49,11 @@ At `A:WORK>` type `cd asm`. Once the prompt reads `A:ASM>`, type
 then type `sample` to run it and `dir sample.*` to list the files.
 The serial terminal keeps the whole exchange visible.
 
-<!-- Tecos 9657e636, ROM b5edbc11, starter 164: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
+<!-- Tecos babd76e4, ROM 9e21d026, starter 198: node tools/capture.mjs 'CD ASM' 'TAS SAMPLE' SAMPLE 'DIR SAMPLE.*'. Complete captured console transcript. -->
 ```text
 Tecos 0.1
 For help, type HELP.
-47062 bytes free
+47062 bytes RAM free
 A:WORK>CD ASM
 A:ASM>TAS SAMPLE
 SAMPLE.COM written
