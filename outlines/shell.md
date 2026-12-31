@@ -26,7 +26,7 @@ Working outline for Tecos 0.1. Baseline for planning is starter 114 (`programs/s
 - **Evidence** · `dir` prints one 20-column row per file with decimal record-rounded size and a free-space summary, `cd` lists all 11 volumes with drive letters `A:`, `B:` and `C:` and `cd c:asm` prints `C: SYSTEM is fixed`.
 - **Paragraph beats** ·
   1. Read `A:WORK>` as drive letter plus volume label. Run `dir` on empty `A:WORK` (`0 files, 0 bytes`) and `dir c:` on `SYSTEM`, noting the 20-column row layout and the scrolling list.
-  2. Select a file in the `dir c:` list with the arrows. Enter opens it through `CMDR.EXT`, Ctrl+Enter edits the command, Shift+Enter edits the filename and Esc exits. Serial output, scripts and command chains print plain text.
+  2. In `dir c:`, Enter on a file previews the command, Ctrl+Enter runs it directly and Shift+Enter offers the drive and filename. DIR and Commander share `C:TECOS.EXT`. Esc cancels a preview or closes the list. Serial output, scripts and command chains print plain text.
   3. List every volume on the card with bare `cd` (0.1 target KD-546 with four-row paging, whereas starter 114 uses `cd ?` unpaged while bare `cd` prints `A:WORK`).
   4. Test `cd c:asm` to observe `C: SYSTEM is fixed`, establishing that `A:` and `B:` are the two working drive slots.
 - **Figure S1** · Paired 20 × 4 LCD frames of `dir c:` (20-column rows with decimal sizes) and `cd` volume list (0.1 target paged, noting starter 114 `cd ?`). Record build id, image, inputs and cursor.

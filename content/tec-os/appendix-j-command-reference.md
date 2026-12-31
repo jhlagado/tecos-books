@@ -103,11 +103,13 @@ The four-line LCD uses shorter summary labels. Sizes count 128-byte records thro
 logical record, including padding and any gaps in a sparse file.
 
 At a prompt on the LCD, graphics LCD or video display, `DIR` opens a
-list of files. Enter opens the selected file. Programs and scripts run
-directly. Other types use their entry in `C:CMDR.EXT` and a type
-without an entry opens as text. Ctrl+Enter offers the whole command for
-editing. Shift+Enter offers the drive and filename with the cursor in
-front. Esc cancels. The totals at the end of the list have no action.
+list of files. Enter on the heading opens the volume list. On a file,
+Enter offers the command for editing and Ctrl+Enter runs it directly.
+Programs and scripts run by name. Other types use their entry in
+`C:TECOS.EXT`. A file without an association opens as text. Shift+Enter
+offers the drive and filename with the cursor in front. Esc discards
+the command and returns to the selected row. Esc in the list returns
+to the prompt. Enter on either total leaves the pointer there.
 
 `VIEW file` and its alias `TYPE file` display text up to Ctrl+Z or the end of the file. On a
 display it loads up to 16 KB at a time. Enter at `[Enter for more]`

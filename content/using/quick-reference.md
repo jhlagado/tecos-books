@@ -37,8 +37,10 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 | --- | --- | --- |
 | Shell | `Up`, `Down` | Recall a command |
 | `dir` list | `Up`, `Down` | Select a file |
-| `dir` list | `Enter` | Open the file |
-| `dir` list | `Ctrl+Enter` | Edit the command for opening the file |
+| `dir` list | `Enter` on the heading | Open the volume list |
+| `dir` list | `Enter` on a file | Edit the command to open the file |
+| `dir` list | `Ctrl+Enter` | Run the command immediately |
+| `dir` list command line | `Esc` | Discard the command and return to the selected row |
 | `dir` list | `Shift+Enter` | Type a command in front of the filename |
 | `cd` list | `Up`, `Down`, `Enter` | Select and mount a volume |
 | `dir`, `cd`, `vol` or `view` | `Esc` | Return to the prompt |

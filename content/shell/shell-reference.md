@@ -86,8 +86,10 @@ A drive letter limits the search to that drive. A type limits it to that kind of
 | The prompt | `Up`, `Down` | Earlier and later commands |
 | The prompt | `Left`, `Right`, `Backspace` | Correct the line |
 | `DIR` | `Up`, `Down` | Select a file |
-| `DIR` | `Enter` | Open the file with its command in `C:CMDR.EXT` |
-| `DIR` | `Ctrl+Enter` | Edit that command before running it |
+| `DIR` | `Enter` on the heading | Open the volume list |
+| `DIR` | `Enter` on a file | Edit the command to open the file (associations in `C:TECOS.EXT`) |
+| `DIR` | `Ctrl+Enter` | Run the command immediately |
+| `DIR` command line | `Esc` | Discard the command and return to the selected row |
 | `DIR` | `Shift+Enter` | Type a command in front of the drive and filename |
 | `CD` | `Up`, `Down`, `Enter` | Select a volume and mount it on the current drive |
 | `VIEW` | `Up`, `Down` | Scroll the text |

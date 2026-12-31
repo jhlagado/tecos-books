@@ -9,9 +9,9 @@ folio: 4
 
 The keyboard and display together form the **console**. The standard TEC-1G console consists of the matrix keyboard and the built-in LCD. Its four rows each hold 20 characters.
 
-The command `dir c:` opens the same directory on any of the TEC-1G displays. On the LCD, three filenames fit above the key reminder. The arrow keys give access to the entire list. A larger display makes it easier to compare several filenames at once. A wider one also shows more of each line of a program.
+The command `dir c:` opens the same directory on any of the TEC-1G displays. On the LCD, three directory rows fit above the key reminder. The arrow keys give access to the entire list. A larger display makes it easier to compare several filenames at once. A wider one also shows more of each line of a program.
 
-| Display | Characters per line | Files visible in `dir` |
+| Display | Characters per line | List rows visible in `dir` |
 | --- | ---: | ---: |
 | Built-in LCD | 20 | 3 |
 | Graphics LCD | 21 | 7 |
@@ -44,27 +44,13 @@ If Tecos reports `GLCD unavailable` or `VDP unavailable`, the current console st
 
 The optional graphics LCD (GLCD) has eight rows.
 
-After the command `con glcd`, the message `CON: GLCD` and the next prompt appear on the graphics LCD. The first screen of `dir c:` now includes `HELP.COM`.
-
-<!-- Tecos starter 204, ROM c7b7aa88. node tools/capture.mjs --board glcd --screen 'con glcd' '@start dir c:' -->
-```text
->BASC.RTL      14848
- CMDR.COM      12416
- CMDR.EXT        128
- CMDR.MNU        256
- CMDRHELP.HLP    768
- GLCD.SVC       1024
- HELP.COM        768
-Enter OK    Esc back
-```
-
-Press `Esc` to close the directory. The prompt returns on the graphics LCD.
+After the command `con glcd`, the message `CON: GLCD` and the next prompt appear on the graphics LCD. With `dir c:`, the volume heading and six file rows fit above the key reminder. `Esc` returns to the prompt on the graphics LCD.
 
 ## A video display
 
 A video display processor (VDP) connects the TEC-1G to a video monitor. Tecos supports VDP boards compatible with the TMS9918A. The matrix keyboard remains in use.
 
-The command `con vdp 40` selects a screen 40 columns wide and 24 lines high. The monitor displays `CON: VDP` followed by the shell prompt. The first screen of `dir c:` lists 23 files, from `BASC.RTL` to `TAS.COM`.
+The command `con vdp 40` selects a screen 40 columns wide and 24 lines high. The monitor displays `CON: VDP` followed by the shell prompt. The first screen of `dir c:` has room for the volume heading and 22 files.
 
 `Down` moves through the rest of the list. The last two lines give the number of files, their total size and the free space on SYSTEM. Press `Esc` to close the directory.
 

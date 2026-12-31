@@ -164,45 +164,9 @@ On a fresh card A:WORK and B:STORE are empty. List SYSTEM on C:.
 node tools/tecvol.mjs dir dist/starter.img C
 ```
 
-<!-- Starter 173, tecvol dir on C. -->
-```text
- 0 BASC.COM        24576
- 0 BASC.RTL        15744
- 0 BASIC.COM       25344
- 0 CMDR.COM        12544
- 0 CMDR.EXT          128
- 0 CMDR.MNU          256
- 0 CMDRHELP.HLP      768
- 0 GLCD.SVC         1024
- 0 HELP.COM          768
- 0 HELP.TXT         3840
- 0 HEX.COM          1024
- 0 LIVE_DBG.SVC    13696
- 0 LIVE_DSK.SVC    10496
- 0 LIVE_ED.SVC      8448
- 0 LIVE_OV1.SVC     3200
- 0 LIVE_OV2.SVC     3328
- 0 LIVE_OV3.SVC     2432
- 0 LIVE_OV4.SVC     3584
- 0 LIVE_SAV.SVC    12800
- 0 LIVE.HLP         6272
- 0 LIVE.SVC          768
- 0 LIVEX.COM       12928
- 0 MON3.SVC         3200
- 0 SHELL.COM        6656
- 0 STARTUP.CMD       128
- 0 TAS.COM         12032
- 0 TED.COM         14464
- 0 UNZIP.COM        3968
- 0 VDP.SVC           896
- 0 VOL.COM          2560
- 0 XFER.COM         1408
- 0 ZIP.COM          2176
-```
-
-Divide the size of `SHELL.COM` by 128 to get its length in records.
-Here 6,656 bytes occupy 52 records. On the current starter card,
-`STARTUP.CMD` contains just `WELCOME`.
+The SYSTEM listing includes `CMDR.COM`, the program, and two text files,
+`TECOS.EXT` for file associations and `TECOS.MNU` for the default menu.
+A file of 129 bytes occupies two records, so its listed size is 256 bytes.
 
 ## put
 

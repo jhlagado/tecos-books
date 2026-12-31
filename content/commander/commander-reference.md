@@ -35,7 +35,7 @@ Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing 
 | `Esc` | Clear the marks, or cancel a question |
 | `Enter` | Run a `.COM`, `.SVC`, `.MN3` or `.CMD` file, or open another file |
 | Any printable character (other than `Space`) | Start a command on the active drive |
-| `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `CMDR.EXT` command |
+| `Ctrl+Enter` | Start a command, prefilled with the current program and the other panel's file or its `TECOS.EXT` command |
 | `Ctrl+N` | Start with a blank name. A new text file opens in the quick editor |
 | `Ctrl+O` | Edit a file by name, starting with the current one |
 | `Fn+1` | Help |
@@ -44,7 +44,7 @@ Commander lists files alphabetically. Run `SAMP2.COM` with `Enter` or by typing 
 | `Fn+5`, `Fn+6` | Copy, move to the other panel |
 | `Fn+7` | Choose a volume. Press `Enter` once to switch or `Esc` or `Fn+7` to close the list without changing volumes |
 | `Fn+8` | Delete |
-| `Fn+9` | Open the `CMDR.MNU` command menu (`Tab` switches between the volume's menu and `SYSTEM`) |
+| `Fn+9` | Open the `TECOS.MNU` command menu (`Tab` switches between the volume's menu and `SYSTEM`) |
 | `Fn+9` twice | Show the free space and whether the marked files fit |
 | `Fn+0` | Return to the shell. Changing panels keeps the current drive. Running a command selects the active panel’s drive. See [The current drive](#which-drive). |
 
@@ -118,24 +118,24 @@ The quick editor takes plain text with tabs and consistent line endings, up to a
 
 ## The command menu {#a-command-menu-with-f9}
 
-To give WORK its own menu, type `ted cmdr.mnu` at `A:WORK>`. Add these lines, keeping any commands already there. Save with `Ctrl+S` and quit TED with `Ctrl+Q`.
+At `A:WORK>`, `ted tecos.mnu` opens the menu file on WORK. These two entries can follow any existing commands. `Ctrl+S` saves the file and `Ctrl+Q` closes TED.
 
 ```text
 List files=dir
 Read this file=type $
 ```
 
-Start `cmdr` and press `Fn+9` with WORK active. Choose **List files** and press `Enter`. The directory should include `CMDR.MNU`. Press a key to return to the panels.
+In Commander (`cmdr`), `Fn+9` with WORK active opens this menu. `Enter` on **List files** runs `dir`. The listing includes `TECOS.MNU` itself. A keypress returns to the panels.
 
-Select `CMDR.MNU` and open `Fn+9` again. Move to **Read this file**. The command below the list shows `A:CMDR.MNU` in place of `$`. Press `Ctrl+Enter` to edit the command before running it or `Esc` to close the menu.
+With `TECOS.MNU` selected, `Fn+9` opens the menu again. On **Read this file**, the command below the list shows `A:TECOS.MNU` in place of `$`. `Ctrl+Enter` offers the command for editing and `Esc` closes the menu.
 
 Commander reads the first 1,024 bytes. Each line has a label, an equals sign and a command. A line without `=` is a heading. Labels show up to 19 characters. The command must fit in 39 characters after Commander puts in the filename. A longer command gives `Too big`.
 
-Commander tries the active volume first, then the drive it started from (normally SYSTEM). Press `Tab` to switch menus. With no usable menu on either drive, `Fn+9` shows Info.
+Commander and MENU look for `TECOS.MNU` on the active volume first, then on SYSTEM. In Commander, `Tab` switches menus. With no usable menu on either drive, `Fn+9` shows Info.
 
 ## A program for each type of file
 
-`Enter` on an associated file runs its configured program. `Fn+4` opens existing `.BAS` files in BASIC and other text files in TED. Quit the editor to return to Commander. File associations live in `CMDR.EXT` on `SYSTEM`, where each line pairs a file type with a command and `$` stands for the file with its drive:
+`Enter` on an associated file runs its configured program. `Fn+4` opens existing `.BAS` files in BASIC and other text files in TED. Closing the editor returns to Commander. Commander and `dir` share `TECOS.EXT` on `SYSTEM`, where each line pairs a file type with a command and `$` stands for the file with its drive:
 
 ```text
 ASM=TED $

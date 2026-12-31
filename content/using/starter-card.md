@@ -41,31 +41,15 @@ The **prompt** `A:WORK>` identifies both the drive and the volume. A is the **cu
 
 The command `dir` lists the files on the current drive. On a fresh starter card the four-line LCD shows the empty directory of WORK.
 
-<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start dir' -->
-```text
-0 files, 0 B
-2080768 free
-
-Up/Dn scroll Esc end
-```
-
-The first two lines give the number of files, the space they occupy and the space left on WORK, in bytes. The last line gives the keys for scrolling and closing the list. **Press `Esc` to return to the prompt**, even when the directory is empty.
+The heading identifies the drive and volume. The totals give the file count, the space used by the files and the space left on WORK in bytes. `Esc` returns to the prompt.
 
 ## Browsing a directory
 
 The command `dir c:` lists the files on SYSTEM. The drive letter applies only to this command. WORK remains the current volume.
 
-<!-- Starter 204. node tools/capture.mjs --board lcd --screen '@start dir c:' -->
-```text
->BASC.RTL      14848
- CMDR.COM      12416
- CMDR.EXT        128
-Enter OK    Esc back
-```
+Each file row gives a filename and its size in bytes. `Up` and `Down` move the pointer. On the volume heading, `Enter` opens the volume list.
 
-Each line gives a filename and its size in bytes. In a list, `>` marks the selected file. Press `Down` to move the marker. When it reaches the third row, the next press scrolls the list up one line. Hold `Down` to keep moving or press `Up` to go back.
-
-`Enter` opens the selected file. If the file is a program, `Enter` runs it. To leave the directory without opening anything, press `Esc`. The prompt is still `A:WORK>`.
+On a file, `Enter` shows the command to open it. A second `Enter` runs the command. `Ctrl+Enter` runs it straight from the list. During editing, `Esc` discards the command and returns to the same row. In the directory, `Esc` returns to `A:WORK>`.
 
 ## Changing the current drive
 
@@ -168,26 +152,7 @@ The command `vol` on its own lists volumes and drive letters. Unlike `cd`, it on
 
 Tecos programs such as the text editor have filenames ending in `.COM`. The command `dir c:*.com` lists these programs on SYSTEM while A remains the current drive.
 
-<!-- Tecos starter 204, ROM c7b7aa88. node tools/capture.mjs --board vdp --screen 'con vdp 40' '@start dir c:*.com' -->
-```text
->CMDR.COM      12416
- HELP.COM        768
- HEX.COM        1024
- LIVEX.COM     12928
- SHELL.COM      7424
- TAS.COM       12032
- TED.COM       14464
- UNZIP.COM      3968
- VOL.COM        2688
- XFER.COM       1408
- ZIP.COM        2176
- BASC.COM      25984
- BASIC.COM     27904
- 13 files, 125184 bytes
- 8085504 free on C:SYSTEM
-```
-
-Press `Esc` to return to the prompt.
+The list includes `CMDR.COM` and `TED.COM`. The pattern excludes files such as `TECOS.EXT` and `TECOS.MNU`. `Esc` returns to the prompt.
 
 The shell carries out commands such as `dir` and `view` itself. To start the TED editor it must find the program file `TED.COM`. At `A:WORK>`, the command `ted` starts a search on WORK. If the file is absent, the shell looks on SYSTEM.
 
@@ -207,7 +172,7 @@ The shell itself is `SHELL.COM`. The following programs are also on SYSTEM.
 | `tas` | Assemble Z80 source into machine code |
 | `livex` | Recover an assembly listing from a saved LIVE project |
 
-The full directory listing, `dir c:`, includes files used by the programs. For example, `CMDR.EXT` lists the programs that `dir` and Commander use to open different file types. Commander’s menu commands are in `CMDR.MNU`.
+The full directory listing, `dir c:`, includes files used by the programs. For example, `TECOS.EXT` lists the programs that `dir` and Commander use to open different file types. Commander and MENU look for `TECOS.MNU` on the selected volume first, then on SYSTEM.
 
 <a id="commander"></a>
 

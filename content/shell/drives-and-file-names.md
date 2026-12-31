@@ -24,27 +24,21 @@ dir c:
 
 `WORK` is empty. `C:` holds the `SYSTEM` volume with the tools. Each row is a file name and a size in bytes. The end of the listing gives the number of files, their total size and the free space.
 
-On the LCD, graphics LCD or video display the listing opens in a window. This is the first screen of `dir c:` on the LCD:
+On the LCD, graphics LCD or video display the listing opens in a window. The heading gives the drive and volume. On the four-line LCD, three rows of the list fit above the key reminder.
 
-<!-- Tecos starter 203, ROM c7b7aa88. node tools/capture.mjs --board lcd --screen '@start dir c:' -->
-
-```text
->BASC.RTL      14848
- CMDR.COM      12416
- CMDR.EXT        128
-Enter OK    Esc back
-```
-
-The bottom row is a reminder of two keys. The `>` marks the selected file. `Up` and `Down` move it and scroll the list at the edge of the screen. `Ctrl+Down` moves a screen at a time. Four keys act on the selection:
+The pointer marks the selected row. `Up` and `Down` move it and scroll the list at the edge of the screen. `Ctrl+Down` moves a screen at a time.
 
 | Key | Action |
 | --- | --- |
-| `Enter` | Open the file |
-| `Ctrl+Enter` | Put the command for opening the file on the command line for editing |
+| `Enter` on the heading | Open the volume list |
+| `Enter` on a file | Show the command for editing |
+| `Ctrl+Enter` | Run the command immediately |
 | `Shift+Enter` | Put the drive and file name on the command line with the cursor in front, ready for a command |
 | `Esc` | Return to the prompt |
 
-`Enter` runs a program or script. For other files it uses the command listed for the file type in `C:CMDR.EXT`. On the starter card `.ASM`, `.INC` and `.TXT` files open in TED and `.BAS` files open in BASIC. A type without an entry is shown as text. After `Ctrl+Enter` or `Shift+Enter`, press `Enter` to run the finished line or `Esc` to cancel it.
+For a program or script the command names the file itself. For other files, `dir` looks up the file type in `C:TECOS.EXT`. On the starter card, `.ASM`, `.INC` and `.TXT` files open in TED and `.BAS` files open in BASIC. A type without an entry opens as text.
+
+On the command line, `Enter` runs the command. `Esc` discards the whole line, including any edits, and returns to the selected row. The drive, pattern and marks stay in place.
 
 On a serial terminal, in a script or in a chain of commands, `dir` prints the whole listing as plain text without stopping.
 

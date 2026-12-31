@@ -348,8 +348,9 @@ J](appendix-j-command-reference.md) gives the questions and their keys.
 
 At a prompt on a display, DIR, TYPE and CD collect their text in memory and pass it to
 the ROM viewer, service 35. The viewer returns the selected line, or carry set for Esc.
-DIR then looks up the file type in `C:CMDR.EXT` and runs the command or offers it for
-editing. CD mounts the selected volume. On serial, in scripts and in command chains
+For files other than programs and scripts, DIR looks up the type in
+`C:TECOS.EXT`. Enter offers the command for editing and Ctrl+Enter runs it
+directly. CD mounts the selected volume. On serial, in scripts and in command chains
 the text prints without stopping.
 
 CON writes the console field of IOBYTE and reports the display the BIOS then
