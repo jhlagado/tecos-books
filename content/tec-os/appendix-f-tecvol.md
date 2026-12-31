@@ -168,6 +168,43 @@ The SYSTEM listing includes `CMDR.COM`, the program, and two text files,
 `TECOS.EXT` for file associations and `TECOS.MNU` for the default menu.
 A file of 129 bytes occupies two records, so its listed size is 256 bytes.
 
+<!-- Starter 211, Tecos 80e6b09b. node tools/tecvol.mjs dir dist/starter.img C -->
+```text
+ 0 BASC.COM        25984
+ 0 BASC.RTL        14848
+ 0 BASIC.COM       27904
+ 0 CMDR.COM        12416
+ 0 CMDRHELP.HLP      768
+ 0 GLCD.SVC         1024
+ 0 HELP.COM          768
+ 0 HELP.TXT         4736
+ 0 HEX.COM          1024
+ 0 LIVE_DBG.SVC    13696
+ 0 LIVE_DSK.SVC    10496
+ 0 LIVE_ED.SVC      8448
+ 0 LIVE_OV1.SVC     3200
+ 0 LIVE_OV2.SVC     3328
+ 0 LIVE_OV3.SVC     2432
+ 0 LIVE_OV4.SVC     3584
+ 0 LIVE_SAV.SVC    12800
+ 0 LIVE.HLP         6272
+ 0 LIVE.SVC          768
+ 0 LIVEX.COM       12928
+ 0 MENU.COM         1152
+ 0 MON3.SVC         3200
+ 0 SHELL.COM        8704
+ 0 STARTUP.CMD       128
+ 0 TAS.COM         12032
+ 0 TECOS.EXT         128
+ 0 TECOS.MNU         256
+ 0 TED.COM         14464
+ 0 UNZIP.COM        3968
+ 0 VDP.SVC           896
+ 0 VOL.COM          2688
+ 0 XFER.COM         1408
+ 0 ZIP.COM          2176
+```
+
 ## put
 
 `put IMAGE DRIVE FILE [CPMNAME]` copies a PC file to the selected volume.

@@ -46,6 +46,18 @@ The optional graphics LCD (GLCD) has eight rows.
 
 After the command `con glcd`, the message `CON: GLCD` and the next prompt appear on the graphics LCD. With `dir c:`, the volume heading and six file rows fit above the key reminder. `Esc` returns to the prompt on the graphics LCD.
 
+<!-- Starter 211, Tecos 80e6b09b. node tools/capture.mjs --board glcd --screen 'con glcd' '@start dir c:' -->
+```text
+ Volume: C:SYSTEM
+>BASC.RTL      14848
+ CMDR.COM      12416
+ CMDRHELP.HLP    768
+ GLCD.SVC       1024
+ HELP.COM        768
+ HEX.COM        1024
+Fn+1 Help   Esc Exit
+```
+
 ## A video display
 
 A video display processor (VDP) connects the TEC-1G to a video monitor. Tecos supports VDP boards compatible with the TMS9918A. The matrix keyboard remains in use.

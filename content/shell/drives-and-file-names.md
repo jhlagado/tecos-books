@@ -26,6 +26,14 @@ dir c:
 
 On the LCD, graphics LCD or video display the listing opens in a window. The heading gives the drive and volume. On the four-line LCD, three rows of the list fit above the key reminder.
 
+<!-- Starter 211, Tecos 80e6b09b. node tools/capture.mjs --board lcd --screen '@start dir c:' -->
+```text
+ Volume: C:SYSTEM
+>BASC.RTL      14848
+ CMDR.COM      12416
+Fn+1 Help   Esc Exit
+```
+
 The pointer marks the selected row. `Up` and `Down` move it and scroll the list at the edge of the screen. `Ctrl+Down` moves a screen at a time.
 
 | Key | Action |
@@ -39,6 +47,10 @@ The pointer marks the selected row. `Up` and `Down` move it and scroll the list 
 For a program or script the command names the file itself. For other files, `dir` looks up the file type in `C:TECOS.EXT`. On the starter card, `.ASM`, `.INC` and `.TXT` files open in TED and `.BAS` files open in BASIC. A type without an entry opens as text.
 
 On the command line, `Enter` runs the command. `Esc` discards the whole line, including any edits, and returns to the selected row. The drive, pattern and marks stay in place.
+
+When a program launched from the list finishes, the shell reads the directory again. The pointer returns to the same file or, if the file has gone, to the same row. If the program left text on the screen, `[Press a key]` gives time to read it before the list reappears.
+
+Built-in commands such as `del` and `view` finish at the shell prompt. The prompt also returns after a script, a failed command or `Ctrl+C`.
 
 On a serial terminal, in a script or in a chain of commands, `dir` prints the whole listing as plain text without stopping.
 

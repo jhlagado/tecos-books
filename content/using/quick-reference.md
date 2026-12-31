@@ -25,6 +25,7 @@ At `A:WORK>` a name such as `notes.txt` refers to a file on WORK. The name `b:no
 | Make a copy on B | `copy notes.txt b:` |
 | Rename a file | `move notes.txt old.txt` |
 | Delete one file after checking the name | `del old.txt` |
+| Open the command menu for a file | `menu b:notes.txt` |
 | Open two drives in Commander | `cmdr a: b:` |
 | Run a script on the current drive | `start` or `start.cmd` |
 | Check the display in use | `con` |
@@ -42,6 +43,15 @@ Hold `Fn` and press the digit shown. For example, `Fn+0` closes Commander.
 | `dir` list | `Ctrl+Enter` | Run the command immediately |
 | `dir` list command line | `Esc` | Discard the command and return to the selected row |
 | `dir` list | `Shift+Enter` | Type a command in front of the filename |
+| `dir` list | `Tab` | Cycle through the mounted drives |
+| `dir` list | `Space` | Mark or unmark a file and move down |
+| `dir` list | `Fn+1` | Prepare `HELP DIR` |
+| `dir` list | `Fn+5` | Copy the selected file or marked files to another volume |
+| `dir` list | `Fn+6` | Move the selected file or marked files to another volume |
+| `dir` list | `Fn+7` | Choose a volume |
+| `dir` list | `Fn+8` | Prepare a delete command for the selected file |
+| `dir` list | `Fn+9` | Open the command menu |
+| `dir` list | `Fn+0` | Close the directory |
 | `cd` list | `Up`, `Down`, `Enter` | Select and mount a volume |
 | `dir`, `cd`, `vol` or `view` | `Esc` | Return to the prompt |
 | TED | `Ctrl+S`, `Ctrl+Q` | Save, quit |

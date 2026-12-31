@@ -91,6 +91,15 @@ A drive letter limits the search to that drive. A type limits it to that kind of
 | `DIR` | `Ctrl+Enter` | Run the command immediately |
 | `DIR` command line | `Esc` | Discard the command and return to the selected row |
 | `DIR` | `Shift+Enter` | Type a command in front of the drive and filename |
+| `DIR` | `Tab` | Cycle through the mounted drives |
+| `DIR` | `Space` | Mark or unmark a file and move down |
+| `DIR` | `Fn+1` | Prepare `HELP DIR` |
+| `DIR` | `Fn+5` | Copy the selected file or marked files to another volume |
+| `DIR` | `Fn+6` | Move the selected file or marked files to another volume |
+| `DIR` | `Fn+7` | Choose a volume |
+| `DIR` | `Fn+8` | Prepare a delete command for the selected file |
+| `DIR` | `Fn+9` | Open the command menu |
+| `DIR` | `Fn+0` | Close the directory |
 | `CD` | `Up`, `Down`, `Enter` | Select a volume and mount it on the current drive |
 | `VIEW` | `Up`, `Down` | Scroll the text |
 | `VIEW` | `Enter` at `[Enter for more]` | Show the next part of a long file |
